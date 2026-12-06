@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "type": "mcp_server",
+  "id": "giky-catalog-review",
+  "name": "Giky API Catalog Review",
+  "version": "0.1.0",
+  "summary": "Inspect and compare recorded rates in two saved Giky API catalog files.",
+  "description": "Review a proposed image or video budget by comparing two locally saved catalog snapshots. Includes conditional prices, separate input-image fees and a per-model comparison. The local stdio service needs no login or API key. Node.js, the pinned package dependencies, and two local JSON files are required. See the publisher setup guide. No media generation is performed.",
+  "homepage": "https://gikyapi.com/",
+  "links": {
+    "homepage": "https://gikyapi.com/",
+    "documentation": "https://github.com/shisan12323/giky-api-desktop-catalog-review/tree/985930fe9a87d0724a9c0d6700bcf647ad10da2d/examples/mcporter",
+    "repository": "https://github.com/shisan12323/giky-api-desktop-catalog-review"
+  },
+  "artifacts": [
+    {
+      "kind": "git",
+      "spec": {
+        "repo": "https://github.com/shisan12323/giky-api-desktop-catalog-review.git",
+        "ref": "d8831a08658876bc518559d57d5ae314e1a86266",
+        "dest": "giky-catalog-review"
+      }
+    }
+  ],
+  "runner": {
+    "type": "node",
+    "entry": "vendor/giky-catalog-review/server/index.mjs"
+  },
+  "mcp_registration": {
+    "server": {
+      "name": "giky-catalog-review",
+      "description": "Read and compare saved Giky API catalog snapshots locally.",
+      "transport": "STDIO",
+      "exec": {
+        "cmd": ["node", "vendor/giky-catalog-review/server/index.mjs"],
+        "env": {}
+      }
+    }
+  },
+  "tags": ["pricing", "catalog", "media-operations"]
+}
