@@ -49,7 +49,7 @@ on:
         default: true
 
 concurrency:
-  group: sync-catalog-from-registry
+  group: catalog-index-write
   cancel-in-progress: false
 
 permissions:
@@ -77,7 +77,7 @@ jobs:
       # scheduled (null) and manual-dispatch (true/false boolean) triggers.
       PROMOTE_TOOLS:  ${{ inputs.promote_tools  == 'false' && 'false' || 'true' }}
       PROMOTE_AGENTS: ${{ inputs.promote_agents == 'false' && 'false' || 'true' }}
-      AUTO_MERGE:     ${{ inputs.auto_merge     == 'false' && 'false' || 'true' }}
+      AUTO_MERGE:     ${{ github.event_name == 'schedule' || inputs.auto_merge }}
 
     steps:
       - name: Checkout catalog
@@ -170,6 +170,20 @@ jobs:
             --base-only \
             -y
           echo "✅ GitHub enrichment complete"
+
+      - name: Install Context Forge helper dependencies
+        run: python -m pip install httpx pyyaml
+
+      - name: Retain indexed IBM servers across registry rebuilds
+        run: |
+          if [[ -f /tmp/prev_index.json ]]; then
+            PYTHONPATH=scripts python -B - <<'PYTHON'
+          import json
+          from pathlib import Path
+          from sync_from_context_forge import preserve_addons
+          preserve_addons(Path.cwd(), json.loads(Path("/tmp/prev_index.json").read_text()))
+          PYTHON
+          fi
 
       - name: Validate catalog index
         shell: bash
@@ -273,119 +287,41 @@ jobs:
           git commit -m "chore(sync): catalog update (active=${{ steps.stats.outputs.active }} mcp=${{ steps.stats.outputs.mcp }} tools=${{ steps.stats.outputs.tools }} agents=${{ steps.stats.outputs.agents }})"
           git push
 
-      # OPTION 2: Create Pull Request — DEFAULT for scheduled runs.
-      - name: Create Pull Request
+      - name: Create or refresh catalog pull request
+        id: catalog_pr
         if: steps.changes.outputs.has_changes == 'true' && env.FORCE_PR == 'true'
-        id: createpr
-        shell: bash
-        env:
-          GH_TOKEN: ${{ env.EFFECTIVE_TOKEN }}
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+        uses: peter-evans/create-pull-request@271a8d0340265f705b14b6d32b9829c1cb33d45e # v7.0.8
+        with:
+          token: ${{ env.EFFECTIVE_TOKEN }}
+          base: main
+          branch: sync/registry${{ github.event_name == 'schedule' && '-scheduled' || '-manual' }}
+          add-paths: |
+            index.json
+            servers/**
+            tools/**
+            agents/**
+            github_enrichment/**
+          title: "chore(sync): MCP Registry catalog update"
+          commit-message: "chore(sync): MCP Registry catalog update"
+          body: |
+            Active ${{ steps.stats.outputs.active }}, MCP servers ${{ steps.stats.outputs.mcp }},
+            tools ${{ steps.stats.outputs.tools }}, agents ${{ steps.stats.outputs.agents }}.
 
-          BRANCH="sync/registry-$(date -u +%Y%m%d-%H%M%S)"
-          git checkout -b "$BRANCH"
-
-          git add -A
-          git commit -m "chore(sync): catalog update from MCP Registry"
-          git push origin "$BRANCH"
-
-          PREV_ACTIVE="(none)"
-          PREV_MCP="-"; PREV_TOOLS="-"; PREV_AGENTS="-"
-          if [ -f /tmp/prev_index.json ]; then
-            PREV_ACTIVE=$(jq -r '.counts.active_manifests // 0' /tmp/prev_index.json)
-            PREV_MCP=$(jq -r '.counts.by_type.mcp_server // 0' /tmp/prev_index.json)
-            PREV_TOOLS=$(jq -r '.counts.by_type.tool // 0' /tmp/prev_index.json)
-            PREV_AGENTS=$(jq -r '.counts.by_type.agent // 0' /tmp/prev_index.json)
-          fi
-          cat > /tmp/pr_body.md <<EOF
-          ## Automated Catalog Sync
-
-          | metric | before | after |
-          |---|---|---|
-          | active_manifests | ${PREV_ACTIVE} | ${{ steps.stats.outputs.active }} |
-          | total_items      | -              | ${{ steps.stats.outputs.total }}  |
-          | deprecated       | -              | ${{ steps.stats.outputs.deprecated }} |
-          | **mcp_server**   | ${PREV_MCP}    | ${{ steps.stats.outputs.mcp }}    |
-          | **tool**         | ${PREV_TOOLS}  | ${{ steps.stats.outputs.tools }}  |
-          | **agent**        | ${PREV_AGENTS} | ${{ steps.stats.outputs.agents }} |
-
-          Triggered by: \`${{ github.event_name }}\`
-          Registry: \`${{ env.REGISTRY_BASE_URL }}\`
-          Promotion: tools=\`${PROMOTE_TOOLS}\` agents=\`${PROMOTE_AGENTS}\`
-
-          The \`tool\` and \`agent\` rows above feed the matrixhub.io
-          homepage tabs. If either drops to 0, this PR will NOT be
-          merged automatically and must be reviewed by a human.
-          EOF
-
-          PR_URL=$(gh pr create \
-            --base main \
-            --head "$BRANCH" \
-            --title "chore(sync): catalog update (mcp=${{ steps.stats.outputs.mcp }} tools=${{ steps.stats.outputs.tools }} agents=${{ steps.stats.outputs.agents }})" \
-            --body-file /tmp/pr_body.md)
-          echo "pr_url=${PR_URL}" >> "$GITHUB_OUTPUT"
-
-      # OPTION 2b: Merge the PR automatically when promotion is healthy.
-      #
-      # The workflow has ALREADY validated everything that matters at this
-      # point: index.json structure (Validate step), no shrink (Shrink-guard
-      # step), and tools>0 AND agents>0 (this step's `if:`). So an immediate
-      # squash merge is safe.
-      #
-      # Strategy: try `--auto` first (waits for any branch-protection checks).
-      # If the repository setting "Allow auto-merge" is OFF, the GraphQL
-      # call fails -- catch that and fall back to an immediate squash merge.
-      # Neither path requires manual operator action.
-      - name: Merge PR (only if tools>0 AND agents>0)
+      - name: Request squash merge of the validated revision
         if: |
-          steps.changes.outputs.has_changes == 'true'
-          && env.FORCE_PR == 'true'
+          steps.catalog_pr.outputs.pull-request-number != ''
+          && github.ref == 'refs/heads/main'
           && env.AUTO_MERGE == 'true'
-          && steps.stats.outputs.tools  != '0'
-          && steps.stats.outputs.agents != '0'
-          && steps.createpr.outputs.pr_url != ''
-        shell: bash
+          && steps.stats.outputs.mcp > 0
+          && steps.stats.outputs.tools > 0
+          && steps.stats.outputs.agents > 0
         env:
           GH_TOKEN: ${{ env.EFFECTIVE_TOKEN }}
-          PR_URL: ${{ steps.createpr.outputs.pr_url }}
+          PR: ${{ steps.catalog_pr.outputs.pull-request-number }}
+          SHA: ${{ steps.catalog_pr.outputs.pull-request-head-sha }}
         run: |
-          set +e
-          echo "Attempting auto-merge on ${PR_URL}"
-          AUTO_OUT=$(gh pr merge --auto --squash "${PR_URL}" 2>&1)
-          AUTO_RC=$?
-          set -e
-
-          if [ "${AUTO_RC}" -eq 0 ]; then
-            echo "✅ Auto-merge enabled — PR will merge once branch protections clear."
-            exit 0
-          fi
-
-          echo "${AUTO_OUT}"
-          echo "⚠️ Auto-merge unavailable (likely 'Allow auto-merge' is OFF in repo settings)."
-          echo "   Falling back to immediate squash merge — the workflow has already validated:"
-          echo "     • index.json structure"
-          echo "     • shrink-guard (>=${SHRINK_THRESHOLD_PCT}% retained)"
-          echo "     • tools=${{ steps.stats.outputs.tools }} > 0"
-          echo "     • agents=${{ steps.stats.outputs.agents }} > 0"
-
-          gh pr merge --squash --delete-branch "${PR_URL}"
-          echo "✅ PR merged via immediate squash."
-
-      - name: Flag PR for human review (tools=0 or agents=0)
-        if: |
-          steps.changes.outputs.has_changes == 'true'
-          && env.FORCE_PR == 'true'
-          && (steps.stats.outputs.tools == '0' || steps.stats.outputs.agents == '0')
-          && steps.createpr.outputs.pr_url != ''
-        shell: bash
-        env:
-          GH_TOKEN: ${{ env.EFFECTIVE_TOKEN }}
-        run: |
-          echo "::warning::tools=${{ steps.stats.outputs.tools }} agents=${{ steps.stats.outputs.agents }} — PR left open for human review"
-          gh pr edit "${{ steps.createpr.outputs.pr_url }}" --add-label "needs-review,promotion-empty" || true
-          gh pr comment "${{ steps.createpr.outputs.pr_url }}" --body $'⚠️ **Auto-merge skipped** — promotion produced `tools=${{ steps.stats.outputs.tools }}` and `agents=${{ steps.stats.outputs.agents }}`.\n\nMerging this PR would empty the Tools and/or Agents tabs on matrixhub.io. A human must review and either merge intentionally or close this PR and re-run the workflow with promotion enabled.' || true
+          test -n "$SHA"
+          gh pr merge "$PR" --auto --squash --match-head-commit "$SHA"
 
       - name: Failure summary
         if: failure()

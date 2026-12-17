@@ -105,10 +105,12 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ env.EFFECTIVE_TOKEN }}
         run: |
+          args=()
+          if [[ "$PRUNE_REMOVED" == true ]]; then args+=(--prune-removed); fi
           python scripts/sync_from_context_forge.py \
             --repo  "${SOURCE_REPO}" \
             --ref   "${SOURCE_REF}" \
-            ${PRUNE_REMOVED:+--prune-removed} \
+            "${args[@]}" \
             --report /tmp/sync_report.json
           jq -r '.summary | to_entries[] | "\(.key)=\(.value)"' /tmp/sync_report.json >> "$GITHUB_OUTPUT"
 
@@ -128,7 +130,7 @@ jobs:
               print("::error::Merge produced 0 active manifests — refusing to push")
               sys.exit(1)
           if active != len(idx["manifests"]):
-              print(f"::warning::counts.active_manifests ({active}) != len(manifests) ({len(idx['manifests'])})")
+              sys.exit("counts.active_manifests does not match the manifest list")
           print(f"index OK — active={active}, total={total}, manifests_paths={len(idx['manifests'])}, items={len(idx['items'])}")
           PY
 
@@ -183,57 +185,38 @@ jobs:
           git checkout -- .
           git clean -fd
 
-      - name: Open Pull Request
-        if: env.DRY_RUN != 'true' && steps.changes.outputs.has_changes == 'true'
-        shell: bash
+      - name: Create or refresh catalog pull request
+        id: catalog_pr
+        if: steps.changes.outputs.has_changes == 'true' && env.DRY_RUN != 'true'
+        uses: peter-evans/create-pull-request@271a8d0340265f705b14b6d32b9829c1cb33d45e # v7.0.8
+        with:
+          token: ${{ env.EFFECTIVE_TOKEN }}
+          base: main
+          branch: sync/context-forge${{ github.event_name == 'schedule' && '-scheduled' || '-manual' }}
+          add-paths: |
+            index.json
+            servers/ibm-context-forge/**/manifest.json
+          title: "chore(sync): IBM/mcp-context-forge catalog update"
+          commit-message: "chore(sync): IBM/mcp-context-forge catalog update"
+          body: |
+            Added ${{ steps.sync.outputs.added }}, updated ${{ steps.sync.outputs.updated }},
+            removed ${{ steps.sync.outputs.removed }}, skipped ${{ steps.sync.outputs.skipped_collisions }}.
+            Source `${{ env.SOURCE_REPO }}@${{ env.SOURCE_REF }}`. Pruning `${{ env.PRUNE_REMOVED }}`.
+
+      - name: Request squash merge of the validated revision
+        if: |
+          steps.catalog_pr.outputs.pull-request-number != ''
+          && github.ref == 'refs/heads/main'
+          && github.event_name == 'schedule'
+          && steps.sync.outputs.skipped_collisions == '0'
+          && steps.sync.outputs.removed == '0'
         env:
           GH_TOKEN: ${{ env.EFFECTIVE_TOKEN }}
+          PR: ${{ steps.catalog_pr.outputs.pull-request-number }}
+          SHA: ${{ steps.catalog_pr.outputs.pull-request-head-sha }}
         run: |
-          git config user.name  "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
-          BRANCH="sync/context-forge-$(date -u +%Y%m%d-%H%M%S)"
-          git checkout -b "$BRANCH"
-          git add -A
-          git commit -m "chore(sync): catalog update from IBM/mcp-context-forge"
-          git push origin "$BRANCH"
-
-          NEW_ACTIVE=$(jq -r '.counts.active_manifests // 0' index.json)
-          OLD_ACTIVE="${snapshot_active:-0}"
-          DELTA=$(( NEW_ACTIVE - OLD_ACTIVE ))
-
-          ADDED=$(jq -r '.summary.added // 0'   /tmp/sync_report.json)
-          UPDATED=$(jq -r '.summary.updated // 0' /tmp/sync_report.json)
-          REMOVED=$(jq -r '.summary.removed // 0' /tmp/sync_report.json)
-          SKIPS=$(jq -r '.summary.skipped_collisions // 0' /tmp/sync_report.json)
-
-          cat > /tmp/pr_body.md <<EOF
-          ## Sync from IBM/mcp-context-forge
-
-          | metric | before | after |
-          |---|---|---|
-          | active_manifests | ${OLD_ACTIVE} | ${NEW_ACTIVE} (Δ ${DELTA}) |
-
-          | per-source action | count |
-          |---|---|
-          | added             | ${ADDED}   |
-          | updated           | ${UPDATED} |
-          | removed (pruned)  | ${REMOVED} |
-          | skipped (collision with non-IBM source) | ${SKIPS} |
-
-          Source: \`${SOURCE_REPO}@${SOURCE_REF}\`
-          Trigger: \`${{ github.event_name }}\`
-          Pruning: \`${PRUNE_REMOVED}\`
-
-          Registry-sourced entries are NOT modified by this workflow.
-          See \`scripts/sync_from_context_forge.py\` for the merge logic.
-          EOF
-
-          gh pr create \
-            --base main \
-            --head "$BRANCH" \
-            --title "chore(sync): IBM/mcp-context-forge catalog update (+${DELTA} active)" \
-            --body-file /tmp/pr_body.md
+          test -n "$SHA"
+          gh pr merge "$PR" --auto --squash --match-head-commit "$SHA"
 
       - name: Failure summary
         if: failure()

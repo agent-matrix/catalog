@@ -37,6 +37,7 @@ Usage:
 
 from __future__ import annotations
 
+from collections import Counter
 import argparse
 import datetime
 import hashlib
@@ -336,16 +337,21 @@ def merge_into_index(
 
     our_existing_paths = {
         path for path, it in existing_items.items()
-        if it and it.get("manifest_path") and existing_source(repo_root, path) == OUR_SOURCE
+        if path and path.startswith(f"servers/{PROVIDER_DIR}/")
+        and existing_source(repo_root, path) == OUR_SOURCE
     }
 
     new_paths: List[str] = []
     new_items: List[Dict[str, Any]] = []
 
+    seen = set()
     for e in entries:
+        if e.manifest_path in seen:
+            raise ValueError(f"duplicate upstream path: {e.manifest_path}")
+        seen.add(e.manifest_path)
         # Collision check: never overwrite a path owned by a different source.
         owner = existing_source(repo_root, e.manifest_path)
-        if owner is not None and owner != OUR_SOURCE:
+        if (repo_root / e.manifest_path).exists() and owner != OUR_SOURCE:
             report.skipped_collisions.append(e.manifest_path)
             continue
 
@@ -385,15 +391,17 @@ def merge_into_index(
                 pass
             report.removed.append(p)
 
+    # Preserve missing upstream entries unless explicitly pruned.
+    replaced = set(new_paths) | (our_existing_paths if prune_removed else set())
     # Rebuild manifests + items: registry-sourced + (kept) IBM-sourced.
     foreign_items = [
         it for it in (idx.get("items") or [])
         if isinstance(it, dict)
-        and it.get("manifest_path") not in our_existing_paths
+        and it.get("manifest_path") not in replaced
     ]
     foreign_manifests = [
         m for m in existing_manifests
-        if m not in our_existing_paths
+        if m not in replaced
     ]
 
     merged_manifests = sorted(set(foreign_manifests) | set(new_paths))
@@ -401,27 +409,55 @@ def merge_into_index(
     # Keep items sorted by id for deterministic diffs.
     merged_items.sort(key=lambda it: (it.get("id") or ""))
 
-    counts = idx.get("counts") or {}
-    counts["active_manifests"] = len(merged_manifests)
-    # total_items reflects everything listed in items[] (active + deprecated +
-    # disabled). After our additive merge, recompute against the items array.
-    counts["total_items"] = max(len(merged_items), counts["active_manifests"])
-
-    # `sources` is informational; keep it accurate.
-    sources = counts.get("sources") if isinstance(counts.get("sources"), dict) else {}
-    sources[OUR_SOURCE] = sum(
-        1 for it in merged_items if it.get("manifest_path", "").startswith(f"servers/{PROVIDER_DIR}/")
-    )
-    sources["registry"] = len(merged_items) - sources[OUR_SOURCE]
-    counts["sources"] = sources
-
+    if not new_paths:
+        raise ValueError("no usable Context Forge entries")
+    if (merged_items == idx.get("items") and merged_manifests == existing_manifests
+            and not report.updated and not report.added):
+        return idx
     idx["manifests"] = merged_manifests
-    idx["items"]     = merged_items
-    idx["counts"]    = counts
+    idx["items"] = merged_items
+    recount(idx)
     idx["generated_at"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
-
     save_index(repo_root, idx)
     return idx
+
+
+def recount(idx):
+    active = set(idx["manifests"])
+    rows = idx["items"]
+    by_type = Counter(it["type"] for it in rows if it.get("manifest_path") in active
+                      and it.get("status", "active") == "active")
+    if sum(by_type.values()) != len(active) or len(active) != len(idx["manifests"]):
+        raise ValueError("active item and manifest counts disagree")
+    ibm = sum((it.get("manifest_path") or "").startswith(f"servers/{PROVIDER_DIR}/")
+              for it in rows)
+    idx.setdefault("counts", {}).update(
+        active_manifests=len(active), total_items=len(rows), by_type=dict(by_type),
+        sources={OUR_SOURCE: ibm, "registry": len(rows) - ibm},
+    )
+
+
+def preserve_addons(root, previous):
+    """Carry the IBM portion forward when the registry rebuilds index.json."""
+    prefix = f"servers/{PROVIDER_DIR}/"
+    old = [it for it in previous["items"] if (it.get("manifest_path") or "").startswith(prefix)]
+    if not old:
+        return
+    for it in old:
+        path = it["manifest_path"]
+        if existing_source(root, path) != OUR_SOURCE:
+            raise ValueError(f"missing or overwritten IBM manifest: {path}")
+    idx = load_index(root)
+    idx["items"] = sorted(
+        [it for it in idx["items"] if not (it.get("manifest_path") or "").startswith(prefix)] + old,
+        key=lambda it: it.get("id") or "",
+    )
+    idx["manifests"] = sorted(
+        [m for m in idx["manifests"] if not m.startswith(prefix)] +
+        [m for m in previous["manifests"] if m.startswith(prefix)]
+    )
+    recount(idx)
+    save_index(root, idx)
 
 
 # --------------------------- main ---------------------------
@@ -461,16 +497,17 @@ def main() -> int:
             f"https://api.github.com/repos/{args.repo}/git/trees/{args.ref}?recursive=1",
             token=token,
         )
+        if tree.get("truncated"):
+            raise ValueError("truncated upstream tree")
         repo_entries = parse_repo_servers(args.repo, args.ref, tree.get("tree") or [])
         entries.extend(repo_entries)
         report.fetched_repo_servers = len(repo_entries)
         print(f"parsed {len(repo_entries)} entries from mcp-servers/")
     except Exception as exc:
-        # Don't hard-fail the whole sync if only the trees walk fails — the
-        # catalog YAML is the larger source.
-        print(f"::warning::could not walk mcp-servers/ tree: {exc}")
+        print(f"::error::could not walk mcp-servers/ tree: {exc}")
+        return 1
 
-    if not entries:
+    if not cat_entries or not repo_entries:
         print("::error::no entries parsed from upstream — refusing to mutate index")
         return 1
 
