@@ -8,6 +8,7 @@ these tools automatically:
   search_catalog      find entries by name / id / path
   check_submission    dry-run an issue body or form fields (no files written)
   add_entry           create servers|agents|tools/<slug>/ (dry run by default)
+  submission_link     pre-filled GitHub issue link, for people without write access
   validate_entries    validate community manifest files
   list_community      list one-level community entries
 
@@ -139,6 +140,26 @@ def t_add_entry(a: dict) -> Any:
     return out
 
 
+def t_submission_link(a: dict) -> Any:
+    sub = (S.submission_from_issue(str(a["issue_body"]), str(a.get("title") or ""))
+           if a.get("issue_body") else _fields_to_sub(a))
+    if a.get("package") and not sub.get("package"):
+        sub["package"] = a["package"]
+    r = _evaluate(sub, None, a.get("check_registry", True))
+    out = _report(r)
+    out.pop("issue_comment", None)
+    if r.status == "ok" or (a.get("force") and r.status in {"duplicate", "in_registry"}):
+        out["submit_url"] = S.submission_link(r, sub)
+        out["next_step"] = ("Open submit_url, check the pre-filled form and press 'Create'. "
+                            "The catalog bot validates it and opens a pull request for review.")
+    else:
+        out["next_step"] = {"invalid": "Fix the listed fields and call submission_link again.",
+                            "duplicate": "Already in the catalog; nothing to submit.",
+                            "in_registry": "Already in the official MCP Registry, imported weekly; nothing to submit."
+                            }[r.status]
+    return out
+
+
 def t_validate_entries(a: dict) -> Any:
     paths = a.get("paths") or [f"{c['path']}/manifest.json" for c in _community()]
     problems = [e for p in paths for e in S.validate_manifest_file(ROOT / p)]
@@ -179,6 +200,11 @@ TOOLS = {
     "add_entry": (t_add_entry, "Create servers|agents|tools/<slug>/manifest.json and index.json. Dry run unless write=true.",
                   {"type": "object", "properties": {**_SUB_PROPS, "write": {"type": "boolean", "default": False},
                                                     "force": {"type": "boolean", "default": False}}}),
+    "submission_link": (t_submission_link,
+                        "For contributors without write access: validate an entry and return a pre-filled GitHub "
+                        "issue-form link (submit_url). The person opens it and presses 'Create'; nothing is written "
+                        "locally and nothing is submitted until they do.",
+                        {"type": "object", "properties": {**_SUB_PROPS, "force": {"type": "boolean", "default": False}}}),
     "validate_entries": (t_validate_entries, "Validate community manifests (all of them when paths is omitted).",
                          {"type": "object", "properties": {"paths": {"type": "array", "items": {"type": "string"}}}}),
     "list_community": (t_list_community, "List community (one-level) entries with their source issue.",
@@ -196,8 +222,9 @@ def handle(msg: dict) -> dict | None:
         if method == "initialize":
             result = {"protocolVersion": PROTOCOL, "capabilities": {"tools": {"listChanged": False}},
                       "serverInfo": {"name": "matrixhub-catalog", "version": "1.0.0"},
-                      "instructions": "Tools for the agent-matrix/catalog repository. Prefer check_submission "
-                                      "before add_entry, and add_entry with write=false before write=true."}
+                      "instructions": "Tools for the agent-matrix/catalog repository. Maintainers: check_submission, "
+                                      "then add_entry (write=false first). Contributors: submission_link, then open "
+                                      "the URL to submit. Follow AGENTS.md."}
         elif method == "ping":
             result = {}
         elif method == "tools/list":

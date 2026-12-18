@@ -28,7 +28,8 @@ body:
     id: version
     attributes:
       label: Version
-      placeholder: "1.0.0"
+      description: "The version you are submitting. Change it if it isn't 1.0.0."
+      value: "1.0.0"
     validations:
       required: true
   - type: input
@@ -48,12 +49,12 @@ body:
     id: connection
     attributes:
       label: Connection
+      description: "The bot also works it out from the Remote URL or Package below."
       options:
         - "Remote — Streamable HTTP"
         - "Remote — SSE (legacy)"
         - "Local — stdio package"
-    validations:
-      required: true
+      default: 0
   - type: input
     id: remote_url
     attributes:
@@ -86,10 +87,11 @@ body:
     attributes:
       label: Authentication
       options:
-        - "None"
+        - "No authentication"
         - "API key"
         - "OAuth"
         - "Account required"
+      default: 0
   - type: input
     id: registry_name
     attributes:
