@@ -1,0 +1,106 @@
+{
+  "description": "Local semantic and keyword search over the markdown in a repo or notes folder.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:34+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-jrapakko-scree.stdio.786292bf99",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/jrapakko/scree",
+    "homepage": "https://github.com/jrapakko/scree",
+    "repository": "https://github.com/jrapakko/scree"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "name": "-v",
+            "type": "named",
+            "value": "{notes_dir}:/notes:ro",
+            "variables": {
+              "notes_dir": {
+                "description": "Absolute path of the folder to search, mounted read-only. On SELinux hosts the mount needs :z, which relabels the folder; see the README.",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "name": "-v",
+            "type": "named",
+            "value": "scree-data:/data"
+          },
+          "ghcr.io/jrapakko/scree:0.3.3"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.jrapakko/scree",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "OpenRouter API key, used to embed the notes when indexing and each query when searching.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "OPENROUTER_API_KEY"
+        }
+      ],
+      "identifier": "ghcr.io/jrapakko/scree:0.3.3",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "serve"
+        },
+        {
+          "name": "-notes",
+          "type": "named",
+          "value": "/notes"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "name": "-v",
+          "type": "named",
+          "value": "{notes_dir}:/notes:ro",
+          "variables": {
+            "notes_dir": {
+              "description": "Absolute path of the folder to search, mounted read-only. On SELinux hosts the mount needs :z, which relabels the folder; see the README.",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        },
+        {
+          "name": "-v",
+          "type": "named",
+          "value": "scree-data:/data"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "786292bf99",
+    "published_at": "2026-11-01T04:14:50.655462Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.jrapakko/scree",
+    "server_version": "0.3.3",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-01T04:14:50.655462Z"
+  },
+  "title": "scree",
+  "type": "mcp_server",
+  "version": "0.3.3"
+}

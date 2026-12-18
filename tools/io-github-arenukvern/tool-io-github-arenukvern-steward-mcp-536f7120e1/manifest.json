@@ -1,0 +1,93 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/arenukvern/steward-mcp:0.7.1"
+      }
+    }
+  ],
+  "description": "Experimental read-only Steward MCP: list/inspect actions, doctor, explain (stdio).",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:08+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/Arenukvern/skill_steward",
+  "id": "tool.io-github-arenukvern-steward-mcp.536f7120e1",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/Arenukvern/skill_steward",
+    "homepage": "https://github.com/Arenukvern/skill_steward",
+    "repository": "https://github.com/Arenukvern/skill_steward"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Experimental read-only Steward MCP: list/inspect actions, doctor, explain (stdio).",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.Arenukvern/steward-mcp",
+      "request_type": "POST",
+      "url": "https://github.com/Arenukvern/skill_steward"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "name": "-v",
+            "type": "named",
+            "value": "{repo_path}:/workspace:ro",
+            "variables": {
+              "repo_path": {
+                "description": "Absolute path to the repository root governed by steward.yaml",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "name": "-w",
+            "type": "named",
+            "value": "/workspace"
+          },
+          "ghcr.io/arenukvern/steward-mcp:0.7.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Arenukvern/steward-mcp",
+  "provenance": {
+    "identity_key": "d9096b9428",
+    "promoted_from": "mcp.io-github-Arenukvern-steward-mcp.stdio.d9096b9428",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Arenukvern/steward-mcp",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-Arenukvern-steward-mcp.stdio.d9096b9428",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/Arenukvern/skill_steward",
+  "summary": "Experimental read-only Steward MCP: list/inspect actions, doctor, explain (stdio).",
+  "tags": [
+    "actions",
+    "experimental",
+    "inspect",
+    "list",
+    "only",
+    "read",
+    "steward"
+  ],
+  "title": "Skill Steward MCP",
+  "type": "tool",
+  "version": "0.7.1"
+}

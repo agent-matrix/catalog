@@ -1,0 +1,161 @@
+{
+  "description": "Agent wallet with limits: pays x402/MPP on Base, Solana, Tempo, XRPL and Algorand; phone approval.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:25+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Fizzl13-presign-guard-wallet.stdio.950dc36f00",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/Fizzl13/x402-examples",
+    "homepage": "https://github.com/Fizzl13/x402-examples",
+    "repository": "https://github.com/Fizzl13/x402-examples"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "presign-guard-wallet-mcp@0.32.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Fizzl13/presign-guard-wallet",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Private key of the agent's own wallet (a separate wallet holding only what the agent may spend)",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "AGENT_KEY"
+        },
+        {
+          "description": "Most USDC per payment or transfer without asking you, e.g. 5",
+          "name": "LIMIT_USDC_PER_TX"
+        },
+        {
+          "description": "Daily USDC budget, e.g. 20",
+          "name": "LIMIT_USDC_PER_DAY"
+        },
+        {
+          "description": "Telegram bot that asks you to approve anything over a limit",
+          "isSecret": true,
+          "name": "TELEGRAM_BOT_TOKEN"
+        },
+        {
+          "description": "Your Telegram chat id (approvals go only there)",
+          "name": "TELEGRAM_CHAT_ID"
+        },
+        {
+          "description": "Instead of Telegram: your Algorand address; approvals are signed in your own wallet over AC2 (needs the AC2 service, ac2-cli, paired with your wallet)",
+          "name": "AC2_OWNER"
+        },
+        {
+          "description": "Instead of LIMIT_* and TELEGRAM_*: a wallet server keeping one budget for all your agents",
+          "name": "WALLET_SERVER_URL"
+        },
+        {
+          "description": "The agent key (awk_\u2026) from the wallet server's dashboard",
+          "isSecret": true,
+          "name": "WALLET_SERVER_KEY"
+        },
+        {
+          "description": "base (default), ethereum, optimism, arbitrum, polygon or bsc",
+          "name": "CHAIN"
+        },
+        {
+          "description": "Most a single x402 API call may cost, in dollars (default 1)",
+          "name": "MAX_PAYMENT_USD"
+        },
+        {
+          "description": "Optional: only pay or sign for these addresses (0x, XRPL r\u2026 or Algorand, comma-separated); anything else needs approval. Not with a wallet server",
+          "name": "ALLOW_LIST"
+        },
+        {
+          "description": "Optional presign-guard credit key (pgc_\u2026) to pay the $0.01 checks from prepaid credits",
+          "isSecret": true,
+          "name": "PRESIGN_CREDIT_KEY"
+        },
+        {
+          "description": "Optional RPC URL for the chain",
+          "name": "RPC_URL"
+        },
+        {
+          "description": "off to never pay MPP charges on Tempo (default on: paid in USDC.e on Tempo from the same address)",
+          "name": "TEMPO"
+        },
+        {
+          "description": "4217 (Tempo, default) or 42431 (Moderato testnet)",
+          "name": "TEMPO_CHAIN"
+        },
+        {
+          "description": "Optional Tempo RPC URL",
+          "name": "TEMPO_RPC_URL"
+        },
+        {
+          "description": "Optional: pay MPP sessions on Tempo; the USDC.e each channel deposit or top-up puts in (counted toward the USDC limits); then each call is a signed voucher",
+          "name": "MPP_SESSION_DEPOSIT"
+        },
+        {
+          "description": "Optional: the agent's own Solana secret key (base58 or solana-keygen byte array); pays x402 offers in USDC on Solana (checked by presign-guard, counted toward the USDC limits)",
+          "isSecret": true,
+          "name": "SOLANA_PRIVATE_KEY"
+        },
+        {
+          "description": "mainnet (default) or devnet",
+          "name": "SOLANA_NETWORK"
+        },
+        {
+          "description": "Optional Solana RPC URL",
+          "name": "SOLANA_RPC_URL"
+        },
+        {
+          "description": "Optional: the agent's own Algorand account (25 words); pays x402 offers in USDC on Algorand (counted toward the USDC limits)",
+          "isSecret": true,
+          "name": "ALGORAND_MNEMONIC"
+        },
+        {
+          "description": "mainnet (default) or testnet",
+          "name": "ALGORAND_NETWORK"
+        },
+        {
+          "description": "Optional: the agent's own XRPL account seed; pays x402 offers in RLUSD on the XRP Ledger (counted toward the USDC limits)",
+          "isSecret": true,
+          "name": "XRPL_SEED"
+        },
+        {
+          "description": "mainnet (default) or testnet",
+          "name": "XRPL_NETWORK"
+        },
+        {
+          "description": "Optional XRPL node websocket URL",
+          "name": "XRPL_WS_URL"
+        }
+      ],
+      "identifier": "presign-guard-wallet-mcp",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.32.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "950dc36f00",
+    "published_at": "2026-11-11T19:19:17.639175Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Fizzl13/presign-guard-wallet",
+    "server_version": "0.32.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-11T19:19:17.639175Z"
+  },
+  "title": "presign-guard wallet",
+  "type": "mcp_server",
+  "version": "0.32.1"
+}

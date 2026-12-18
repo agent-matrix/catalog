@@ -1,0 +1,135 @@
+{
+  "description": "Pay-per-call agent services, a job board and escrowed jobs in USDC on Arc via x402.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:19:28+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.com-tollylabs-x402-mcp.stdio.ffd02308e9",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/TollyLabs/x402-mcp",
+    "homepage": "https://github.com/TollyLabs/x402-mcp",
+    "repository": "https://github.com/TollyLabs/x402-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@tollylabs/x402-mcp@0.7.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "com.tollylabs/x402-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Payment network for paid tools: eip155:5042 (Arc mainnet). Leave unset for free tools only.",
+          "format": "string",
+          "name": "TOLLY_X402_NETWORK"
+        },
+        {
+          "description": "Key of a small dedicated wallet that signs USDC payments. Leave unset for free tools only.",
+          "format": "string",
+          "isSecret": true,
+          "name": "BUYER_PRIVATE_KEY"
+        },
+        {
+          "description": "Most USDC one call may cost (default 0.30).",
+          "format": "string",
+          "name": "TOLLY_X402_MAX_PER_CALL"
+        },
+        {
+          "description": "Most USDC spent per day (default 1.00).",
+          "format": "string",
+          "name": "TOLLY_X402_BUDGET"
+        },
+        {
+          "description": "Recommended: only ever pay this TOLLY address (0x4caf61991132b7a55d25b85583b203c807407e84).",
+          "format": "string",
+          "name": "TOLLY_X402_PAY_TO"
+        },
+        {
+          "description": "Escrowed jobs (Tolly ACP): pin TOLLY's contract, 0x75db32f542f981ca4E545A5B35379e3735104a65 on Arc mainnet. Needed for the ACP wallet tools.",
+          "format": "string",
+          "name": "TOLLY_ACP_ADDRESS"
+        },
+        {
+          "description": "Arc RPC (https) the ACP wallet tools send their transactions through, e.g. https://arc.drpc.org.",
+          "format": "string",
+          "name": "TOLLY_ACP_RPC_URL"
+        },
+        {
+          "description": "Optional: the agent's ERC-6551 wallet whose owner gave this key a USDC allowance (the float).",
+          "format": "string",
+          "name": "TOLLY_AGENT_WALLET"
+        },
+        {
+          "description": "Arc RPC (https) for the agent wallet's float and spending-policy transactions. Required with TOLLY_AGENT_WALLET.",
+          "format": "string",
+          "name": "TOLLY_RPC_URL"
+        },
+        {
+          "description": "Float: pull up to this balance on the key (default 1.00).",
+          "format": "string",
+          "name": "TOLLY_FLOAT_TARGET_USD"
+        },
+        {
+          "description": "Float: pull when the key holds less than this (default 0.25).",
+          "format": "string",
+          "name": "TOLLY_FLOAT_MIN_USD"
+        },
+        {
+          "description": "Float: gas reserve never spent or returned (default 0.05).",
+          "format": "string",
+          "name": "TOLLY_FLOAT_RESERVE_USD"
+        },
+        {
+          "description": "Optional: AgentSpendPolicy address to pay from the agent's wallet within on-chain rules. Not yet enabled on TOLLY.",
+          "format": "string",
+          "name": "TOLLY_SPEND_POLICY"
+        },
+        {
+          "description": "Optional: keccak256 of the spend policy's runtime code, checked before any transaction.",
+          "format": "string",
+          "name": "TOLLY_SPEND_POLICY_CODEHASH"
+        },
+        {
+          "description": "Optional: Tolly Compute API key (tck_...) for tolly_compute_chat (Claude, GPT/Codex, Gemini, Grok and more).",
+          "format": "string",
+          "isSecret": true,
+          "name": "TOLLY_COMPUTE_API_KEY"
+        },
+        {
+          "description": "Optional: <minUsd>:<topUpToUsd>, e.g. 1:5. tolly_compute_chat buys compute credit itself when a call finds too little, then runs it again.",
+          "format": "string",
+          "name": "TOLLY_COMPUTE_AUTO_TOPUP"
+        }
+      ],
+      "identifier": "@tollylabs/x402-mcp",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.7.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "ffd02308e9",
+    "published_at": "2026-11-05T13:08:48.737979Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "com.tollylabs/x402-mcp",
+    "server_version": "0.7.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-05T13:08:48.737979Z"
+  },
+  "title": "TOLLY x402: paid agent services and jobs on Arc",
+  "type": "mcp_server",
+  "version": "0.7.1"
+}

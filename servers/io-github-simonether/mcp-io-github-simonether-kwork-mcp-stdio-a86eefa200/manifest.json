@@ -1,0 +1,185 @@
+{
+  "description": "Account-bound, typed and durable stdio MCP gateway for the Kwork freelance marketplace",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:01+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-simonether-kwork-mcp.stdio.a86eefa200",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/simonether/kwork-mcp",
+    "homepage": "https://github.com/simonether/kwork-mcp",
+    "repository": "https://github.com/simonether/kwork-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "kwork-mcp==1.5.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.simonether/kwork-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Kwork user ID to serve; optional when kwork-mcp login bound a single account, required when several are bound",
+          "name": "KWORK_EXPECTED_USER_ID"
+        },
+        {
+          "description": "Optional second account identity check",
+          "name": "KWORK_EXPECTED_USERNAME"
+        },
+        {
+          "choices": [
+            "confirm",
+            "auto",
+            "off"
+          ],
+          "default": "confirm",
+          "description": "Sending to Kwork: confirm asks the user before each send (client dialog or chat), auto lets the agent send, off is read-only",
+          "name": "KWORK_WRITES"
+        },
+        {
+          "choices": [
+            "ru",
+            "com"
+          ],
+          "default": "ru",
+          "description": "Kwork site: ru (kwork.ru) or com (kwork.com); kwork.com has no project exchange",
+          "name": "KWORK_SITE"
+        },
+        {
+          "default": "30",
+          "description": "Kwork request timeout in seconds (1-120)",
+          "name": "KWORK_TIMEOUT"
+        },
+        {
+          "description": "Absolute private directory shared by gateway processes for the same account",
+          "name": "KWORK_STATE_DIR"
+        },
+        {
+          "default": "true",
+          "description": "Use the verified account-scoped credential store; required for normal server startup",
+          "name": "KWORK_PERSIST_TOKEN"
+        },
+        {
+          "default": "2",
+          "description": "Shared account-level token refill rate",
+          "name": "KWORK_RPS_LIMIT"
+        },
+        {
+          "default": "4",
+          "description": "Shared account-level token bucket capacity",
+          "name": "KWORK_BURST_LIMIT"
+        },
+        {
+          "default": "1",
+          "description": "Shared per-route token refill rate",
+          "name": "KWORK_ROUTE_RPS_LIMIT"
+        },
+        {
+          "default": "2",
+          "description": "Shared per-route token bucket capacity",
+          "name": "KWORK_ROUTE_BURST_LIMIT"
+        },
+        {
+          "default": "20",
+          "description": "Maximum seconds to wait for shared rate-limit admission",
+          "name": "KWORK_RATE_WAIT_TIMEOUT"
+        },
+        {
+          "default": "90",
+          "description": "Maximum seconds to wait for account credential-store authentication coordination",
+          "name": "KWORK_AUTH_LOCK_TIMEOUT"
+        },
+        {
+          "default": "3",
+          "description": "Maximum attempts for retry-safe read requests only",
+          "name": "KWORK_READ_ATTEMPTS"
+        },
+        {
+          "default": "0.5",
+          "description": "Initial retry backoff for retry-safe reads, in seconds",
+          "name": "KWORK_RETRY_BACKOFF_BASE"
+        },
+        {
+          "default": "8",
+          "description": "Maximum retry backoff for retry-safe reads, in seconds",
+          "name": "KWORK_RETRY_BACKOFF_MAX"
+        },
+        {
+          "default": "3",
+          "description": "Shared route failures before opening the circuit",
+          "name": "KWORK_CIRCUIT_FAILURE_THRESHOLD"
+        },
+        {
+          "default": "30",
+          "description": "Base shared circuit-open interval in seconds",
+          "name": "KWORK_CIRCUIT_OPEN_SECONDS"
+        },
+        {
+          "default": "600",
+          "description": "Safe write preparation lifetime",
+          "name": "KWORK_PREPARATION_TTL_SECONDS"
+        },
+        {
+          "default": "120",
+          "description": "Durable one-writer lease duration in seconds",
+          "name": "KWORK_WRITE_LEASE_SECONDS"
+        },
+        {
+          "default": "15",
+          "description": "Minimum age before ambiguous-write read-back (1-300 seconds)",
+          "name": "KWORK_RECONCILIATION_MIN_AGE_SECONDS"
+        },
+        {
+          "default": "2",
+          "description": "Complete absent observations required before a terminal result",
+          "name": "KWORK_RECONCILIATION_ABSENCE_CONFIRMATIONS"
+        },
+        {
+          "default": "15",
+          "description": "Minimum interval between absent observations (1-300 seconds)",
+          "name": "KWORK_RECONCILIATION_ABSENCE_INTERVAL_SECONDS"
+        },
+        {
+          "default": "30",
+          "description": "Retention for terminal durable write records",
+          "name": "KWORK_STATE_RETENTION_DAYS"
+        },
+        {
+          "default": "INFO",
+          "description": "Gateway stderr log level: DEBUG, INFO, WARNING or ERROR",
+          "name": "KWORK_LOG_LEVEL"
+        }
+      ],
+      "identifier": "kwork-mcp",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.5.2"
+    }
+  ],
+  "provenance": {
+    "identity_key": "a86eefa200",
+    "published_at": "2026-10-03T21:55:27.849934Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.simonether/kwork-mcp",
+    "server_version": "1.5.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-03T21:55:27.849934Z"
+  },
+  "title": "Kwork",
+  "type": "mcp_server",
+  "version": "1.5.2"
+}

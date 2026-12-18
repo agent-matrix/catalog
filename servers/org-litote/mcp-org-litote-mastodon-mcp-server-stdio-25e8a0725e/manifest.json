@@ -1,0 +1,89 @@
+{
+  "description": "Post, read and search Mastodon statuses: home timeline, notifications, text and media posts",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:25:35+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.org-litote-mastodon-mcp-server.stdio.25e8a0725e",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/Litote/mastodon-ktor-sdk",
+    "homepage": "https://github.com/Litote/mastodon-ktor-sdk",
+    "repository": "https://github.com/Litote/mastodon-ktor-sdk"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/litote/mastodon-mcp-server:0.4.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "org.litote/mastodon-mcp-server",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Hostname of the Mastodon instance, such as mastodon.social",
+          "format": "string",
+          "isRequired": true,
+          "name": "MASTODON_SERVER"
+        },
+        {
+          "description": "OAuth access token of the account",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "MASTODON_TOKEN"
+        },
+        {
+          "default": "true",
+          "description": "true by default: the write tools only simulate. Set to false to post and delete for real",
+          "format": "boolean",
+          "name": "MASTODON_SIMULATE"
+        },
+        {
+          "choices": [
+            "public",
+            "unlisted",
+            "private",
+            "direct"
+          ],
+          "default": "unlisted",
+          "description": "Default visibility of the statuses: public, unlisted, private or direct",
+          "format": "string",
+          "name": "MASTODON_VISIBILITY"
+        },
+        {
+          "default": "en",
+          "description": "Default ISO 639-1 language code of the statuses",
+          "format": "string",
+          "name": "MASTODON_LANGUAGE"
+        }
+      ],
+      "identifier": "ghcr.io/litote/mastodon-mcp-server:0.4.0",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "25e8a0725e",
+    "published_at": "2026-12-13T02:40:13.603061Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "org.litote/mastodon-mcp-server",
+    "server_version": "0.4.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-13T02:40:13.603061Z"
+  },
+  "title": "Mastodon",
+  "type": "mcp_server",
+  "version": "0.4.0"
+}

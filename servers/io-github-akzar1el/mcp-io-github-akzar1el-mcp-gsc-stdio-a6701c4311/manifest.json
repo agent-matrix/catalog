@@ -1,7 +1,7 @@
 {
   "description": "Google Search Console MCP for analytics, indexing, sitemaps, and SEO diagnostics.",
   "harvest": {
-    "last_seen_at": "2026-09-14T07:53:40+00:00",
+    "last_seen_at": "2026-12-18T14:19:58+00:00",
     "seen_in_latest_run": true
   },
   "id": "mcp.io-github-AKzar1el-mcp-gsc.stdio.a6701c4311",
@@ -28,24 +28,54 @@
   "name": "io.github.AKzar1el/mcp-gsc",
   "packages": [
     {
+      "environmentVariables": [
+        {
+          "default": "8080",
+          "description": "Local HTTP port used by the npm launcher.",
+          "format": "string",
+          "name": "PORT"
+        },
+        {
+          "description": "Google OAuth client ID for the local Worker.",
+          "format": "string",
+          "isRequired": true,
+          "name": "GOOGLE_CLIENT_ID"
+        },
+        {
+          "description": "Google OAuth client secret for the local Worker.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "GOOGLE_CLIENT_SECRET"
+        },
+        {
+          "description": "Base64-encoded 32-byte key used to encrypt stored Google refresh tokens.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "TOKEN_ENCRYPTION_KEY"
+        }
+      ],
       "identifier": "@digestseo/mcp-gsc",
       "registryType": "npm",
+      "runtimeHint": "npx",
       "transport": {
-        "type": "stdio"
+        "type": "streamable-http",
+        "url": "http://127.0.0.1:{PORT}/mcp"
       },
       "version": "0.3.1"
     }
   ],
   "provenance": {
     "identity_key": "a6701c4311",
-    "published_at": "2026-08-30T14:32:39.381509Z",
+    "published_at": "2026-09-20T04:32:54.253038Z",
     "registry_base_url": "https://registry.modelcontextprotocol.io",
     "server_name": "io.github.AKzar1el/mcp-gsc",
-    "server_version": "0.3.2-registry.1",
+    "server_version": "0.3.2-registry.5",
     "source": "mcp-registry",
-    "updated_at": "2026-08-30T14:32:39.381509Z"
+    "updated_at": "2026-09-20T04:32:54.253038Z"
   },
   "title": "Google Search Console",
   "type": "mcp_server",
-  "version": "0.3.2-registry.1"
+  "version": "0.3.2-registry.5"
 }

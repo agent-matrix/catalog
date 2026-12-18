@@ -1,0 +1,86 @@
+{
+  "description": "Optical ops MCP for AI data centers: telemetry, RUL, digital twin, NCCL, SPARQL.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:08+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-superlabs-x-fiber.stdio.4a717dc5f7",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {},
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "python",
+          "fiber-ac-mcp==1.4.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.superlabs-x/fiber",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "https://api.fiber.ac",
+          "description": "Base URL of the FIBER deployment (e.g., https://api.fiber.ac or http://localhost:8000 for self-hosted).",
+          "format": "string",
+          "name": "FIBER_API_URL"
+        },
+        {
+          "description": "Bearer token for the FIBER API (no default since 1.4.0). Role decides which tools work: viewer (36 read tools), operator (+write), admin (all). Use a viewer key for assistants.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "FIBER_API_KEY"
+        },
+        {
+          "default": "0",
+          "description": "Set to 1 to expose the 4 write tools: demo trigger, NCCL ingest, RMA create, GCM ingest. Defaults to read-only for safety.",
+          "format": "string",
+          "name": "FIBER_ENABLE_WRITE"
+        },
+        {
+          "description": "(v1.0.2; enforced at call time since v1.2.0) Optional CSV of tool names. When set, only these tools are listed AND callable \u2014 letting operators scope autonomous agents to a minimum surface (e.g. 'fiber_health,fiber_cluster_overview,fiber_list_alerts'). Empty = all tools exposed (default).",
+          "format": "string",
+          "name": "FIBER_MCP_TOOLS_ALLOWLIST"
+        },
+        {
+          "default": "~/.fiber-mcp/audit.jsonl",
+          "description": "(v1.2.0) Path of the JSONL audit trail written one line per tool call (ts, tool, status, duration_ms, redacted args). Set to 'off' to disable. Default ~/.fiber-mcp/audit.jsonl.",
+          "format": "string",
+          "name": "FIBER_MCP_AUDIT_LOG"
+        },
+        {
+          "default": "30",
+          "description": "Per-request HTTP timeout in seconds. Increase if running Digital Twin Monte Carlo with iterations>1000.",
+          "format": "number",
+          "name": "FIBER_HTTP_TIMEOUT"
+        }
+      ],
+      "identifier": "fiber-ac-mcp",
+      "registryType": "pypi",
+      "runtimeHint": "python",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.4.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "4a717dc5f7",
+    "published_at": "2026-11-23T03:10:29.791374Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.superlabs-x/fiber",
+    "server_version": "1.4.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-23T03:10:29.791374Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "1.4.0"
+}

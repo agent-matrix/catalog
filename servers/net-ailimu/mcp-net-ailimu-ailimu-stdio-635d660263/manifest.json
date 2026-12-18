@@ -1,0 +1,60 @@
+{
+  "description": "Self-hosted MCP server for FileMaker. Turns chosen tables and scripts into tools for AI agents.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:25:31+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.net-ailimu-ailimu.stdio.635d660263",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {},
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "docker.io/ailimu/ailimu:v0.6.4"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "net.ailimu/ailimu",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "The FileMaker account Ailimu signs in as. Needs the fmodata extended privilege, and fmrest for scripts.",
+          "isRequired": true,
+          "name": "FM_USER"
+        },
+        {
+          "description": "That account's password. Read from the environment only; never stored.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "FM_PASS"
+        }
+      ],
+      "identifier": "docker.io/ailimu/ailimu:v0.6.4",
+      "registryType": "oci",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:8081/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "635d660263",
+    "published_at": "2026-10-05T17:14:35.569718Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "net.ailimu/ailimu",
+    "server_version": "0.6.4",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-05T17:14:35.569718Z"
+  },
+  "title": "Ailimu",
+  "type": "mcp_server",
+  "version": "0.6.4"
+}

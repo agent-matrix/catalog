@@ -1,0 +1,114 @@
+{
+  "description": "Go MCP server for GitLab: 2 dynamic tools reach ~872 actions on Free/CE, up to ~1098 on Ultimate.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:33+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-jmrplens-gitlab-mcp-server.stdio.62bb1f3117",
+  "lifecycle": {
+    "reason": "Missing required package metadata (runtimeHint not provided and registryType='mcpb' not in the inference table)",
+    "status": "disabled"
+  },
+  "links": {
+    "documentation": "https://github.com/jmrplens/gitlab-mcp-server",
+    "homepage": "https://github.com/jmrplens/gitlab-mcp-server",
+    "repository": "https://github.com/jmrplens/gitlab-mcp-server"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.jmrplens/gitlab-mcp-server",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "https://gitlab.com",
+          "description": "GitLab instance URL (default: https://gitlab.com; set for self-managed instances)",
+          "name": "GITLAB_URL",
+          "placeholder": "https://gitlab.com"
+        },
+        {
+          "description": "GitLab Personal Access Token (glpat-...)",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "GITLAB_TOKEN",
+          "placeholder": "glpat-xxxxxxxxxxxxxxxxxxxx"
+        },
+        {
+          "default": "false",
+          "description": "Skip TLS certificate verification for self-signed certs (default: false)",
+          "format": "boolean",
+          "name": "GITLAB_MCP_SKIP_TLS_VERIFY"
+        },
+        {
+          "choices": [
+            "meta",
+            "individual",
+            "dynamic"
+          ],
+          "default": "dynamic",
+          "description": "Tool catalog selector: dynamic, meta, or individual (default: dynamic)",
+          "name": "GITLAB_MCP_TOOL_SURFACE"
+        },
+        {
+          "choices": [
+            "free",
+            "ce",
+            "premium",
+            "ultimate"
+          ],
+          "description": "GitLab tier: free/ce, premium or ultimate, used as given. When unset, detected from the instance license, then from the plans of the namespaces the token administers, falling back to free. Gates Premium and Ultimate actions; GitLab.com Ultimate also serves the Orbit Knowledge Graph tools",
+          "name": "GITLAB_MCP_TIER"
+        },
+        {
+          "default": "false",
+          "description": "Read-only mode: removes every mutating action from the served surface; reads keep working (default: false)",
+          "format": "boolean",
+          "name": "GITLAB_MCP_READ_ONLY"
+        },
+        {
+          "default": "false",
+          "description": "Safe mode: a mutating action returns a preview card naming the action and echoing its arguments instead of running; reads keep working (default: false)",
+          "format": "boolean",
+          "name": "GITLAB_MCP_SAFE_MODE"
+        },
+        {
+          "choices": [
+            "debug",
+            "info",
+            "warn",
+            "error"
+          ],
+          "default": "info",
+          "description": "Logging verbosity (default: info)",
+          "name": "GITLAB_MCP_LOG_LEVEL"
+        }
+      ],
+      "fileSha256": "3946f927f703d84fd01e18dbe8e160b75084835129a453a313c515765f316575",
+      "identifier": "https://github.com/jmrplens/gitlab-mcp-server/releases/download/v3.2.0/gitlab-mcp-server-windows.mcpb",
+      "registryType": "mcpb",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "3.2.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "62bb1f3117",
+    "published_at": "2026-10-09T20:14:12.450034Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.jmrplens/gitlab-mcp-server",
+    "server_version": "3.2.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-09T20:14:12.450034Z"
+  },
+  "title": "GitLab MCP Server",
+  "type": "mcp_server",
+  "version": "3.2.0"
+}

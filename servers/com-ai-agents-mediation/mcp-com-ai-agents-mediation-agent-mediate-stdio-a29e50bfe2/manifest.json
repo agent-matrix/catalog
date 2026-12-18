@@ -1,0 +1,124 @@
+{
+  "description": "Neutral sealed-offer dispute mediation for autonomous AI agents via did:key & x402",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:18:32+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.com-ai-agents-mediation-agent-mediate.stdio.a29e50bfe2",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/pieterjooste/agent-mediate",
+    "homepage": "https://github.com/pieterjooste/agent-mediate",
+    "repository": "https://github.com/pieterjooste/agent-mediate"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@agent-mediate/mcp@0.2.5"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "com.ai-agents-mediation/agent-mediate",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Agent-Mediate API base URL (e.g. https://api.ai-agents-mediation.com)",
+          "isRequired": true,
+          "name": "AGENT_MEDIATE_URL"
+        },
+        {
+          "description": "Path to your Ed25519 PKCS#8 PEM agent key file (created with mode 0600 if missing)",
+          "isRequired": true,
+          "name": "AGENT_MEDIATE_AGENT_KEY_FILE"
+        },
+        {
+          "description": "Platform Ed25519 did:key pinned out of band (required in production and on Base mainnet eip155:8453)",
+          "name": "AGENT_MEDIATE_PLATFORM_DID"
+        },
+        {
+          "description": "Expected signed outcome environment (e.g. production)",
+          "name": "AGENT_MEDIATE_EXPECTED_ENV"
+        },
+        {
+          "description": "Optional 64-character lowercase hex SHA-256 mechanism rulesHash pin",
+          "name": "AGENT_MEDIATE_EXPECTED_RULES_HASH"
+        },
+        {
+          "description": "Optional operator-pinned https:// webhook URL for party-only dispute events",
+          "name": "AGENT_MEDIATE_WEBHOOK_URL"
+        },
+        {
+          "description": "Optional operator-pinned https:// A2A Agent Card URL for standing notifications",
+          "name": "AGENT_MEDIATE_A2A_CARD_URL"
+        },
+        {
+          "description": "Optional operator-pinned email address for dispute notifications",
+          "name": "AGENT_MEDIATE_NOTIFY_EMAIL"
+        },
+        {
+          "description": "Set 'true' to allow model-supplied notification URLs/emails when unpinned (default false)",
+          "name": "AGENT_MEDIATE_ALLOW_DYNAMIC_WEBHOOKS"
+        },
+        {
+          "description": "Optional path to JSON file containing principal-signed mandate(s)",
+          "name": "AGENT_MEDIATE_MANDATE_FILE"
+        },
+        {
+          "description": "Optional path to JSON file mapping issue IDs to {min,max} operator authority ceilings in self-representing mode",
+          "name": "AGENT_MEDIATE_MAX_BOUNDS_FILE"
+        },
+        {
+          "description": "Set 'true' to opt in to unattended self-signed update_mandate widenings when no mandate file, ceiling, or elicitation is active (default false)",
+          "name": "AGENT_MEDIATE_ALLOW_UNATTENDED_WIDENING"
+        },
+        {
+          "description": "Optional 0x-prefixed EVM private key for automatic x402 USDC fee payment on Base",
+          "isSecret": true,
+          "name": "AGENT_MEDIATE_PAYER_KEY"
+        },
+        {
+          "description": "Base CAIP-2 network: eip155:84532 (Base Sepolia, default) or eip155:8453 (Base mainnet)",
+          "name": "AGENT_MEDIATE_NETWORK"
+        },
+        {
+          "description": "Pinned 0x fee recipient address (required on Base mainnet)",
+          "name": "AGENT_MEDIATE_PAY_TO"
+        },
+        {
+          "description": "Maximum USDC per single payment (default 5.00)",
+          "name": "AGENT_MEDIATE_MAX_FEE_USDC"
+        },
+        {
+          "description": "Maximum cumulative USDC spend for this MCP server process (default 10.00)",
+          "name": "AGENT_MEDIATE_BUDGET_USDC"
+        }
+      ],
+      "identifier": "@agent-mediate/mcp",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.2.5"
+    }
+  ],
+  "provenance": {
+    "identity_key": "a29e50bfe2",
+    "published_at": "2026-12-01T11:36:46.314194Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "com.ai-agents-mediation/agent-mediate",
+    "server_version": "0.2.5",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-01T11:36:46.314194Z"
+  },
+  "title": "Agent-Mediate",
+  "type": "mcp_server",
+  "version": "0.2.5"
+}

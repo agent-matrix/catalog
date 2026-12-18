@@ -1,0 +1,83 @@
+{
+  "description": "Read-only access to a Harbor registry: projects, artifacts, vulnerabilities, robots and replication.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:16+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-oreondev-harbor-mcp.stdio.cae20226d1",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/oreondev/harbor-mcp",
+    "homepage": "https://github.com/oreondev/harbor-mcp",
+    "repository": "https://github.com/oreondev/harbor-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/oreondev/harbor-mcp:0.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.oreondev/harbor-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Harbor base URL, for example https://harbor.example.com",
+          "format": "string",
+          "isRequired": true,
+          "name": "HARBOR_URL"
+        },
+        {
+          "description": "Harbor user or robot account; a read-only system robot is recommended",
+          "format": "string",
+          "isRequired": true,
+          "name": "HARBOR_USERNAME"
+        },
+        {
+          "description": "Password or robot secret",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "HARBOR_PASSWORD"
+        },
+        {
+          "default": "false",
+          "description": "Set to true to skip TLS verification of Harbor",
+          "format": "boolean",
+          "name": "HARBOR_INSECURE_SKIP_VERIFY"
+        },
+        {
+          "default": "10",
+          "description": "Requests per second to Harbor",
+          "format": "number",
+          "name": "HARBOR_MCP_RATE"
+        }
+      ],
+      "identifier": "ghcr.io/oreondev/harbor-mcp:0.1.0",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "cae20226d1",
+    "published_at": "2026-11-04T20:01:09.347688Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.oreondev/harbor-mcp",
+    "server_version": "0.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-04T20:01:09.347688Z"
+  },
+  "title": "Harbor",
+  "type": "mcp_server",
+  "version": "0.1.0"
+}

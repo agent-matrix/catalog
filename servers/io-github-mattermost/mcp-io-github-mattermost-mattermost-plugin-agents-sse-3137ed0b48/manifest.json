@@ -1,0 +1,62 @@
+{
+  "description": "Official Mattermost MCP server, built into the Mattermost Agents plugin. Read, search and post.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:50+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-mattermost-mattermost-plugin-agents.sse.3137ed0b48",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/mattermost/mattermost-plugin-agents",
+    "homepage": "https://github.com/mattermost/mattermost-plugin-agents",
+    "repository": "https://github.com/mattermost/mattermost-plugin-agents"
+  },
+  "mcp_registration": {
+    "server": {
+      "transport": "SSE",
+      "url": "https://{mattermost_host}/plugins/mattermost-ai/mcp-server/mcp"
+    }
+  },
+  "name": "io.github.mattermost/mattermost-plugin-agents",
+  "provenance": {
+    "identity_key": "3137ed0b48",
+    "published_at": "2026-12-17T12:19:56.213956Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.mattermost/mattermost-plugin-agents",
+    "server_version": "2.16.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-17T12:19:56.213956Z"
+  },
+  "remotes": [
+    {
+      "headers": [
+        {
+          "description": "Optional. OAuth 2.0 with dynamic client registration is the default and needs no header. To use a Mattermost Personal Access Token instead, set this to Bearer followed by the token.",
+          "isSecret": true,
+          "name": "Authorization",
+          "value": "Bearer {personal_access_token}",
+          "variables": {
+            "personal_access_token": {
+              "description": "Mattermost Personal Access Token (User Settings > Security > Personal Access Tokens).",
+              "isSecret": true
+            }
+          }
+        }
+      ],
+      "type": "streamable-http",
+      "url": "https://{mattermost_host}/plugins/mattermost-ai/mcp-server/mcp",
+      "variables": {
+        "mattermost_host": {
+          "description": "Hostname of your own Mattermost server (add a port or subpath if your Site URL has one), for example chat.example.com. Requires the Mattermost Agents plugin with its HTTP MCP server enabled.",
+          "isRequired": true,
+          "placeholder": "chat.example.com"
+        }
+      }
+    }
+  ],
+  "title": "Mattermost",
+  "type": "mcp_server",
+  "version": "2.16.0"
+}

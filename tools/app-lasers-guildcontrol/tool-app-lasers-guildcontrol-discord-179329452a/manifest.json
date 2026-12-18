@@ -1,0 +1,107 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/j-256/guildcontrol:2.5.1"
+      }
+    }
+  ],
+  "description": "Discord server management through MCP, with scoped access, reviewed changes, and verified outcomes",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:18:18+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/j-256/guildcontrol",
+  "id": "tool.app-lasers-guildcontrol-discord.179329452a",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/j-256/guildcontrol",
+    "homepage": "https://github.com/j-256/guildcontrol",
+    "repository": "https://github.com/j-256/guildcontrol"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Discord server management through MCP, with scoped access, reviewed changes, and verified outcomes",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "app.lasers.guildcontrol/discord",
+      "request_type": "POST",
+      "url": "https://github.com/j-256/guildcontrol"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "type": "positional",
+            "value": "--read-only"
+          },
+          {
+            "type": "positional",
+            "value": "--cap-drop=ALL"
+          },
+          {
+            "type": "positional",
+            "value": "--security-opt=no-new-privileges:true"
+          },
+          {
+            "type": "positional",
+            "value": "--pids-limit=64"
+          },
+          {
+            "description": "Read-only bind mount for the non-secret connector configuration",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,source={config_file},target=/configuration/guildcontrol.json,readonly",
+            "variables": {
+              "config_file": {
+                "description": "Absolute host path to the connector configuration",
+                "format": "filepath",
+                "isRequired": true,
+                "placeholder": "/absolute/path/to/guildcontrol.json"
+              }
+            }
+          },
+          "ghcr.io/j-256/guildcontrol:2.5.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "app.lasers.guildcontrol/discord",
+  "provenance": {
+    "identity_key": "749f04cc41",
+    "promoted_from": "mcp.app-lasers-guildcontrol-discord.stdio.749f04cc41",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "app.lasers.guildcontrol/discord",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.app-lasers-guildcontrol-discord.stdio.749f04cc41",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/j-256/guildcontrol",
+  "summary": "Discord server management through MCP, with scoped access, reviewed changes, and verified outcomes",
+  "tags": [
+    "access",
+    "changes",
+    "discord",
+    "management",
+    "reviewed",
+    "scoped",
+    "through"
+  ],
+  "title": "GuildControl MCP",
+  "type": "tool",
+  "version": "2.5.1"
+}

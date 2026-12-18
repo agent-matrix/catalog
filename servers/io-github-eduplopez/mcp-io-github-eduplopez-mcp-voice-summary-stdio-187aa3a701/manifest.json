@@ -1,0 +1,94 @@
+{
+  "description": "Reads a summary out loud when an AI coding task finishes. Offline or neural voices.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:05+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-eduplopez-mcp-voice-summary.stdio.187aa3a701",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/eduplopez/mcp-voice-summary",
+    "homepage": "https://github.com/eduplopez/mcp-voice-summary",
+    "repository": "https://github.com/eduplopez/mcp-voice-summary"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "mcp-voice-summary==0.1.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.eduplopez/mcp-voice-summary",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "edge",
+          "description": "Synthesis engine: 'edge' for Azure neural voices (needs internet), 'sapi5' for fully offline native speech.",
+          "format": "string",
+          "name": "VOICE_ENGINE"
+        },
+        {
+          "description": "ISO 639-1 code such as 'es' or 'en', optionally with a region such as 'pt-BR'. 'auto' detects it per summary, which is unreliable on short text. Empty follows the system language.",
+          "format": "string",
+          "name": "VOICE_LANGUAGE"
+        },
+        {
+          "description": "'female' or 'male'. Requires the edge engine; sapi5 does not expose the gender of its voices.",
+          "format": "string",
+          "name": "VOICE_GENDER"
+        },
+        {
+          "default": "100",
+          "description": "Reading speed. 100 is normal, 120 is faster, '-15%' is relative.",
+          "format": "string",
+          "name": "VOICE_RATE"
+        },
+        {
+          "default": "100",
+          "description": "Volume, 0 to 100.",
+          "format": "string",
+          "name": "VOICE_VOLUME"
+        },
+        {
+          "description": "Set to 1 to validate and queue summaries without playing anything. Useful in shared spaces.",
+          "format": "string",
+          "name": "VOICE_MUTE"
+        },
+        {
+          "default": "full",
+          "description": "'full' speaks the sanitized summary, 'short' replaces it with a fixed generic message so no summary content reaches the speakers or the cloud engine.",
+          "format": "string",
+          "name": "VOICE_MODE"
+        }
+      ],
+      "identifier": "mcp-voice-summary",
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "187aa3a701",
+    "published_at": "2026-10-04T15:09:50.078912Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.eduplopez/mcp-voice-summary",
+    "server_version": "0.1.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-04T15:09:50.078912Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "0.1.1"
+}

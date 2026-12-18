@@ -1,0 +1,109 @@
+{
+  "description": "Search, tag and organise an Emby media library: films, series, collections and playlists",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:50+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-mattoddie-emby-mcp.stdio.9056bc11f5",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/mattoddie/emby-mcp",
+    "homepage": "https://github.com/mattoddie/emby-mcp",
+    "repository": "https://github.com/mattoddie/emby-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/mattoddie/emby-mcp:0.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.mattoddie/emby-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Serve MCP over stdio (the image defaults to HTTP).",
+          "name": "MCP_TRANSPORT",
+          "value": "stdio"
+        },
+        {
+          "description": "Your Emby server's address with the port, such as http://emby.lan:8096.",
+          "isRequired": true,
+          "name": "EMBY_URL"
+        },
+        {
+          "description": "An Emby API key, from the Emby dashboard under API Keys.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "EMBY_API_KEY"
+        },
+        {
+          "description": "Optional Emby user whose watched state and favourites to use. Empty means the first administrator.",
+          "name": "EMBY_USER",
+          "placeholder": "Sam"
+        },
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "default": "false",
+          "description": "Allow changes: tags, metadata, collections, playlists, watched state, refreshes. Off means read-only.",
+          "format": "boolean",
+          "name": "EMBY_ALLOW_WRITES"
+        },
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "default": "false",
+          "description": "Also allow deleting collections and playlists (never media files). Needs EMBY_ALLOW_WRITES.",
+          "format": "boolean",
+          "name": "EMBY_ALLOW_DELETES"
+        },
+        {
+          "description": "Optional comma-separated toolsets to expose fewer tools, e.g. library,metadata,collections. Empty means all but raw.",
+          "name": "EMBY_TOOLSETS",
+          "placeholder": "library,metadata,collections"
+        },
+        {
+          "description": "Optional SHA-256 fingerprint of a self-signed https certificate.",
+          "name": "EMBY_TLS_FINGERPRINT",
+          "placeholder": "AA:BB:..."
+        },
+        {
+          "description": "Optional audit log of every change: stderr, or a file path inside the container.",
+          "name": "EMBY_AUDIT_LOG",
+          "placeholder": "stderr"
+        }
+      ],
+      "identifier": "ghcr.io/mattoddie/emby-mcp:0.1.0",
+      "registryType": "oci",
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "9056bc11f5",
+    "published_at": "2026-11-27T13:39:08.879133Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.mattoddie/emby-mcp",
+    "server_version": "0.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-27T13:39:08.879133Z"
+  },
+  "title": "Emby",
+  "type": "mcp_server",
+  "version": "0.1.0"
+}

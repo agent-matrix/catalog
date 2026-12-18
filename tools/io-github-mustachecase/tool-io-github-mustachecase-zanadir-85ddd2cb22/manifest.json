@@ -1,0 +1,95 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "docker.io/mustachecase/zanadir:0.26.0"
+      }
+    }
+  ],
+  "description": "Find what a repository's CI is missing, and which security checks cannot fail the build.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:39+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/MustacheCase/zanadir",
+  "id": "tool.io-github-mustachecase-zanadir.85ddd2cb22",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/MustacheCase/zanadir",
+    "homepage": "https://github.com/MustacheCase/zanadir",
+    "repository": "https://github.com/MustacheCase/zanadir"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Find what a repository's CI is missing, and which security checks cannot fail the build.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.MustacheCase/zanadir",
+      "request_type": "POST",
+      "url": "https://github.com/MustacheCase/zanadir"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "The repository to read, mounted read-only; tools default to it",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={repository},dst=/workspace,readonly",
+            "variables": {
+              "repository": {
+                "description": "Path to the repository on this machine",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "name": "--workdir",
+            "type": "named",
+            "value": "/workspace"
+          },
+          "docker.io/mustachecase/zanadir:0.26.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.MustacheCase/zanadir",
+  "provenance": {
+    "identity_key": "518537b17f",
+    "promoted_from": "mcp.io-github-MustacheCase-zanadir.stdio.518537b17f",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.MustacheCase/zanadir",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-MustacheCase-zanadir.stdio.518537b17f",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/MustacheCase/zanadir",
+  "summary": "Find what a repository's CI is missing, and which security checks cannot fail the build.",
+  "tags": [
+    "find",
+    "missing",
+    "repository",
+    "security",
+    "what",
+    "which",
+    "zanadir"
+  ],
+  "title": "zanadir",
+  "type": "tool",
+  "version": "0.26.0"
+}

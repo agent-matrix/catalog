@@ -1,0 +1,133 @@
+{
+  "description": "UniFi Network MCP server: scoped tools, audited two-person change control. Rust.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:55+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-mechubsec-rustunifimcp.stdio.8dd1b4b67b",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/mechubsec/rustunifimcp",
+    "homepage": "https://github.com/mechubsec/rustunifimcp",
+    "repository": "https://github.com/mechubsec/rustunifimcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "isRequired": true,
+            "type": "positional",
+            "value": "--rm"
+          },
+          {
+            "isRequired": true,
+            "type": "positional",
+            "value": "-i"
+          },
+          {
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{config_dir}:/etc/unifimcp:ro",
+            "variables": {
+              "config_dir": {
+                "description": "Absolute host directory with controllers.json and the controller API key file (owned by UID 65532, mode 0600); api_key_file in controllers.json must be the in-container path, e.g. /etc/unifimcp/api.key",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{state_dir}:/var/lib/unifimcp",
+            "variables": {
+              "state_dir": {
+                "description": "Absolute host directory for persistent state (change sets, audit HMAC key); must be writable by UID 65532",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/mechubsec/rustunifimcp:0.6.7"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.mechubsec/rustunifimcp",
+  "packages": [
+    {
+      "identifier": "ghcr.io/mechubsec/rustunifimcp:0.6.7",
+      "packageArguments": [
+        {
+          "isRequired": true,
+          "name": "--transport",
+          "type": "named",
+          "value": "stdio"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "isRequired": true,
+          "type": "positional",
+          "value": "--rm"
+        },
+        {
+          "isRequired": true,
+          "type": "positional",
+          "value": "-i"
+        },
+        {
+          "isRequired": true,
+          "name": "-v",
+          "type": "named",
+          "value": "{config_dir}:/etc/unifimcp:ro",
+          "variables": {
+            "config_dir": {
+              "description": "Absolute host directory with controllers.json and the controller API key file (owned by UID 65532, mode 0600); api_key_file in controllers.json must be the in-container path, e.g. /etc/unifimcp/api.key",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        },
+        {
+          "isRequired": true,
+          "name": "-v",
+          "type": "named",
+          "value": "{state_dir}:/var/lib/unifimcp",
+          "variables": {
+            "state_dir": {
+              "description": "Absolute host directory for persistent state (change sets, audit HMAC key); must be writable by UID 65532",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "8dd1b4b67b",
+    "published_at": "2026-11-04T17:19:30.089898Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.mechubsec/rustunifimcp",
+    "server_version": "0.6.7",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-04T17:19:30.089898Z"
+  },
+  "title": "rustunifimcp",
+  "type": "mcp_server",
+  "version": "0.6.7"
+}

@@ -1,0 +1,123 @@
+{
+  "description": "HaloPSA ticket triage, SLA-breach pre-emption, and cross-client analytics for any MCP agent.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:57+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Servosity-halopsa-mcp.stdio.e316881424",
+  "lifecycle": {
+    "reason": "Missing required package metadata (runtimeHint not provided and registryType='mcpb' not in the inference table)",
+    "status": "disabled"
+  },
+  "links": {
+    "documentation": "https://github.com/servosity/msp-skills",
+    "homepage": "https://github.com/servosity/msp-skills",
+    "repository": "https://github.com/servosity/msp-skills"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Servosity/halopsa-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Full API base URL. Leave blank: the CLI builds it from HALOPSA_TENANT and HALOPSA_DOMAIN. Set it only to point at a different host.",
+          "name": "HALOPSA_BASE_URL"
+        },
+        {
+          "description": "OAuth2 client_credentials ID from Configuration \u2192 Integrations \u2192 Halo PSA API.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "HALOPSA_CLIENT_ID"
+        },
+        {
+          "description": "OAuth2 client_credentials secret.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "HALOPSA_CLIENT_SECRET"
+        },
+        {
+          "default": "halopsa.com",
+          "description": "Domain template variable. Defaults to halopsa.com.",
+          "name": "HALOPSA_DOMAIN"
+        },
+        {
+          "description": "Sets HALOPSA_OAUTH_SCOPE for the HaloPSA MCP server. Required by the generated client for credential refresh or hand-written auth flow.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "HALOPSA_OAUTH_SCOPE"
+        },
+        {
+          "description": "Optional. OAuth2 scope (defaults to \"all\"); set to a narrower scope when your API application requires it",
+          "name": "HALOPSA_SCOPE"
+        },
+        {
+          "default": "demo",
+          "description": "Your HaloPSA tenant identifier.",
+          "isRequired": true,
+          "name": "HALOPSA_TENANT"
+        },
+        {
+          "description": "Optional. Pre-issued Bearer access token. Overrides the client_credentials flow when set.",
+          "isSecret": true,
+          "name": "HALOPSA_TOKEN"
+        },
+        {
+          "description": "Token endpoint the client-credentials exchange posts to. Leave blank: the CLI derives it from the base URL.",
+          "name": "HALOPSA_TOKEN_URL"
+        },
+        {
+          "description": "Set to 1 to keep credentials off disk. The token cache becomes a no-op, so the connector mints a fresh token each run instead of writing one to config.toml. Leave blank for the default cached behaviour.",
+          "name": "HALOPSA_NO_CONFIG_WRITE"
+        },
+        {
+          "description": "Leave blank to preserve the existing one-click tool set on upgrades. Set 1 for read-only tools. Manual install examples set 1. Set 0 to enable confirmed writes.",
+          "name": "HALOPSA_MCP_READ_ONLY"
+        },
+        {
+          "description": "Required only when running the MCP server with --transport http (a remote/hosted deployment). Callers must send a matching Authorization: Bearer header. Not needed for the default local stdio transport that Claude Desktop uses.",
+          "isSecret": true,
+          "name": "HALOPSA_MCP_HTTP_TOKEN"
+        },
+        {
+          "description": "Optional. With this setting blank, a confirmed attachment.create-image upload accepts base64 file content. Set an existing directory to read regular files inside it, including by relative path. Paths and symlinks that escape the directory are refused. The decoded file limit is 100 MiB. The HTTP transport also limits the whole encoded request to 4 MiB.",
+          "name": "HALOPSA_MCP_UPLOAD_ROOT"
+        },
+        {
+          "description": "Optional. Set to 1 to keep no local copy of API responses: reads go to the API instead of the local store. Leave blank to keep the local store.",
+          "name": "HALOPSA_NO_LOCAL_DATA"
+        },
+        {
+          "description": "Overrides the User-Agent the CLI sends on HaloPSA requests. Leave blank to use the CLI's own built-in User-Agent.",
+          "name": "HALOPSA_USER_AGENT"
+        }
+      ],
+      "fileSha256": "e580b30e81d37c8acc7d302411705b527b2422f4dd956b0b6615f5372c9d88f4",
+      "identifier": "https://github.com/Servosity/msp-skills/releases/download/halopsa-v0.2.27/halopsa-mcp.mcpb",
+      "registryType": "mcpb",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.2.27"
+    }
+  ],
+  "provenance": {
+    "identity_key": "e316881424",
+    "published_at": "2026-12-17T17:46:36.277473Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Servosity/halopsa-mcp",
+    "server_version": "0.2.27",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-17T17:46:36.277473Z"
+  },
+  "title": "HaloPSA MCP",
+  "type": "mcp_server",
+  "version": "0.2.27"
+}

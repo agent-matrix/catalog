@@ -1,0 +1,162 @@
+{
+  "description": "Agent-safe MCP sidecar for one live SQLite database: read-only default, bounded writes.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:19:49+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.dev-xakpc-sqlite-mcp-sidecar.stdio.418b5c372c",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/xakpc/sqlite-mcp-sidecar",
+    "homepage": "https://github.com/xakpc/sqlite-mcp-sidecar",
+    "repository": "https://github.com/xakpc/sqlite-mcp-sidecar"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Publish the port on loopback only",
+            "name": "-p",
+            "type": "named",
+            "value": "127.0.0.1:8080:8080"
+          },
+          {
+            "description": "Mount the directory that holds the existing database (must be writable)",
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{data_dir}:/data",
+            "variables": {
+              "data_dir": {
+                "description": "Host directory that contains the SQLite file",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "description": "Read-only root filesystem",
+            "name": "--read-only",
+            "type": "named"
+          },
+          {
+            "description": "Scratch space for SQLite",
+            "name": "--tmpfs",
+            "type": "named",
+            "value": "/tmp"
+          },
+          {
+            "description": "Drop all Linux capabilities",
+            "name": "--cap-drop",
+            "type": "named",
+            "value": "ALL"
+          },
+          "ghcr.io/xakpc/sqlite-mcp-sidecar:0.1.3"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "dev.xakpc/sqlite-mcp-sidecar",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "/data/app.db",
+          "description": "Path of the existing SQLite file inside the container",
+          "isRequired": true,
+          "name": "SQLITE_SIDECAR_DB"
+        },
+        {
+          "description": "Deployment bearer token (a long random string)",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "SQLITE_SIDECAR_TOKEN"
+        },
+        {
+          "default": "schema,read",
+          "description": "Permission set: schema, read, write, backup, diagnostics, danger-raw-write",
+          "name": "SQLITE_SIDECAR_PERMISSIONS"
+        }
+      ],
+      "identifier": "ghcr.io/xakpc/sqlite-mcp-sidecar:0.1.3",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Publish the port on loopback only",
+          "name": "-p",
+          "type": "named",
+          "value": "127.0.0.1:8080:8080"
+        },
+        {
+          "description": "Mount the directory that holds the existing database (must be writable)",
+          "isRequired": true,
+          "name": "-v",
+          "type": "named",
+          "value": "{data_dir}:/data",
+          "variables": {
+            "data_dir": {
+              "description": "Host directory that contains the SQLite file",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        },
+        {
+          "description": "Read-only root filesystem",
+          "name": "--read-only",
+          "type": "named"
+        },
+        {
+          "description": "Scratch space for SQLite",
+          "name": "--tmpfs",
+          "type": "named",
+          "value": "/tmp"
+        },
+        {
+          "description": "Drop all Linux capabilities",
+          "name": "--cap-drop",
+          "type": "named",
+          "value": "ALL"
+        }
+      ],
+      "transport": {
+        "headers": [
+          {
+            "description": "Bearer token: the value of SQLITE_SIDECAR_TOKEN",
+            "isRequired": true,
+            "isSecret": true,
+            "name": "Authorization",
+            "value": "Bearer {token}",
+            "variables": {
+              "token": {
+                "description": "The deployment token (SQLITE_SIDECAR_TOKEN)",
+                "isRequired": true,
+                "isSecret": true
+              }
+            }
+          }
+        ],
+        "type": "streamable-http",
+        "url": "http://localhost:8080/db/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "418b5c372c",
+    "published_at": "2026-10-24T02:51:25.35021Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "dev.xakpc/sqlite-mcp-sidecar",
+    "server_version": "0.1.3",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-24T02:51:25.35021Z"
+  },
+  "title": "SQLite MCP Sidecar",
+  "type": "mcp_server",
+  "version": "0.1.3"
+}

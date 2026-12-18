@@ -1,0 +1,89 @@
+{
+  "description": "Local SQLite memory for coding agents with Git evidence, pre-edit reviews and MCP session handoffs.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:05+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-emirhannavdar-agentmemory.stdio.d6628e89a2",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/emirhannavdar/AgentMemory",
+    "homepage": "https://github.com/emirhannavdar/AgentMemory",
+    "repository": "https://github.com/emirhannavdar/AgentMemory"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          {
+            "description": "Ignore repository uv.toml and pyproject.toml files in the working directory.",
+            "type": "positional",
+            "value": "--no-config"
+          },
+          "agentmemory-local==0.2.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.emirhannavdar/agentmemory",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Optional SQLite database path override when --db is omitted.",
+          "format": "filepath",
+          "name": "AGENTMEMORY_DB"
+        }
+      ],
+      "identifier": "agentmemory-local",
+      "packageArguments": [
+        {
+          "description": "Absolute path to the Git worktree to bind this MCP server to.",
+          "format": "filepath",
+          "isRequired": true,
+          "name": "--worktree",
+          "placeholder": "/absolute/path/to/your/git-worktree",
+          "type": "named"
+        },
+        {
+          "description": "Optional path to override the local SQLite memory database.",
+          "format": "filepath",
+          "name": "--db",
+          "placeholder": "/absolute/path/to/memory.sqlite3",
+          "type": "named"
+        }
+      ],
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "runtimeArguments": [
+        {
+          "description": "Ignore repository uv.toml and pyproject.toml files in the working directory.",
+          "type": "positional",
+          "value": "--no-config"
+        }
+      ],
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.2.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "d6628e89a2",
+    "published_at": "2026-12-17T11:58:59.051002Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.emirhannavdar/agentmemory",
+    "server_version": "0.2.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-17T11:58:59.051002Z"
+  },
+  "title": "AgentMemory",
+  "type": "mcp_server",
+  "version": "0.2.0"
+}

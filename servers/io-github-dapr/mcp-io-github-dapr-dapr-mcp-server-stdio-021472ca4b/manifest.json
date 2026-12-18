@@ -1,0 +1,106 @@
+{
+  "description": "Dapr state, pub/sub, bindings, secrets, locks, crypto, conversation, actors, invocation as MCP tools",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:56+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-dapr-dapr-mcp-server.stdio.021472ca4b",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/dapr/dapr-mcp-server",
+    "homepage": "https://github.com/dapr/dapr-mcp-server",
+    "repository": "https://github.com/dapr/dapr-mcp-server"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Skip the image's HTTP health check, which does not apply to stdio",
+            "type": "positional",
+            "value": "--no-healthcheck"
+          },
+          {
+            "description": "Reach the Dapr sidecar on the host. Docker Desktop needs host networking turned on in its settings",
+            "name": "--network",
+            "type": "named",
+            "value": "host"
+          },
+          "ghcr.io/dapr/dapr-mcp-server:v0.0.3"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.dapr/dapr-mcp-server",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "50001",
+          "description": "gRPC port of the Dapr sidecar",
+          "format": "number",
+          "isRequired": true,
+          "name": "DAPR_GRPC_PORT"
+        },
+        {
+          "description": "Dapr API token, if the sidecar requires one",
+          "isSecret": true,
+          "name": "DAPR_API_TOKEN"
+        },
+        {
+          "choices": [
+            "debug",
+            "info",
+            "warn",
+            "error"
+          ],
+          "default": "info",
+          "description": "Log level, written as JSON to stderr",
+          "name": "DAPR_MCP_SERVER_LOG_LEVEL"
+        }
+      ],
+      "identifier": "ghcr.io/dapr/dapr-mcp-server:v0.0.3",
+      "packageArguments": [
+        {
+          "description": "Serve MCP over stdio instead of the image's default HTTP listener",
+          "type": "positional",
+          "value": "--http="
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Skip the image's HTTP health check, which does not apply to stdio",
+          "type": "positional",
+          "value": "--no-healthcheck"
+        },
+        {
+          "description": "Reach the Dapr sidecar on the host. Docker Desktop needs host networking turned on in its settings",
+          "name": "--network",
+          "type": "named",
+          "value": "host"
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "021472ca4b",
+    "published_at": "2026-10-14T16:41:28.160799Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.dapr/dapr-mcp-server",
+    "server_version": "0.0.3",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-14T16:41:28.160799Z"
+  },
+  "title": "Dapr MCP Server",
+  "type": "mcp_server",
+  "version": "0.0.3"
+}

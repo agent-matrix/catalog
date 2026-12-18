@@ -1,0 +1,90 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/beppetemp/cartographer:v0.29.1"
+      }
+    }
+  ],
+  "description": "Governance MCP server for agent-maintained knowledge bases (OKF): git-backed writes, search, lint.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:11+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/BeppeTemp/cartographer",
+  "id": "tool.io-github-beppetemp-cartographer.a4141f28df",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/BeppeTemp/cartographer",
+    "homepage": "https://github.com/BeppeTemp/cartographer",
+    "repository": "https://github.com/BeppeTemp/cartographer"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Governance MCP server for agent-maintained knowledge bases (OKF): git-backed writes, search, lint.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.BeppeTemp/cartographer",
+      "request_type": "POST",
+      "url": "https://github.com/BeppeTemp/cartographer"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Bind-mounts your KB folder (the one holding data/index.md) onto /kb in the container.",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={kb_path},dst=/kb",
+            "variables": {
+              "kb_path": {
+                "description": "Absolute path of the KB folder on this machine, writable by the container user. Create one with `cartographer kb create`.",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/beppetemp/cartographer:v0.29.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.BeppeTemp/cartographer",
+  "provenance": {
+    "identity_key": "ba93354ac3",
+    "promoted_from": "mcp.io-github-BeppeTemp-cartographer.stdio.ba93354ac3",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.BeppeTemp/cartographer",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-BeppeTemp-cartographer.stdio.ba93354ac3",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/BeppeTemp/cartographer",
+  "summary": "Governance MCP server for agent-maintained knowledge bases (OKF): git-backed writes, search, lint.",
+  "tags": [
+    "backed",
+    "bases",
+    "cartographer",
+    "governance",
+    "knowledge",
+    "maintained",
+    "writes"
+  ],
+  "title": "Cartographer",
+  "type": "tool",
+  "version": "0.29.1"
+}

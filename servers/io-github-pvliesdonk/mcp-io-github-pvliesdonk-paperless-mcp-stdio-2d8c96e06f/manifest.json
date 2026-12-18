@@ -1,0 +1,164 @@
+{
+  "description": "Paperless-NGX over MCP: search, read, upload and tag documents; manage correspondents and types.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:43+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-pvliesdonk-paperless-mcp.stdio.2d8c96e06f",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/pvliesdonk/paperless-mcp",
+    "homepage": "https://github.com/pvliesdonk/paperless-mcp",
+    "repository": "https://github.com/pvliesdonk/paperless-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "pvliesdonk-paperless-mcp==3.0.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.pvliesdonk/paperless-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "file:///data/state",
+          "description": "Persistent-state backend URL shared by every pvl-core subsystem that needs state. `memory://` is in-process and lost on restart; `file:///path` persists on one server; `redis://`, `dynamodb://` and `mongodb://` each need their matching extra. When unset, defaults to `file:///data/state` (the volume family Docker images mount), or to `memory://` (with a warning) on a host where that directory is not usable.",
+          "name": "PAPERLESS_MCP_KV_STORE_URL"
+        },
+        {
+          "description": "Comma-separated explicit tool names this instance exposes; every other tool is hidden from listings and cannot be invoked. Names matching no registered tool are inert. Mutually exclusive with `tools_deny`. Takes effect through `apply_tool_visibility`.",
+          "name": "PAPERLESS_MCP_TOOLS_ALLOW"
+        },
+        {
+          "description": "Comma-separated explicit tool names hidden from this instance (absent from listings, cannot be invoked). Names matching no registered tool are inert. Mutually exclusive with `tools_allow`. Takes effect through `apply_tool_visibility`.",
+          "name": "PAPERLESS_MCP_TOOLS_DENY"
+        },
+        {
+          "description": "Rename this server instance; defaults to the project name.",
+          "name": "PAPERLESS_MCP_SERVER_NAME"
+        },
+        {
+          "description": "Concise routing context that distinguishes this deployment's material or responsibility.",
+          "name": "PAPERLESS_MCP_INSTANCE_DESCRIPTION"
+        },
+        {
+          "description": "Deployment-specific behavioral policy added to the generated MCP instructions.",
+          "name": "PAPERLESS_MCP_INSTRUCTIONS_EXTRA"
+        },
+        {
+          "description": "Legacy: replaces all generated MCP instructions (deprecated; use _INSTANCE_DESCRIPTION for routing and _INSTRUCTIONS_EXTRA for policy).",
+          "name": "PAPERLESS_MCP_INSTRUCTIONS"
+        },
+        {
+          "choices": [
+            "DEBUG",
+            "INFO",
+            "WARNING",
+            "ERROR",
+            "CRITICAL"
+          ],
+          "default": "INFO",
+          "description": "Log level for every logger in the process, FastMCP's included (DEBUG / INFO / WARNING / ERROR / CRITICAL). The -v CLI flag overrides to DEBUG. The unprefixed FASTMCP_LOG_LEVEL still works for one major version and logs a deprecation warning.",
+          "name": "PAPERLESS_MCP_LOG_LEVEL"
+        },
+        {
+          "choices": [
+            "rich",
+            "json"
+          ],
+          "description": "Log rendering. rich is one colour event key=value line per record, for a terminal; json is one JSON object per record, for a collector. Unset picks rich when stderr is a terminal and json everywhere else, so a container or journald gets JSON with no configuration.",
+          "name": "PAPERLESS_MCP_LOG_FORMAT"
+        },
+        {
+          "description": "Base URL of the Paperless-NGX REST API, without a trailing slash. The server refuses to start without it.",
+          "name": "PAPERLESS_MCP_PAPERLESS_URL"
+        },
+        {
+          "description": "Paperless service-account token used for outbound API requests. The server refuses to start without it.",
+          "isSecret": true,
+          "name": "PAPERLESS_MCP_API_TOKEN"
+        },
+        {
+          "default": "30.0",
+          "description": "Per-request HTTP timeout in seconds.",
+          "format": "number",
+          "name": "PAPERLESS_MCP_HTTP_TIMEOUT_SECONDS"
+        },
+        {
+          "default": "2",
+          "description": "Retries for idempotent requests after network errors or 5xx responses.",
+          "format": "number",
+          "name": "PAPERLESS_MCP_HTTP_RETRIES"
+        },
+        {
+          "default": "25",
+          "description": "Default page size for list tools, from 1 through 100.",
+          "format": "number",
+          "name": "PAPERLESS_MCP_DEFAULT_PAGE_SIZE"
+        },
+        {
+          "description": "Public Paperless UI URL for user-visible links; defaults to PAPERLESS_URL.",
+          "name": "PAPERLESS_MCP_PAPERLESS_PUBLIC_URL"
+        },
+        {
+          "default": "3600.0",
+          "description": "Link lifetime in seconds when the caller requests no explicit TTL.",
+          "format": "number",
+          "name": "PAPERLESS_MCP_TRANSFER_TTL_DEFAULT_S"
+        },
+        {
+          "default": "86400.0",
+          "description": "Ceiling in seconds a caller-requested link TTL is clamped to.",
+          "format": "number",
+          "name": "PAPERLESS_MCP_TRANSFER_TTL_MAX_S"
+        },
+        {
+          "default": "60.0",
+          "description": "Post-success grace window in seconds: a served token's TTL shrinks to this so a stalled transfer can retry within it.",
+          "format": "number",
+          "name": "PAPERLESS_MCP_TRANSFER_GRACE_TTL_S"
+        },
+        {
+          "default": "60.0",
+          "description": "Crashed-handler reclaim window in seconds for an in-flight reservation.",
+          "format": "number",
+          "name": "PAPERLESS_MCP_TRANSFER_LEASE_S"
+        },
+        {
+          "default": "104857600",
+          "description": "Maximum size in bytes of a single upload.",
+          "format": "number",
+          "name": "PAPERLESS_MCP_TRANSFER_MAX_UPLOAD_BYTES"
+        }
+      ],
+      "identifier": "pvliesdonk-paperless-mcp",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "3.0.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "2d8c96e06f",
+    "published_at": "2026-09-21T18:08:55.928958Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.pvliesdonk/paperless-mcp",
+    "server_version": "3.0.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-09-21T18:08:55.928958Z"
+  },
+  "title": "Paperless MCP",
+  "type": "mcp_server",
+  "version": "3.0.0"
+}

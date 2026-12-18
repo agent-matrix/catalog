@@ -1,0 +1,153 @@
+{
+  "description": "MCP server for NetBox DCIM/IPAM with read-only and dry-run modes",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:56+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-mhajder-netbox-mcp.stdio.c258479bc2",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/mhajder/netbox-mcp",
+    "homepage": "https://github.com/mhajder/netbox-mcp",
+    "repository": "https://github.com/mhajder/netbox-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "netbox-mcp==0.3.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.mhajder/netbox-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "NetBox base URL (e.g., https://netbox.example.com)",
+          "isRequired": true,
+          "name": "NETBOX_URL"
+        },
+        {
+          "description": "NetBox API token: v2 (nbt_<key>.<token>, NetBox 4.5+) or legacy v1",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "NETBOX_TOKEN"
+        },
+        {
+          "default": "true",
+          "description": "Verify SSL certificates (true/false)",
+          "name": "NETBOX_VERIFY_SSL"
+        },
+        {
+          "default": "30",
+          "description": "Total time allowed for one NetBox request, retries included (seconds)",
+          "name": "NETBOX_TIMEOUT"
+        },
+        {
+          "default": "false",
+          "description": "Enable netbox-branching support: branch tools and the 'branch' argument (requires the netbox-branching plugin) (true/false)",
+          "name": "NETBOX_BRANCHING_ENABLED"
+        },
+        {
+          "description": "Default netbox-branching branch (name or schema ID) for every call; requires NETBOX_BRANCHING_ENABLED=true",
+          "name": "NETBOX_BRANCH"
+        },
+        {
+          "default": "false",
+          "description": "Discover plugin object types from /api/core/object-types/ (true/false)",
+          "name": "NETBOX_PLUGIN_DISCOVERY"
+        },
+        {
+          "default": "false",
+          "description": "Hide all write tools (create, update, delete) (true/false)",
+          "name": "READ_ONLY_MODE"
+        },
+        {
+          "default": "false",
+          "description": "Write tools only simulate changes and never modify NetBox (true/false)",
+          "name": "DRY_RUN_MODE"
+        },
+        {
+          "description": "Comma-separated tool tags to disable (e.g. delete,graphql,branching)",
+          "name": "DISABLED_TAGS"
+        },
+        {
+          "default": "INFO",
+          "description": "Logging level (DEBUG, INFO, WARNING, ERROR, CRITICAL)",
+          "name": "LOG_LEVEL"
+        },
+        {
+          "description": "Maximum tool response size in bytes (unset = unlimited)",
+          "name": "RESPONSE_MAX_SIZE"
+        },
+        {
+          "default": "false",
+          "description": "Enable rate limiting",
+          "name": "RATE_LIMIT_ENABLED"
+        },
+        {
+          "default": "60",
+          "description": "Maximum requests per rate limit window",
+          "name": "RATE_LIMIT_MAX_REQUESTS"
+        },
+        {
+          "default": "1",
+          "description": "Rate limit window in minutes",
+          "name": "RATE_LIMIT_WINDOW_MINUTES"
+        },
+        {
+          "default": "false",
+          "description": "Enable FastMCP tool search transform",
+          "name": "TOOL_SEARCH_ENABLED"
+        },
+        {
+          "default": "bm25",
+          "description": "Tool search strategy (bm25 or regex)",
+          "name": "TOOL_SEARCH_STRATEGY"
+        },
+        {
+          "default": "5",
+          "description": "Maximum tool search results returned by search_tools",
+          "name": "TOOL_SEARCH_MAX_RESULTS"
+        },
+        {
+          "default": "8000",
+          "description": "Port for HTTP server (default: 8000)",
+          "name": "MCP_HTTP_PORT"
+        },
+        {
+          "description": "MCP transport type: stdio, sse, or http (alias: streamable-http)",
+          "name": "MCP_TRANSPORT",
+          "value": "http"
+        }
+      ],
+      "identifier": "netbox-mcp",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:{MCP_HTTP_PORT}/mcp"
+      },
+      "version": "0.3.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "c258479bc2",
+    "published_at": "2026-11-07T12:03:13.955426Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.mhajder/netbox-mcp",
+    "server_version": "0.3.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-07T12:03:13.955426Z"
+  },
+  "title": "NetBox MCP",
+  "type": "mcp_server",
+  "version": "0.3.0"
+}

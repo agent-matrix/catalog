@@ -1,0 +1,75 @@
+{
+  "description": "Check budgets before AI spend, record what your code spends and read Solwyn costs.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:18:11+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.ai-solwyn-solwyn.stdio.fc476f9619",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {},
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "solwyn-cli==0.4.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "ai.solwyn/solwyn",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Project API key; omit to use the same OS account's existing keychain credential.",
+          "format": "string",
+          "isSecret": true,
+          "name": "SOLWYN_API_KEY"
+        }
+      ],
+      "identifier": "solwyn-cli",
+      "packageArguments": [
+        {
+          "description": "Solwyn project ID (proj_ followed by 24 lowercase hex characters).",
+          "format": "string",
+          "isRequired": true,
+          "name": "--project",
+          "type": "named"
+        },
+        {
+          "type": "positional",
+          "value": "mcp"
+        },
+        {
+          "name": "--profile",
+          "type": "named",
+          "value": "guardrails"
+        }
+      ],
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.4.2"
+    }
+  ],
+  "provenance": {
+    "identity_key": "fc476f9619",
+    "published_at": "2026-11-02T03:31:06.289846Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "ai.solwyn/solwyn",
+    "server_version": "0.4.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-02T03:31:06.289846Z"
+  },
+  "title": "Solwyn",
+  "type": "mcp_server",
+  "version": "0.4.2"
+}

@@ -1,0 +1,108 @@
+{
+  "description": "Read-only MCP server for Dubber: call recordings, groups, accounts, users, and Dub.Point.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:05+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-WYRE-AI-dubber-mcp.stdio.d61ceb5782",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/WYRE-AI/dubber-mcp",
+    "homepage": "https://github.com/WYRE-AI/dubber-mcp",
+    "repository": "https://github.com/WYRE-AI/dubber-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/wyre-ai/dubber-mcp:v2.0.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.WYRE-AI/dubber-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Mashery application key (developer.dubber.net)",
+          "format": "string",
+          "isRequired": true,
+          "name": "DUBBER_CLIENT_ID"
+        },
+        {
+          "description": "Mashery application secret",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "DUBBER_CLIENT_SECRET"
+        },
+        {
+          "description": "Dubber Auth ID (Dubber portal \u2192 API tab)",
+          "format": "string",
+          "isRequired": true,
+          "name": "DUBBER_AUTH_ID"
+        },
+        {
+          "description": "Dubber Auth Token (Dubber portal \u2192 API tab)",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "DUBBER_AUTH_TOKEN"
+        },
+        {
+          "default": "sandbox",
+          "description": "API region segment: sandbox, us, au, eu, or uk.",
+          "format": "string",
+          "name": "DUBBER_REGION"
+        },
+        {
+          "default": "read",
+          "description": "Enabled tool tiers. Every tool is read-only, so 'read' is the only valid value.",
+          "format": "string",
+          "name": "DUBBER_TOOL_TIERS"
+        },
+        {
+          "default": "stdio",
+          "description": "Transport mode. Set to 'stdio' for local CLI use; the image defaults to 'http' for gateway hosting.",
+          "format": "string",
+          "name": "MCP_TRANSPORT"
+        },
+        {
+          "default": "env",
+          "description": "Credential source: 'env' reads vars locally, 'gateway' expects header injection from the WYRE MCP Gateway.",
+          "format": "string",
+          "name": "AUTH_MODE"
+        },
+        {
+          "default": "info",
+          "description": "Log verbosity: debug, info, warn, error",
+          "format": "string",
+          "name": "LOG_LEVEL"
+        }
+      ],
+      "identifier": "ghcr.io/wyre-ai/dubber-mcp:v2.0.0",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "d61ceb5782",
+    "published_at": "2026-11-15T19:19:42.862565Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.WYRE-AI/dubber-mcp",
+    "server_version": "2.0.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-15T19:19:42.862565Z"
+  },
+  "title": "Dubber",
+  "type": "mcp_server",
+  "version": "2.0.0"
+}

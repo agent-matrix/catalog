@@ -1,0 +1,109 @@
+{
+  "description": "Search Bluesky posts and feeds; read profiles, threads, and trends. STDIO or Streamable HTTP.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:45+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-cyanheads-bluesky-mcp-server.stdio.b74e981934",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/cyanheads/bluesky-mcp-server",
+    "homepage": "https://github.com/cyanheads/bluesky-mcp-server",
+    "repository": "https://github.com/cyanheads/bluesky-mcp-server"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@cyanheads/bluesky-mcp-server@0.9.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.cyanheads/bluesky-mcp-server",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Selects the HTTP transport.",
+          "format": "string",
+          "name": "MCP_TRANSPORT_TYPE",
+          "value": "http"
+        },
+        {
+          "default": "true",
+          "description": "Clamp oversized read limits with a notice; false restores rejection.",
+          "format": "boolean",
+          "name": "BLUESKY_CLAMP_READ_LIMITS"
+        },
+        {
+          "description": "Handle, DID, or email of the Bluesky account post search runs as. Optional: without it and BLUESKY_APP_PASSWORD, bsky_search_posts is not offered, since Bluesky refuses search without a signed-in account. Use a dedicated account \u2014 search leaves out posts from accounts in a block relationship with it.",
+          "format": "string",
+          "name": "BLUESKY_IDENTIFIER"
+        },
+        {
+          "description": "App password for BLUESKY_IDENTIFIER (a standard, non-privileged one \u2014 Settings \u2192 Privacy and security \u2192 App passwords). Optional; required together with BLUESKY_IDENTIFIER to enable bsky_search_posts.",
+          "format": "string",
+          "isSecret": true,
+          "name": "BLUESKY_APP_PASSWORD"
+        },
+        {
+          "default": "127.0.0.1",
+          "description": "The hostname for the HTTP server.",
+          "format": "string",
+          "name": "MCP_HTTP_HOST"
+        },
+        {
+          "default": "3010",
+          "description": "The port to run the HTTP server on.",
+          "format": "string",
+          "name": "MCP_HTTP_PORT"
+        },
+        {
+          "default": "/mcp",
+          "description": "The endpoint path for the MCP server.",
+          "format": "string",
+          "name": "MCP_HTTP_ENDPOINT_PATH"
+        },
+        {
+          "default": "none",
+          "description": "Authentication mode to use: 'none', 'jwt', or 'oauth'.",
+          "format": "string",
+          "name": "MCP_AUTH_MODE"
+        },
+        {
+          "default": "info",
+          "description": "Sets the minimum log level for output (e.g., 'debug', 'info', 'warn').",
+          "format": "string",
+          "name": "MCP_LOG_LEVEL"
+        }
+      ],
+      "identifier": "@cyanheads/bluesky-mcp-server",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:3010/mcp"
+      },
+      "version": "0.9.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "b74e981934",
+    "published_at": "2026-12-14T23:21:08.047081Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.cyanheads/bluesky-mcp-server",
+    "server_version": "0.9.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-14T23:21:08.047081Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "0.9.0"
+}

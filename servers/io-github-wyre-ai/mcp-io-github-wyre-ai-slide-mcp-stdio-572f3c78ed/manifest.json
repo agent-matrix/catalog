@@ -1,0 +1,77 @@
+{
+  "description": "MCP server for Slide's backup/BDR (business continuity/disaster recovery) API.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:05+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-WYRE-AI-slide-mcp.stdio.572f3c78ed",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/WYRE-AI/slide-mcp",
+    "homepage": "https://github.com/WYRE-AI/slide-mcp",
+    "repository": "https://github.com/WYRE-AI/slide-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/wyre-ai/slide-mcp:v1.0.4"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.WYRE-AI/slide-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Static bearer API token issued per-account in the Slide Console (Settings > API Keys). Sent as Authorization: Bearer <token> to api.slide.tech.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "SLIDE_API_TOKEN"
+        },
+        {
+          "default": "stdio",
+          "description": "Transport mode for the server. Set to 'stdio' for local CLI use; the image defaults to 'http' for gateway hosting.",
+          "format": "string",
+          "name": "MCP_TRANSPORT"
+        },
+        {
+          "default": "env",
+          "description": "Credential source: 'env' reads vars locally, 'gateway' expects header injection from the WYRE MCP Gateway.",
+          "format": "string",
+          "name": "AUTH_MODE"
+        },
+        {
+          "default": "info",
+          "description": "Log verbosity: debug, info, warn, error",
+          "format": "string",
+          "name": "LOG_LEVEL"
+        }
+      ],
+      "identifier": "ghcr.io/wyre-ai/slide-mcp:v1.0.4",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "572f3c78ed",
+    "published_at": "2026-12-13T12:29:23.742521Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.WYRE-AI/slide-mcp",
+    "server_version": "1.0.4",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-13T12:29:23.742521Z"
+  },
+  "title": "Slide",
+  "type": "mcp_server",
+  "version": "1.0.4"
+}

@@ -1,0 +1,145 @@
+{
+  "description": "Self-hosted MCP server for Stalwart: email, calendar and contacts over JMAP, CalDAV and CardDAV.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:41+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-langmail-langmail-mcp.stdio.d548dea427",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/langmail/langmail-mcp",
+    "homepage": "https://github.com/langmail/langmail-mcp",
+    "repository": "https://github.com/langmail/langmail-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "langmail-mcp@0.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.langmail/langmail-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Base URL of your Stalwart server (JMAP, CalDAV and CardDAV), e.g. https://mail.example.com",
+          "format": "string",
+          "isRequired": true,
+          "name": "STALWART_URL",
+          "placeholder": "https://mail.example.com"
+        },
+        {
+          "description": "Account login name, usually the mail address; use together with STALWART_PASSWORD",
+          "format": "string",
+          "name": "STALWART_USERNAME",
+          "placeholder": "you@example.com"
+        },
+        {
+          "description": "App password for STALWART_USERNAME, created in Stalwart's account manager",
+          "format": "string",
+          "isSecret": true,
+          "name": "STALWART_PASSWORD"
+        },
+        {
+          "description": "Bearer token such as a Stalwart API key, as an alternative to STALWART_USERNAME and STALWART_PASSWORD",
+          "format": "string",
+          "isSecret": true,
+          "name": "STALWART_TOKEN"
+        },
+        {
+          "choices": [
+            "stdio",
+            "http"
+          ],
+          "default": "stdio",
+          "description": "Transport: stdio (the default) or http, which serves Streamable HTTP at /mcp",
+          "format": "string",
+          "name": "MCP_TRANSPORT"
+        },
+        {
+          "description": "Required with MCP_TRANSPORT=http: the secret callers send as Authorization: Bearer; at least 16 characters",
+          "format": "string",
+          "isSecret": true,
+          "name": "MCP_AUTH_TOKEN"
+        },
+        {
+          "default": "127.0.0.1",
+          "description": "HTTP transport: address to listen on",
+          "format": "string",
+          "name": "MCP_HOST"
+        },
+        {
+          "default": "8080",
+          "description": "HTTP transport: port to listen on",
+          "format": "number",
+          "name": "MCP_PORT"
+        },
+        {
+          "description": "HTTP transport: the address callers reach the server under, e.g. behind a TLS-terminating reverse proxy",
+          "format": "string",
+          "name": "MCP_PUBLIC_URL",
+          "placeholder": "https://mcp.example.com"
+        },
+        {
+          "choices": [
+            "fatal",
+            "error",
+            "warn",
+            "info",
+            "debug",
+            "trace",
+            "silent"
+          ],
+          "default": "warn",
+          "description": "Log level for stderr: fatal, error, warn, info, debug, trace or silent",
+          "format": "string",
+          "name": "LOG_LEVEL"
+        },
+        {
+          "choices": [
+            "0",
+            "1"
+          ],
+          "description": "Set to 1 to let unsubscribe_from_list send the RFC 8058 one-click request to the sender's URL; off by default",
+          "format": "string",
+          "name": "LANGMAIL_MCP_ALLOW_UNSUBSCRIBE_POST"
+        },
+        {
+          "choices": [
+            "0",
+            "1"
+          ],
+          "description": "Set to 1 to let preview_email load a message's remote images through this server; off by default",
+          "format": "string",
+          "name": "LANGMAIL_MCP_ALLOW_REMOTE_IMAGES"
+        }
+      ],
+      "identifier": "langmail-mcp",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "d548dea427",
+    "published_at": "2026-11-17T15:13:09.204918Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.langmail/langmail-mcp",
+    "server_version": "0.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-17T15:13:09.204918Z"
+  },
+  "title": "Langmail MCP for your own Stalwart: email, calendar and contacts",
+  "type": "mcp_server",
+  "version": "0.1.0"
+}

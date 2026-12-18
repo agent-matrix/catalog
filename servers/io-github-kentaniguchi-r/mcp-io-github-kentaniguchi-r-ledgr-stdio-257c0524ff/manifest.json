@@ -1,0 +1,106 @@
+{
+  "description": "Self-hosted personal finance app with bank sync, budgets, net worth and investment tracking",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:34+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-KenTaniguchi-R-ledgr.stdio.257c0524ff",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/KenTaniguchi-R/ledgr",
+    "homepage": "https://github.com/KenTaniguchi-R/ledgr",
+    "repository": "https://github.com/KenTaniguchi-R/ledgr"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Publish the app (and its /api/mcp endpoint) on host port 4200",
+            "name": "-p",
+            "type": "named",
+            "value": "4200:3000"
+          },
+          {
+            "description": "Persist the auto-generated encryption key and auth secret",
+            "name": "-v",
+            "type": "named",
+            "value": "ledgr-data:/data"
+          },
+          "ghcr.io/kentaniguchi-r/ledgr:0.3.4"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.KenTaniguchi-R/ledgr",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "PostgreSQL connection string (Ledgr needs its own Postgres; docker-compose.yml in the repo provides one)",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "DATABASE_URL"
+        },
+        {
+          "description": "Turns on the /api/mcp endpoint (off by default)",
+          "name": "MCP_ENABLED",
+          "value": "true"
+        },
+        {
+          "description": "Directory where generated secrets are persisted",
+          "name": "LEDGR_DATA_DIR",
+          "value": "/data"
+        },
+        {
+          "default": "http://localhost:4200",
+          "description": "Public base URL of this instance; used as the OAuth issuer and MCP resource identifier",
+          "name": "LEDGR_URL"
+        },
+        {
+          "default": "http://localhost:4200",
+          "description": "Base URL for sign-in; must match LEDGR_URL",
+          "name": "BETTER_AUTH_URL"
+        }
+      ],
+      "identifier": "ghcr.io/kentaniguchi-r/ledgr:0.3.4",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Publish the app (and its /api/mcp endpoint) on host port 4200",
+          "name": "-p",
+          "type": "named",
+          "value": "4200:3000"
+        },
+        {
+          "description": "Persist the auto-generated encryption key and auth secret",
+          "name": "-v",
+          "type": "named",
+          "value": "ledgr-data:/data"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:4200/api/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "257c0524ff",
+    "published_at": "2026-10-09T04:15:10.586902Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.KenTaniguchi-R/ledgr",
+    "server_version": "0.3.4",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-09T04:15:10.586902Z"
+  },
+  "title": "Ledgr",
+  "type": "mcp_server",
+  "version": "0.3.4"
+}

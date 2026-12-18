@@ -1,0 +1,143 @@
+{
+  "description": "Manage Keycloak users, groups, roles and realms through the Keycloak Admin REST API.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:14+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-ChristophEnglisch-keycloak-model-context-protocol.stdio.d0d63a5072",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/ChristophEnglisch/keycloak-model-context-protocol",
+    "homepage": "https://github.com/ChristophEnglisch/keycloak-model-context-protocol",
+    "repository": "https://github.com/ChristophEnglisch/keycloak-model-context-protocol"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "keycloak-model-context-protocol@1.0.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.ChristophEnglisch/keycloak-model-context-protocol",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Base URL of the Keycloak server, e.g. https://keycloak.example.com",
+          "format": "string",
+          "isRequired": true,
+          "name": "KEYCLOAK_URL"
+        },
+        {
+          "default": "master",
+          "description": "Realm used to obtain the admin token",
+          "format": "string",
+          "name": "KEYCLOAK_AUTH_REALM"
+        },
+        {
+          "description": "Client ID used for login (default admin-cli for the password grant, required for client_credentials)",
+          "format": "string",
+          "name": "KEYCLOAK_CLIENT_ID"
+        },
+        {
+          "description": "Client secret for the client_credentials grant (recommended: a dedicated service account)",
+          "format": "string",
+          "isSecret": true,
+          "name": "KEYCLOAK_CLIENT_SECRET"
+        },
+        {
+          "description": "Username for the password grant (alternative to client credentials)",
+          "format": "string",
+          "name": "KEYCLOAK_USERNAME"
+        },
+        {
+          "description": "Password for the password grant",
+          "format": "string",
+          "isSecret": true,
+          "name": "KEYCLOAK_PASSWORD"
+        },
+        {
+          "choices": [
+            "client_credentials",
+            "password"
+          ],
+          "description": "Grant type; auto-detected if unset (client_credentials when a secret is set, else password)",
+          "format": "string",
+          "name": "KEYCLOAK_GRANT_TYPE"
+        },
+        {
+          "default": "false",
+          "description": "If true, only read-only tools are registered",
+          "format": "boolean",
+          "name": "KEYCLOAK_MCP_READ_ONLY"
+        },
+        {
+          "description": "Comma-separated allowlist of target realms; empty means all realms",
+          "format": "string",
+          "name": "KEYCLOAK_MCP_REALMS"
+        },
+        {
+          "default": "false",
+          "description": "If true, write tools may modify the master realm",
+          "format": "boolean",
+          "name": "KEYCLOAK_MCP_ALLOW_MASTER_WRITE"
+        },
+        {
+          "default": "core,groups,roles",
+          "description": "Comma-separated enabled toolsets (core, groups, roles, clients, sessions, events, security) or all",
+          "format": "string",
+          "name": "KEYCLOAK_MCP_TOOLSETS"
+        },
+        {
+          "default": "true",
+          "description": "If true, destructive tools require confirm=true",
+          "format": "boolean",
+          "name": "KEYCLOAK_MCP_REQUIRE_CONFIRMATION"
+        },
+        {
+          "default": "30000",
+          "description": "HTTP timeout for Keycloak requests in milliseconds",
+          "format": "number",
+          "name": "KEYCLOAK_MCP_TIMEOUT_MS"
+        },
+        {
+          "choices": [
+            "debug",
+            "info",
+            "warn",
+            "error"
+          ],
+          "default": "info",
+          "description": "Log level written to stderr",
+          "format": "string",
+          "name": "KEYCLOAK_MCP_LOG_LEVEL"
+        }
+      ],
+      "identifier": "keycloak-model-context-protocol",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.0.2"
+    }
+  ],
+  "provenance": {
+    "identity_key": "d0d63a5072",
+    "published_at": "2026-10-24T19:06:28.331104Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.ChristophEnglisch/keycloak-model-context-protocol",
+    "server_version": "1.0.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-24T19:06:28.331104Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "1.0.2"
+}

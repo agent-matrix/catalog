@@ -1,0 +1,117 @@
+{
+  "description": "baramundi Management Suite (bMS) via the bConnect API: endpoints, jobs, software and more",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:24+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-baramundisoftware-bconnect-mcp.stdio.21914a2a6b",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/baramundisoftware/bConnect-MCP",
+    "homepage": "https://github.com/baramundisoftware/bConnect-MCP",
+    "repository": "https://github.com/baramundisoftware/bConnect-MCP"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@baramundi/bconnect-mcp@26.2.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.baramundisoftware/bconnect-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "bConnect URL of your bMS, with https:// and the port",
+          "format": "string",
+          "isRequired": true,
+          "name": "BCONNECT_BASE_URL",
+          "placeholder": "https://bms.company.com:443/bconnect"
+        },
+        {
+          "description": "bConnect API key; or set BCONNECT_USERNAME and BCONNECT_PASSWORD instead",
+          "format": "string",
+          "isSecret": true,
+          "name": "BCONNECT_API_KEY"
+        },
+        {
+          "description": "bMS user for Basic authentication, with BCONNECT_PASSWORD, if no API key is set",
+          "format": "string",
+          "isSecret": true,
+          "name": "BCONNECT_USERNAME"
+        },
+        {
+          "description": "Password for BCONNECT_USERNAME, ASCII characters only",
+          "format": "string",
+          "isSecret": true,
+          "name": "BCONNECT_PASSWORD"
+        },
+        {
+          "choices": [
+            "26R2",
+            "26R1",
+            "25R2"
+          ],
+          "default": "26R2",
+          "description": "Fallback when the bMS release can't be read at startup",
+          "format": "string",
+          "name": "BCONNECT_RELEASE"
+        },
+        {
+          "description": "PEM file of the CA that signed the bMS certificate, if Node.js doesn't trust it",
+          "format": "filepath",
+          "name": "BCONNECT_CA_CERT_PATH"
+        },
+        {
+          "default": "false",
+          "description": "true enables tools that change the bMS (off by default)",
+          "format": "boolean",
+          "name": "ALLOW_WRITE_OPERATIONS"
+        },
+        {
+          "default": "false",
+          "description": "true enables tools that read secrets such as BitLocker keys (off by default)",
+          "format": "boolean",
+          "name": "ALLOW_SECRET_READ"
+        }
+      ],
+      "identifier": "@baramundi/bconnect-mcp",
+      "packageArguments": [
+        {
+          "default": "all",
+          "description": "all, or domain names separated by commas: activedirectory, assets, compliance, defensecontrol, endpoints, groups, jobs, operatingsystems, servermanagement, software, universaldynamicgroups, updatemanagement, variables",
+          "isRequired": true,
+          "placeholder": "endpoints,jobs",
+          "type": "positional",
+          "valueHint": "domains"
+        }
+      ],
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "26.2.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "21914a2a6b",
+    "published_at": "2026-12-02T16:42:25.29438Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.baramundisoftware/bconnect-mcp",
+    "server_version": "26.2.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-02T16:42:25.29438Z"
+  },
+  "title": "baramundi bConnect",
+  "type": "mcp_server",
+  "version": "26.2.0"
+}

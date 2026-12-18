@@ -1,0 +1,87 @@
+{
+  "description": "Turns agent updates into narrated vertical reels in a phone feed; you answer with a tap.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:13+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-oc5582-agent-reels.stdio.cbb3c82d57",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/oc5582/agent-reels",
+    "homepage": "https://github.com/oc5582/agent-reels",
+    "repository": "https://github.com/oc5582/agent-reels"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Serves the feed at http://localhost:8787/feed",
+            "name": "--publish",
+            "type": "named",
+            "value": "127.0.0.1:8787:8787"
+          },
+          {
+            "description": "Keeps reels, answers and the feed key between runs",
+            "name": "--volume",
+            "type": "named",
+            "value": "agent-reels-data:/data"
+          },
+          "ghcr.io/oc5582/agent-reels:0.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.oc5582/agent-reels",
+  "packages": [
+    {
+      "identifier": "ghcr.io/oc5582/agent-reels:0.1.0",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "node"
+        },
+        {
+          "type": "positional",
+          "value": "src/stdio.js"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Serves the feed at http://localhost:8787/feed",
+          "name": "--publish",
+          "type": "named",
+          "value": "127.0.0.1:8787:8787"
+        },
+        {
+          "description": "Keeps reels, answers and the feed key between runs",
+          "name": "--volume",
+          "type": "named",
+          "value": "agent-reels-data:/data"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "cbb3c82d57",
+    "published_at": "2026-12-15T13:52:59.857681Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.oc5582/agent-reels",
+    "server_version": "0.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-15T13:52:59.857681Z"
+  },
+  "title": "Agent Reels",
+  "type": "mcp_server",
+  "version": "0.1.0"
+}

@@ -1,0 +1,90 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/igorolv/mail-mcp-server:0.1.1"
+      }
+    }
+  ],
+  "description": "Read-only mail for AI agents: on-premises Exchange and any IMAP mailbox, with attachment search",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:27+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/igorolv/mail-mcp-server",
+  "id": "tool.io-github-igorolv-mail-mcp-server.0f7ca506e6",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/igorolv/mail-mcp-server",
+    "homepage": "https://github.com/igorolv/mail-mcp-server",
+    "repository": "https://github.com/igorolv/mail-mcp-server"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Read-only mail for AI agents: on-premises Exchange and any IMAP mailbox, with attachment search",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.igorolv/mail-mcp-server",
+      "request_type": "POST",
+      "url": "https://github.com/igorolv/mail-mcp-server"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Host directory holding connections.json; the server also keeps the local mail copy, index and logs there.",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={data_dir},dst=/data",
+            "variables": {
+              "data_dir": {
+                "description": "Host directory containing connections.json (for example ~/.mail-mcp-server)",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/igorolv/mail-mcp-server:0.1.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.igorolv/mail-mcp-server",
+  "provenance": {
+    "identity_key": "3728055b67",
+    "promoted_from": "mcp.io-github-igorolv-mail-mcp-server.stdio.3728055b67",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.igorolv/mail-mcp-server",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-igorolv-mail-mcp-server.stdio.3728055b67",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/igorolv/mail-mcp-server",
+  "summary": "Read-only mail for AI agents: on-premises Exchange and any IMAP mailbox, with attachment search",
+  "tags": [
+    "agents",
+    "exchange",
+    "imap",
+    "mail",
+    "only",
+    "premises",
+    "read"
+  ],
+  "title": "Mail MCP Server",
+  "type": "tool",
+  "version": "0.1.1"
+}

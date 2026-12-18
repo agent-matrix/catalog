@@ -1,0 +1,88 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/ocnai/kebivo:0.1.1"
+      }
+    }
+  ],
+  "description": "Self-hosted inbox for questions your AI agents couldn't answer. Report knowledge gaps over MCP.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:48+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/OCNAI/kebivo",
+  "id": "tool.io-github-ocnai-kebivo.98b1939958",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/OCNAI/kebivo",
+    "homepage": "https://github.com/OCNAI/kebivo",
+    "repository": "https://github.com/OCNAI/kebivo"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Self-hosted inbox for questions your AI agents couldn't answer. Report knowledge gaps over MCP.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.OCNAI/kebivo",
+      "request_type": "POST",
+      "url": "https://github.com/OCNAI/kebivo"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Expose Kebivo on host loopback port 8000 only",
+            "name": "--publish",
+            "type": "named",
+            "value": "127.0.0.1:8000:8000"
+          },
+          {
+            "description": "Named volume for the SQLite database",
+            "name": "--volume",
+            "type": "named",
+            "value": "kebivo-data:/data"
+          },
+          "ghcr.io/ocnai/kebivo:0.1.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.OCNAI/kebivo",
+  "provenance": {
+    "identity_key": "699ff4b6d4",
+    "promoted_from": "mcp.io-github-OCNAI-kebivo.stdio.699ff4b6d4",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.OCNAI/kebivo",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-OCNAI-kebivo.stdio.699ff4b6d4",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/OCNAI/kebivo",
+  "summary": "Self-hosted inbox for questions your AI agents couldn't answer. Report knowledge gaps over MCP.",
+  "tags": [
+    "agents",
+    "couldn",
+    "hosted",
+    "inbox",
+    "kebivo",
+    "questions",
+    "self"
+  ],
+  "title": "Kebivo",
+  "type": "tool",
+  "version": "0.1.1"
+}

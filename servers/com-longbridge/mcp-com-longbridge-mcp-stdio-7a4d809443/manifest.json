@@ -1,0 +1,105 @@
+{
+  "description": "US/HK markets \u2014 203 tools: quotes, options, orders, fundamentals, funds, screener, IPO, DCA & grid",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:19:01+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.com-longbridge-mcp.stdio.7a4d809443",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/longbridge/longbridge-mcp",
+    "homepage": "https://github.com/longbridge/longbridge-mcp",
+    "repository": "https://github.com/longbridge/longbridge-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "default": "0.0.0.0:8000",
+            "description": "HTTP bind address inside the container.",
+            "name": "--bind",
+            "type": "named"
+          },
+          {
+            "default": "http://localhost:8000",
+            "description": "Externally reachable URL of the server. Required for public deployments; returned via OAuth protected resource metadata.",
+            "name": "--base-url",
+            "type": "named"
+          },
+          {
+            "choices": [
+              "true",
+              "false"
+            ],
+            "default": "false",
+            "description": "Talk to Longbridge's canary environment (*.longbridge.xyz) instead of production. Longbridge-internal; not usable with production credentials.",
+            "name": "--canary",
+            "type": "named"
+          },
+          "ghcr.io/longbridge/longbridge-mcp:0.19.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "com.longbridge/mcp",
+  "packages": [
+    {
+      "identifier": "ghcr.io/longbridge/longbridge-mcp:0.19.0",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "default": "0.0.0.0:8000",
+          "description": "HTTP bind address inside the container.",
+          "name": "--bind",
+          "type": "named"
+        },
+        {
+          "default": "http://localhost:8000",
+          "description": "Externally reachable URL of the server. Required for public deployments; returned via OAuth protected resource metadata.",
+          "name": "--base-url",
+          "type": "named"
+        },
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "default": "false",
+          "description": "Talk to Longbridge's canary environment (*.longbridge.xyz) instead of production. Longbridge-internal; not usable with production credentials.",
+          "name": "--canary",
+          "type": "named"
+        }
+      ],
+      "transport": {
+        "headers": [
+          {
+            "description": "Longbridge OAuth 2.1 bearer token in the form `Bearer <access_token>`.",
+            "isRequired": true,
+            "isSecret": true,
+            "name": "Authorization"
+          }
+        ],
+        "type": "streamable-http",
+        "url": "http://localhost:8000/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "7a4d809443",
+    "published_at": "2026-12-07T02:53:46.640078Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "com.longbridge/mcp",
+    "server_version": "0.19.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-07T02:53:46.640078Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "0.19.0"
+}

@@ -1,0 +1,86 @@
+{
+  "description": "Workflow pages of a project, the impact of a change and its stack knowledge, from .devtools/",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:35+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-jul6art-devtools.stdio.6c0937ea9b",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/jul6art/devtools",
+    "homepage": "https://github.com/jul6art/devtools",
+    "repository": "https://github.com/jul6art/devtools"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "The project to serve, mounted where the image works: the directory that holds .devtools/",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={project_dir},dst=/project",
+            "variables": {
+              "project_dir": {
+                "description": "Absolute path of the project on the host",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/jul6art/devtools:3.13.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.jul6art/devtools",
+  "packages": [
+    {
+      "identifier": "ghcr.io/jul6art/devtools:3.13.2",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp:serve"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "The project to serve, mounted where the image works: the directory that holds .devtools/",
+          "isRequired": true,
+          "name": "--mount",
+          "type": "named",
+          "value": "type=bind,src={project_dir},dst=/project",
+          "variables": {
+            "project_dir": {
+              "description": "Absolute path of the project on the host",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "6c0937ea9b",
+    "published_at": "2026-12-05T20:42:20.169779Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.jul6art/devtools",
+    "server_version": "3.13.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-05T20:42:20.169779Z"
+  },
+  "title": "DevTools",
+  "type": "mcp_server",
+  "version": "3.13.2"
+}

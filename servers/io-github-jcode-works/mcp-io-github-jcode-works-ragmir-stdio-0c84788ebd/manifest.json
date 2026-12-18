@@ -1,0 +1,82 @@
+{
+  "description": "Cited local retrieval for agents: search code, PDFs, and Office files with exact citations.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:31+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-jcode-works-ragmir.stdio.0c84788ebd",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/jcode-works/jcode-ragmir",
+    "homepage": "https://github.com/jcode-works/jcode-ragmir",
+    "repository": "https://github.com/jcode-works/jcode-ragmir"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={project_path},dst=/workspace",
+            "variables": {
+              "project_path": {
+                "description": "Absolute path of the project whose Ragmir base the server reads",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/jcode-works/ragmir:6.13.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.jcode-works/ragmir",
+  "packages": [
+    {
+      "identifier": "ghcr.io/jcode-works/ragmir:6.13.0",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "serve-mcp"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "name": "--mount",
+          "type": "named",
+          "value": "type=bind,src={project_path},dst=/workspace",
+          "variables": {
+            "project_path": {
+              "description": "Absolute path of the project whose Ragmir base the server reads",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "0c84788ebd",
+    "published_at": "2026-11-15T15:31:10.133307Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.jcode-works/ragmir",
+    "server_version": "6.13.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-15T15:31:10.133307Z"
+  },
+  "title": "Ragmir",
+  "type": "mcp_server",
+  "version": "6.13.0"
+}

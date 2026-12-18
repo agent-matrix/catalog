@@ -1,0 +1,195 @@
+{
+  "description": "MCP server for PostgreSQL: local, Docker, RDS, Neon, Supabase, or behind an SSH bastion.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:18+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-antonorlov-mcp-postgres-server.stdio.80343bf3ec",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/antonorlov/mcp-postgres-server",
+    "homepage": "https://github.com/antonorlov/mcp-postgres-server",
+    "repository": "https://github.com/antonorlov/mcp-postgres-server"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "mcp-postgres-server@0.3.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.antonorlov/mcp-postgres-server",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Full connection string (preferred). Supports sslmode in the URL.",
+          "format": "string",
+          "isSecret": true,
+          "name": "DATABASE_URL",
+          "placeholder": "postgres://user:password@localhost:5432/mydb?sslmode=require"
+        },
+        {
+          "description": "Database host (fallback when DATABASE_URL is not set).",
+          "format": "string",
+          "name": "PG_HOST"
+        },
+        {
+          "default": "5432",
+          "description": "Database port.",
+          "format": "number",
+          "name": "PG_PORT"
+        },
+        {
+          "description": "Database user.",
+          "format": "string",
+          "name": "PG_USER"
+        },
+        {
+          "description": "Database password.",
+          "format": "string",
+          "isSecret": true,
+          "name": "PG_PASSWORD"
+        },
+        {
+          "description": "Database name.",
+          "format": "string",
+          "name": "PG_DATABASE"
+        },
+        {
+          "choices": [
+            "false",
+            "true"
+          ],
+          "default": "false",
+          "description": "When true, execute performs writes and reads are sent directly. Off (default) is read-only: execute refuses writes and each read runs in a READ ONLY transaction.",
+          "format": "boolean",
+          "name": "PG_ALLOW_WRITE"
+        },
+        {
+          "choices": [
+            "disable",
+            "allow",
+            "prefer",
+            "require",
+            "verify-ca",
+            "verify-full"
+          ],
+          "description": "TLS mode. require/allow/prefer encrypt without verifying the certificate; verify-ca/verify-full verify it (supply a CA via PG_SSL_CA). Unlike libpq, allow/prefer do not fall back to plaintext, so a server without TLS needs disable.",
+          "format": "string",
+          "name": "PG_SSLMODE"
+        },
+        {
+          "description": "Path to a CA certificate file. Setting it by itself implies verify-full.",
+          "format": "filepath",
+          "name": "PG_SSL_CA"
+        },
+        {
+          "choices": [
+            "false",
+            "true"
+          ],
+          "default": "false",
+          "description": "Register the connect_db tool (runtime credential switching).",
+          "format": "boolean",
+          "name": "PG_ENABLE_RUNTIME_CONNECT"
+        },
+        {
+          "default": "32768",
+          "description": "Byte budget for a query result sent to the model. Whole rows are kept while they fit; over the budget returnedRows < rowCount and truncated is true.",
+          "format": "number",
+          "name": "PG_MAX_RESULT_BYTES"
+        },
+        {
+          "default": "30000",
+          "description": "Statement timeout in milliseconds, applied to every session.",
+          "format": "number",
+          "name": "PG_STATEMENT_TIMEOUT"
+        },
+        {
+          "default": "10000",
+          "description": "Timeout in milliseconds for a single connect attempt (raise it for slow links or SSH tunnels).",
+          "format": "number",
+          "name": "PG_CONNECT_TIMEOUT"
+        },
+        {
+          "description": "SSH bastion host. Setting it enables tunneling: the server reaches the database only through an SSH tunnel to this host. Needs the ssh2 optional dependency.",
+          "format": "string",
+          "name": "PG_SSH_HOST"
+        },
+        {
+          "default": "22",
+          "description": "SSH bastion port.",
+          "format": "number",
+          "name": "PG_SSH_PORT"
+        },
+        {
+          "description": "SSH username.",
+          "format": "string",
+          "name": "PG_SSH_USER"
+        },
+        {
+          "description": "Path to a private key file. If unset, auth falls back like ssh: a running agent (SSH_AUTH_SOCK), then a default key (~/.ssh/id_ed25519, id_rsa, id_ecdsa).",
+          "format": "filepath",
+          "name": "PG_SSH_PRIVATE_KEY"
+        },
+        {
+          "description": "Passphrase for the private key, if encrypted.",
+          "format": "string",
+          "isSecret": true,
+          "name": "PG_SSH_PASSPHRASE"
+        },
+        {
+          "description": "true to use the ambient agent (SSH_AUTH_SOCK), or an explicit socket path / Windows named pipe.",
+          "format": "string",
+          "name": "PG_SSH_AGENT"
+        },
+        {
+          "description": "SSH login password. Opt-in; a key or agent takes precedence. Prefer keys, a bastion often disables password auth.",
+          "format": "string",
+          "isSecret": true,
+          "name": "PG_SSH_PASSWORD"
+        },
+        {
+          "description": "Pinned host-key fingerprint (SHA256:...). Host-key verification is mandatory and set only this way: without it the tunnel refuses to connect. Get it with ssh-keygen -lF host.",
+          "format": "string",
+          "name": "PG_SSH_FINGERPRINT",
+          "placeholder": "SHA256:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        {
+          "default": "15000",
+          "description": "SSH keepalive interval in ms; the tunnel drops after 3 unanswered keepalives, and the next call reconnects.",
+          "format": "number",
+          "name": "PG_SSH_KEEPALIVE_INTERVAL"
+        }
+      ],
+      "identifier": "mcp-postgres-server",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.3.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "80343bf3ec",
+    "published_at": "2026-09-14T20:23:00.55789Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.antonorlov/mcp-postgres-server",
+    "server_version": "0.3.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-09-14T20:23:00.55789Z"
+  },
+  "title": "PostgreSQL",
+  "type": "mcp_server",
+  "version": "0.3.1"
+}

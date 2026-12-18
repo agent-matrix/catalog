@@ -1,0 +1,74 @@
+{
+  "description": "Project knowledge for people and AI agents, with a self-hosted MCP and HTTP interface.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:19:02+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.com-lorebo-headless.stdio.dc8d56941c",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/lexrag/lorebo-info",
+    "homepage": "https://github.com/lexrag/lorebo-info",
+    "repository": "https://github.com/lexrag/lorebo-info"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "name": "--publish",
+            "type": "named",
+            "value": "127.0.0.1:8758:8758"
+          },
+          {
+            "name": "--volume",
+            "type": "named",
+            "value": "lorebo-headless-mcp-data:/data"
+          },
+          "ghcr.io/lexrag/lorebo-headless:stable"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "com.lorebo/headless",
+  "packages": [
+    {
+      "identifier": "ghcr.io/lexrag/lorebo-headless:stable",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "name": "--publish",
+          "type": "named",
+          "value": "127.0.0.1:8758:8758"
+        },
+        {
+          "name": "--volume",
+          "type": "named",
+          "value": "lorebo-headless-mcp-data:/data"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://127.0.0.1:8758/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "dc8d56941c",
+    "published_at": "2026-11-27T03:41:01.617266Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "com.lorebo/headless",
+    "server_version": "0.4.15-registry.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-27T03:41:01.617266Z"
+  },
+  "title": "Lorebo",
+  "type": "mcp_server",
+  "version": "0.4.15-registry.2"
+}

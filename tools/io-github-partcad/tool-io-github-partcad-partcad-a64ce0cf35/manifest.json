@@ -1,0 +1,104 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/partcad/partcad:0.10.43"
+      }
+    }
+  ],
+  "description": "Inspect, render, test and export the parts and assemblies of PartCAD hardware packages",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:17+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/partcad/partcad",
+  "id": "tool.io-github-partcad-partcad.a64ce0cf35",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/partcad/partcad",
+    "homepage": "https://github.com/partcad/partcad",
+    "repository": "https://github.com/partcad/partcad"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Inspect, render, test and export the parts and assemblies of PartCAD hardware packages",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.partcad/partcad",
+      "request_type": "POST",
+      "url": "https://github.com/partcad/partcad"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "The PartCAD workspace to serve: the directory holding partcad.yaml, or a repository above it.",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={workspace},dst=/workspace",
+            "variables": {
+              "workspace": {
+                "description": "The absolute path of the workspace on this machine.",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "description": "Serve the workspace mounted above, and write into it as the user who owns it.",
+            "isRequired": true,
+            "name": "-w",
+            "type": "named",
+            "value": "/workspace"
+          },
+          {
+            "description": "Keep PartCAD's sandboxes and caches between runs. Without it every run builds a CAD sandbox from nothing, which takes minutes.",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=volume,src=partcad-home,dst=/home/pc/.partcad"
+          },
+          "ghcr.io/partcad/partcad:0.10.43"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.partcad/partcad",
+  "provenance": {
+    "identity_key": "10b3cc7b6f",
+    "promoted_from": "mcp.io-github-partcad-partcad.stdio.10b3cc7b6f",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.partcad/partcad",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-partcad-partcad.stdio.10b3cc7b6f",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/partcad/partcad",
+  "summary": "Inspect, render, test and export the parts and assemblies of PartCAD hardware packages",
+  "tags": [
+    "assemblies",
+    "export",
+    "inspect",
+    "partcad",
+    "parts",
+    "render",
+    "test"
+  ],
+  "title": "PartCAD",
+  "type": "tool",
+  "version": "0.10.43"
+}

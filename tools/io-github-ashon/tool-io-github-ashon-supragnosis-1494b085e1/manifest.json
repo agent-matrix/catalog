@@ -1,0 +1,96 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/ashon/supragnosis:0.12.0"
+      }
+    }
+  ],
+  "description": "Agent memory you can cross-examine.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:09+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/Ashon/supragnosis",
+  "id": "tool.io-github-ashon-supragnosis.1494b085e1",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/Ashon/supragnosis",
+    "homepage": "https://github.com/Ashon/supragnosis",
+    "repository": "https://github.com/Ashon/supragnosis"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Agent memory you can cross-examine.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.Ashon/supragnosis",
+      "request_type": "POST",
+      "url": "https://github.com/Ashon/supragnosis"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Keep stdin open. The MCP transport here is stdio, so the container speaks the protocol on its standard streams.",
+            "name": "-i",
+            "type": "named"
+          },
+          {
+            "description": "The container is disposable. Everything that must survive it is in the volume below.",
+            "name": "--rm",
+            "type": "named"
+          },
+          {
+            "description": "REQUIRED. The knowledge, the node key and the config all live here. The node key is written once and the node identity derives from it permanently, so a run without this volume is not a restarted node - it is a new one, with an empty log.",
+            "name": "-v",
+            "type": "named",
+            "value": "{state}:/var/lib/supragnosis/.supragnosis",
+            "variables": {
+              "state": {
+                "default": "supragnosis-state",
+                "description": "A named docker volume, or an absolute path on the host, to keep the knowledge in.",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/ashon/supragnosis:0.12.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Ashon/supragnosis",
+  "provenance": {
+    "identity_key": "7bd6f525ea",
+    "promoted_from": "mcp.io-github-Ashon-supragnosis.stdio.7bd6f525ea",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Ashon/supragnosis",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-Ashon-supragnosis.stdio.7bd6f525ea",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/Ashon/supragnosis",
+  "summary": "Agent memory you can cross-examine.",
+  "tags": [
+    "cross",
+    "examine",
+    "memory",
+    "supragnosis"
+  ],
+  "title": "supragnosis",
+  "type": "tool",
+  "version": "0.12.0"
+}

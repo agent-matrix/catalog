@@ -1,0 +1,93 @@
+{
+  "description": "Spotify + TMDB tools: movie soundtrack playlists, playlist curation, taste stats and playback.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:14+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Chiru144-spotify-soundtrack-mcp.stdio.836b75528a",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/Chiru144/Spotify-MCP-Web-And-MCP-Server",
+    "homepage": "https://github.com/Chiru144/Spotify-MCP-Web-And-MCP-Server",
+    "repository": "https://github.com/Chiru144/Spotify-MCP-Web-And-MCP-Server"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "spotify-soundtrack-mcp==1.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Chiru144/spotify-soundtrack-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Client ID of your Spotify app (https://developer.spotify.com/dashboard). Sign-in uses PKCE, so no client secret is needed.",
+          "format": "string",
+          "isRequired": true,
+          "name": "SPOTIPY_CLIENT_ID"
+        },
+        {
+          "default": "http://127.0.0.1:8888/callback",
+          "description": "Redirect URI registered for your Spotify app.",
+          "format": "string",
+          "name": "SPOTIPY_REDIRECT_URI"
+        },
+        {
+          "description": "TMDB v3 API key for movie, cast and filmography lookups. Set this or TMDB_READ_ACCESS_TOKEN.",
+          "format": "string",
+          "isSecret": true,
+          "name": "TMDB_API_KEY"
+        },
+        {
+          "description": "TMDB v4 Read Access Token, an alternative to TMDB_API_KEY.",
+          "format": "string",
+          "isSecret": true,
+          "name": "TMDB_READ_ACCESS_TOKEN"
+        },
+        {
+          "default": "core",
+          "description": "Comma-separated toolsets to load: core, playback, playlists, search, taste, library, browse or all.",
+          "format": "string",
+          "name": "SPOTIFY_TOOLSETS"
+        }
+      ],
+      "identifier": "spotify-soundtrack-mcp",
+      "packageArguments": [
+        {
+          "description": "Run the MCP server over stdio.",
+          "name": "--transport",
+          "type": "named",
+          "value": "stdio"
+        }
+      ],
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.1.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "836b75528a",
+    "published_at": "2026-11-06T04:52:54.35983Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Chiru144/spotify-soundtrack-mcp",
+    "server_version": "1.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-06T04:52:54.35983Z"
+  },
+  "title": "Spotify Soundtrack MCP",
+  "type": "mcp_server",
+  "version": "1.1.0"
+}

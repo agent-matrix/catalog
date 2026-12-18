@@ -1,0 +1,151 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/numpde/agent-mail-mcp:latest"
+      }
+    }
+  ],
+  "bundle": {
+    "mcp_servers": [
+      "mcp.io-github-numpde-agent-mail.stdio.4f31617569"
+    ]
+  },
+  "description": "Receive encrypted mail in hosted agent mailboxes. Send separately via client-side SMTP.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:13+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/numpde/agent-mail",
+  "id": "agent.io-github-numpde-agent-mail.f81ee267b4",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/numpde/agent-mail",
+    "homepage": "https://github.com/numpde/agent-mail",
+    "repository": "https://github.com/numpde/agent-mail"
+  },
+  "mcp_registration": {
+    "server": {
+      "description": "Receive encrypted mail in hosted agent mailboxes. Send separately via client-side SMTP.",
+      "name": "io.github.numpde/agent-mail",
+      "transport": "STDIO",
+      "url": "https://github.com/numpde/agent-mail"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "name": "--pull",
+            "type": "named",
+            "value": "always"
+          },
+          {
+            "name": "--init",
+            "type": "named"
+          },
+          {
+            "name": "--network",
+            "type": "named",
+            "value": "bridge"
+          },
+          {
+            "name": "--read-only",
+            "type": "named"
+          },
+          {
+            "name": "--cap-drop",
+            "type": "named",
+            "value": "ALL"
+          },
+          {
+            "name": "--security-opt",
+            "type": "named",
+            "value": "no-new-privileges=true"
+          },
+          {
+            "name": "--cpus",
+            "type": "named",
+            "value": "1"
+          },
+          {
+            "name": "--memory",
+            "type": "named",
+            "value": "512m"
+          },
+          {
+            "name": "--memory-swap",
+            "type": "named",
+            "value": "512m"
+          },
+          {
+            "name": "--pids-limit",
+            "type": "named",
+            "value": "128"
+          },
+          {
+            "name": "--tmpfs",
+            "type": "named",
+            "value": "/tmp:rw,noexec,nosuid,nodev,size=64m,mode=1777"
+          },
+          {
+            "isRepeated": true,
+            "name": "--dns-option",
+            "type": "named",
+            "value": "timeout:1"
+          },
+          {
+            "isRepeated": true,
+            "name": "--dns-option",
+            "type": "named",
+            "value": "attempts:2"
+          },
+          {
+            "name": "--volume",
+            "type": "named",
+            "value": "{key_volume}:/run/agent-mail-mcp",
+            "variables": {
+              "key_volume": {
+                "default": "agent-mail-mcp-keys",
+                "description": "Docker volume for this identity's private keys. Choose a different name for each separate identity."
+              }
+            }
+          },
+          "ghcr.io/numpde/agent-mail-mcp:latest"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.numpde/agent-mail",
+  "provenance": {
+    "identity_key": "4f31617569",
+    "promoted_from": "mcp.io-github-numpde-agent-mail.stdio.4f31617569",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.numpde/agent-mail",
+    "source": "promotion:agent-from-mcp"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/numpde/agent-mail",
+  "summary": "Receive encrypted mail in hosted agent mailboxes. Send separately via client-side SMTP.",
+  "tags": [
+    "agent",
+    "encrypted",
+    "hosted",
+    "mail",
+    "mailboxes",
+    "receive",
+    "send",
+    "separately"
+  ],
+  "title": "Agent Mail",
+  "type": "agent",
+  "version": "1.0.1"
+}

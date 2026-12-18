@@ -1,0 +1,151 @@
+{
+  "description": "Long-term memory for AI agents (retain, recall, reflect). Unofficial Go port of Hindsight 1.3.0.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:11+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-nkopylov-hindsight-go-port.stdio.a914567798",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/nkopylov/hindsight-go-port",
+    "homepage": "https://github.com/nkopylov/hindsight-go-port",
+    "repository": "https://github.com/nkopylov/hindsight-go-port"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Publish the server port; MCP is served on /mcp/ (all banks) and /mcp/{bank_id}/",
+            "name": "-p",
+            "type": "named",
+            "value": "8888:8888"
+          },
+          "ghcr.io/nkopylov/hindsight-go-port:0.2.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.nkopylov/hindsight-go-port",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Postgres 18 URL; needs the vector (pgvector 0.8), pg_trgm and btree_gin extensions. The schema is created on first start",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "HINDSIGHT_API_DATABASE_URL",
+          "placeholder": "postgresql://hindsight:secret@host.docker.internal:5432/hindsight"
+        },
+        {
+          "default": "openai",
+          "description": "LLM provider: openai, openrouter, anthropic, gemini, groq, ollama, lmstudio, deepseek and other OpenAI-compatible ones",
+          "isRequired": true,
+          "name": "HINDSIGHT_API_LLM_PROVIDER"
+        },
+        {
+          "description": "Model used for fact extraction and reflect; the default for openai is gpt-5-nano",
+          "name": "HINDSIGHT_API_LLM_MODEL",
+          "placeholder": "gpt-5-nano"
+        },
+        {
+          "description": "API key of the LLM provider",
+          "isSecret": true,
+          "name": "HINDSIGHT_API_LLM_API_KEY"
+        },
+        {
+          "description": "Base URL for an OpenAI-compatible endpoint",
+          "name": "HINDSIGHT_API_LLM_BASE_URL",
+          "placeholder": "https://api.openai.com/v1"
+        },
+        {
+          "choices": [
+            "openai",
+            "openrouter"
+          ],
+          "default": "openai",
+          "description": "Embeddings provider: openai (any OpenAI-compatible endpoint) or openrouter. Local models are not supported",
+          "isRequired": true,
+          "name": "HINDSIGHT_API_EMBEDDINGS_PROVIDER"
+        },
+        {
+          "description": "Embeddings model when the provider is openai",
+          "name": "HINDSIGHT_API_EMBEDDINGS_OPENAI_MODEL",
+          "placeholder": "text-embedding-3-small"
+        },
+        {
+          "description": "Base URL of the OpenAI-compatible embeddings endpoint",
+          "name": "HINDSIGHT_API_EMBEDDINGS_OPENAI_BASE_URL",
+          "placeholder": "https://api.openai.com/v1"
+        },
+        {
+          "description": "Embeddings API key for the openai provider; defaults to HINDSIGHT_API_LLM_API_KEY",
+          "isSecret": true,
+          "name": "HINDSIGHT_API_EMBEDDINGS_OPENAI_API_KEY"
+        },
+        {
+          "description": "Embeddings model when the provider is openrouter",
+          "name": "HINDSIGHT_API_EMBEDDINGS_OPENROUTER_MODEL",
+          "placeholder": "openai/text-embedding-3-small"
+        },
+        {
+          "choices": [
+            "rrf",
+            "cohere",
+            "siliconflow",
+            "openrouter",
+            "zeroentropy"
+          ],
+          "default": "rrf",
+          "description": "Reranker: rrf (no model), cohere, siliconflow, openrouter or zeroentropy. The original's default (local) is refused at startup",
+          "isRequired": true,
+          "name": "HINDSIGHT_API_RERANKER_PROVIDER"
+        },
+        {
+          "description": "Optional bearer token that MCP clients must send",
+          "isSecret": true,
+          "name": "HINDSIGHT_API_MCP_AUTH_TOKEN"
+        }
+      ],
+      "identifier": "ghcr.io/nkopylov/hindsight-go-port:0.2.0",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Publish the server port; MCP is served on /mcp/ (all banks) and /mcp/{bank_id}/",
+          "name": "-p",
+          "type": "named",
+          "value": "8888:8888"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "headers": [
+          {
+            "description": "Bearer <token>, needed only when HINDSIGHT_API_MCP_AUTH_TOKEN is set",
+            "isSecret": true,
+            "name": "Authorization"
+          }
+        ],
+        "type": "streamable-http",
+        "url": "http://localhost:8888/mcp/"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "a914567798",
+    "published_at": "2026-12-18T11:15:18.17878Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.nkopylov/hindsight-go-port",
+    "server_version": "0.2.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-18T11:15:18.17878Z"
+  },
+  "title": "Hindsight Go port (unofficial)",
+  "type": "mcp_server",
+  "version": "0.2.0"
+}

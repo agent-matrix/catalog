@@ -1,0 +1,110 @@
+{
+  "description": "LiveAction LiveWire MCP Server",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:18:38+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.com-bluecat-livewiremcp.stdio.a12e80bcd3",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {},
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "isRequired": true,
+            "name": "-p",
+            "type": "named",
+            "value": "9997:9997"
+          },
+          "quay.io/bluecat/livewiremcp@sha256:c1614cbe6bca212d0287c5fdfafc09b83579b38eb7e5f9b1fc4011902d41d385"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "com.bluecat/livewiremcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "LiveWire base URL (e.g., https://livewire.example.com).",
+          "isRequired": true,
+          "name": "LIVEWIRE_BASE_URL"
+        },
+        {
+          "description": "LiveWire API key. Mint a managed durable token (POST /api/v1/tokens/) rather than a /login session token \u2014 see --help for the full procedure.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "LIVEWIRE_API_KEY"
+        },
+        {
+          "description": "Client authentication mode for the /mcp endpoint. One of: none | static-key | signed-key | resource-server. Required at runtime \u2014 the server refuses to start without it (no default).",
+          "isRequired": true,
+          "name": "MCP_AUTH_MODE"
+        },
+        {
+          "description": "Static bearer token clients present as `Authorization: Bearer <key>`. Required only when MCP_AUTH_MODE=static-key.",
+          "isSecret": true,
+          "name": "MCP_API_KEY"
+        },
+        {
+          "description": "Ed25519 public key (base64url) that MCP_AUTH_MODE=signed-key verifies license tokens against. DEFAULTS TO A SHARED DEMO KEY, which authenticates a token holder rather than a customer \u2014 every BlueCat-issued token for this server verifies against it. For anything beyond a trial, generate a per-deployment key pair (license-keygen --gen-key) and set this to its public half.",
+          "name": "MCP_ED25519_PUBLIC_KEY"
+        },
+        {
+          "description": "When set, a license token must carry exactly this audience or it is rejected \u2014 a declarative scope check on top of the key, so a token minted for another deployment fails even if it verifies. Unset means the aud claim is not checked. Only meaningful with MCP_AUTH_MODE=signed-key.",
+          "name": "MCP_SIGNED_KEY_AUDIENCE"
+        },
+        {
+          "description": "Token issuer URL, matched against the iss claim of incoming JWTs. Required when MCP_AUTH_MODE=resource-server \u2014 the server refuses to start in that mode without it.",
+          "name": "MCP_OAUTH_ISSUER"
+        },
+        {
+          "description": "JWKS endpoint whose public keys verify the signature on every incoming Bearer JWT. Required when MCP_AUTH_MODE=resource-server \u2014 the server refuses to start in that mode without it.",
+          "name": "MCP_OAUTH_JWKS_URI"
+        },
+        {
+          "description": "Expected JWT aud claim for MCP_AUTH_MODE=resource-server. A token carrying a different audience, or no aud claim at all, is rejected. Unset skips audience validation entirely.",
+          "name": "MCP_OAUTH_AUDIENCE"
+        },
+        {
+          "description": "Set to Y (or Yes/YES, any casing) to accept the BlueCat End User License Agreement. The container refuses to start without it.",
+          "isRequired": true,
+          "name": "ACCEPT_EULA"
+        }
+      ],
+      "identifier": "quay.io/bluecat/livewiremcp@sha256:c1614cbe6bca212d0287c5fdfafc09b83579b38eb7e5f9b1fc4011902d41d385",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "isRequired": true,
+          "name": "-p",
+          "type": "named",
+          "value": "9997:9997"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:9997/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "a12e80bcd3",
+    "published_at": "2026-09-24T20:29:03.921359Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "com.bluecat/livewiremcp",
+    "server_version": "26.2.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-09-24T20:29:03.921359Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "26.2.2"
+}

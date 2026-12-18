@@ -1,0 +1,96 @@
+{
+  "description": "Tells your coding agent whether your installed packages need patching, with advice on what to do.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:49+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-robertkeus-keep-me-secure-mcp.stdio.4649c0636e",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/robertkeus/keep-me-secure-mcp",
+    "homepage": "https://github.com/robertkeus/keep-me-secure-mcp",
+    "repository": "https://github.com/robertkeus/keep-me-secure-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "name": "--read-only",
+            "type": "named"
+          },
+          {
+            "name": "--cap-drop",
+            "type": "named",
+            "value": "ALL"
+          },
+          {
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{project_dir}:/workspace:ro",
+            "variables": {
+              "project_dir": {
+                "description": "Absolute path to the project to scan",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/robertkeus/keep-me-secure-mcp:v1.6.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.robertkeus/keep-me-secure-mcp",
+  "packages": [
+    {
+      "identifier": "ghcr.io/robertkeus/keep-me-secure-mcp:v1.6.0",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "name": "--read-only",
+          "type": "named"
+        },
+        {
+          "name": "--cap-drop",
+          "type": "named",
+          "value": "ALL"
+        },
+        {
+          "isRequired": true,
+          "name": "-v",
+          "type": "named",
+          "value": "{project_dir}:/workspace:ro",
+          "variables": {
+            "project_dir": {
+              "description": "Absolute path to the project to scan",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "4649c0636e",
+    "published_at": "2026-11-06T08:06:04.534237Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.robertkeus/keep-me-secure-mcp",
+    "server_version": "1.6.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-06T08:06:04.534237Z"
+  },
+  "title": "Keep Me Secure",
+  "type": "mcp_server",
+  "version": "1.6.0"
+}

@@ -1,0 +1,99 @@
+{
+  "description": "Query IP locations and network ownership in GeoIP2, GeoLite2, and custom MMDB databases.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:16+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-oschwald-maxminddb.stdio.003b9700c9",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/oschwald/maxminddb-mcp",
+    "homepage": "https://github.com/oschwald/maxminddb-mcp",
+    "repository": "https://github.com/oschwald/maxminddb-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "name": "--mount",
+            "type": "named",
+            "value": "type=volume,source=maxminddb-mcp-data,target=/data"
+          },
+          {
+            "name": "--env",
+            "type": "named",
+            "value": "MAXMINDDB_MCP_CONFIG="
+          },
+          "ghcr.io/oschwald/maxminddb-mcp:0.3.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.oschwald/maxminddb",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "name": "MAXMINDDB_MCP_DOWNLOAD_ENABLED",
+          "value": "true"
+        },
+        {
+          "name": "MAXMINDDB_MCP_DATABASE_DIR",
+          "value": "/data"
+        },
+        {
+          "description": "Your MaxMind account ID.",
+          "format": "number",
+          "isRequired": true,
+          "name": "MAXMINDDB_MCP_ACCOUNT_ID"
+        },
+        {
+          "description": "A MaxMind license key with access to the selected editions.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "MAXMINDDB_MCP_LICENSE_KEY"
+        },
+        {
+          "default": "GeoLite2-City,GeoLite2-ASN",
+          "description": "Comma-separated edition IDs available to your account.",
+          "name": "MAXMINDDB_MCP_EDITIONS"
+        }
+      ],
+      "identifier": "ghcr.io/oschwald/maxminddb-mcp:0.3.1",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "name": "--mount",
+          "type": "named",
+          "value": "type=volume,source=maxminddb-mcp-data,target=/data"
+        },
+        {
+          "name": "--env",
+          "type": "named",
+          "value": "MAXMINDDB_MCP_CONFIG="
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "003b9700c9",
+    "published_at": "2026-10-18T01:24:24.111699Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.oschwald/maxminddb",
+    "server_version": "0.3.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-18T01:24:24.111699Z"
+  },
+  "title": "MaxMindDB",
+  "type": "mcp_server",
+  "version": "0.3.1"
+}

@@ -1,0 +1,196 @@
+{
+  "description": "Pay for x402 APIs safely with your own wallet: Seller Probe check, on-chain proof, receipt refetch.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:37+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-kato9292929-agentpay402-mcp.stdio.bcb451c85f",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/kato9292929/x402-wallet-mcp",
+    "homepage": "https://github.com/kato9292929/x402-wallet-mcp",
+    "repository": "https://github.com/kato9292929/x402-wallet-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "agentpay402-mcp@0.4.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.kato9292929/agentpay402-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "choices": [
+            "cdp",
+            "privy",
+            "crossmint",
+            "none"
+          ],
+          "default": "none",
+          "description": "Wallet that pays: cdp, privy or crossmint; none runs only the discovery and checking tools.",
+          "format": "string",
+          "isRequired": true,
+          "name": "WALLET_PROVIDER"
+        },
+        {
+          "description": "CDP API key ID (WALLET_PROVIDER=cdp).",
+          "format": "string",
+          "isSecret": true,
+          "name": "CDP_API_KEY_ID"
+        },
+        {
+          "description": "CDP API key secret (WALLET_PROVIDER=cdp).",
+          "format": "string",
+          "isSecret": true,
+          "name": "CDP_API_KEY_SECRET"
+        },
+        {
+          "description": "CDP wallet secret (WALLET_PROVIDER=cdp).",
+          "format": "string",
+          "isSecret": true,
+          "name": "CDP_WALLET_SECRET"
+        },
+        {
+          "description": "Privy app ID (WALLET_PROVIDER=privy).",
+          "format": "string",
+          "isSecret": true,
+          "name": "PRIVY_APP_ID"
+        },
+        {
+          "description": "Privy app secret (WALLET_PROVIDER=privy).",
+          "format": "string",
+          "isSecret": true,
+          "name": "PRIVY_APP_SECRET"
+        },
+        {
+          "description": "Privy Ethereum server wallet ID that pays on Base (WALLET_PROVIDER=privy).",
+          "format": "string",
+          "isSecret": true,
+          "name": "PRIVY_WALLET_ID"
+        },
+        {
+          "description": "Crossmint server-side API key (WALLET_PROVIDER=crossmint).",
+          "format": "string",
+          "isSecret": true,
+          "name": "CROSSMINT_SERVER_API_KEY"
+        },
+        {
+          "description": "Crossmint server signer secret (WALLET_PROVIDER=crossmint).",
+          "format": "string",
+          "isSecret": true,
+          "name": "CROSSMINT_SIGNER_SECRET"
+        },
+        {
+          "description": "Crossmint smart wallet address (WALLET_PROVIDER=crossmint).",
+          "format": "string",
+          "isSecret": true,
+          "name": "CROSSMINT_WALLET_ADDRESS"
+        },
+        {
+          "description": "Optional Nevermined API key for nvm:erc4337 credit plans (sandbox: with testnet, live: with mainnet).",
+          "format": "string",
+          "isSecret": true,
+          "name": "NVM_API_KEY"
+        },
+        {
+          "choices": [
+            "testnet",
+            "mainnet"
+          ],
+          "default": "testnet",
+          "description": "testnet (Base Sepolia, Solana Devnet) or mainnet (real USDC on Base and Solana).",
+          "format": "string",
+          "name": "X402_NETWORK"
+        },
+        {
+          "default": "0.10",
+          "description": "Largest single payment in USD; anything above it is refused before signing.",
+          "format": "string",
+          "name": "X402_PER_CALL_MAX_USD"
+        },
+        {
+          "default": "1.00",
+          "description": "Total USD that may be paid while the server runs.",
+          "format": "string",
+          "name": "X402_PER_SESSION_MAX_USD"
+        },
+        {
+          "description": "Comma-separated hosts that may be paid; empty allows every host.",
+          "format": "string",
+          "name": "X402_ALLOWED_HOSTS"
+        },
+        {
+          "choices": [
+            "block",
+            "warn",
+            "off"
+          ],
+          "default": "block",
+          "description": "When Seller Probe recorded the host as paid but not delivered: block, warn or off.",
+          "format": "string",
+          "name": "X402_PROBE_MODE"
+        },
+        {
+          "choices": [
+            "block",
+            "warn",
+            "off"
+          ],
+          "default": "warn",
+          "description": "When the 402 price differs from the Bazaar listing: block, warn or off.",
+          "format": "string",
+          "name": "X402_PRICE_MISMATCH"
+        },
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "default": "true",
+          "description": "Refetch once with the same payment from Delivery Receipt sellers after a failed delivery.",
+          "format": "boolean",
+          "name": "X402_RETRY_WITH_RECEIPT"
+        },
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "default": "false",
+          "description": "Send an anonymous not_delivered report to Seller Probe.",
+          "format": "boolean",
+          "name": "X402_REPORT_TO_PROBE"
+        }
+      ],
+      "identifier": "agentpay402-mcp",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.4.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "bcb451c85f",
+    "published_at": "2026-11-20T09:10:58.50944Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.kato9292929/agentpay402-mcp",
+    "server_version": "0.4.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-20T09:10:58.50944Z"
+  },
+  "title": "AgentPay402 MCP",
+  "type": "mcp_server",
+  "version": "0.4.0"
+}

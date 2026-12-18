@@ -1,0 +1,106 @@
+{
+  "description": "Turn webhooks into MCP Events that AI agents subscribe to, with Hookdeck Event Gateway.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:24+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-hookdeck-mcp-events-bridge.stdio.051a7b36e4",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/hookdeck/mcp-events-bridge",
+    "homepage": "https://github.com/hookdeck/mcp-events-bridge",
+    "repository": "https://github.com/hookdeck/mcp-events-bridge"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@hookdeck/mcp-events-bridge@0.10.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.hookdeck/mcp-events-bridge",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "API key of the Hookdeck project the bridge uses (project settings, Secrets).",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "HOOKDECK_API_KEY"
+        },
+        {
+          "description": "Signing secret of the same Hookdeck project. Verifies Event Gateway's notifications to the bridge.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "HOOKDECK_SIGNING_SECRET"
+        },
+        {
+          "description": "The MCP endpoint's secret. `setup` generates one on its first run.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "BRIDGE_MCP_SECRET"
+        },
+        {
+          "default": "8080",
+          "description": "Port the bridge listens on.",
+          "format": "number",
+          "name": "BRIDGE_PORT"
+        },
+        {
+          "description": "For the Resend source (inbound email). Needs permission to create webhooks.",
+          "isSecret": true,
+          "name": "RESEND_API_KEY"
+        },
+        {
+          "description": "For the GitHub source in automatic mode. Fine-grained token with Webhooks (read and write). Only `setup` uses it.",
+          "isSecret": true,
+          "name": "GITHUB_TOKEN"
+        }
+      ],
+      "identifier": "@hookdeck/mcp-events-bridge",
+      "packageArguments": [
+        {
+          "description": "Runs the MCP server. Run `npx mcp-events-bridge setup` once first, in a directory with a bridge.config.ts.",
+          "type": "positional",
+          "value": "serve"
+        }
+      ],
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "headers": [
+          {
+            "description": "BRIDGE_MCP_SECRET as a bearer token.",
+            "isRequired": true,
+            "isSecret": true,
+            "name": "Authorization",
+            "value": "Bearer {BRIDGE_MCP_SECRET}"
+          }
+        ],
+        "type": "streamable-http",
+        "url": "http://localhost:{BRIDGE_PORT}/mcp"
+      },
+      "version": "0.10.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "051a7b36e4",
+    "published_at": "2026-11-05T19:38:08.920732Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.hookdeck/mcp-events-bridge",
+    "server_version": "0.10.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-05T19:38:08.920732Z"
+  },
+  "title": "MCP Events bridge",
+  "type": "mcp_server",
+  "version": "0.10.0"
+}

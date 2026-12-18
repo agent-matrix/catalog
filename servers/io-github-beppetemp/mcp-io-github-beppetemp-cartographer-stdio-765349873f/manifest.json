@@ -1,0 +1,92 @@
+{
+  "description": "Governance MCP server for agent-maintained knowledge bases (OKF): git-backed writes, search, lint.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:11+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-BeppeTemp-cartographer.stdio.765349873f",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/BeppeTemp/cartographer",
+    "homepage": "https://github.com/BeppeTemp/cartographer",
+    "repository": "https://github.com/BeppeTemp/cartographer"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Bind-mounts your KB folder (the one holding data/index.md) onto /kb in the container.",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={kb_path},dst=/kb",
+            "variables": {
+              "kb_path": {
+                "description": "Absolute path of the KB folder on this machine, writable by the container user. Create one with `cartographer kb create`.",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/beppetemp/cartographer:v0.31.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.BeppeTemp/cartographer",
+  "packages": [
+    {
+      "identifier": "ghcr.io/beppetemp/cartographer:v0.31.0",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "serve"
+        },
+        {
+          "name": "--kb",
+          "type": "named",
+          "value": "/kb"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Bind-mounts your KB folder (the one holding data/index.md) onto /kb in the container.",
+          "isRequired": true,
+          "name": "--mount",
+          "type": "named",
+          "value": "type=bind,src={kb_path},dst=/kb",
+          "variables": {
+            "kb_path": {
+              "description": "Absolute path of the KB folder on this machine, writable by the container user. Create one with `cartographer kb create`.",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "765349873f",
+    "published_at": "2026-12-04T04:34:26.288162Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.BeppeTemp/cartographer",
+    "server_version": "0.31.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-04T04:34:26.288162Z"
+  },
+  "title": "Cartographer",
+  "type": "mcp_server",
+  "version": "0.31.0"
+}

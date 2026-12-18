@@ -1,0 +1,80 @@
+{
+  "description": "Read-only, guarded SQL access for AI agents: PostgreSQL, MySQL, ClickHouse, Oracle, SQL Server, Db2",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:15+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-alghanim-universal-db-mcp.stdio.02c3204809",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/alghanim/universal-db-mcp",
+    "homepage": "https://github.com/alghanim/universal-db-mcp",
+    "repository": "https://github.com/alghanim/universal-db-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Mount, read-only, the directory holding config.yaml and the secret files it names",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={config_dir},dst=/etc/universal-db-mcp,readonly",
+            "variables": {
+              "config_dir": {
+                "description": "Host directory with config.yaml (see config.example.yaml) and its secrets",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/alghanim/universal-db-mcp:0.2.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.alghanim/universal-db-mcp",
+  "packages": [
+    {
+      "identifier": "ghcr.io/alghanim/universal-db-mcp:0.2.0",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Mount, read-only, the directory holding config.yaml and the secret files it names",
+          "isRequired": true,
+          "name": "--mount",
+          "type": "named",
+          "value": "type=bind,src={config_dir},dst=/etc/universal-db-mcp,readonly",
+          "variables": {
+            "config_dir": {
+              "description": "Host directory with config.yaml (see config.example.yaml) and its secrets",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "02c3204809",
+    "published_at": "2026-10-13T16:32:08.95641Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.alghanim/universal-db-mcp",
+    "server_version": "0.2.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-13T16:32:08.95641Z"
+  },
+  "title": "Universal DB (read-only)",
+  "type": "mcp_server",
+  "version": "0.2.0"
+}

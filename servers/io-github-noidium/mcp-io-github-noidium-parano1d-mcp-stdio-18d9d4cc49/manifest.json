@@ -1,0 +1,97 @@
+{
+  "description": "Local Parano1d node over MCP. Read-only by default; sending needs the opt-in, capped wallet mode.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:12+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-noidium-parano1d-mcp.stdio.18d9d4cc49",
+  "lifecycle": {
+    "reason": "Missing required package metadata (runtimeHint not provided and registryType='cargo' not in the inference table)",
+    "status": "disabled"
+  },
+  "links": {
+    "documentation": "https://github.com/noidium/parano1d-mcp",
+    "homepage": "https://github.com/noidium/parano1d-mcp",
+    "repository": "https://github.com/noidium/parano1d-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.noidium/parano1d-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "http://127.0.0.1:9601",
+          "description": "Node JSON-RPC URL. Loopback IP literals only (127.0.0.1 or [::1]); hostnames, credentials and remote hosts are refused.",
+          "format": "string",
+          "name": "PARANOID_RPC_URL"
+        },
+        {
+          "choices": [
+            "read",
+            "wallet",
+            "admin"
+          ],
+          "default": "read",
+          "description": "Access mode. read (default) never sends; wallet adds capped sends and other wallet writes; admin adds node stop and mining submission.",
+          "format": "string",
+          "name": "PARANOID_MCP_MODE"
+        },
+        {
+          "description": "Per-call cap on amount + fee in microNOID (1 NOID = 1,000,000). Unset means every spend is refused, even in wallet mode.",
+          "format": "number",
+          "name": "PARANOID_MCP_MAX_SEND_MICRONOID"
+        },
+        {
+          "description": "Optional additional fee-only cap in microNOID for sends, consolidation, contract and native writes.",
+          "format": "number",
+          "name": "PARANOID_MCP_MAX_FEE_MICRONOID"
+        },
+        {
+          "default": "false",
+          "description": "Allow tx_submit (submit an already-signed intent) in wallet mode. Off unless set to true.",
+          "format": "boolean",
+          "name": "PARANOID_MCP_ALLOW_RAW_INTENT"
+        },
+        {
+          "default": "524288",
+          "description": "Results larger than this many bytes are replaced by a truncated summary. Minimum 1024.",
+          "format": "number",
+          "name": "PARANOID_MCP_MAX_RESULT_BYTES"
+        },
+        {
+          "default": "warn",
+          "description": "Log filter. Logs go to stderr only; stdout is the MCP transport.",
+          "format": "string",
+          "name": "RUST_LOG"
+        }
+      ],
+      "identifier": "parano1d-mcp",
+      "registryBaseUrl": "https://crates.io",
+      "registryType": "cargo",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.4"
+    }
+  ],
+  "provenance": {
+    "identity_key": "18d9d4cc49",
+    "published_at": "2026-11-06T00:38:42.550092Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.noidium/parano1d-mcp",
+    "server_version": "0.1.4",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-06T00:38:42.550092Z"
+  },
+  "title": "Parano1d node",
+  "type": "mcp_server",
+  "version": "0.1.4"
+}

@@ -1,0 +1,103 @@
+{
+  "description": "Set up and audit site measurement: GA4, Search Console and PageSpeed. Read-only unless enabled.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:26+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-GermaniU-ga4-seo-mcp.stdio.d4c1674bdf",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/GermaniU/ga4-seo-mcp",
+    "homepage": "https://github.com/GermaniU/ga4-seo-mcp",
+    "repository": "https://github.com/GermaniU/ga4-seo-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "ga4-seo-mcp==0.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.GermaniU/ga4-seo-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Path to a service account key file. Leave unset to use Application Default Credentials from gcloud.",
+          "format": "filepath",
+          "name": "GOOGLE_APPLICATION_CREDENTIALS"
+        },
+        {
+          "default": "admin,data,gsc,psi",
+          "description": "Comma-separated toolsets: admin,data,gsc,psi,dataforseo,ads.",
+          "format": "string",
+          "name": "GA4SEO_TOOLSETS"
+        },
+        {
+          "choices": [
+            "0",
+            "1"
+          ],
+          "default": "0",
+          "description": "Set to 1 to register tools that create, update, delete, submit or verify. Off by default.",
+          "format": "string",
+          "name": "GA4SEO_ENABLE_WRITES"
+        },
+        {
+          "description": "PageSpeed Insights API key. Recommended: the anonymous quota is shared and often exhausted.",
+          "format": "string",
+          "isSecret": true,
+          "name": "PAGESPEED_API_KEY"
+        },
+        {
+          "description": "DataForSEO login, for the dataforseo toolset.",
+          "format": "string",
+          "name": "DATAFORSEO_LOGIN"
+        },
+        {
+          "description": "DataForSEO password, for the dataforseo toolset.",
+          "format": "string",
+          "isSecret": true,
+          "name": "DATAFORSEO_PASSWORD"
+        },
+        {
+          "description": "Google Ads developer token, for the ads toolset.",
+          "format": "string",
+          "isSecret": true,
+          "name": "GOOGLE_ADS_DEVELOPER_TOKEN"
+        },
+        {
+          "description": "Manager (MCC) customer ID, only when operating through a manager account.",
+          "format": "string",
+          "name": "GOOGLE_ADS_LOGIN_CUSTOMER_ID"
+        }
+      ],
+      "identifier": "ga4-seo-mcp",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "d4c1674bdf",
+    "published_at": "2026-10-19T08:21:56.791498Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.GermaniU/ga4-seo-mcp",
+    "server_version": "0.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-19T08:21:56.791498Z"
+  },
+  "title": "GA4 SEO MCP",
+  "type": "mcp_server",
+  "version": "0.1.0"
+}

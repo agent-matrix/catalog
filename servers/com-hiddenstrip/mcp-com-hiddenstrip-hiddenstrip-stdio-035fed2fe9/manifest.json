@@ -1,0 +1,75 @@
+{
+  "description": "Read a public page with hidden text stripped. $0.005 per read via x402, paid from your own wallet.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:18:55+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.com-hiddenstrip-hiddenstrip.stdio.035fed2fe9",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {},
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "hiddenstrip-mcp@0.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "com.hiddenstrip/hiddenstrip",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Your own EVM wallet key, used only to sign x402 USDC payments on Base. Without it the tool explains the price and pays nothing. Use a dedicated low-balance wallet.",
+          "format": "string",
+          "isSecret": true,
+          "name": "HIDDENSTRIP_PAYER_PRIVATE_KEY",
+          "placeholder": "0x\u2026 (64 hex characters)"
+        },
+        {
+          "default": "5000",
+          "description": "Most the wrapper will sign for one read, in USDC atomic units (5000 = $0.005). Max 1000000.",
+          "format": "number",
+          "name": "HIDDENSTRIP_MAX_ATOMIC"
+        },
+        {
+          "default": "100",
+          "description": "Most payments signed per process per UTC day. 0 disables the cap.",
+          "format": "number",
+          "name": "HIDDENSTRIP_DAILY_CAP"
+        },
+        {
+          "description": "Refuse to pay any payTo except this address. Defaults to HiddenStrip's pinned payTo, which stays on even when HIDDENSTRIP_BASE_URL is overridden.",
+          "format": "string",
+          "name": "HIDDENSTRIP_EXPECTED_PAY_TO"
+        }
+      ],
+      "identifier": "hiddenstrip-mcp",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "035fed2fe9",
+    "published_at": "2026-11-28T06:32:01.790506Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "com.hiddenstrip/hiddenstrip",
+    "server_version": "0.3.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-28T06:32:01.790506Z"
+  },
+  "title": "HiddenStrip",
+  "type": "mcp_server",
+  "version": "0.3.0"
+}

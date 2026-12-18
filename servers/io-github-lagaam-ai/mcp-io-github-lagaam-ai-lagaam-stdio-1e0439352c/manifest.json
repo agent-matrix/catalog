@@ -1,0 +1,175 @@
+{
+  "description": "Stops an agent's Trino or Pinot query before it runs if it costs too much or reads outside its grant",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:41+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-lagaam-ai-lagaam.stdio.1e0439352c",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/lagaam-ai/lagaam",
+    "homepage": "https://github.com/lagaam-ai/lagaam",
+    "repository": "https://github.com/lagaam-ai/lagaam"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "lagaam==1.0.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.lagaam-ai/lagaam",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Comma list of catalog.schema.table grants; the server will not start without it",
+          "isRequired": true,
+          "name": "LAGAAM_ALLOWED_TABLES"
+        },
+        {
+          "description": "true to run with no grant at all: an explicit opt-out, off by default",
+          "format": "boolean",
+          "name": "LAGAAM_ALLOW_ALL_TABLES"
+        },
+        {
+          "choices": [
+            "trino",
+            "pinot"
+          ],
+          "default": "trino",
+          "description": "Which adapter to run",
+          "name": "LAGAAM_ENGINE"
+        },
+        {
+          "default": "localhost",
+          "description": "Trino coordinator host",
+          "name": "TRINO_HOST"
+        },
+        {
+          "default": "8080",
+          "description": "Trino coordinator port",
+          "format": "number",
+          "name": "TRINO_PORT"
+        },
+        {
+          "default": "lagaam",
+          "description": "Trino user",
+          "name": "TRINO_USER"
+        },
+        {
+          "description": "Password for TRINO_USER; unset means no login. Not with TRINO_JWT",
+          "isSecret": true,
+          "name": "TRINO_PASSWORD"
+        },
+        {
+          "description": "JWT to log in with instead of a password; unset means no login",
+          "isSecret": true,
+          "name": "TRINO_JWT"
+        },
+        {
+          "choices": [
+            "http",
+            "https"
+          ],
+          "description": "http or https; unset means https once a password or JWT is set, else http",
+          "name": "TRINO_HTTP_SCHEME"
+        },
+        {
+          "default": "true",
+          "description": "TLS cert check: true, false, or the path of a CA bundle (PEM)",
+          "name": "TRINO_VERIFY"
+        },
+        {
+          "default": "http://localhost:9000",
+          "description": "Pinot controller URL",
+          "name": "PINOT_CONTROLLER_URL"
+        },
+        {
+          "default": "http://localhost:8000",
+          "description": "Pinot broker URL",
+          "name": "PINOT_BROKER_URL"
+        },
+        {
+          "description": "Pinot user; unset means no auth",
+          "name": "PINOT_USER"
+        },
+        {
+          "description": "Pinot password; unset means no auth",
+          "isSecret": true,
+          "name": "PINOT_PASSWORD"
+        },
+        {
+          "default": "anonymous",
+          "description": "Identity stamped on the audit trail",
+          "name": "LAGAAM_AGENT_NAME"
+        },
+        {
+          "default": "53687091200",
+          "description": "Scan-bytes budget per query, checked before it runs (default 50 GiB)",
+          "format": "number",
+          "name": "LAGAAM_MAX_SCAN_BYTES"
+        },
+        {
+          "description": "Scanned-row estimate budget per query; unset means ungated",
+          "format": "number",
+          "name": "LAGAAM_MAX_ROWS"
+        },
+        {
+          "default": "50000000",
+          "description": "Rows the engine would build at its widest step, not rows returned, so a LIMIT doesn't lower it",
+          "format": "number",
+          "name": "LAGAAM_MAX_INTERMEDIATE_ROWS"
+        },
+        {
+          "default": "1000",
+          "description": "Rows returned to the agent per query, capped at 100000; a bigger LIMIT in the query is lowered to it",
+          "format": "number",
+          "name": "LAGAAM_MAX_RETURNED_ROWS"
+        },
+        {
+          "default": "300",
+          "description": "Wall-clock seconds per query",
+          "format": "number",
+          "name": "LAGAAM_QUERY_TIMEOUT"
+        },
+        {
+          "default": "300",
+          "description": "Metadata cache TTL, seconds",
+          "format": "number",
+          "name": "LAGAAM_METADATA_TTL"
+        },
+        {
+          "description": "Audit JSONL file path; unset means stderr",
+          "format": "filepath",
+          "name": "LAGAAM_AUDIT_LOG"
+        }
+      ],
+      "identifier": "lagaam",
+      "registryType": "pypi",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.0.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "1e0439352c",
+    "published_at": "2026-11-06T08:03:15.046526Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.lagaam-ai/lagaam",
+    "server_version": "1.0.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-06T08:03:15.046526Z"
+  },
+  "title": "Lagaam",
+  "type": "mcp_server",
+  "version": "1.0.0"
+}

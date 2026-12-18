@@ -1,0 +1,151 @@
+{
+  "description": "Read Discord servers, channels and direct messages of your account, optionally send messages.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:19+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-DasRed-discord-mcp.stdio.17af4d1c34",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/DasRed/discord-mcp",
+    "homepage": "https://github.com/DasRed/discord-mcp",
+    "repository": "https://github.com/DasRed/discord-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "default": "3000:3000",
+            "description": "Port mapping host:container. The URL below assumes host port 3000.",
+            "isRequired": true,
+            "name": "-p",
+            "type": "named"
+          },
+          {
+            "default": "discord-mcp-data:/var/www/data",
+            "description": "Volume for the stored Discord session, otherwise every start needs a new login",
+            "isRequired": true,
+            "name": "-v",
+            "type": "named"
+          },
+          {
+            "default": "256m",
+            "description": "Shared memory for Chromium during the login",
+            "name": "--shm-size",
+            "type": "named"
+          },
+          "ghcr.io/dasred/discord-mcp:1.2.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.DasRed/discord-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Email of the Discord account, not needed with DISCORD_MCP_DISCORD_TOKEN",
+          "name": "DISCORD_MCP_DISCORD_EMAIL"
+        },
+        {
+          "description": "Password of the Discord account",
+          "isSecret": true,
+          "name": "DISCORD_MCP_DISCORD_PASSWORD"
+        },
+        {
+          "description": "Base32 secret of the authenticator app for two-factor authentication",
+          "isSecret": true,
+          "name": "DISCORD_MCP_DISCORD_TOTP_SECRET"
+        },
+        {
+          "description": "Session token, skips the browser login",
+          "isSecret": true,
+          "name": "DISCORD_MCP_DISCORD_TOKEN"
+        },
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "default": "true",
+          "description": "Only expose read-only tools, false adds send_message",
+          "format": "boolean",
+          "name": "DISCORD_MCP_READ_ONLY"
+        },
+        {
+          "description": "If set, the MCP endpoint requires Authorization: Bearer <token>",
+          "isSecret": true,
+          "name": "DISCORD_MCP_AUTH_TOKEN"
+        },
+        {
+          "choices": [
+            "fatal",
+            "error",
+            "warn",
+            "info",
+            "debug",
+            "trace",
+            "silent"
+          ],
+          "default": "info",
+          "description": "Log level",
+          "name": "DISCORD_MCP_SERVER_LOG_LEVEL"
+        }
+      ],
+      "identifier": "ghcr.io/dasred/discord-mcp:1.2.0",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "default": "3000:3000",
+          "description": "Port mapping host:container. The URL below assumes host port 3000.",
+          "isRequired": true,
+          "name": "-p",
+          "type": "named"
+        },
+        {
+          "default": "discord-mcp-data:/var/www/data",
+          "description": "Volume for the stored Discord session, otherwise every start needs a new login",
+          "isRequired": true,
+          "name": "-v",
+          "type": "named"
+        },
+        {
+          "default": "256m",
+          "description": "Shared memory for Chromium during the login",
+          "name": "--shm-size",
+          "type": "named"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "headers": [
+          {
+            "description": "\"Bearer <token>\", only needed when DISCORD_MCP_AUTH_TOKEN is set",
+            "isSecret": true,
+            "name": "Authorization"
+          }
+        ],
+        "type": "streamable-http",
+        "url": "http://localhost:3000/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "17af4d1c34",
+    "published_at": "2026-11-22T19:21:33.70816Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.DasRed/discord-mcp",
+    "server_version": "1.2.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-22T19:21:33.70816Z"
+  },
+  "title": "Discord",
+  "type": "mcp_server",
+  "version": "1.2.0"
+}

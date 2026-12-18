@@ -1,0 +1,107 @@
+{
+  "description": "Persistent local-first memory for AI agents: SQLite MCP server, HTTPS API and CLI. Apache-2.0.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:16+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-alphaonedev-ai-memory.stdio.d5d78fbffe",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/alphaonedev/ai-memory-mcp",
+    "homepage": "https://github.com/alphaonedev/ai-memory-mcp",
+    "repository": "https://github.com/alphaonedev/ai-memory-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Keep stdin open for MCP stdio",
+            "type": "positional",
+            "value": "-i"
+          },
+          {
+            "type": "positional",
+            "value": "--rm"
+          },
+          {
+            "description": "Named volume that persists the SQLite database (AI_MEMORY_DB defaults to /data/ai-memory.db)",
+            "name": "-v",
+            "type": "named",
+            "value": "ai-memory-data:/data"
+          },
+          "ghcr.io/alphaonedev/ai-memory:1.0.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.alphaonedev/ai-memory",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Optional stable agent identity recorded on each memory, e.g. ai:my-agent@host",
+          "name": "AI_MEMORY_AGENT_ID"
+        }
+      ],
+      "identifier": "ghcr.io/alphaonedev/ai-memory:1.0.0",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        },
+        {
+          "description": "Recall tier: keyword (no model download), semantic (default), smart, autonomous (smart/autonomous need an LLM backend)",
+          "name": "--tier",
+          "type": "named",
+          "value": "semantic"
+        },
+        {
+          "description": "Tool profile: core (7 tools + bootstrap) or full (106)",
+          "name": "--profile",
+          "type": "named",
+          "value": "core"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Keep stdin open for MCP stdio",
+          "type": "positional",
+          "value": "-i"
+        },
+        {
+          "type": "positional",
+          "value": "--rm"
+        },
+        {
+          "description": "Named volume that persists the SQLite database (AI_MEMORY_DB defaults to /data/ai-memory.db)",
+          "name": "-v",
+          "type": "named",
+          "value": "ai-memory-data:/data"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "d5d78fbffe",
+    "published_at": "2026-12-13T17:14:11.006536Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.alphaonedev/ai-memory",
+    "server_version": "1.0.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-13T17:14:11.006536Z"
+  },
+  "title": "ai-memory",
+  "type": "mcp_server",
+  "version": "1.0.0"
+}

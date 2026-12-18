@@ -1,0 +1,101 @@
+{
+  "description": "Turn any REST API into MCP tools, from an OpenAPI spec, a Postman collection, or a base URL.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:20+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-asgerami-wrangl.stdio.4f10b75a6c",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/asgerami/wrangl",
+    "homepage": "https://github.com/asgerami/wrangl",
+    "repository": "https://github.com/asgerami/wrangl"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@asgerami/wrangl@0.6.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.asgerami/wrangl",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "choices": [
+            "endpoints",
+            "discovery"
+          ],
+          "default": "endpoints",
+          "description": "\"discovery\" serves the API through 3 tools that search, describe, and call its endpoints (best for large APIs); \"endpoints\" gives one tool per endpoint",
+          "name": "WRANGL_TOOL_MODE"
+        },
+        {
+          "description": "With discovery mode, comma-separated globs for endpoints to also expose as direct tools, e.g. \"issues_create,pulls_list\"",
+          "name": "WRANGL_PIN"
+        },
+        {
+          "description": "Token for APIs that use bearer authentication",
+          "isSecret": true,
+          "name": "WRANGL_BEARER_TOKEN"
+        },
+        {
+          "description": "Key for APIs that use an API key",
+          "isSecret": true,
+          "name": "WRANGL_API_KEY"
+        },
+        {
+          "description": "user:password for APIs that use HTTP Basic authentication",
+          "isSecret": true,
+          "name": "WRANGL_BASIC_AUTH"
+        }
+      ],
+      "identifier": "@asgerami/wrangl",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "generate"
+        },
+        {
+          "description": "OpenAPI 3.x spec or Postman collection to serve: a URL or a file path",
+          "isRequired": true,
+          "name": "--spec",
+          "placeholder": "https://petstore3.swagger.io/api/v3/openapi.json",
+          "type": "named"
+        },
+        {
+          "description": "Upstream API base URL, when the spec has none or you need a different one",
+          "name": "--base-url",
+          "type": "named"
+        }
+      ],
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.6.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "4f10b75a6c",
+    "published_at": "2026-11-12T13:20:18.049919Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.asgerami/wrangl",
+    "server_version": "0.6.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-12T13:20:18.049919Z"
+  },
+  "title": "Wrangl",
+  "type": "mcp_server",
+  "version": "0.6.0"
+}

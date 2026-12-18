@@ -1,0 +1,73 @@
+{
+  "description": "Send RCS & SMS campaigns: templates, audiences, surveys, inbox replies, delivery webhooks.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:19:15+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.com-rcs-campaigns-campaigns.stdio.398afc6677",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/RethinkLedgers/rcs-templates",
+    "homepage": "https://github.com/RethinkLedgers/rcs-templates",
+    "repository": "https://github.com/RethinkLedgers/rcs-templates"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@rcs-campaigns/agent-toolkit@0.1.11"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "com.rcs-campaigns/campaigns",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Optional. Base URL of the RCS Campaigns agent gateway; defaults to the hosted production gateway. Set it only to target dev or a local gateway \u2014 a key is tied to the environment it was minted in, so it must match the environment that issued RCS_AGENT_KEY.",
+          "name": "RCS_GATEWAY_URL"
+        },
+        {
+          "description": "Scoped agent key (rcsk_live_\u2026) created in Settings \u2192 API keys. Grants only the scopes selected at mint time. Treat it like a password.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "RCS_AGENT_KEY"
+        }
+      ],
+      "identifier": "@rcs-campaigns/agent-toolkit",
+      "packageArguments": [
+        {
+          "description": "Run the stdio MCP server entrypoint (bin: rcs-mcp).",
+          "type": "positional",
+          "value": "rcs-mcp",
+          "valueHint": "binary"
+        }
+      ],
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.11"
+    }
+  ],
+  "provenance": {
+    "identity_key": "398afc6677",
+    "published_at": "2026-11-08T21:07:22.430071Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "com.rcs-campaigns/campaigns",
+    "server_version": "0.1.11",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-08T21:07:22.430071Z"
+  },
+  "title": "RCS Campaigns",
+  "type": "mcp_server",
+  "version": "0.1.11"
+}

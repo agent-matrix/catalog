@@ -1,0 +1,84 @@
+{
+  "description": "Pay-per-call agent tools (web to Markdown, XRPL data, file conversion) via x402 in XRP or RLUSD.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:25:44+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.trade-glitterchainscout-agents-agent-gate.stdio.c239fb4a67",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/cryptolover2007-hub/glitter-agent-gate",
+    "homepage": "https://github.com/cryptolover2007-hub/glitter-agent-gate",
+    "repository": "https://github.com/cryptolover2007-hub/glitter-agent-gate"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "glitter-agent-gate-mcp@0.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "trade.glitterchainscout.agents/agent-gate",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Seed of a dedicated low-balance agent wallet that pays per call. Never use a main wallet.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "XRPL_SEED"
+        },
+        {
+          "default": "false",
+          "description": "Must be 'true' to pay on XRPL mainnet (real funds).",
+          "name": "X402_ALLOW_MAINNET"
+        },
+        {
+          "default": "https://agents.glitterchainscout.trade",
+          "description": "Gateway base URL",
+          "name": "GATEWAY_URL"
+        },
+        {
+          "description": "Optional override. Default: the network the gateway advertises (production = xrpl:0 mainnet).",
+          "name": "X402_NETWORK"
+        },
+        {
+          "default": "0.1",
+          "description": "Per-call spend cap in XRP",
+          "name": "MAX_XRP_PER_CALL"
+        },
+        {
+          "default": "1",
+          "description": "Total XRP the server may spend per session",
+          "name": "SESSION_BUDGET_XRP"
+        }
+      ],
+      "identifier": "glitter-agent-gate-mcp",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "c239fb4a67",
+    "published_at": "2026-11-18T05:14:53.380479Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "trade.glitterchainscout.agents/agent-gate",
+    "server_version": "0.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-18T05:14:53.380479Z"
+  },
+  "title": "Glitter Agent Gate (x402)",
+  "type": "mcp_server",
+  "version": "0.1.0"
+}

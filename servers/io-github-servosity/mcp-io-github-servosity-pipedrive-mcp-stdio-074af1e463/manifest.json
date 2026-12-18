@@ -1,0 +1,84 @@
+{
+  "description": "Full Pipedrive CRUD plus a local SQLite pipeline copy: stale deals, forecasts, aging, dupes, rep",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:57+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Servosity-pipedrive-mcp.stdio.074af1e463",
+  "lifecycle": {
+    "reason": "Missing required package metadata (runtimeHint not provided and registryType='mcpb' not in the inference table)",
+    "status": "disabled"
+  },
+  "links": {
+    "documentation": "https://github.com/servosity/msp-skills",
+    "homepage": "https://github.com/servosity/msp-skills",
+    "repository": "https://github.com/servosity/msp-skills"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Servosity/pipedrive-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Set the PIPEDRIVE_API_KEY credential for the Pipedrive MCP server.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "PIPEDRIVE_API_KEY"
+        },
+        {
+          "default": "https://api.pipedrive.com/v1",
+          "description": "Base URL for the Pipedrive API. Leave the prefilled default unless your account uses a different regional or self-hosted host.",
+          "name": "PIPEDRIVE_BASE_URL"
+        },
+        {
+          "description": "Optional. Set to 1 to list only read-only tools.",
+          "name": "PIPEDRIVE_MCP_READ_ONLY"
+        },
+        {
+          "description": "Required only when running the MCP server with --transport http (a remote/hosted deployment). Callers must send a matching Authorization: Bearer header. Not needed for the default local stdio transport that Claude Desktop uses.",
+          "isSecret": true,
+          "name": "PIPEDRIVE_MCP_HTTP_TOKEN"
+        },
+        {
+          "description": "Optional. Set to 1 to keep no local copy of API responses: reads go to the API instead of the local store. Leave blank to keep the local store.",
+          "name": "PIPEDRIVE_NO_LOCAL_DATA"
+        },
+        {
+          "description": "Overrides the User-Agent the CLI sends on Pipedrive requests. Leave blank to use the CLI's own built-in User-Agent.",
+          "name": "PIPEDRIVE_USER_AGENT"
+        },
+        {
+          "description": "Optional. Leave blank. Reserved for MCP file uploads: the Pipedrive MCP server refuses every upload in this release (a user CSV, a catalog file, a product image or PDF) and names the CLI command to run instead, so the server never opens a local path and this setting has no effect.",
+          "name": "PIPEDRIVE_MCP_UPLOAD_ROOT"
+        }
+      ],
+      "fileSha256": "787c5a3359e6b0b0d0066243ba8fd161fe3577818a441999f69a9eb7504db11c",
+      "identifier": "https://github.com/Servosity/msp-skills/releases/download/pipedrive-v0.1.12/pipedrive-mcp.mcpb",
+      "registryType": "mcpb",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.12"
+    }
+  ],
+  "provenance": {
+    "identity_key": "074af1e463",
+    "published_at": "2026-12-17T18:49:09.104866Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Servosity/pipedrive-mcp",
+    "server_version": "0.1.12",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-17T18:49:09.104866Z"
+  },
+  "title": "Pipedrive MCP",
+  "type": "mcp_server",
+  "version": "0.1.12"
+}

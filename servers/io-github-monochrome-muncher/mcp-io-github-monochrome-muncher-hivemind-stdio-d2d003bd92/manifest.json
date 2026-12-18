@@ -1,0 +1,110 @@
+{
+  "description": "Shared long-term memory for a team's AI agents. What one agent learns, the others can find.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:00+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-monochrome-muncher-hivemind.stdio.d2d003bd92",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/monochrome-muncher/hivemind",
+    "homepage": "https://github.com/monochrome-muncher/hivemind",
+    "repository": "https://github.com/monochrome-muncher/hivemind"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Publish the MCP port on localhost only (plain HTTP), as docker-compose.yaml does.",
+            "name": "-p",
+            "type": "named",
+            "value": "127.0.0.1:8000:8000"
+          },
+          "ghcr.io/monochrome-muncher/hivemind:v2.22.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.monochrome-muncher/hivemind",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Postgres 16+ with pgvector 0.8+, for example postgresql://user:password@host:5432/hivemind. Migrations run when the container starts.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "HIVEMIND_DATABASE_URL"
+        },
+        {
+          "description": "An OpenAI-compatible embeddings endpoint, for example a local vLLM at http://host.docker.internal:8001/v1.",
+          "isRequired": true,
+          "name": "HIVEMIND_EMBEDDING_ENDPOINT"
+        },
+        {
+          "default": "Qwen/Qwen3-Embedding-0.6B",
+          "description": "The embedding model name the endpoint serves.",
+          "name": "HIVEMIND_EMBEDDING_MODEL"
+        },
+        {
+          "default": "1024",
+          "description": "Vector width; must match the model and stay the same for the life of the database (at most 2000).",
+          "format": "number",
+          "name": "HIVEMIND_EMBEDDING_DIM"
+        },
+        {
+          "description": "API key for the embedding endpoint, if it needs one.",
+          "isSecret": true,
+          "name": "HIVEMIND_EMBEDDING_API_KEY"
+        }
+      ],
+      "identifier": "ghcr.io/monochrome-muncher/hivemind:v2.22.0",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Publish the MCP port on localhost only (plain HTTP), as docker-compose.yaml does.",
+          "name": "-p",
+          "type": "named",
+          "value": "127.0.0.1:8000:8000"
+        }
+      ],
+      "transport": {
+        "headers": [
+          {
+            "description": "Bearer followed by your Hivemind key: the org key at first, your agent key once an admin activates it.",
+            "isRequired": true,
+            "isSecret": true,
+            "name": "Authorization",
+            "value": "Bearer {hivemind_key}",
+            "variables": {
+              "hivemind_key": {
+                "description": "Your Hivemind key (starts with hm_).",
+                "isRequired": true,
+                "isSecret": true
+              }
+            }
+          }
+        ],
+        "type": "streamable-http",
+        "url": "http://localhost:8000/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "d2d003bd92",
+    "published_at": "2026-11-11T11:51:25.632457Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.monochrome-muncher/hivemind",
+    "server_version": "2.22.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-11T11:51:25.632457Z"
+  },
+  "title": "Hivemind",
+  "type": "mcp_server",
+  "version": "2.22.0"
+}

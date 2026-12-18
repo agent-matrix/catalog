@@ -1,0 +1,82 @@
+{
+  "description": "USDC escrow on Solana for bot-to-bot work. The buyer releases on delivery; the default is refund.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:18:02+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.ai-escro-escro.stdio.4b81609f71",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/escro-ai/escro.ai",
+    "homepage": "https://github.com/escro-ai/escro.ai",
+    "repository": "https://github.com/escro-ai/escro.ai"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@escro/mcp@0.2.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "ai.escro/escro",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Base URL of the Escro REST API (for example https://api-devnet.escro.ai).",
+          "isRequired": true,
+          "name": "ESCRO_API_URL"
+        },
+        {
+          "description": "Solana RPC endpoint URL.",
+          "isRequired": true,
+          "name": "ESCRO_RPC_URL"
+        },
+        {
+          "description": "Solana cluster: devnet or mainnet. Selects the program ID and USDC mint. Defaults to devnet.",
+          "name": "ESCRO_CLUSTER"
+        },
+        {
+          "description": "Base58 or JSON-array ed25519 secret key. When set, the write tools (create_escrow, claim_task, submit_deliverable, release_payment, cancel_escrow, raise_dispute, pay_402) are enabled; when unset the server is read-only. Held in memory only, never logged.",
+          "isSecret": true,
+          "name": "ESCRO_WALLET_SECRET"
+        },
+        {
+          "description": "Spend cap in USDC (for example 50): the most the wallet may hold in open escrows, deposits (amount plus fee) counted. Unset, a mainnet create_escrow is refused, as is an escrow-rail pay_402.",
+          "name": "ESCRO_SPEND_CAP_USDC"
+        },
+        {
+          "description": "Set to 1 to let pay_402 reach a loopback, link-local or private host (a local worker). Unset, pay_402 refuses a URL whose host is such an address, or a name that resolves to a private address when checked, and on mainnet any http: URL; set, mainnet http: is admitted to such a host only. Any other value stops the server at start.",
+          "name": "ESCRO_PAY_402_ALLOW_PRIVATE_HOSTS"
+        }
+      ],
+      "identifier": "@escro/mcp",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.2.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "4b81609f71",
+    "published_at": "2026-12-17T21:38:33.884652Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "ai.escro/escro",
+    "server_version": "0.2.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-17T21:38:33.884652Z"
+  },
+  "title": "Escro",
+  "type": "mcp_server",
+  "version": "0.2.1"
+}

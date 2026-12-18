@@ -1,0 +1,101 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/djynnius/ferraus:v0.1.6"
+      }
+    }
+  ],
+  "description": "Command-line audio workstation: stems, restoration, tuning, sheet music, mastering. JSON everywhere.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:01+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/djynnius/ferraus",
+  "id": "tool.io-github-djynnius-ferraus.b576f3ae8a",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/djynnius/ferraus",
+    "homepage": "https://github.com/djynnius/ferraus",
+    "repository": "https://github.com/djynnius/ferraus"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Command-line audio workstation: stems, restoration, tuning, sheet music, mastering. JSON everywhere.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.djynnius/ferraus",
+      "request_type": "POST",
+      "url": "https://github.com/djynnius/ferraus"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "type": "positional",
+            "value": "-i"
+          },
+          {
+            "type": "positional",
+            "value": "--rm"
+          },
+          {
+            "name": "-v",
+            "type": "named",
+            "value": "{music_dir}:/work",
+            "variables": {
+              "music_dir": {
+                "description": "Folder with your audio; ferraus reads and writes only here",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "name": "-v",
+            "type": "named",
+            "value": "ferraus-data:/data"
+          },
+          "ghcr.io/djynnius/ferraus:v0.1.6"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.djynnius/ferraus",
+  "provenance": {
+    "identity_key": "ab382b5bc5",
+    "promoted_from": "mcp.io-github-djynnius-ferraus.stdio.ab382b5bc5",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.djynnius/ferraus",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-djynnius-ferraus.stdio.ab382b5bc5",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/djynnius/ferraus",
+  "summary": "Command-line audio workstation: stems, restoration, tuning, sheet music, mastering. JSON everywhere.",
+  "tags": [
+    "audio",
+    "command",
+    "ferraus",
+    "line",
+    "restoration",
+    "stems",
+    "workstation"
+  ],
+  "title": "ferraus",
+  "type": "tool",
+  "version": "0.1.6"
+}

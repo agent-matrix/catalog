@@ -1,0 +1,107 @@
+{
+  "description": "Self-hosted brain for any LLM: memory, skills, encrypted vault, devices and scheduled jobs.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:30+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-IkarusMK-aicortex.stdio.ef6281b182",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/IkarusMK/AIcortex",
+    "homepage": "https://github.com/IkarusMK/AIcortex",
+    "repository": "https://github.com/IkarusMK/AIcortex"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Publish the MCP port on this computer only",
+            "name": "-p",
+            "type": "named",
+            "value": "127.0.0.1:8787:8787"
+          },
+          {
+            "description": "Keeps memory, skills, vault and jobs across restarts",
+            "name": "-v",
+            "type": "named",
+            "value": "aicortex-data:/data"
+          },
+          "ghcr.io/ikarusmk/aicortex:v2.3.3"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.IkarusMK/aicortex",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Fernet key that encrypts the vault and the sign-in store (openssl rand -base64 32 | tr '+/' '-_')",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "STORAGE_ENCRYPTION_KEY"
+        },
+        {
+          "description": "Discovery URL of your own identity provider (sign-in for cloud LLM apps)",
+          "name": "OIDC_CONFIG_URL"
+        },
+        {
+          "description": "Client ID registered at your identity provider",
+          "name": "OIDC_CLIENT_ID"
+        },
+        {
+          "description": "Client secret registered at your identity provider",
+          "isSecret": true,
+          "name": "OIDC_CLIENT_SECRET"
+        },
+        {
+          "description": "Public HTTPS URL of this server, e.g. https://agent.example.com",
+          "name": "BASE_URL"
+        },
+        {
+          "description": "Signs the server's own tokens (openssl rand -hex 32)",
+          "isSecret": true,
+          "name": "JWT_SIGNING_KEY"
+        }
+      ],
+      "identifier": "ghcr.io/ikarusmk/aicortex:v2.3.3",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Publish the MCP port on this computer only",
+          "name": "-p",
+          "type": "named",
+          "value": "127.0.0.1:8787:8787"
+        },
+        {
+          "description": "Keeps memory, skills, vault and jobs across restarts",
+          "name": "-v",
+          "type": "named",
+          "value": "aicortex-data:/data"
+        }
+      ],
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:8787/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "ef6281b182",
+    "published_at": "2026-11-04T17:56:59.805533Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.IkarusMK/aicortex",
+    "server_version": "2.3.3",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-04T17:56:59.805533Z"
+  },
+  "title": "AICortex",
+  "type": "mcp_server",
+  "version": "2.3.3"
+}

@@ -1,0 +1,68 @@
+{
+  "description": "Japan Corporate Number (\u6cd5\u4eba\u756a\u53f7) & Qualified Invoice (\u30a4\u30f3\u30dc\u30a4\u30b9 / T-number) lookup for KYB & accounting.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:25:28+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.jp-co-sugu-kuru-mcp-houjin-bangou.stdio.a491de9613",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/SUGUKURU-CO-LTD/mcp-houjin-bangou",
+    "homepage": "https://github.com/SUGUKURU-CO-LTD/mcp-houjin-bangou",
+    "repository": "https://github.com/SUGUKURU-CO-LTD/mcp-houjin-bangou"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@sugukuru/mcp-houjin-bangou@1.3.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "jp.co.sugu-kuru/mcp-houjin-bangou",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Data source mode: 'web-api' (default local NTA Web-API) or 'db' (PostgreSQL bulk dataset; required for lookup_invoice_issuer).",
+          "name": "DATA_SOURCE"
+        },
+        {
+          "description": "National Tax Agency Corporate Number Web-API Application ID (required when DATA_SOURCE=web-api).",
+          "isSecret": true,
+          "name": "NTA_APPLICATION_ID"
+        },
+        {
+          "description": "PostgreSQL 16 connection URL (required when DATA_SOURCE=db).",
+          "isSecret": true,
+          "name": "DATABASE_URL"
+        }
+      ],
+      "identifier": "@sugukuru/mcp-houjin-bangou",
+      "registryType": "npm",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://127.0.0.1:3001/mcp"
+      },
+      "version": "1.3.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "a491de9613",
+    "published_at": "2026-12-04T04:19:40.518419Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "jp.co.sugu-kuru/mcp-houjin-bangou",
+    "server_version": "1.3.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-04T04:19:40.518419Z"
+  },
+  "title": "Japan Corporate Number & Invoice Check",
+  "type": "mcp_server",
+  "version": "1.3.0"
+}

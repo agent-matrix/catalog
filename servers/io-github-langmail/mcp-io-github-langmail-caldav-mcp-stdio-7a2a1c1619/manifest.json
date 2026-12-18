@@ -1,0 +1,92 @@
+{
+  "description": "CalDAV MCP server: gives your AI agent the events and tasks of your CalDAV calendars.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:41+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-langmail-caldav-mcp.stdio.7a2a1c1619",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/langmail/caldav-mcp",
+    "homepage": "https://github.com/langmail/caldav-mcp",
+    "repository": "https://github.com/langmail/caldav-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "caldav-mcp@3.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.langmail/caldav-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Base URL of the CalDAV server (e.g. https://caldav.example.com)",
+          "format": "string",
+          "isRequired": true,
+          "name": "CALDAV_BASE_URL"
+        },
+        {
+          "description": "Username for CalDAV authentication",
+          "format": "string",
+          "isRequired": true,
+          "name": "CALDAV_USERNAME"
+        },
+        {
+          "description": "Password for CalDAV authentication",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "CALDAV_PASSWORD"
+        },
+        {
+          "description": "Optional comma-separated URLs or paths on the account's server: calendar homes or single calendars outside the account's own calendar home, such as calendars another principal shares with it (use CALDAV_<NAME>_CALENDAR_HOMES with CALDAV_ACCOUNTS)",
+          "format": "string",
+          "name": "CALDAV_CALENDAR_HOMES"
+        },
+        {
+          "description": "Optional: set to true to allow a plain http:// base URL on a host other than localhost, 127.0.0.0/8 or ::1, which sends the password and calendar data unencrypted; without it the server refuses to start",
+          "format": "string",
+          "name": "CALDAV_ALLOW_INSECURE_HTTP"
+        },
+        {
+          "description": "Optional comma-separated account names (e.g. personal,family) to serve several CalDAV accounts; each needs CALDAV_<NAME>_BASE_URL, _USERNAME and _PASSWORD, and the three variables above are then ignored",
+          "format": "string",
+          "name": "CALDAV_ACCOUNTS"
+        },
+        {
+          "description": "Optional and insecure: true skips certificate checks for the CalDAV connection only, for a server with a self-signed certificate. Prefer NODE_EXTRA_CA_CERTS, which trusts the certificate and keeps the checks on",
+          "format": "string",
+          "name": "CALDAV_INSECURE_TLS"
+        }
+      ],
+      "identifier": "caldav-mcp",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "3.1.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "7a2a1c1619",
+    "published_at": "2026-12-14T10:48:28.48184Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.langmail/caldav-mcp",
+    "server_version": "3.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-14T10:48:28.48184Z"
+  },
+  "title": "CalDAV calendars",
+  "type": "mcp_server",
+  "version": "3.1.0"
+}

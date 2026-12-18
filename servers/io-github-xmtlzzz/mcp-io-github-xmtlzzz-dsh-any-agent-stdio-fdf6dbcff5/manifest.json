@@ -1,0 +1,109 @@
+{
+  "description": "Drive DeepSeek Harness (DSH) as a long-lived, resumable coding agent from any MCP client.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:31+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-xmtlzzz-dsh-any-agent.stdio.fdf6dbcff5",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/xmtlzzz/dsh-any-agent",
+    "homepage": "https://github.com/xmtlzzz/dsh-any-agent",
+    "repository": "https://github.com/xmtlzzz/dsh-any-agent"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "dsh-any-agent@0.8.3"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.xmtlzzz/dsh-any-agent",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Executable used to launch DSH. Leave unset to use the runtime selected for the detected installation.",
+          "format": "filepath",
+          "name": "DSH_RUNTIME"
+        },
+        {
+          "choices": [
+            "0",
+            "1"
+          ],
+          "default": "0",
+          "description": "Set to 1 to keep active turns running when the MCP client disconnects (written as 1 by dsh-any-agent-setup by default; use --no-daemon for 0).",
+          "format": "string",
+          "name": "DSH_MCP_DAEMON"
+        },
+        {
+          "description": "Comma-separated environment variable names or wildcard patterns to exclude from daemon identity.",
+          "format": "string",
+          "name": "DSH_MCP_DAEMON_IGNORE_ENV"
+        },
+        {
+          "description": "Path to @deepseek-ai/dsh/lib/bin.js. Leave unset to auto-detect the DeepSeek Harness desktop app, an npm global install, or the npx cache.",
+          "format": "filepath",
+          "name": "DSH_BIN"
+        },
+        {
+          "choices": [
+            "read-only",
+            "workspace-write",
+            "danger-full-access"
+          ],
+          "default": "workspace-write",
+          "description": "Default permission tier for dsh_start: read-only, workspace-write, or danger-full-access (setting it as the default allows full access on this machine; asking for it per conversation under another default also needs DSH_MCP_ALLOW_FULL_ACCESS=1).",
+          "format": "string",
+          "name": "DSH_MCP_PERMISSION"
+        },
+        {
+          "choices": [
+            "auto-allow",
+            "auto-deny",
+            "ask"
+          ],
+          "default": "auto-deny",
+          "description": "Machine-side approval ceiling for sandbox escalation: auto-deny, ask, or auto-allow. The default workspace-write tier denies escalation. Read-only always denies.",
+          "format": "string",
+          "name": "DSH_MCP_APPROVAL"
+        },
+        {
+          "choices": [
+            "en",
+            "zh"
+          ],
+          "description": "Language for tool descriptions, server instructions, tool output, and user-facing errors: en or zh. Unset follows the system locale.",
+          "format": "string",
+          "name": "DSH_MCP_LANG"
+        }
+      ],
+      "identifier": "dsh-any-agent",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.8.3"
+    }
+  ],
+  "provenance": {
+    "identity_key": "fdf6dbcff5",
+    "published_at": "2026-11-27T12:46:32.865045Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.xmtlzzz/dsh-any-agent",
+    "server_version": "0.8.3",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-27T12:46:32.865045Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "0.8.3"
+}

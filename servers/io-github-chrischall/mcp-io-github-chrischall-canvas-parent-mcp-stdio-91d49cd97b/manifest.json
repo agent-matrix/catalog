@@ -1,0 +1,133 @@
+{
+  "description": "Canvas LMS (Instructure) for Claude \u2014 courses, grades, assignments, planner, files",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:35+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-chrischall-canvas-parent-mcp.stdio.91d49cd97b",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/chrischall/canvas-parent-mcp",
+    "homepage": "https://github.com/chrischall/canvas-parent-mcp",
+    "repository": "https://github.com/chrischall/canvas-parent-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "canvas-parent-mcp@2.2.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.chrischall/canvas-parent-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Canvas instance base URL, e.g. https://cms.instructure.com",
+          "format": "string",
+          "isRequired": true,
+          "name": "CANVAS_BASE_URL"
+        },
+        {
+          "description": "Canvas login username/email (recommended) \u2014 pair with CANVAS_PASSWORD for auto-login. No SSO/2FA.",
+          "format": "string",
+          "name": "CANVAS_USERNAME"
+        },
+        {
+          "description": "Canvas password (recommended) \u2014 required iff CANVAS_USERNAME is set",
+          "format": "string",
+          "isSecret": true,
+          "name": "CANVAS_PASSWORD"
+        },
+        {
+          "description": "Canvas personal access token (advanced) \u2014 most schools have disabled token creation",
+          "format": "string",
+          "isSecret": true,
+          "name": "CANVAS_TOKEN"
+        },
+        {
+          "description": "Canvas OAuth client ID (advanced \u2014 for SSO accounts that can't use username/password)",
+          "format": "string",
+          "name": "CANVAS_CLIENT_ID"
+        },
+        {
+          "description": "Canvas OAuth client secret (advanced)",
+          "format": "string",
+          "isSecret": true,
+          "name": "CANVAS_CLIENT_SECRET"
+        },
+        {
+          "description": "Canvas OAuth refresh token (advanced) \u2014 bootstrap via canvas-parent-mcp-qr-login",
+          "format": "string",
+          "isSecret": true,
+          "name": "CANVAS_REFRESH_TOKEN"
+        },
+        {
+          "description": "Friendly name for the Canvas instance (defaults to the host portion of the base URL)",
+          "format": "string",
+          "name": "CANVAS_NAME"
+        },
+        {
+          "description": "Set to false to disable the on-disk session cache and re-authenticate on every process start. Defaults to enabled.",
+          "format": "string",
+          "name": "CANVAS_SESSION_CACHE"
+        },
+        {
+          "description": "Absolute path for the session cache file. Defaults to $MCP_DATA_DIR/.canvas-parent-mcp/session.json.",
+          "format": "string",
+          "name": "CANVAS_SESSION_FILE"
+        },
+        {
+          "description": "Directory canvas_download_file may write into (default ~/Downloads). A relative destinationPath is resolved against it.",
+          "format": "string",
+          "name": "CANVAS_OUTPUT_DIR"
+        },
+        {
+          "description": "Set to 1 to turn off the browser (fetchproxy) fallback, so missing credentials are a hard error instead.",
+          "format": "string",
+          "name": "CANVAS_DISABLE_FETCHPROXY"
+        },
+        {
+          "description": "Localhost port of the fetchproxy concentrator the ContextMint Bridge extension connects to (default 37149). Every MCP on one machine shares it, so move it for all of them or not at all.",
+          "format": "string",
+          "name": "FETCHPROXY_WS_PORT"
+        },
+        {
+          "description": "Bind interface for the fetchproxy concentrator, a literal IP only (default 127.0.0.1). Keep on loopback; it exists for hosted deployments that run each MCP in its own network namespace.",
+          "format": "string",
+          "name": "FETCHPROXY_WS_HOST"
+        },
+        {
+          "description": "Absolute path where the fetchproxy long-term identity keypair is stored (default ~/.fetchproxy/identity/).",
+          "format": "string",
+          "name": "FETCHPROXY_IDENTITY_DIR"
+        }
+      ],
+      "identifier": "canvas-parent-mcp",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "2.2.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "91d49cd97b",
+    "published_at": "2026-11-04T12:00:29.562897Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.chrischall/canvas-parent-mcp",
+    "server_version": "2.2.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-04T12:00:29.562897Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "2.2.1"
+}

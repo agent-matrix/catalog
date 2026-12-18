@@ -1,0 +1,91 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/zyvorai/guestkit-mcp:1.2.11"
+      }
+    }
+  ],
+  "description": "Read-only evidence and boot-readiness tools for one VM disk image, offline.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:36+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/zyvorai/zyvor-guestkit",
+  "id": "tool.io-github-zyvorai-guestkit.acdd3c8c96",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/zyvorai/zyvor-guestkit",
+    "homepage": "https://github.com/zyvorai/zyvor-guestkit",
+    "repository": "https://github.com/zyvorai/zyvor-guestkit"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Read-only evidence and boot-readiness tools for one VM disk image, offline.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.zyvorai/guestkit",
+      "request_type": "POST",
+      "url": "https://github.com/zyvorai/zyvor-guestkit"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Bind-mount the directory holding the disk image read-only, as host_dir:container_dir:ro.",
+            "format": "string",
+            "isRequired": true,
+            "name": "--volume",
+            "type": "named",
+            "value": "{vm_dir}:/vms:ro",
+            "variables": {
+              "vm_dir": {
+                "description": "Absolute host directory containing the VM disk image.",
+                "format": "string",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/zyvorai/guestkit-mcp:1.2.11"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.zyvorai/guestkit",
+  "provenance": {
+    "identity_key": "fde0ffa8b1",
+    "promoted_from": "mcp.io-github-zyvorai-guestkit.stdio.fde0ffa8b1",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.zyvorai/guestkit",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-zyvorai-guestkit.stdio.fde0ffa8b1",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/zyvorai/zyvor-guestkit",
+  "summary": "Read-only evidence and boot-readiness tools for one VM disk image, offline.",
+  "tags": [
+    "boot",
+    "evidence",
+    "guestkit",
+    "only",
+    "read",
+    "readiness",
+    "tools"
+  ],
+  "title": "GuestKit",
+  "type": "tool",
+  "version": "1.2.11"
+}

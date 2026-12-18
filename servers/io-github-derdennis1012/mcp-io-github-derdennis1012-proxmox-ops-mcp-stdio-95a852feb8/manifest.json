@@ -1,0 +1,89 @@
+{
+  "description": "Proxmox VE diagnostics, backup audits, maintenance planning and guarded VM operations.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:58+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-derdennis1012-proxmox-ops-mcp.stdio.95a852feb8",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/derdennis1012/proxmox-ops-mcp",
+    "homepage": "https://github.com/derdennis1012/proxmox-ops-mcp",
+    "repository": "https://github.com/derdennis1012/proxmox-ops-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/derdennis1012/proxmox-ops-mcp:0.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.derdennis1012/proxmox-ops-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Hostname or IP of any cluster node",
+          "isRequired": true,
+          "name": "PROXMOX_HOST",
+          "placeholder": "pve1.example.com"
+        },
+        {
+          "description": "API token id, user@realm!tokenname",
+          "isRequired": true,
+          "name": "PROXMOX_TOKEN_ID",
+          "placeholder": "mcp@pve!ops"
+        },
+        {
+          "description": "API token secret",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "PROXMOX_TOKEN_SECRET"
+        },
+        {
+          "choices": [
+            "read_only",
+            "operator",
+            "admin"
+          ],
+          "default": "read_only",
+          "description": "read_only, operator or admin",
+          "name": "PROXMOX_ACCESS_TIER"
+        },
+        {
+          "description": "SHA-256 fingerprint to pin the node certificate (optional)",
+          "name": "PROXMOX_TLS_FINGERPRINT"
+        },
+        {
+          "description": "CA bundle for the cluster certificate (optional)",
+          "format": "filepath",
+          "name": "PROXMOX_CA_BUNDLE"
+        }
+      ],
+      "identifier": "ghcr.io/derdennis1012/proxmox-ops-mcp:0.1.0",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "95a852feb8",
+    "published_at": "2026-10-28T10:07:43.509685Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.derdennis1012/proxmox-ops-mcp",
+    "server_version": "0.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-28T10:07:43.509685Z"
+  },
+  "title": "Proxmox Ops",
+  "type": "mcp_server",
+  "version": "0.1.0"
+}

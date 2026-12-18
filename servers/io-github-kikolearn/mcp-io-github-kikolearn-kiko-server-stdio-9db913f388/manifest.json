@@ -1,0 +1,73 @@
+{
+  "description": "Grammar quizzes, GPS walking tours and essay marking for language teachers' AI assistants.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:38+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-kikolearn-kiko-server.stdio.9db913f388",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/kikolearn/kiko-server",
+    "homepage": "https://github.com/kikolearn/kiko-server",
+    "repository": "https://github.com/kikolearn/kiko-server"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/kikolearn/kiko-server:0.11.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.kikolearn/kiko-server",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Your Supabase project (or the docker-compose gateway) URL",
+          "isRequired": true,
+          "name": "SUPABASE_URL"
+        },
+        {
+          "description": "That Supabase project's publishable key",
+          "isRequired": true,
+          "name": "SUPABASE_PUBLISHABLE_KEY"
+        },
+        {
+          "default": "http://localhost:8080",
+          "description": "Where people reach this server; links, QR codes and the MCP address use it",
+          "name": "PUBLIC_URL"
+        },
+        {
+          "description": "Optional: turns on the AI essay marker (mark_essay)",
+          "isSecret": true,
+          "name": "ANTHROPIC_API_KEY"
+        }
+      ],
+      "identifier": "ghcr.io/kikolearn/kiko-server:0.11.0",
+      "registryType": "oci",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:8080/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "9db913f388",
+    "published_at": "2026-12-15T11:12:54.597994Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.kikolearn/kiko-server",
+    "server_version": "0.11.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-15T11:12:54.597994Z"
+  },
+  "title": "Kiko server",
+  "type": "mcp_server",
+  "version": "0.11.0"
+}

@@ -1,0 +1,83 @@
+{
+  "description": "Pay-per-call AI agents over x402. Settled in USDC on Base with a per-call spending cap.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:29+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-writerslogic-ai-agents-mcp.stdio.8a0a575a57",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/writerslogic/ai-agents-mcp",
+    "homepage": "https://github.com/writerslogic/ai-agents-mcp",
+    "repository": "https://github.com/writerslogic/ai-agents-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@writerslogic/ai-agents-mcp@0.3.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.writerslogic/ai-agents-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Private key of a dedicated, low-balance wallet holding USDC on Base. Signs gasless EIP-3009 payment authorizations. Without it, paid tools return payment instructions instead of paying.",
+          "isSecret": true,
+          "name": "AGENT_PRIVATE_KEY"
+        },
+        {
+          "default": "1.00",
+          "description": "Maximum USDC the client will authorize for a single tool call. Calls priced above it are refused.",
+          "name": "MAX_USDC_PER_CALL"
+        },
+        {
+          "description": "Hub API key sent as X-API-KEY. Bypasses payment.",
+          "isSecret": true,
+          "name": "AGENTS_API_KEY"
+        },
+        {
+          "default": "https://agents.writerslogic.com",
+          "description": "Hub base URL (https only; http allowed for localhost).",
+          "name": "AGENTS_BASE_URL"
+        },
+        {
+          "description": "core (default: 14 web, document and code-security tools), all, or a comma-separated list of agent or package ids to list as tools.",
+          "name": "AGENTS_PROFILE"
+        },
+        {
+          "description": "\"all\" or a comma-separated list of package ids whose checks are listed as individual tools instead of one tool per package.",
+          "name": "AGENTS_PACKAGES"
+        }
+      ],
+      "identifier": "@writerslogic/ai-agents-mcp",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.3.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "8a0a575a57",
+    "published_at": "2026-11-07T23:26:47.764429Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.writerslogic/ai-agents-mcp",
+    "server_version": "0.3.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-07T23:26:47.764429Z"
+  },
+  "title": "WritersLogic AI Agents (x402)",
+  "type": "mcp_server",
+  "version": "0.3.0"
+}

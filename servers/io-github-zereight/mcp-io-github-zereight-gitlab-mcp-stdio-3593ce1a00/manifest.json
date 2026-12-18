@@ -1,0 +1,166 @@
+{
+  "description": "GitLab MCP server for projects, merge requests, issues, pipelines, wiki, releases, and more.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:35+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-zereight-gitlab-mcp.stdio.3593ce1a00",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/zereight/gitlab-mcp",
+    "homepage": "https://github.com/zereight/gitlab-mcp",
+    "repository": "https://github.com/zereight/gitlab-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "docker.io/zereight050/gitlab-mcp:3.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.zereight/gitlab-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "GitLab personal access token for local stdio use. A non-empty value overrides GITLAB_PERSONAL_ACCESS_TOKEN_FILE. One of this token, GITLAB_PERSONAL_ACCESS_TOKEN_FILE, GITLAB_JOB_TOKEN, GITLAB_AUTH_COOKIE_PATH, or GITLAB_USE_OAUTH=true must be set. Create a token with the GitLab scopes the tools need, such as api or read_api.",
+          "format": "string",
+          "isSecret": true,
+          "name": "GITLAB_PERSONAL_ACCESS_TOKEN"
+        },
+        {
+          "description": "Path to a file that contains the personal access token. Read once at startup and trimmed. Ignored when GITLAB_PERSONAL_ACCESS_TOKEN or --token is non-empty. A missing, unreadable, or empty file stops startup. Does not replace job token, OAuth, cookie, or remote authorization.",
+          "format": "filepath",
+          "name": "GITLAB_PERSONAL_ACCESS_TOKEN_FILE"
+        },
+        {
+          "description": "Optional GitLab CI job token to use instead of a personal access token when running inside GitLab CI.",
+          "format": "string",
+          "isSecret": true,
+          "name": "GITLAB_JOB_TOKEN"
+        },
+        {
+          "description": "Optional path to a GitLab authentication cookie file for cookie-based authentication.",
+          "format": "filepath",
+          "name": "GITLAB_AUTH_COOKIE_PATH"
+        },
+        {
+          "description": "Set to true to start with GitLab OAuth instead of a personal access token, job token, or cookie file.",
+          "format": "boolean",
+          "name": "GITLAB_USE_OAUTH"
+        },
+        {
+          "description": "GitLab OAuth application ID. When GITLAB_USE_OAUTH=true, set this or GITLAB_OAUTH_TOKEN_SCRIPT.",
+          "format": "string",
+          "name": "GITLAB_OAUTH_CLIENT_ID"
+        },
+        {
+          "description": "Command that prints an OAuth access token. When GITLAB_USE_OAUTH=true, set this or GITLAB_OAUTH_CLIENT_ID.",
+          "format": "string",
+          "name": "GITLAB_OAUTH_TOKEN_SCRIPT"
+        },
+        {
+          "default": "https://gitlab.com/api/v4",
+          "description": "GitLab API base URL. Use https://gitlab.com/api/v4 for GitLab.com or your self-managed GitLab API URL.",
+          "format": "string",
+          "name": "GITLAB_API_URL"
+        },
+        {
+          "description": "Optional comma-separated list of GitLab project IDs that this server is allowed to access.",
+          "format": "string",
+          "name": "GITLAB_ALLOWED_PROJECT_IDS"
+        },
+        {
+          "choices": [
+            "readonly",
+            "modify",
+            "full"
+          ],
+          "description": "Tool exposure. Allowed values are readonly, modify, and full. Unset uses full. readonly keeps read-only tools. modify blocks delete and teardown tools.",
+          "format": "string",
+          "name": "GITLAB_PERMISSION_MODE"
+        },
+        {
+          "description": "Optional comma-separated toolset ids (projects, issues, merge_requests, \u2026). Unset keeps the lean core default plus discover_tools. Do not set all unless you accept loading ~all schemas (~73k tokens).",
+          "format": "string",
+          "name": "GITLAB_TOOLSETS"
+        },
+        {
+          "description": "Optional comma-separated list of individual tool names to add on top of enabled toolsets.",
+          "format": "string",
+          "name": "GITLAB_TOOLS"
+        },
+        {
+          "description": "Optional regular expression used to hide matching tools from the server.",
+          "format": "string",
+          "name": "GITLAB_DENIED_TOOLS_REGEX"
+        },
+        {
+          "description": "Optional comma-separated list of tool names that require explicit approval before execution.",
+          "format": "string",
+          "name": "GITLAB_TOOL_POLICY_APPROVE"
+        },
+        {
+          "description": "Optional comma-separated list of tool names to hide from tools/list.",
+          "format": "string",
+          "name": "GITLAB_TOOL_POLICY_HIDDEN"
+        },
+        {
+          "description": "Set to 0 only when you intentionally need to connect to a GitLab instance with invalid or self-signed TLS certificates.",
+          "format": "string",
+          "name": "NODE_TLS_REJECT_UNAUTHORIZED"
+        },
+        {
+          "description": "Optional path to a custom CA certificate file for self-managed GitLab instances.",
+          "format": "filepath",
+          "name": "GITLAB_CA_CERT_PATH"
+        },
+        {
+          "default": "false",
+          "description": "Set to true to mask text tool results and returned errors using built-in or configured rules.",
+          "format": "string",
+          "name": "GITLAB_MASKING_ENABLED"
+        },
+        {
+          "description": "Optional path to a response-masking JSON configuration file.",
+          "format": "filepath",
+          "name": "GITLAB_MASKING_CONFIG"
+        },
+        {
+          "description": "Optional protected server-owned JSON file containing managed masking policies.",
+          "format": "filepath",
+          "name": "GITLAB_MASKING_POLICY_FILE"
+        },
+        {
+          "description": "Directory used to resolve response-masking configuration paths.",
+          "format": "filepath",
+          "name": "GITLAB_MASKING_WORKSPACE_DIR"
+        }
+      ],
+      "identifier": "docker.io/zereight050/gitlab-mcp:3.1.0",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "3593ce1a00",
+    "published_at": "2026-11-26T10:29:20.21866Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.zereight/gitlab-mcp",
+    "server_version": "3.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-26T10:29:20.21866Z"
+  },
+  "title": "GitLab MCP Server",
+  "type": "mcp_server",
+  "version": "3.1.0"
+}

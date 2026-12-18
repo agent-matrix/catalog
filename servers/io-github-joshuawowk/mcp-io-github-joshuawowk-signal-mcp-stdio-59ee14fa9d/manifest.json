@@ -1,0 +1,126 @@
+{
+  "description": "Send Signal messages and read replies through your own signal-cli JSON-RPC daemon (unofficial).",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:34+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-joshuawowk-signal-mcp.stdio.59ee14fa9d",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/joshuawowk/signal-mcp",
+    "homepage": "https://github.com/joshuawowk/signal-mcp",
+    "repository": "https://github.com/joshuawowk/signal-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "type": "positional",
+            "value": "-i"
+          },
+          {
+            "name": "--add-host",
+            "type": "named",
+            "value": "host.docker.internal:host-gateway"
+          },
+          "ghcr.io/joshuawowk/signal-mcp:1.0.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.joshuawowk/signal-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "E.164 number of the account registered in signal-cli (e.g. +15555550100)",
+          "isRequired": true,
+          "name": "SIGNAL_SENDER"
+        },
+        {
+          "description": "E.164 number messaged by default; tools accept a per-call recipient override",
+          "isRequired": true,
+          "name": "SIGNAL_DEFAULT_RECIPIENT"
+        },
+        {
+          "default": "http://host.docker.internal:8080/api/v1/rpc",
+          "description": "signal-cli HTTP JSON-RPC endpoint as seen from the container. The server's built-in default is http://127.0.0.1:8080/api/v1/rpc (use with --network host on Linux); this listing defaults to the Docker host alias.",
+          "name": "SIGNAL_RPC_URL"
+        },
+        {
+          "default": "127.0.0.1",
+          "description": "signal-cli daemon TCP host, used only for the receive-path health check",
+          "name": "SIGNAL_TCP_HOST"
+        },
+        {
+          "default": "7583",
+          "description": "signal-cli daemon TCP port (daemon started with --tcp), used only for the receive-path health check",
+          "name": "SIGNAL_TCP_PORT"
+        },
+        {
+          "default": "/data/inbox.jsonl",
+          "description": "Path of the replies inbox file inside the container (populated only by the subscriber process)",
+          "name": "SIGNAL_INBOX_PATH"
+        },
+        {
+          "default": "3",
+          "description": "Subscriber poll cadence in seconds",
+          "name": "SIGNAL_POLL_INTERVAL"
+        },
+        {
+          "default": "14",
+          "description": "Days of replies kept in the inbox file",
+          "name": "SIGNAL_INBOX_RETENTION_DAYS"
+        }
+      ],
+      "identifier": "ghcr.io/joshuawowk/signal-mcp:1.0.1",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "python3"
+        },
+        {
+          "type": "positional",
+          "value": "/app/server.py"
+        },
+        {
+          "name": "--stdio",
+          "type": "named"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "type": "positional",
+          "value": "-i"
+        },
+        {
+          "name": "--add-host",
+          "type": "named",
+          "value": "host.docker.internal:host-gateway"
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "59ee14fa9d",
+    "published_at": "2026-10-20T19:25:06.411806Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.joshuawowk/signal-mcp",
+    "server_version": "1.0.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-20T19:25:06.411806Z"
+  },
+  "title": "Signal Messaging (via signal-cli)",
+  "type": "mcp_server",
+  "version": "1.0.1"
+}

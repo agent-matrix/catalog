@@ -1,0 +1,107 @@
+{
+  "description": "Albumen: the open-source alternative to iCloud Photos, Google Photos and Frame.io.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:31+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-jay-the-maker-albumen.stdio.a2740ed1b5",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/jay-the-maker/albumen",
+    "homepage": "https://github.com/jay-the-maker/albumen",
+    "repository": "https://github.com/jay-the-maker/albumen"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Mount the library of originals at /library, read-only. Search and browse read it. The mount cannot create, modify, rename, or delete.",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={library_path},dst=/library,readonly",
+            "variables": {
+              "library_path": {
+                "description": "Host directory of originals. Mounted read-only.",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "description": "Optional writable directory for opt-in export or upload. This is not the library of originals.",
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={destination_path},dst=/destination",
+            "variables": {
+              "destination_path": {
+                "description": "Host directory that may be written. Never the library of originals.",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/jay-the-maker/albumen-mcp:0.1.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.jay-the-maker/albumen",
+  "packages": [
+    {
+      "identifier": "ghcr.io/jay-the-maker/albumen-mcp:0.1.1",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Mount the library of originals at /library, read-only. Search and browse read it. The mount cannot create, modify, rename, or delete.",
+          "isRequired": true,
+          "name": "--mount",
+          "type": "named",
+          "value": "type=bind,src={library_path},dst=/library,readonly",
+          "variables": {
+            "library_path": {
+              "description": "Host directory of originals. Mounted read-only.",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        },
+        {
+          "description": "Optional writable directory for opt-in export or upload. This is not the library of originals.",
+          "name": "--mount",
+          "type": "named",
+          "value": "type=bind,src={destination_path},dst=/destination",
+          "variables": {
+            "destination_path": {
+              "description": "Host directory that may be written. Never the library of originals.",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "a2740ed1b5",
+    "published_at": "2026-10-19T01:39:05.04395Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.jay-the-maker/albumen",
+    "server_version": "0.1.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-19T01:39:05.04395Z"
+  },
+  "title": "Albumen",
+  "type": "mcp_server",
+  "version": "0.1.1"
+}

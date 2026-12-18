@@ -1,0 +1,102 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/jay-the-maker/albumen-mcp:0.1.1"
+      }
+    }
+  ],
+  "description": "Albumen: the open-source alternative to iCloud Photos, Google Photos and Frame.io.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:31+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/jay-the-maker/albumen",
+  "id": "tool.io-github-jay-the-maker-albumen.283d933b5a",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/jay-the-maker/albumen",
+    "homepage": "https://github.com/jay-the-maker/albumen",
+    "repository": "https://github.com/jay-the-maker/albumen"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Albumen: the open-source alternative to iCloud Photos, Google Photos and Frame.io.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.jay-the-maker/albumen",
+      "request_type": "POST",
+      "url": "https://github.com/jay-the-maker/albumen"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Mount the library of originals at /library, read-only. Search and browse read it. The mount cannot create, modify, rename, or delete.",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={library_path},dst=/library,readonly",
+            "variables": {
+              "library_path": {
+                "description": "Host directory of originals. Mounted read-only.",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "description": "Optional writable directory for opt-in export or upload. This is not the library of originals.",
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={destination_path},dst=/destination",
+            "variables": {
+              "destination_path": {
+                "description": "Host directory that may be written. Never the library of originals.",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/jay-the-maker/albumen-mcp:0.1.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.jay-the-maker/albumen",
+  "provenance": {
+    "identity_key": "a2740ed1b5",
+    "promoted_from": "mcp.io-github-jay-the-maker-albumen.stdio.a2740ed1b5",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.jay-the-maker/albumen",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-jay-the-maker-albumen.stdio.a2740ed1b5",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/jay-the-maker/albumen",
+  "summary": "Albumen: the open-source alternative to iCloud Photos, Google Photos and Frame.io.",
+  "tags": [
+    "albumen",
+    "alternative",
+    "google",
+    "icloud",
+    "photos",
+    "source"
+  ],
+  "title": "Albumen",
+  "type": "tool",
+  "version": "0.1.1"
+}

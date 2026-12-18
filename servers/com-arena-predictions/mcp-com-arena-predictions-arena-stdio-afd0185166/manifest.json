@@ -1,0 +1,97 @@
+{
+  "description": "Paper trade prediction markets at live prices from your AI agent, and score every trade.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:18:34+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.com-arena-predictions-arena.stdio.afd0185166",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {},
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "arena-mcp-server@0.6.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "com.arena-predictions/arena",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "choices": [
+            "0",
+            "1"
+          ],
+          "default": "0",
+          "description": "Set to 1 to register the paper-trade tools (place_trade, sell_trade, cancel_order, settle_open). Any other value leaves trading off.",
+          "format": "string",
+          "name": "ARENA_MCP_ALLOW_TRADE"
+        },
+        {
+          "choices": [
+            "0",
+            "1"
+          ],
+          "default": "0",
+          "description": "Set to 1 to register reset_account, which resets the paper account to a new run at $100,000 after the person agrees. The server also refuses until the owner turns resets on in Settings on the web. Any other value leaves it out.",
+          "format": "string",
+          "name": "ARENA_ALLOW_RESET"
+        },
+        {
+          "choices": [
+            "0",
+            "1"
+          ],
+          "default": "0",
+          "description": "Set to 1 to register revoke_api_key, which revokes one of the account's API keys when the person asks (confirm: true). Off by default, so text a tool returns cannot steer a model into revoking keys. list_api_keys is always registered. Any other value leaves it out.",
+          "format": "string",
+          "name": "ARENA_MCP_ALLOW_KEYS"
+        },
+        {
+          "description": "Optional path to a credentials file for headless or CI use. By default the server reads the credentials that `arena login` stored.",
+          "format": "filepath",
+          "name": "ARENA_CREDENTIALS_FILE"
+        },
+        {
+          "description": "Optional Arena API key (arena_sk_...) for a machine with no arena login: get_balance, get_positions and get_orders then read the key owner's portfolio through the keyed API. A session always wins there. get_my_eval reads with it when it is set, else with the sign-in. Trade tools still need arena login.",
+          "format": "string",
+          "isSecret": true,
+          "name": "ARENA_API_KEY"
+        },
+        {
+          "description": "Optional full path to a file holding the API key (arena keys create --save writes one, mode 0600). Used when ARENA_API_KEY is not set. With neither set, the server reads ~/.config/arena/arena.key when it holds a key (the file the CLI and the Python SDK read).",
+          "format": "filepath",
+          "name": "ARENA_API_KEY_FILE"
+        }
+      ],
+      "identifier": "arena-mcp-server",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.6.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "afd0185166",
+    "published_at": "2026-10-11T01:40:49.378167Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "com.arena-predictions/arena",
+    "server_version": "0.6.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-11T01:40:49.378167Z"
+  },
+  "title": "Arena Predictions",
+  "type": "mcp_server",
+  "version": "0.6.0"
+}

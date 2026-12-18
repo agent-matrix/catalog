@@ -1,0 +1,106 @@
+{
+  "description": "Self-hosted remote MCP server: search, read and draft across many Gmail / Workspace mailboxes",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:46+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-rayhu-surfski.stdio.4fb003d415",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/rayhu/surfski",
+    "homepage": "https://github.com/rayhu/surfski",
+    "repository": "https://github.com/rayhu/surfski"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/rayhu/surfski:v0.1.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.rayhu/surfski",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Public HTTPS URL the server is reached at, behind a TLS reverse proxy (e.g. https://mcp.example.com)",
+          "isRequired": true,
+          "name": "BASE_URL"
+        },
+        {
+          "description": "OAuth client ID of your own Google Cloud project",
+          "isRequired": true,
+          "name": "GOOGLE_CLIENT_ID"
+        },
+        {
+          "description": "OAuth client secret of your own Google Cloud project",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "GOOGLE_CLIENT_SECRET"
+        },
+        {
+          "description": "Comma-separated Google primary addresses allowed to sign in (or set ALLOWED_DOMAINS)",
+          "name": "ALLOWED_USERS"
+        },
+        {
+          "description": "Comma-separated Workspace domains allowed to sign in (or set ALLOWED_USERS)",
+          "name": "ALLOWED_DOMAINS"
+        },
+        {
+          "description": "Generate with scripts/gen_secrets.py",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "JWT_SIGNING_KEY"
+        },
+        {
+          "description": "Generate with scripts/gen_secrets.py",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "STORAGE_ENCRYPTION_KEY"
+        },
+        {
+          "description": "Generate with scripts/gen_secrets.py",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "TOKEN_ENCRYPTION_KEY"
+        },
+        {
+          "description": "Generate with scripts/gen_secrets.py",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "STATE_SECRET"
+        },
+        {
+          "default": "8000",
+          "description": "Port the server listens on inside the container",
+          "name": "PORT"
+        }
+      ],
+      "identifier": "ghcr.io/rayhu/surfski:v0.1.1",
+      "registryType": "oci",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:{PORT}/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "4fb003d415",
+    "published_at": "2026-12-03T18:17:37.807801Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.rayhu/surfski",
+    "server_version": "0.1.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-03T18:17:37.807801Z"
+  },
+  "title": "Surfski",
+  "type": "mcp_server",
+  "version": "0.1.1"
+}

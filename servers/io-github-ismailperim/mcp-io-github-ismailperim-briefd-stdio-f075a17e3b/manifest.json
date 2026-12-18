@@ -1,0 +1,112 @@
+{
+  "description": "Git-backed team knowledge compiled into token-budgeted context bundles for coding agents",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:29+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-ismailperim-briefd.stdio.f075a17e3b",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/ismailperim/briefd",
+    "homepage": "https://github.com/ismailperim/briefd",
+    "repository": "https://github.com/ismailperim/briefd"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Expose the MCP/REST/dashboard port",
+            "name": "-p",
+            "type": "named",
+            "value": "7788:7788"
+          },
+          {
+            "description": "Persist the index, git checkout and embedding model",
+            "name": "-v",
+            "type": "named",
+            "value": "briefd-data:/data"
+          },
+          "ghcr.io/ismailperim/briefd:0.6.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.ismailperim/briefd",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Knowledge repository: a git URL (https://\u2026, git@\u2026) or a mounted directory with domain/, conventions/, projects/<name>/",
+          "format": "string",
+          "isRequired": true,
+          "name": "BRIEFD_SOURCE"
+        },
+        {
+          "description": "Bearer token clients must send to /mcp and /api",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "BRIEFD_API_TOKEN"
+        },
+        {
+          "description": "Token for private HTTPS git remotes",
+          "format": "string",
+          "isSecret": true,
+          "name": "BRIEFD_GIT_TOKEN"
+        }
+      ],
+      "identifier": "ghcr.io/ismailperim/briefd:0.6.1",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Expose the MCP/REST/dashboard port",
+          "name": "-p",
+          "type": "named",
+          "value": "7788:7788"
+        },
+        {
+          "description": "Persist the index, git checkout and embedding model",
+          "name": "-v",
+          "type": "named",
+          "value": "briefd-data:/data"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer {api_token}",
+            "variables": {
+              "api_token": {
+                "description": "The value of BRIEFD_API_TOKEN configured on the server",
+                "isRequired": true,
+                "isSecret": true
+              }
+            }
+          }
+        ],
+        "type": "streamable-http",
+        "url": "http://localhost:7788/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "f075a17e3b",
+    "published_at": "2026-10-01T09:51:08.156925Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.ismailperim/briefd",
+    "server_version": "0.6.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-01T09:51:08.156925Z"
+  },
+  "title": "briefd",
+  "type": "mcp_server",
+  "version": "0.6.1"
+}

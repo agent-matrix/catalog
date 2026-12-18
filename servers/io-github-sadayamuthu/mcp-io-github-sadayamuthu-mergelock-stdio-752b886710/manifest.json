@@ -1,0 +1,80 @@
+{
+  "description": "Finds merge conflicts git can't see between branches: changed signatures vs new callers.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:52+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-sadayamuthu-mergelock.stdio.752b886710",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/sadayamuthu/mergelock",
+    "homepage": "https://github.com/sadayamuthu/mergelock",
+    "repository": "https://github.com/sadayamuthu/mergelock"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Mount the git repository to check at /repo",
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{repo_path}:/repo",
+            "variables": {
+              "repo_path": {
+                "description": "Absolute path to your git repository",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/sadayamuthu/mergelock:0.1.3"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.sadayamuthu/mergelock",
+  "packages": [
+    {
+      "identifier": "ghcr.io/sadayamuthu/mergelock:0.1.3",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Mount the git repository to check at /repo",
+          "isRequired": true,
+          "name": "-v",
+          "type": "named",
+          "value": "{repo_path}:/repo",
+          "variables": {
+            "repo_path": {
+              "description": "Absolute path to your git repository",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "752b886710",
+    "published_at": "2026-10-16T01:34:05.308131Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.sadayamuthu/mergelock",
+    "server_version": "0.1.3",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-16T01:34:05.308131Z"
+  },
+  "title": "mergelock",
+  "type": "mcp_server",
+  "version": "0.1.3"
+}

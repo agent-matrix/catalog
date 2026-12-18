@@ -1,0 +1,152 @@
+{
+  "description": "A service for ERPNext accounting behind OAuth: fixed tools, drafts only, one agent user's rights",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:19:41+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.dev-interlusion-enterich.stdio.65b5073348",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/Interlusion/enterich",
+    "homepage": "https://github.com/Interlusion/enterich",
+    "repository": "https://github.com/Interlusion/enterich"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/interlusion/enterich:0.3.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "dev.interlusion/enterich",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "The MCP endpoint exactly as clients enter it, https; its path is the one served",
+          "isRequired": true,
+          "name": "ENTERICH_RESOURCE_URL"
+        },
+        {
+          "description": "The authorization server's issuer, https",
+          "isRequired": true,
+          "name": "ENTERICH_ISSUER"
+        },
+        {
+          "description": "The authorization server's signing keys, https",
+          "isRequired": true,
+          "name": "ENTERICH_JWKS_URL"
+        },
+        {
+          "description": "The OAuth client the agent's tokens are issued to",
+          "isRequired": true,
+          "name": "ENTERICH_CLIENT_ID"
+        },
+        {
+          "description": "The agent identity's sub",
+          "isRequired": true,
+          "name": "ENTERICH_SUBJECT"
+        },
+        {
+          "default": "openid",
+          "description": "Scopes required in the token, space-separated",
+          "name": "ENTERICH_REQUIRED_SCOPES"
+        },
+        {
+          "default": "RS256",
+          "description": "Token signing algorithms accepted, comma-separated",
+          "name": "ENTERICH_TOKEN_ALGORITHMS"
+        },
+        {
+          "default": "5",
+          "description": "Seconds of clock leeway for token times, 0 to 60",
+          "name": "ENTERICH_CLOCK_LEEWAY"
+        },
+        {
+          "description": "The base URL Enterich calls ERPNext at",
+          "isRequired": true,
+          "name": "ENTERICH_ERPNEXT_URL"
+        },
+        {
+          "description": "The Host header sent to ERPNext, by default the URL's host",
+          "name": "ENTERICH_ERPNEXT_HOST"
+        },
+        {
+          "description": "The base URL people open ERPNext at, for links in results",
+          "isRequired": true,
+          "name": "ENTERICH_ERPNEXT_PUBLIC_URL"
+        },
+        {
+          "description": "The ERPNext agent user's API key",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "ENTERICH_ERPNEXT_API_KEY"
+        },
+        {
+          "description": "The ERPNext agent user's API secret",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "ENTERICH_ERPNEXT_API_SECRET"
+        },
+        {
+          "description": "The assigned company, exactly as named in ERPNext",
+          "isRequired": true,
+          "name": "ENTERICH_COMPANY"
+        },
+        {
+          "description": "The operations to offer, comma-separated; by default all",
+          "name": "ENTERICH_TOOLS"
+        },
+        {
+          "description": "Most drafts of each type the agent may create in an hour; unset, no limit",
+          "name": "ENTERICH_MAX_DRAFTS_PER_HOUR"
+        },
+        {
+          "default": "UTC",
+          "description": "IANA time zone for today's date, the ERPNext site's",
+          "name": "ENTERICH_TIMEZONE"
+        },
+        {
+          "default": "0.0.0.0",
+          "description": "The listen address",
+          "name": "ENTERICH_HOST"
+        },
+        {
+          "default": "8000",
+          "description": "The listen port",
+          "name": "ENTERICH_PORT"
+        },
+        {
+          "default": "INFO",
+          "description": "The level for libraries' log lines: DEBUG, INFO, WARNING or ERROR",
+          "name": "ENTERICH_LOG_LEVEL"
+        }
+      ],
+      "identifier": "ghcr.io/interlusion/enterich:0.3.0",
+      "registryType": "oci",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:{ENTERICH_PORT}/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "65b5073348",
+    "published_at": "2026-11-03T12:25:47.344442Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "dev.interlusion/enterich",
+    "server_version": "0.3.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-03T12:25:47.344442Z"
+  },
+  "title": "Enterich",
+  "type": "mcp_server",
+  "version": "0.3.0"
+}

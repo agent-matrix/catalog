@@ -1,0 +1,77 @@
+{
+  "description": "Infers a semantic layer from your data warehouse and serves it to agents over MCP.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:19:44+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.dev-semlayer-mcp.stdio.f6f0a7d96c",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/semlayer-dev/semlayer",
+    "homepage": "https://github.com/semlayer-dev/semlayer",
+    "repository": "https://github.com/semlayer-dev/semlayer"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          {
+            "name": "--with",
+            "type": "named",
+            "value": "semlayer[warehouses]"
+          },
+          "semlayer==0.7.0b8"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "dev.semlayer/mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Optional. Descriptions and LLM-validated joins need it; statistics-only inference works without it.",
+          "isSecret": true,
+          "name": "ANTHROPIC_API_KEY"
+        }
+      ],
+      "identifier": "semlayer",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "registryType": "pypi",
+      "runtimeArguments": [
+        {
+          "name": "--with",
+          "type": "named",
+          "value": "semlayer[warehouses]"
+        }
+      ],
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.7.0b8"
+    }
+  ],
+  "provenance": {
+    "identity_key": "f6f0a7d96c",
+    "published_at": "2026-11-19T05:29:48.881998Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "dev.semlayer/mcp",
+    "server_version": "0.7.0b8",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-19T05:29:48.881998Z"
+  },
+  "title": "semlayer",
+  "type": "mcp_server",
+  "version": "0.7.0b8"
+}

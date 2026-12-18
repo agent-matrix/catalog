@@ -1,0 +1,88 @@
+{
+  "description": "Push, translate, publish and pull i18next translations with Lexiploy from your AI agent.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:43+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-lexiploy-dev-cli.stdio.b5e423709e",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/lexiploy-dev/cli",
+    "homepage": "https://github.com/lexiploy-dev/cli",
+    "repository": "https://github.com/lexiploy-dev/cli"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={project_dir},dst=/work",
+            "variables": {
+              "project_dir": {
+                "description": "Absolute path of the project folder that holds lexiploy.yml",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/lexiploy-dev/cli:v0.5.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.lexiploy-dev/cli",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Lexiploy API token from the Integrations page of your project",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "LEXIPLOY_TOKEN"
+        }
+      ],
+      "identifier": "ghcr.io/lexiploy-dev/cli:v0.5.1",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "name": "--mount",
+          "type": "named",
+          "value": "type=bind,src={project_dir},dst=/work",
+          "variables": {
+            "project_dir": {
+              "description": "Absolute path of the project folder that holds lexiploy.yml",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "b5e423709e",
+    "published_at": "2026-12-10T13:45:42.694586Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.lexiploy-dev/cli",
+    "server_version": "0.5.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-10T13:45:42.694586Z"
+  },
+  "title": "Lexiploy",
+  "type": "mcp_server",
+  "version": "0.5.1"
+}

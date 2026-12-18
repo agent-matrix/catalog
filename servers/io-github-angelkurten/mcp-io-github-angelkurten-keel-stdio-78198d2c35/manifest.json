@@ -1,0 +1,94 @@
+{
+  "description": "Per-tenant bitemporal context graph built from domain events, shared by agents via five tools.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:17+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-angelkurten-keel.stdio.78198d2c35",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/angelkurten/keel",
+    "homepage": "https://github.com/angelkurten/keel",
+    "repository": "https://github.com/angelkurten/keel"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          {
+            "description": "The MCP server is an optional extra of keel-context",
+            "name": "--with",
+            "type": "named",
+            "value": "mcp>=1.2"
+          },
+          "keel-context==0.32.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.angelkurten/keel",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "A SQLite file or a mysql:// URL; in memory when unset",
+          "name": "KEEL_DB"
+        },
+        {
+          "description": "The agent id, when the cartridge declares agents",
+          "name": "KEEL_AGENT"
+        }
+      ],
+      "identifier": "keel-context",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "serve"
+        },
+        {
+          "description": "Folder of your cartridge (keel init <dir> scaffolds one)",
+          "isRequired": true,
+          "type": "positional",
+          "valueHint": "cartridge_dir"
+        },
+        {
+          "description": "The tenant this server is bound to: an end-customer, a household, a team",
+          "isRequired": true,
+          "name": "--tenant",
+          "type": "named"
+        }
+      ],
+      "registryType": "pypi",
+      "runtimeArguments": [
+        {
+          "description": "The MCP server is an optional extra of keel-context",
+          "name": "--with",
+          "type": "named",
+          "value": "mcp>=1.2"
+        }
+      ],
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.32.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "78198d2c35",
+    "published_at": "2026-10-22T12:36:06.720705Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.angelkurten/keel",
+    "server_version": "0.32.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-22T12:36:06.720705Z"
+  },
+  "title": "Keel",
+  "type": "mcp_server",
+  "version": "0.32.0"
+}

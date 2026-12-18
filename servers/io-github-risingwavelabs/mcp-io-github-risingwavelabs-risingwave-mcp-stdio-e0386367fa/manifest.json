@@ -1,0 +1,134 @@
+{
+  "description": "Query, inspect and operate RisingWave, the PostgreSQL-compatible streaming database, from an agent.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:49+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-risingwavelabs-risingwave-mcp.stdio.e0386367fa",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/risingwavelabs/risingwave-mcp",
+    "homepage": "https://github.com/risingwavelabs/risingwave-mcp",
+    "repository": "https://github.com/risingwavelabs/risingwave-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "The docker subcommand",
+            "type": "positional",
+            "value": "run"
+          },
+          {
+            "description": "Keep stdin open so the server can speak stdio",
+            "name": "-i",
+            "type": "named"
+          },
+          {
+            "description": "Remove the container when the host disconnects",
+            "name": "--rm",
+            "type": "named"
+          },
+          {
+            "description": "Pass the RisingWave connection string from the host environment",
+            "name": "-e",
+            "type": "named",
+            "value": "RISINGWAVE_CONNECTION_STR"
+          },
+          {
+            "description": "Use the stdio transport instead of the image default (streamable HTTP)",
+            "name": "-e",
+            "type": "named",
+            "value": "MCP_TRANSPORT=stdio"
+          },
+          {
+            "description": "The container image to run",
+            "type": "positional",
+            "value": "docker.io/risingwavelabs/risingwave-mcp-server:0.1.1",
+            "valueHint": "image_name"
+          },
+          "docker.io/risingwavelabs/risingwave-mcp-server:0.1.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.risingwavelabs/risingwave-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "PostgreSQL connection string for RisingWave, e.g. postgresql://user:password@host:4566/dev. Use a user with SELECT on the views the agent may read.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "RISINGWAVE_CONNECTION_STR"
+        },
+        {
+          "description": "Transport the server speaks. The registry package uses stdio; the image defaults to streamable-http.",
+          "format": "string",
+          "name": "MCP_TRANSPORT",
+          "value": "stdio"
+        }
+      ],
+      "identifier": "docker.io/risingwavelabs/risingwave-mcp-server:0.1.1",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "The docker subcommand",
+          "type": "positional",
+          "value": "run"
+        },
+        {
+          "description": "Keep stdin open so the server can speak stdio",
+          "name": "-i",
+          "type": "named"
+        },
+        {
+          "description": "Remove the container when the host disconnects",
+          "name": "--rm",
+          "type": "named"
+        },
+        {
+          "description": "Pass the RisingWave connection string from the host environment",
+          "name": "-e",
+          "type": "named",
+          "value": "RISINGWAVE_CONNECTION_STR"
+        },
+        {
+          "description": "Use the stdio transport instead of the image default (streamable HTTP)",
+          "name": "-e",
+          "type": "named",
+          "value": "MCP_TRANSPORT=stdio"
+        },
+        {
+          "description": "The container image to run",
+          "type": "positional",
+          "value": "docker.io/risingwavelabs/risingwave-mcp-server:0.1.1",
+          "valueHint": "image_name"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "e0386367fa",
+    "published_at": "2026-11-09T23:21:33.910758Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.risingwavelabs/risingwave-mcp",
+    "server_version": "0.1.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-09T23:21:33.910758Z"
+  },
+  "title": "RisingWave",
+  "type": "mcp_server",
+  "version": "0.1.1"
+}

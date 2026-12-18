@@ -1,0 +1,110 @@
+{
+  "description": "Read, search and post in Mattermost as yourself or a bot.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:25+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-vriesdemichael-mm-mcp.stdio.9de36a4ea8",
+  "lifecycle": {
+    "reason": "Missing required package metadata (runtimeHint not provided and registryType='mcpb' not in the inference table)",
+    "status": "disabled"
+  },
+  "links": {
+    "documentation": "https://github.com/vriesdemichael/mm-mcp",
+    "homepage": "https://github.com/vriesdemichael/mm-mcp",
+    "repository": "https://github.com/vriesdemichael/mm-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.vriesdemichael/mm-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "false",
+          "description": "Offer the tools that post and change things. Your client's own approval of each call decides, and mm-mcp checks what each change others see states before it acts.",
+          "format": "boolean",
+          "name": "MM_MCP_ALLOW_WRITES"
+        },
+        {
+          "description": "A PEM file of certificate authorities to trust beside your system's, for a Mattermost whose certificate your organisation signed itself. Leave it empty otherwise.",
+          "format": "filepath",
+          "name": "MM_MCP_CA_FILE"
+        },
+        {
+          "description": "Where save_file writes attachments. Leave it empty for your Downloads directory.",
+          "format": "filepath",
+          "name": "MM_MCP_DOWNLOAD_DIR"
+        },
+        {
+          "default": "false",
+          "description": "Your client's own approval of each call decides whether a post or another change others see goes ahead, and mm-mcp checks what each states. Turn this on to have mm-mcp ask you too, through a question your client shows: a convenience where it shows it, not a safeguard, since some clients answer it themselves.",
+          "format": "boolean",
+          "name": "MM_MCP_ELICITATION_OPT_IN"
+        },
+        {
+          "default": "false",
+          "description": "Not with mm-mcp asks as well: marks each tool that changes what others see so that Claude Code asks a person on every call, whatever its permission mode or rules allow. An agent cannot post on its own while it is on.",
+          "format": "boolean",
+          "name": "MM_MCP_FORCE_HUMAN_IN_THE_LOOP_IN_CLAUDE_CODE"
+        },
+        {
+          "default": "true",
+          "description": "Mark every post and edit the model writes with Mattermost's own marker for text written with AI.",
+          "format": "boolean",
+          "name": "MM_MCP_MARK_AI_GENERATED"
+        },
+        {
+          "default": "true",
+          "description": "Where your app shows mm-mcp's views, a post the model proposes as your draft can be posted from the view with Post. Off, the draft waits in Mattermost for you to send.",
+          "format": "boolean",
+          "name": "MM_MCP_POST_FROM_VIEWS"
+        },
+        {
+          "default": "10",
+          "description": "The most one message carrying an attached file as an MCP resource holds, a binary file counted as its base64. MCP sends a resource whole, and a client drops a message past its own limit, 10 MB for clients built on the TypeScript SDK. A larger one is refused, and read_file or save_file reads it instead. 0 is no limit.",
+          "format": "number",
+          "name": "MM_MCP_RESOURCE_MAX_MB"
+        },
+        {
+          "description": "A personal access token or a bot token. Where those are switched off, leave it empty after logging in once with mm-mcp login --url <address> in a terminal, which keeps your session in the system's credential store.",
+          "format": "string",
+          "isSecret": true,
+          "name": "MM_TOKEN"
+        },
+        {
+          "description": "The address you open Mattermost at, such as https://chat.example.com.",
+          "format": "string",
+          "isRequired": true,
+          "name": "MM_URL"
+        }
+      ],
+      "fileSha256": "7d2ef9c66c8783af3fd51e2b9bf4605e3710375e66f53a036e3a6f296c5b6b7a",
+      "identifier": "https://github.com/vriesdemichael/mm-mcp/releases/download/v0.4.1/mm-mcp_0.4.1_linux_amd64.mcpb",
+      "registryType": "mcpb",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.4.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "9de36a4ea8",
+    "published_at": "2026-10-30T16:47:28.700535Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.vriesdemichael/mm-mcp",
+    "server_version": "0.4.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-30T16:47:28.700535Z"
+  },
+  "title": "mm-mcp for Mattermost",
+  "type": "mcp_server",
+  "version": "0.4.1"
+}

@@ -1,0 +1,178 @@
+{
+  "description": "Preview, approve and undo AI agents' writes to MariaDB and MySQL",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:22+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Ermag-rowbit.stdio.b91976c6de",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/Ermag/rowbit",
+    "homepage": "https://github.com/Ermag/rowbit",
+    "repository": "https://github.com/Ermag/rowbit"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Keep standard input open: the agent talks to Rowbit over it",
+            "name": "--interactive",
+            "type": "named",
+            "value": "true"
+          },
+          {
+            "description": "Remove the container when the agent client stops it",
+            "name": "--rm",
+            "type": "named",
+            "value": "true"
+          },
+          {
+            "description": "Rowbit writes only to /data",
+            "name": "--read-only",
+            "type": "named",
+            "value": "true"
+          },
+          {
+            "description": "Rowbit needs no Linux capabilities",
+            "name": "--cap-drop",
+            "type": "named",
+            "value": "ALL"
+          },
+          {
+            "description": "Nothing in the container gains privileges",
+            "name": "--security-opt",
+            "type": "named",
+            "value": "no-new-privileges"
+          },
+          {
+            "description": "Rowbit's files, from `rowbit setup`",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={rowbit_dir},dst=/data",
+            "variables": {
+              "rowbit_dir": {
+                "description": "The directory `rowbit setup` made, such as /home/you/.rowbit/default (a full path)",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "description": "Run as the owner of Rowbit's files, so it can read them (needed on Linux)",
+            "name": "--user",
+            "type": "named",
+            "value": "{uid_gid}",
+            "variables": {
+              "uid_gid": {
+                "description": "Your user and group ids as uid:gid, from `id -u` and `id -g`, such as 1000:1000",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/ermag/rowbit:0.2.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Ermag/rowbit",
+  "packages": [
+    {
+      "identifier": "ghcr.io/ermag/rowbit:0.2.2",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp",
+          "valueHint": "command"
+        },
+        {
+          "description": "The agent's id in rowbit.yml; `rowbit setup` names agents after clients, such as claude-code or cursor",
+          "isRequired": true,
+          "name": "--agent",
+          "type": "named"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Keep standard input open: the agent talks to Rowbit over it",
+          "name": "--interactive",
+          "type": "named",
+          "value": "true"
+        },
+        {
+          "description": "Remove the container when the agent client stops it",
+          "name": "--rm",
+          "type": "named",
+          "value": "true"
+        },
+        {
+          "description": "Rowbit writes only to /data",
+          "name": "--read-only",
+          "type": "named",
+          "value": "true"
+        },
+        {
+          "description": "Rowbit needs no Linux capabilities",
+          "name": "--cap-drop",
+          "type": "named",
+          "value": "ALL"
+        },
+        {
+          "description": "Nothing in the container gains privileges",
+          "name": "--security-opt",
+          "type": "named",
+          "value": "no-new-privileges"
+        },
+        {
+          "description": "Rowbit's files, from `rowbit setup`",
+          "isRequired": true,
+          "name": "--mount",
+          "type": "named",
+          "value": "type=bind,src={rowbit_dir},dst=/data",
+          "variables": {
+            "rowbit_dir": {
+              "description": "The directory `rowbit setup` made, such as /home/you/.rowbit/default (a full path)",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        },
+        {
+          "description": "Run as the owner of Rowbit's files, so it can read them (needed on Linux)",
+          "name": "--user",
+          "type": "named",
+          "value": "{uid_gid}",
+          "variables": {
+            "uid_gid": {
+              "description": "Your user and group ids as uid:gid, from `id -u` and `id -g`, such as 1000:1000",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "b91976c6de",
+    "published_at": "2026-11-07T11:15:28.186677Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Ermag/rowbit",
+    "server_version": "0.2.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-07T11:15:28.186677Z"
+  },
+  "title": "Rowbit",
+  "type": "mcp_server",
+  "version": "0.2.2"
+}

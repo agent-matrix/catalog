@@ -1,0 +1,99 @@
+{
+  "description": "MCP proxy that checks every tools/call against Agent Trust policy, with evidence, before it runs.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:37+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-MNKIAgentOS-mnki-mcp.stdio.659d887314",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/MNKIAgentOS/agent-trust",
+    "homepage": "https://github.com/MNKIAgentOS/agent-trust",
+    "repository": "https://github.com/MNKIAgentOS/agent-trust"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "mnki-mcp@0.1.3"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.MNKIAgentOS/mnki-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Agent Trust API key with the verify scope (console \u2192 Settings \u2192 API keys).",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "MNKI_API_KEY"
+        },
+        {
+          "default": "https://mnki.com",
+          "description": "Console base URL; https://mnki.com unless self-hosted.",
+          "name": "MNKI_URL"
+        }
+      ],
+      "identifier": "mnki-mcp",
+      "packageArguments": [
+        {
+          "description": "Agent identity the tool calls run under (create one in the console or with `mnki identity create`).",
+          "isRequired": true,
+          "name": "--agent",
+          "type": "named",
+          "valueHint": "invoice-agent"
+        },
+        {
+          "description": "Name of the protected server, used in the ledger and the shadow log.",
+          "name": "--server",
+          "type": "named",
+          "valueHint": "github"
+        },
+        {
+          "default": "observe",
+          "description": "observe (default: log only), warn, require_approval or enforce.",
+          "name": "--mode",
+          "type": "named"
+        },
+        {
+          "description": "The real MCP server to launch, after `--`: e.g. `-- npx -y @modelcontextprotocol/server-github`.",
+          "name": "--upstream",
+          "type": "named",
+          "valueHint": "-- npx -y @modelcontextprotocol/server-github"
+        },
+        {
+          "description": "Alternative to --upstream: a Streamable HTTP MCP server URL; add `--upstream-header k=v` for its auth.",
+          "name": "--upstream-url",
+          "type": "named",
+          "valueHint": "https://mcp.example.com/mcp"
+        }
+      ],
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.3"
+    }
+  ],
+  "provenance": {
+    "identity_key": "659d887314",
+    "published_at": "2026-09-17T14:13:18.165358Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.MNKIAgentOS/mnki-mcp",
+    "server_version": "0.1.3",
+    "source": "mcp-registry",
+    "updated_at": "2026-09-17T14:13:18.165358Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "0.1.3"
+}

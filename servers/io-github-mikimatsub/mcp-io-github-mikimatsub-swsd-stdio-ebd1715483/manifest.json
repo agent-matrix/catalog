@@ -1,0 +1,111 @@
+{
+  "description": "MCP server for SolarWinds Service Desk tickets, catalog, knowledge, ITSM operations, and workflows.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:57+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-mikimatsub-swsd.stdio.ebd1715483",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/mikimatsub/swsd-mcp",
+    "homepage": "https://github.com/mikimatsub/swsd-mcp",
+    "repository": "https://github.com/mikimatsub/swsd-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "swsd-mcp@3.7.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.mikimatsub/swsd",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "SolarWinds Service Desk admin token (JWT). Generate in the SWSD UI: Setup -> Users & Groups -> Users -> [your user] -> Actions -> Generate JSON Web Token. Service Desk administrator rights required.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "SWSD_TOKEN"
+        },
+        {
+          "default": "https://api.samanage.com",
+          "description": "SWSD API base URL. US tenants: https://api.samanage.com (default). EU tenants: https://apieu.samanage.com.",
+          "format": "string",
+          "name": "SWSD_BASE_URL"
+        },
+        {
+          "choices": [
+            "triage",
+            "agent",
+            "knowledge",
+            "operations",
+            "custom"
+          ],
+          "default": "agent",
+          "description": "Tool registration profile: 'triage' (23 read-heavy tools), 'agent' (54 default), 'knowledge' (17 KB-author), 'operations' (149 every tool), 'custom' (explicit SWSD_TOOLS and/or SWSD_PROFILE_FILE selection).",
+          "format": "string",
+          "name": "SWSD_PROFILE"
+        },
+        {
+          "choices": [
+            "live",
+            "dry-run",
+            "disabled"
+          ],
+          "default": "live",
+          "description": "Write safety mode: 'live' calls SWSD normally; 'dry-run' returns write payload previews without sending writes; 'disabled' rejects write tools.",
+          "format": "string",
+          "name": "SWSD_WRITE_MODE"
+        },
+        {
+          "description": "Optional real-path boundary for local file_path attachment uploads over stdio. Files outside this directory are rejected.",
+          "format": "string",
+          "name": "SWSD_ATTACHMENT_ROOT"
+        },
+        {
+          "description": "With SWSD_PROFILE=custom, comma-separated tool names (whitespace trimmed). Unioned with SWSD_PROFILE_FILE. Unknown names warn and are skipped; the resulting selection must be nonempty.",
+          "format": "string",
+          "name": "SWSD_TOOLS"
+        },
+        {
+          "description": "With SWSD_PROFILE=custom, absolute or startup-cwd-relative path to a JSON profile (version 1). At most 256 KiB; unioned with SWSD_TOOLS. See schemas/swsd-profile.schema.json.",
+          "format": "string",
+          "name": "SWSD_PROFILE_FILE"
+        },
+        {
+          "default": "5242880",
+          "description": "Maximum downloaded attachment size in bytes (1\u201326214400); default 5 MiB. Applies to read-only attachment retrieval.",
+          "format": "number",
+          "name": "SWSD_MAX_ATTACHMENT_BYTES"
+        }
+      ],
+      "identifier": "swsd-mcp",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "3.7.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "ebd1715483",
+    "published_at": "2026-12-17T22:44:47.626049Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.mikimatsub/swsd",
+    "server_version": "3.7.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-17T22:44:47.626049Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "3.7.1"
+}

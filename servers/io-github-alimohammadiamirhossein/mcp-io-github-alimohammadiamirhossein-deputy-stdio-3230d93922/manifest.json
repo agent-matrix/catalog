@@ -1,0 +1,109 @@
+{
+  "description": "Claude Code helper: DeepSeek V4.1 Flash reviews Claude's code for bugs and gives second opinions",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:15+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-alimohammadiamirhossein-deputy.stdio.3230d93922",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/alimohammadiamirhossein/deputy",
+    "homepage": "https://github.com/alimohammadiamirhossein/deputy",
+    "repository": "https://github.com/alimohammadiamirhossein/deputy"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "deputy-cc==0.2.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.alimohammadiamirhossein/deputy",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "DeepInfra API key (deepinfra.com, Dashboard > API Keys). Or set DEPUTY_API_KEY for another OpenAI-compatible endpoint.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "DEEPINFRA_API_KEY"
+        },
+        {
+          "choices": [
+            "accuracy",
+            "balanced",
+            "savings"
+          ],
+          "default": "accuracy",
+          "description": "accuracy: Claude writes all code and Deputy only reviews and consults. balanced: Deputy also takes mechanical work. savings: Deputy takes most coding work.",
+          "name": "DEPUTY_MODE"
+        },
+        {
+          "choices": [
+            "none",
+            "low",
+            "medium",
+            "high",
+            "max"
+          ],
+          "default": "high",
+          "description": "How hard the helper model thinks.",
+          "name": "DEPUTY_THINKING"
+        },
+        {
+          "default": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+          "description": "Model id served by the endpoint.",
+          "name": "DEPUTY_MODEL"
+        },
+        {
+          "default": "https://api.deepinfra.com/v1/openai",
+          "description": "Any OpenAI-compatible endpoint (https, or http on localhost for a local model).",
+          "name": "DEPUTY_BASE_URL"
+        },
+        {
+          "description": "Project folder Deputy may read and edit. Defaults to the client's project folder.",
+          "format": "filepath",
+          "name": "DEPUTY_WORKSPACE"
+        },
+        {
+          "description": "API key for a non-DeepInfra endpoint. Takes precedence over DEEPINFRA_API_KEY.",
+          "isSecret": true,
+          "name": "DEPUTY_API_KEY"
+        }
+      ],
+      "identifier": "deputy-cc",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "serve"
+        }
+      ],
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.2.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "3230d93922",
+    "published_at": "2026-10-24T05:55:14.406275Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.alimohammadiamirhossein/deputy",
+    "server_version": "0.2.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-24T05:55:14.406275Z"
+  },
+  "title": "Deputy",
+  "type": "mcp_server",
+  "version": "0.2.0"
+}

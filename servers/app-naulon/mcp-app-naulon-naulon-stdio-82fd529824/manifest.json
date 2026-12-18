@@ -1,0 +1,81 @@
+{
+  "description": "Find sources, see what an AI agent pays to read each, and check references for retractions.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:18:19+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.app-naulon-naulon.stdio.82fd529824",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/naulonapp/naulon",
+    "homepage": "https://github.com/naulonapp/naulon",
+    "repository": "https://github.com/naulonapp/naulon"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@naulon/wayfarer-mcp@0.7.8"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "app.naulon/naulon",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "choices": [
+            "mock",
+            "gateway"
+          ],
+          "default": "mock",
+          "description": "Set to gateway to pay real tolls in USDC over Circle Gateway on Arc. Unset, settlement is mocked and nothing is spent.",
+          "name": "PAYMENT_MODE"
+        },
+        {
+          "description": "Private key of the wallet tolls are paid from. Needed only with PAYMENT_MODE=gateway. It stays on your machine.",
+          "isSecret": true,
+          "name": "BUYER_PRIVATE_KEY"
+        },
+        {
+          "description": "The one gate every payment resolves against, for buying from a single publisher.",
+          "name": "TOLLGATE_URL"
+        },
+        {
+          "description": "Comma-separated publisher hosts the server may pay. Replaces the single-gate pin, so one server can buy from several publishers.",
+          "name": "WAYFARER_ALLOW_DOMAINS"
+        },
+        {
+          "description": "Spend ceiling for the session, in USDC. The model cannot raise it.",
+          "format": "number",
+          "name": "WAYFARER_BUDGET_USDC"
+        }
+      ],
+      "identifier": "@naulon/wayfarer-mcp",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.7.8"
+    }
+  ],
+  "provenance": {
+    "identity_key": "82fd529824",
+    "published_at": "2026-11-11T06:06:18.756864Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "app.naulon/naulon",
+    "server_version": "1.0.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-11T06:06:18.756864Z"
+  },
+  "title": "naulon",
+  "type": "mcp_server",
+  "version": "1.0.0"
+}

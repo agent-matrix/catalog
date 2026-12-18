@@ -1,0 +1,85 @@
+{
+  "description": "Check a Bearer vault's seal before accepting it, on NEAR mainnet or testnet; mint on testnet.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:07+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-successaje-bearer.stdio.36d60a7919",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/successaje/bearer",
+    "homepage": "https://github.com/successaje/bearer",
+    "repository": "https://github.com/successaje/bearer"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@bearervault/mcp@0.3.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.successaje/bearer",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "choices": [
+            "testnet",
+            "mainnet"
+          ],
+          "default": "testnet",
+          "description": "testnet (the default) or mainnet. On mainnet the server only reads, from bearervault.near, and won't start with BEARER_ACCOUNT_ID set.",
+          "format": "string",
+          "name": "BEARER_NETWORK"
+        },
+        {
+          "description": "A NEAR testnet account to act for. Turns on create_vault, transfer_vault and send_as_link (testnet only); without it the server only reads.",
+          "format": "string",
+          "name": "BEARER_ACCOUNT_ID"
+        },
+        {
+          "description": "That account's ed25519 key. Without it, the key is read from ~/.near-credentials/testnet/<account>.json.",
+          "format": "string",
+          "isSecret": true,
+          "name": "BEARER_PRIVATE_KEY"
+        },
+        {
+          "description": "The Bearer contract to read and act on. Default: the network's, bearer.testnet or bearervault.near.",
+          "format": "string",
+          "name": "BEARER_CONTRACT"
+        },
+        {
+          "description": "A NEAR JSON-RPC endpoint for the network, in place of the default public one.",
+          "format": "string",
+          "name": "BEARER_NEAR_RPC"
+        }
+      ],
+      "identifier": "@bearervault/mcp",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.3.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "36d60a7919",
+    "published_at": "2026-12-09T00:27:29.312503Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.successaje/bearer",
+    "server_version": "0.3.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-09T00:27:29.312503Z"
+  },
+  "title": "Bearer vaults",
+  "type": "mcp_server",
+  "version": "0.3.0"
+}

@@ -1,0 +1,82 @@
+{
+  "description": "Query an EVM contract's indexed history with SQL, via a local nuthatch nest and nuthatch dev.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:13+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-nuthatch-org-nuthatch.stdio.f89de66f65",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/nuthatch-org/nuthatch",
+    "homepage": "https://github.com/nuthatch-org/nuthatch",
+    "repository": "https://github.com/nuthatch-org/nuthatch"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Docker Desktop (macOS, Windows) only. On Linux `nuthatch dev` listens on loopback, which the container cannot reach this way: run the container with `--network host` and set --url to http://127.0.0.1:8288 instead",
+            "name": "--add-host",
+            "type": "named",
+            "value": "host.docker.internal:host-gateway"
+          },
+          "ghcr.io/nuthatch-org/nuthatch:5.25.6"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.nuthatch-org/nuthatch",
+  "packages": [
+    {
+      "identifier": "ghcr.io/nuthatch-org/nuthatch:5.25.6",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp",
+          "valueHint": "command"
+        },
+        {
+          "default": "http://host.docker.internal:8288",
+          "description": "Base URL of the running `nuthatch dev` HTTP API; for a runtime hosting several nests, one mount of it (http://host:port/<alias>)",
+          "name": "--url",
+          "type": "named"
+        },
+        {
+          "description": "Name of an environment variable in the container holding a bearer token, for a nest behind a gateway that wants one",
+          "name": "--token-env",
+          "type": "named"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Docker Desktop (macOS, Windows) only. On Linux `nuthatch dev` listens on loopback, which the container cannot reach this way: run the container with `--network host` and set --url to http://127.0.0.1:8288 instead",
+          "name": "--add-host",
+          "type": "named",
+          "value": "host.docker.internal:host-gateway"
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "f89de66f65",
+    "published_at": "2026-12-13T21:38:53.253183Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.nuthatch-org/nuthatch",
+    "server_version": "5.25.6",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-13T21:38:53.253183Z"
+  },
+  "title": "nuthatch",
+  "type": "mcp_server",
+  "version": "5.25.6"
+}

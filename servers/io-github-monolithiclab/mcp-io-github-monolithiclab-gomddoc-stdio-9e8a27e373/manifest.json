@@ -1,0 +1,111 @@
+{
+  "description": "Search and read a Markdown documentation directory: pages, sections, table of contents.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:00+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-monolithiclab-gomddoc.stdio.9e8a27e373",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/monolithiclab/gomddoc",
+    "homepage": "https://github.com/monolithiclab/gomddoc",
+    "repository": "https://github.com/monolithiclab/gomddoc"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Keep stdin open: the server speaks MCP over stdio",
+            "type": "positional",
+            "value": "-i"
+          },
+          {
+            "description": "Remove the container when the client stops the server",
+            "type": "positional",
+            "value": "--rm"
+          },
+          {
+            "description": "Mount the documentation directory into the container, read-only",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={docs_dir},dst=/docs,readonly",
+            "variables": {
+              "docs_dir": {
+                "description": "Markdown documentation directory on the host",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/monolithiclab/gomddoc:0.5.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.monolithiclab/gomddoc",
+  "packages": [
+    {
+      "identifier": "ghcr.io/monolithiclab/gomddoc:0.5.1",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        },
+        {
+          "type": "positional",
+          "value": "/docs"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Keep stdin open: the server speaks MCP over stdio",
+          "type": "positional",
+          "value": "-i"
+        },
+        {
+          "description": "Remove the container when the client stops the server",
+          "type": "positional",
+          "value": "--rm"
+        },
+        {
+          "description": "Mount the documentation directory into the container, read-only",
+          "isRequired": true,
+          "name": "--mount",
+          "type": "named",
+          "value": "type=bind,src={docs_dir},dst=/docs,readonly",
+          "variables": {
+            "docs_dir": {
+              "description": "Markdown documentation directory on the host",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "9e8a27e373",
+    "published_at": "2026-11-05T15:07:01.087278Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.monolithiclab/gomddoc",
+    "server_version": "0.5.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-05T15:07:01.087278Z"
+  },
+  "title": "gomddoc",
+  "type": "mcp_server",
+  "version": "0.5.1"
+}

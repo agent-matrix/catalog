@@ -1,0 +1,104 @@
+{
+  "description": "SES tools run locally; contacts, templates and broadcasts also over the hosted Wraps API.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:19:49+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.dev-wraps-email.stdio.dd38998713",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/wraps-team/wraps-js",
+    "homepage": "https://github.com/wraps-team/wraps-js",
+    "repository": "https://github.com/wraps-team/wraps-js"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@wraps.dev/mcp@0.14.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "dev.wraps/email",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Region your Wraps stack is deployed in. Optional only if your active AWS profile supplies one \u2014 SES identities are per-region.",
+          "format": "string",
+          "name": "AWS_REGION"
+        },
+        {
+          "description": "AWS profile to use. Credentials are read locally and never leave the machine.",
+          "format": "string",
+          "name": "AWS_PROFILE"
+        },
+        {
+          "description": "Set to true to enable the send_email tool. Read-only by default.",
+          "format": "boolean",
+          "name": "WRAPS_WRITE_ENABLED"
+        },
+        {
+          "description": "Default from address for send_email. Must be a domain verified in your SES account.",
+          "format": "string",
+          "name": "WRAPS_FROM_EMAIL"
+        },
+        {
+          "description": "Comma-separated addresses the agent may send to. Restricts send_email when write mode is on.",
+          "format": "string",
+          "name": "WRAPS_ALLOWED_RECIPIENTS"
+        },
+        {
+          "description": "Comma-separated domains the agent may send to. Matching is exact; list subdomains explicitly.",
+          "format": "string",
+          "name": "WRAPS_ALLOWED_RECIPIENT_DOMAINS"
+        },
+        {
+          "description": "DynamoDB table holding email history. Defaults to wraps-email-history.",
+          "format": "string",
+          "name": "WRAPS_HISTORY_TABLE_NAME"
+        },
+        {
+          "description": "Wraps API key (wraps_...) for the contacts, segments, topics, templates, broadcasts, events, workflows, approvals, metrics, inbound and brand-kit tools. Without it the server falls back to the session from `wraps auth login`; with neither, only the AWS tools are registered.",
+          "format": "string",
+          "isSecret": true,
+          "name": "WRAPS_API_KEY"
+        },
+        {
+          "description": "Wraps API base URL. Defaults to https://api.wraps.dev; set it for a self-hosted control plane.",
+          "format": "string",
+          "name": "WRAPS_API_URL"
+        },
+        {
+          "description": "Organization id to act in when using a `wraps auth login` session that belongs to several organizations.",
+          "format": "string",
+          "name": "WRAPS_ORG_ID"
+        }
+      ],
+      "identifier": "@wraps.dev/mcp",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.14.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "dd38998713",
+    "published_at": "2026-12-07T16:59:49.867167Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "dev.wraps/email",
+    "server_version": "0.14.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-07T16:59:49.867167Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "0.14.0"
+}

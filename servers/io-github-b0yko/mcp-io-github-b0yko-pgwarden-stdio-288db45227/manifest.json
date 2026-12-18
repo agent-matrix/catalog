@@ -1,0 +1,139 @@
+{
+  "description": "Give AI assistants access to Postgres with per-user permissions and human approval for writes.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:10+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-B0yko-pgwarden.stdio.288db45227",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/B0yko/pgwarden",
+    "homepage": "https://github.com/B0yko/pgwarden",
+    "repository": "https://github.com/B0yko/pgwarden"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Publish the gateway's port; MCP clients connect to /mcp on it.",
+            "name": "-p",
+            "type": "named",
+            "value": "8080:8080"
+          },
+          {
+            "description": "The directory holding pgwarden.yaml and secrets/ from docs/own-database.md (readable by uid 10001).",
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{config_dir}:/etc/pgwarden:ro",
+            "variables": {
+              "config_dir": {
+                "description": "Host directory with pgwarden.yaml and the secrets/ directory created by `pgwarden keys generate`.",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/b0yko/pgwarden:0.1.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.B0yko/pgwarden",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "/etc/pgwarden/pgwarden.yaml",
+          "description": "Path to pgwarden.yaml inside the container.",
+          "isRequired": true,
+          "name": "PGWARDEN_CONFIG"
+        },
+        {
+          "description": "Target Postgres 16+ DSN: host, port and database, no user or password.",
+          "isRequired": true,
+          "name": "PGWARDEN_TARGET_DSN",
+          "placeholder": "postgresql://db.example.com:5432/app?sslmode=verify-full"
+        },
+        {
+          "description": "State database DSN, connecting as the pgwarden_app role that `pgwarden db init` creates.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "PGWARDEN_STATE_DSN",
+          "placeholder": "postgresql://pgwarden_app:<password>@db.example.com:5432/pgwarden_state"
+        },
+        {
+          "default": "/etc/pgwarden/secrets/role_secret",
+          "description": "File with the secret that derives each login role's SCRAM password.",
+          "isRequired": true,
+          "name": "PGWARDEN_ROLE_SECRET_FILE"
+        },
+        {
+          "default": "/etc/pgwarden/secrets/signing_key.pem",
+          "description": "File with the Ed25519 key that signs access tokens.",
+          "isRequired": true,
+          "name": "PGWARDEN_SIGNING_KEY_FILE"
+        },
+        {
+          "default": "/etc/pgwarden/secrets/session_secret",
+          "description": "File with the browser session secret.",
+          "isRequired": true,
+          "name": "PGWARDEN_SESSION_SECRET_FILE"
+        },
+        {
+          "default": "/etc/pgwarden/secrets/oidc_client_secret",
+          "description": "File with the client secret your identity provider issued for pgwarden.",
+          "isRequired": true,
+          "name": "PGWARDEN_OIDC_CLIENT_SECRET_FILE"
+        }
+      ],
+      "identifier": "ghcr.io/b0yko/pgwarden:0.1.1",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Publish the gateway's port; MCP clients connect to /mcp on it.",
+          "name": "-p",
+          "type": "named",
+          "value": "8080:8080"
+        },
+        {
+          "description": "The directory holding pgwarden.yaml and secrets/ from docs/own-database.md (readable by uid 10001).",
+          "isRequired": true,
+          "name": "-v",
+          "type": "named",
+          "value": "{config_dir}:/etc/pgwarden:ro",
+          "variables": {
+            "config_dir": {
+              "description": "Host directory with pgwarden.yaml and the secrets/ directory created by `pgwarden keys generate`.",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:8080/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "288db45227",
+    "published_at": "2026-11-21T09:47:46.779523Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.B0yko/pgwarden",
+    "server_version": "0.1.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-21T09:47:46.779523Z"
+  },
+  "title": "pgwarden",
+  "type": "mcp_server",
+  "version": "0.1.1"
+}

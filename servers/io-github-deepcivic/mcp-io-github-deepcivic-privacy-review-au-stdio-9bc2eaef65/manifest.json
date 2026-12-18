@@ -1,0 +1,88 @@
+{
+  "description": "Review a project for privacy issues under the Australian Privacy Principles. Not legal advice.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:20+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-DeepCivic-privacy-review-au.stdio.9bc2eaef65",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/DeepCivic/civic-lab",
+    "homepage": "https://github.com/DeepCivic/civic-lab",
+    "repository": "https://github.com/DeepCivic/civic-lab"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "The folder to review, mounted read-only at /work. Ask for a review of /work.",
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{project_dir}:/work:ro",
+            "variables": {
+              "project_dir": {
+                "description": "Absolute path of the project (repository and documents) to review",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/deepcivic/privacy-review-au:0.2.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.DeepCivic/privacy-review-au",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Set to 1 to enable probe_deployment, which fetches a public URL and its privacy policy. Off by default.",
+          "format": "string",
+          "name": "PRIVACY_REVIEW_AU_LIVE"
+        }
+      ],
+      "identifier": "ghcr.io/deepcivic/privacy-review-au:0.2.0",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "The folder to review, mounted read-only at /work. Ask for a review of /work.",
+          "isRequired": true,
+          "name": "-v",
+          "type": "named",
+          "value": "{project_dir}:/work:ro",
+          "variables": {
+            "project_dir": {
+              "description": "Absolute path of the project (repository and documents) to review",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "9bc2eaef65",
+    "published_at": "2026-12-14T11:57:13.513719Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.DeepCivic/privacy-review-au",
+    "server_version": "0.2.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-14T11:57:13.513719Z"
+  },
+  "title": "Australian privacy review (APPs)",
+  "type": "mcp_server",
+  "version": "0.2.0"
+}

@@ -1,0 +1,92 @@
+{
+  "description": "Policy-based SQL firewall and read-only database tools for LLM agents.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:33+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-jmmana-sqlguardllm.stdio.ddb67775e8",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/jmmana/sqlguardllm",
+    "homepage": "https://github.com/jmmana/sqlguardllm",
+    "repository": "https://github.com/jmmana/sqlguardllm"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          {
+            "name": "--with",
+            "type": "named",
+            "value": "sqlguardllm[mcp]==1.1.0"
+          },
+          "sqlguardllm==1.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.jmmana/sqlguardllm",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "SQLAlchemy URL for a least-privilege read-only database account",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "DATABASE_URL"
+        }
+      ],
+      "identifier": "sqlguardllm",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        },
+        {
+          "description": "Absolute path to a trusted policy file",
+          "format": "filepath",
+          "isRequired": true,
+          "name": "--policy",
+          "type": "named"
+        },
+        {
+          "description": "Trusted context JSON or @file for row filters",
+          "isSecret": true,
+          "name": "--context",
+          "type": "named"
+        }
+      ],
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "runtimeArguments": [
+        {
+          "name": "--with",
+          "type": "named",
+          "value": "sqlguardllm[mcp]==1.1.0"
+        }
+      ],
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.1.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "ddb67775e8",
+    "published_at": "2026-12-03T23:53:31.467888Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.jmmana/sqlguardllm",
+    "server_version": "1.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-03T23:53:31.467888Z"
+  },
+  "title": "SQLGuardLLM",
+  "type": "mcp_server",
+  "version": "1.1.0"
+}

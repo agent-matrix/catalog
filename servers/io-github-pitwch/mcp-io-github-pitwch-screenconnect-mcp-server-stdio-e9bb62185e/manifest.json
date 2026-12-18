@@ -1,0 +1,103 @@
+{
+  "description": "MCP server for ScreenConnect RESTful API Manager: read, write and gated destructive tools",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:40+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-pitwch-screenconnect-mcp-server.stdio.e9bb62185e",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/pitwch/screenconnect-mcp-server",
+    "homepage": "https://github.com/pitwch/screenconnect-mcp-server",
+    "repository": "https://github.com/pitwch/screenconnect-mcp-server"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "screenconnect-mcp-server@0.3.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.pitwch/screenconnect-mcp-server",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "ScreenConnect instance HTTPS URL, e.g. https://your-instance.example.com (http is rejected)",
+          "format": "string",
+          "isRequired": true,
+          "name": "SCREENCONNECT_BASE_URL"
+        },
+        {
+          "description": "RESTful API Manager extension shared secret (sent as CTRLAuthHeader)",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "SCREENCONNECT_API_SECRET"
+        },
+        {
+          "choices": [
+            "read",
+            "write",
+            "destructive"
+          ],
+          "default": "read",
+          "description": "Tool mode: read (default), write or destructive. write/destructive require a session scope allowlist unless SCREENCONNECT_ALLOW_UNSCOPED_MUTATIONS=true",
+          "format": "string",
+          "name": "SCREENCONNECT_MODE"
+        },
+        {
+          "default": "false",
+          "description": "Must be true (together with SCREENCONNECT_MODE=destructive) to expose destructive tools (commands, toolbox, create_session)",
+          "format": "string",
+          "name": "SCREENCONNECT_ENABLE_COMMANDS"
+        },
+        {
+          "description": "Recommended tenant allowlist: comma-separated <1..8>=<value> pairs matched against CustomProperty1..8 (e.g. 1=YourCompany or 1=Contoso,1=Lab)",
+          "format": "string",
+          "name": "SCREENCONNECT_ALLOWED_CUSTOM_PROPERTIES"
+        },
+        {
+          "description": "Optional comma-separated ScreenConnect session GUIDs to pin access to specific machines",
+          "format": "string",
+          "name": "SCREENCONNECT_ALLOWED_SESSION_IDS"
+        },
+        {
+          "description": "Optional comma-separated session/machine name prefixes (e.g. LAB-,PITW-)",
+          "format": "string",
+          "name": "SCREENCONNECT_ALLOWED_NAME_PREFIXES"
+        },
+        {
+          "description": "Optional comma-separated full session group paths (only on instances returning SessionGroupPath/GroupName)",
+          "format": "string",
+          "name": "SCREENCONNECT_ALLOWED_GROUPS"
+        }
+      ],
+      "identifier": "screenconnect-mcp-server",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.3.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "e9bb62185e",
+    "published_at": "2026-12-01T15:17:55.79214Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.pitwch/screenconnect-mcp-server",
+    "server_version": "0.3.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-01T15:17:55.79214Z"
+  },
+  "title": "ScreenConnect",
+  "type": "mcp_server",
+  "version": "0.3.0"
+}

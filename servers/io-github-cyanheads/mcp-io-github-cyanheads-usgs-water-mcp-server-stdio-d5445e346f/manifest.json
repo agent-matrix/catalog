@@ -1,0 +1,115 @@
+{
+  "description": "Query real-time and historical USGS water data from ~8,000 stream gages and groundwater wells.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:54+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-cyanheads-usgs-water-mcp-server.stdio.d5445e346f",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/cyanheads/usgs-water-mcp-server",
+    "homepage": "https://github.com/cyanheads/usgs-water-mcp-server",
+    "repository": "https://github.com/cyanheads/usgs-water-mcp-server"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@cyanheads/usgs-water-mcp-server@0.6.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.cyanheads/usgs-water-mcp-server",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Selects the HTTP transport.",
+          "format": "string",
+          "name": "MCP_TRANSPORT_TYPE",
+          "value": "http"
+        },
+        {
+          "description": "Custom User-Agent string for USGS Water Data API requests. Defaults to a descriptive identifier including the repo URL.",
+          "format": "string",
+          "name": "USGS_USER_AGENT"
+        },
+        {
+          "default": "30000",
+          "description": "HTTP request timeout in milliseconds for each USGS Water Data API request. Every tool call also has a shared 45-second deadline across its requests and retries. Default: 30000.",
+          "format": "string",
+          "name": "USGS_REQUEST_TIMEOUT_MS"
+        },
+        {
+          "description": "Optional api.data.gov key for the USGS Water Data APIs, sent as the X-Api-Key header. Without one, requests share the anonymous per-IP hourly limit (1,000 requests on the OGC collections); a shared or hosted deployment should set one.",
+          "format": "string",
+          "isSecret": true,
+          "name": "USGS_API_KEY"
+        },
+        {
+          "default": "false",
+          "description": "Set to true to make water_dataframe_drop callable \u2014 it removes one staged table from a DataCanvas. Off by default, which lists the tool as disabled. Needs CANVAS_PROVIDER_TYPE=duckdb to have anything to drop.",
+          "format": "string",
+          "name": "WATER_DATAFRAME_DROP_ENABLED"
+        },
+        {
+          "default": "127.0.0.1",
+          "description": "The hostname for the HTTP server.",
+          "format": "string",
+          "name": "MCP_HTTP_HOST"
+        },
+        {
+          "default": "3010",
+          "description": "The port to run the HTTP server on.",
+          "format": "string",
+          "name": "MCP_HTTP_PORT"
+        },
+        {
+          "default": "/mcp",
+          "description": "The endpoint path for the MCP server.",
+          "format": "string",
+          "name": "MCP_HTTP_ENDPOINT_PATH"
+        },
+        {
+          "default": "none",
+          "description": "Authentication mode to use: 'none', 'jwt', or 'oauth'.",
+          "format": "string",
+          "name": "MCP_AUTH_MODE"
+        },
+        {
+          "default": "info",
+          "description": "Sets the minimum log level for output (e.g., 'debug', 'info', 'warn').",
+          "format": "string",
+          "name": "MCP_LOG_LEVEL"
+        }
+      ],
+      "identifier": "@cyanheads/usgs-water-mcp-server",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:3010/mcp"
+      },
+      "version": "0.6.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "d5445e346f",
+    "published_at": "2026-11-11T12:38:38.306844Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.cyanheads/usgs-water-mcp-server",
+    "server_version": "0.6.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-11T12:38:38.306844Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "0.6.0"
+}

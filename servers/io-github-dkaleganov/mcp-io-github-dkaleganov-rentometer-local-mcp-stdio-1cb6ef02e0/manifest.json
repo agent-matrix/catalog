@@ -1,0 +1,113 @@
+{
+  "description": "Unofficial local server for the Rentometer API: rent data, per-call costs and daily spend caps.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:01+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-dkaleganov-rentometer-local-mcp.stdio.1cb6ef02e0",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/dkaleganov/rentometer-local-mcp",
+    "homepage": "https://github.com/dkaleganov/rentometer-local-mcp",
+    "repository": "https://github.com/dkaleganov/rentometer-local-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "rentometer-local-mcp==0.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.dkaleganov/rentometer-local-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Your own Rentometer API key, from a Pro subscription with API access. Needed for any call to Rentometer.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "RENTOMETER_API_KEY"
+        },
+        {
+          "description": "QuickView credits that may be spent per UTC day. 0, the default, switches off the rent summary, area facts, ranking and screening tools.",
+          "name": "RENTOMETER_DAILY_QUICKVIEW_CREDITS"
+        },
+        {
+          "description": "Premium credits that may be spent per UTC day. 0, the default, switches off the nearby comps and listing history tools.",
+          "name": "RENTOMETER_DAILY_PREMIUM_CREDITS"
+        },
+        {
+          "description": "Pro Report credits that may be spent per UTC day. 0, the default, switches off report requests.",
+          "name": "RENTOMETER_DAILY_PRO_REPORT_CREDITS"
+        },
+        {
+          "description": "Most properties in one batch, up to 1,000; each costs a QuickView credit. 0, the default, means no batch tool.",
+          "name": "RENTOMETER_MAX_BATCH_SIZE"
+        },
+        {
+          "description": "An existing folder where Pro Report PDFs may be saved. Unset, the default, means no saving tool.",
+          "name": "RENTOMETER_DOWNLOAD_DIR"
+        },
+        {
+          "description": "Where the spend journal and the ledger of paid calls live. Defaults to $XDG_STATE_HOME/rentometer-local-mcp, else ~/.local/state/rentometer-local-mcp. Keep it on a local disk.",
+          "name": "RENTOMETER_STATE_DIR"
+        },
+        {
+          "description": "How long an identical lookup is answered from memory, in seconds. Default 43200; 0 turns that off.",
+          "name": "RENTOMETER_CACHE_TTL_SECONDS"
+        },
+        {
+          "description": "Your own price per QuickView credit, to make dollar estimates exact.",
+          "name": "RENTOMETER_USD_PER_QUICKVIEW_CREDIT"
+        },
+        {
+          "description": "Your own price per Premium credit, to make dollar estimates exact.",
+          "name": "RENTOMETER_USD_PER_PREMIUM_CREDIT"
+        },
+        {
+          "description": "Your own price per Pro Report credit, to make dollar estimates exact.",
+          "name": "RENTOMETER_USD_PER_PRO_REPORT_CREDIT"
+        },
+        {
+          "description": "An analytics label sent to Rentometer as its tool parameter. Unset, the default, sends none.",
+          "name": "RENTOMETER_TOOL_TAG"
+        },
+        {
+          "description": "Seconds allowed for one whole exchange with Rentometer, 5 to 120. Default 30.",
+          "name": "RENTOMETER_TIMEOUT_SECONDS"
+        },
+        {
+          "description": "WARNING by default. INFO adds one line per call to stderr: tool, route and duration, never an argument.",
+          "name": "RENTOMETER_LOG_LEVEL"
+        }
+      ],
+      "identifier": "rentometer-local-mcp",
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "1cb6ef02e0",
+    "published_at": "2026-12-14T22:08:52.079112Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.dkaleganov/rentometer-local-mcp",
+    "server_version": "0.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-14T22:08:52.079112Z"
+  },
+  "title": "Rentometer (unofficial, local)",
+  "type": "mcp_server",
+  "version": "0.1.0"
+}

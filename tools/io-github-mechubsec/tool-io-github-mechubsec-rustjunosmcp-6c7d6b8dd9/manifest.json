@@ -1,0 +1,125 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/mechubsec/rustjunosmcp:2.6.1"
+      }
+    }
+  ],
+  "description": "Juniper Junos/SRX MCP server: scoped, audited, two-person change control. Rust.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:55+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/mechubsec/rustjunosmcp",
+  "id": "tool.io-github-mechubsec-rustjunosmcp.6c7d6b8dd9",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/mechubsec/rustjunosmcp",
+    "homepage": "https://github.com/mechubsec/rustjunosmcp",
+    "repository": "https://github.com/mechubsec/rustjunosmcp"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Juniper Junos/SRX MCP server: scoped, audited, two-person change control. Rust.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.mechubsec/rustjunosmcp",
+      "request_type": "POST",
+      "url": "https://github.com/mechubsec/rustjunosmcp"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "isRequired": true,
+            "type": "positional",
+            "value": "--rm"
+          },
+          {
+            "isRequired": true,
+            "type": "positional",
+            "value": "-i"
+          },
+          {
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{devices_file}:/etc/jmcp/devices.json:ro",
+            "variables": {
+              "devices_file": {
+                "description": "Absolute host path to devices.json (Juniper/junos-mcp-server inventory format)",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{keys_dir}:/etc/jmcp/keys:ro",
+            "variables": {
+              "keys_dir": {
+                "description": "Absolute host directory holding SSH private keys referenced by devices.json",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{state_dir}:/var/lib/jmcp",
+            "variables": {
+              "state_dir": {
+                "description": "Absolute host directory for persistent state (known_hosts, leases, staging); must be owned by UID 65532",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/mechubsec/rustjunosmcp:2.6.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.mechubsec/rustjunosmcp",
+  "provenance": {
+    "identity_key": "d03b92e182",
+    "promoted_from": "mcp.io-github-mechubsec-rustjunosmcp.stdio.d03b92e182",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.mechubsec/rustjunosmcp",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-mechubsec-rustjunosmcp.stdio.d03b92e182",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/mechubsec/rustjunosmcp",
+  "summary": "Juniper Junos/SRX MCP server: scoped, audited, two-person change control. Rust.",
+  "tags": [
+    "audited",
+    "change",
+    "juniper",
+    "junos",
+    "person",
+    "rustjunosmcp",
+    "scoped"
+  ],
+  "title": "rust-junosmcp",
+  "type": "tool",
+  "version": "2.6.1"
+}

@@ -1,0 +1,83 @@
+{
+  "description": "MCP server for Ubiquiti UISP's REST API - network/ISP infrastructure monitoring for MSPs.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:05+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-WYRE-AI-uisp-mcp.stdio.3f0a1c6330",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/WYRE-AI/uisp-mcp",
+    "homepage": "https://github.com/WYRE-AI/uisp-mcp",
+    "repository": "https://github.com/WYRE-AI/uisp-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/wyre-ai/uisp-mcp:v1.0.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.WYRE-AI/uisp-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "UISP account token, generated in the UISP console under Settings > Users > API tokens.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "UISP_API_KEY"
+        },
+        {
+          "description": "Base URL of the UISP instance this connector talks to, e.g. https://uisp.example.com. UISP has no shared multi-tenant endpoint; every deployment runs at its own instance FQDN.",
+          "format": "string",
+          "isRequired": true,
+          "name": "UISP_BASE_URL"
+        },
+        {
+          "default": "stdio",
+          "description": "Transport mode for the server. Set to 'stdio' for local CLI use; the image defaults to 'http' for gateway hosting.",
+          "format": "string",
+          "name": "MCP_TRANSPORT"
+        },
+        {
+          "default": "env",
+          "description": "Credential source: 'env' reads vars locally, 'gateway' expects header injection from the WYRE MCP Gateway.",
+          "format": "string",
+          "name": "AUTH_MODE"
+        },
+        {
+          "default": "info",
+          "description": "Log verbosity: debug, info, warn, error",
+          "format": "string",
+          "name": "LOG_LEVEL"
+        }
+      ],
+      "identifier": "ghcr.io/wyre-ai/uisp-mcp:v1.0.2",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "3f0a1c6330",
+    "published_at": "2026-11-20T19:26:00.182567Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.WYRE-AI/uisp-mcp",
+    "server_version": "1.0.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-20T19:26:00.182567Z"
+  },
+  "title": "UISP",
+  "type": "mcp_server",
+  "version": "1.0.2"
+}

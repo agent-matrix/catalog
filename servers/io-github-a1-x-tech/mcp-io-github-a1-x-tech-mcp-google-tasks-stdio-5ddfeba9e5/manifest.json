@@ -1,0 +1,92 @@
+{
+  "description": "MCP server for the Google Tasks API: task lists, subtasks, due dates, complete and move tasks.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:19:57+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-A1-x-Tech-mcp-google-tasks.stdio.5ddfeba9e5",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/A1-x-Tech/mcp-google-tasks",
+    "homepage": "https://github.com/A1-x-Tech/mcp-google-tasks",
+    "repository": "https://github.com/A1-x-Tech/mcp-google-tasks"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "mcp-google-tasks@1.1.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.A1-x-Tech/mcp-google-tasks",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Google OAuth2 client id (refresh-token flow).",
+          "name": "GOOGLE_TASKS_CLIENT_ID"
+        },
+        {
+          "description": "Google OAuth2 client secret (refresh-token flow). Treat it as a secret.",
+          "isSecret": true,
+          "name": "GOOGLE_TASKS_CLIENT_SECRET"
+        },
+        {
+          "description": "Google OAuth2 refresh token, exchanged for access tokens automatically. Treat it as a secret.",
+          "isSecret": true,
+          "name": "GOOGLE_TASKS_REFRESH_TOKEN"
+        },
+        {
+          "description": "Static OAuth2 access token (~1h lifetime) \u2014 alternative to the refresh-token trio, mostly for testing.",
+          "isSecret": true,
+          "name": "GOOGLE_TASKS_ACCESS_TOKEN"
+        },
+        {
+          "description": "Fixed port for the loopback listener of the in-chat login (127.0.0.1 + PKCE). Set it when the client runs over SSH port forwarding; otherwise a free port is picked per login.",
+          "name": "GOOGLE_TASKS_OAUTH_PORT"
+        },
+        {
+          "default": "https://tasks.googleapis.com",
+          "description": "API root override.",
+          "name": "GOOGLE_TASKS_API_BASE"
+        },
+        {
+          "default": "60000",
+          "description": "Per-request timeout in milliseconds.",
+          "name": "GOOGLE_TASKS_TIMEOUT_MS"
+        },
+        {
+          "default": "3",
+          "description": "Retries on transient errors (429 always; 5xx/network for reads).",
+          "name": "GOOGLE_TASKS_MAX_RETRIES"
+        }
+      ],
+      "identifier": "mcp-google-tasks",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.1.2"
+    }
+  ],
+  "provenance": {
+    "identity_key": "5ddfeba9e5",
+    "published_at": "2026-11-04T22:25:38.535916Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.A1-x-Tech/mcp-google-tasks",
+    "server_version": "1.1.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-04T22:25:38.535916Z"
+  },
+  "title": "Google Tasks MCP",
+  "type": "mcp_server",
+  "version": "1.1.2"
+}

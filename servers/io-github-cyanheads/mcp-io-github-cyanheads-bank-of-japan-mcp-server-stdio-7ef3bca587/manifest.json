@@ -1,0 +1,108 @@
+{
+  "description": "Search Bank of Japan statistics and retrieve time series, Tankan surveys, and policy rates via MCP.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:45+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-cyanheads-bank-of-japan-mcp-server.stdio.7ef3bca587",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/cyanheads/bank-of-japan-mcp-server",
+    "homepage": "https://github.com/cyanheads/bank-of-japan-mcp-server",
+    "repository": "https://github.com/cyanheads/bank-of-japan-mcp-server"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@cyanheads/bank-of-japan-mcp-server@0.1.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.cyanheads/bank-of-japan-mcp-server",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Writable directory for the local BOJ catalog. Leave blank to use the per-user cache.",
+          "format": "string",
+          "name": "BOJ_CATALOG_DIR"
+        },
+        {
+          "default": "false",
+          "description": "Set true to expose the tool that deletes staged tables. Requires DuckDB.",
+          "format": "string",
+          "name": "BOJ_DATAFRAME_DROP_ENABLED"
+        },
+        {
+          "description": "Selects the HTTP transport.",
+          "format": "string",
+          "name": "MCP_TRANSPORT_TYPE",
+          "value": "http"
+        },
+        {
+          "default": "127.0.0.1",
+          "description": "The hostname for the HTTP server.",
+          "format": "string",
+          "name": "MCP_HTTP_HOST"
+        },
+        {
+          "default": "3010",
+          "description": "The port to run the HTTP server on.",
+          "format": "string",
+          "name": "MCP_HTTP_PORT"
+        },
+        {
+          "default": "/mcp",
+          "description": "The endpoint path for the MCP server.",
+          "format": "string",
+          "name": "MCP_HTTP_ENDPOINT_PATH"
+        },
+        {
+          "description": "Public origin for TLS-terminating proxies (e.g. https://mcp.example.com). Leave unset for direct deployments.",
+          "format": "string",
+          "name": "MCP_PUBLIC_URL"
+        },
+        {
+          "default": "none",
+          "description": "Authentication mode to use: 'none', 'jwt', or 'oauth'.",
+          "format": "string",
+          "name": "MCP_AUTH_MODE"
+        },
+        {
+          "default": "info",
+          "description": "Minimum log level for output (debug, info, warning, error).",
+          "format": "string",
+          "name": "MCP_LOG_LEVEL"
+        }
+      ],
+      "identifier": "@cyanheads/bank-of-japan-mcp-server",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:3010/mcp"
+      },
+      "version": "0.1.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "7ef3bca587",
+    "published_at": "2026-11-30T18:28:19.185633Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.cyanheads/bank-of-japan-mcp-server",
+    "server_version": "0.1.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-30T18:28:19.185633Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "0.1.1"
+}

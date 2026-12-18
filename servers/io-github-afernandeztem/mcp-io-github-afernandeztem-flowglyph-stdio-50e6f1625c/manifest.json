@@ -1,0 +1,89 @@
+{
+  "description": "UiPath, SAP, BPMN, n8n and OpenAPI automations as governed MCP tools: policy, one run per key, audit",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:12+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-afernandeztem-flowglyph.stdio.50e6f1625c",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/afernandeztem/FlowGlyph",
+    "homepage": "https://github.com/afernandeztem/FlowGlyph",
+    "repository": "https://github.com/afernandeztem/FlowGlyph"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          {
+            "description": "The MCP SDK and jsonschema, which the gateway needs",
+            "name": "--with",
+            "type": "named",
+            "value": "flowglyph[mcp]"
+          },
+          "flowglyph==0.1.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.afernandeztem/flowglyph",
+  "packages": [
+    {
+      "identifier": "flowglyph",
+      "packageArguments": [
+        {
+          "description": "The subcommand that starts the MCP server",
+          "type": "positional",
+          "value": "serve",
+          "valueHint": "serve"
+        },
+        {
+          "description": "A catalog directory written by `flowglyph extract`",
+          "format": "filepath",
+          "isRequired": true,
+          "type": "positional",
+          "valueHint": "catalog_dir"
+        },
+        {
+          "description": "Policy YAML: what the agent may run. Without it, destructive steps wait for approval",
+          "format": "filepath",
+          "name": "--policy",
+          "type": "named",
+          "valueHint": "policy.yaml"
+        }
+      ],
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "runtimeArguments": [
+        {
+          "description": "The MCP SDK and jsonschema, which the gateway needs",
+          "name": "--with",
+          "type": "named",
+          "value": "flowglyph[mcp]"
+        }
+      ],
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "50e6f1625c",
+    "published_at": "2026-11-08T19:34:24.709649Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.afernandeztem/flowglyph",
+    "server_version": "0.1.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-08T19:34:24.709649Z"
+  },
+  "title": "FlowGlyph",
+  "type": "mcp_server",
+  "version": "0.1.1"
+}

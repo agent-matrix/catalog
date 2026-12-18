@@ -1,0 +1,81 @@
+{
+  "description": "MCP server for ListSmith \u2014 x402 listing grades ($0.10) and repairs ($0.50) on Base",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:52+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-QuincyGB-list-smith-mcp.stdio.f78236b2b0",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/QuincyGB/token-verdict-tools",
+    "homepage": "https://github.com/QuincyGB/token-verdict-tools",
+    "repository": "https://github.com/QuincyGB/token-verdict-tools"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "list-smith-mcp==0.1.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.QuincyGB/list-smith-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "EVM private key (0x...) of a wallet holding USDC on Base. Used locally to sign the x402 EIP-3009 authorization. For paid calls.",
+          "format": "string",
+          "isSecret": true,
+          "name": "AGENT_PRIVATE_KEY"
+        },
+        {
+          "description": "Path to a file containing that key (alternative to AGENT_PRIVATE_KEY).",
+          "format": "filepath",
+          "name": "AGENT_KEY_FILE"
+        },
+        {
+          "description": "Service base URL override (default: production).",
+          "format": "string",
+          "name": "LIST_SMITH_URL"
+        },
+        {
+          "default": "100000",
+          "description": "Spend guard per grade call in USDC micro-units (default 100000 = $0.10, the known price). The client refuses to sign anything priced above it.",
+          "format": "number",
+          "name": "LIST_SMITH_GRADE_MAX_AMOUNT_UNITS"
+        },
+        {
+          "default": "500000",
+          "description": "Spend guard per fix call in USDC micro-units (default 500000 = $0.50, the known price). The client refuses to sign anything priced above it.",
+          "format": "number",
+          "name": "LIST_SMITH_FIX_MAX_AMOUNT_UNITS"
+        }
+      ],
+      "identifier": "list-smith-mcp",
+      "registryType": "pypi",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "f78236b2b0",
+    "published_at": "2026-10-23T17:48:01.873485Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.QuincyGB/list-smith-mcp",
+    "server_version": "0.1.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-23T17:48:01.873485Z"
+  },
+  "title": "ListSmith",
+  "type": "mcp_server",
+  "version": "0.1.1"
+}

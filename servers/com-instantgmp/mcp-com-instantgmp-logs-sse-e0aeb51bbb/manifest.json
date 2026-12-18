@@ -1,0 +1,60 @@
+{
+  "description": "Read-only AI access to InstantGMP equipment and room logs, tasks and log entries.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:18:56+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.com-instantgmp-logs.sse.e0aeb51bbb",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/anardoneinstantgmp/igmp-mcps",
+    "homepage": "https://github.com/anardoneinstantgmp/igmp-mcps",
+    "repository": "https://github.com/anardoneinstantgmp/igmp-mcps"
+  },
+  "mcp_registration": {
+    "server": {
+      "transport": "SSE",
+      "url": "https://{company}.igmpapp.com/rest/mcpservers/logs/mcplogsserver"
+    }
+  },
+  "name": "com.instantgmp/logs",
+  "provenance": {
+    "identity_key": "e0aeb51bbb",
+    "published_at": "2026-12-04T18:03:22.640623Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "com.instantgmp/logs",
+    "server_version": "1.0.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-04T18:03:22.640623Z"
+  },
+  "remotes": [
+    {
+      "headers": [
+        {
+          "description": "Login of an APIUser-type personnel record in your InstantGMP system",
+          "isRequired": true,
+          "name": "X-Api-User"
+        },
+        {
+          "description": "Password for that API user",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "X-Api-Password"
+        }
+      ],
+      "type": "streamable-http",
+      "url": "https://{company}.igmpapp.com/rest/mcpservers/logs/mcplogsserver",
+      "variables": {
+        "company": {
+          "description": "Your InstantGMP subdomain, for example yourcompany in https://yourcompany.igmpapp.com",
+          "isRequired": true
+        }
+      }
+    }
+  ],
+  "title": "InstantGMP Equipment and Room Logs",
+  "type": "mcp_server",
+  "version": "1.0.0"
+}

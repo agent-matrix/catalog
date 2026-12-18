@@ -1,0 +1,108 @@
+{
+  "description": "Give your AI agent what web search doesn't reach: podcasts and videos, Chinese communities, papers.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:10+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Battam1111-omniseek.stdio.7e923704c0",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/Battam1111/omniseek",
+    "homepage": "https://github.com/Battam1111/omniseek",
+    "repository": "https://github.com/Battam1111/omniseek"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Serve HTTP on port 8765 of this machine only",
+            "name": "--publish",
+            "type": "named",
+            "value": "127.0.0.1:8765:8765"
+          },
+          {
+            "description": "Keep OmniSeek's state, including its bearer token, between runs",
+            "name": "--volume",
+            "type": "named",
+            "value": "{data_dir}:/root/.omniseek",
+            "variables": {
+              "data_dir": {
+                "default": "~/.omniseek-docker",
+                "description": "A folder on this machine for OmniSeek's state",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/battam1111/omniseek:v0.3.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Battam1111/omniseek",
+  "packages": [
+    {
+      "identifier": "ghcr.io/battam1111/omniseek:v0.3.0",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Serve HTTP on port 8765 of this machine only",
+          "name": "--publish",
+          "type": "named",
+          "value": "127.0.0.1:8765:8765"
+        },
+        {
+          "description": "Keep OmniSeek's state, including its bearer token, between runs",
+          "name": "--volume",
+          "type": "named",
+          "value": "{data_dir}:/root/.omniseek",
+          "variables": {
+            "data_dir": {
+              "default": "~/.omniseek-docker",
+              "description": "A folder on this machine for OmniSeek's state",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "headers": [
+          {
+            "description": "The bearer token the container prints on its first start; it is also in credentials/omniseek_http.json inside the state folder",
+            "name": "Authorization",
+            "value": "Bearer {token}",
+            "variables": {
+              "token": {
+                "description": "OmniSeek's bearer token",
+                "isRequired": true,
+                "isSecret": true
+              }
+            }
+          }
+        ],
+        "type": "streamable-http",
+        "url": "http://localhost:8765/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "7e923704c0",
+    "published_at": "2026-11-11T13:58:09.19755Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Battam1111/omniseek",
+    "server_version": "0.3.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-11T13:58:09.19755Z"
+  },
+  "title": "OmniSeek",
+  "type": "mcp_server",
+  "version": "0.3.0"
+}

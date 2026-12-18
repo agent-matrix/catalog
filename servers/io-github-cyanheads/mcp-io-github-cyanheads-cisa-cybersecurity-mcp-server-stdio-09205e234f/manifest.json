@@ -1,0 +1,139 @@
+{
+  "description": "CISA KEV with BOD 26-04 deadlines, SSVC prioritization, and the ICS advisory corpus (CSAF). Keyless.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:46+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-cyanheads-cisa-cybersecurity-mcp-server.stdio.09205e234f",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/cyanheads/cisa-cybersecurity-mcp-server",
+    "homepage": "https://github.com/cyanheads/cisa-cybersecurity-mcp-server",
+    "repository": "https://github.com/cyanheads/cisa-cybersecurity-mcp-server"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@cyanheads/cisa-cybersecurity-mcp-server@0.6.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.cyanheads/cisa-cybersecurity-mcp-server",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "true",
+          "description": "Return bounded results and explicit unprocessed CVE IDs for oversized reads. Set false to reject requests above each tool's workload cap.",
+          "format": "string",
+          "name": "CISA_CLAMP_OVERSIZED_INPUTS"
+        },
+        {
+          "description": "Selects the HTTP transport.",
+          "format": "string",
+          "name": "MCP_TRANSPORT_TYPE",
+          "value": "http"
+        },
+        {
+          "default": "127.0.0.1",
+          "description": "The hostname for the HTTP server.",
+          "format": "string",
+          "name": "MCP_HTTP_HOST"
+        },
+        {
+          "default": "3010",
+          "description": "The port to run the HTTP server on.",
+          "format": "string",
+          "name": "MCP_HTTP_PORT"
+        },
+        {
+          "default": "/mcp",
+          "description": "The endpoint path for the MCP server.",
+          "format": "string",
+          "name": "MCP_HTTP_ENDPOINT_PATH"
+        },
+        {
+          "default": "none",
+          "description": "Authentication mode to use: 'none', 'jwt', or 'oauth'.",
+          "format": "string",
+          "name": "MCP_AUTH_MODE"
+        },
+        {
+          "default": "info",
+          "description": "Sets the minimum log level for output (e.g., 'debug', 'info', 'warn').",
+          "format": "string",
+          "name": "MCP_LOG_LEVEL"
+        },
+        {
+          "default": "*/30 * * * *",
+          "description": "Cron expression for the KEV catalog conditional-refresh poll, on every transport. Set off to disable it; an invalid expression fails startup.",
+          "format": "string",
+          "name": "CISA_KEV_REFRESH_CRON"
+        },
+        {
+          "description": "Filesystem path to the local SQLite index of ICS advisories. Unset, it is csaf.sqlite3 under cisa-cybersecurity-mcp-server in the per-user cache directory: ~/Library/Caches on macOS, $XDG_CACHE_HOME or ~/.cache on Linux, %LOCALAPPDATA% on Windows.",
+          "format": "string",
+          "name": "CISA_CSAF_MIRROR_PATH"
+        },
+        {
+          "default": "true",
+          "description": "Build or retry a new, partially seeded, or content-stale advisory index in the background. Set false for manual seeding.",
+          "format": "string",
+          "name": "CISA_CSAF_MIRROR_AUTO_INIT"
+        },
+        {
+          "default": "17 */6 * * *",
+          "description": "Cron expression for the incremental ICS advisory refresh, on every transport; the refresh also runs once at startup. Set off to disable both; an invalid expression fails startup.",
+          "format": "string",
+          "name": "CISA_CSAF_REFRESH_CRON"
+        },
+        {
+          "default": "21600",
+          "description": "Seconds a fetched SSVC record stays cached. Negative results use one sixth of this value.",
+          "format": "string",
+          "name": "CISA_VULNRICHMENT_CACHE_TTL_SECONDS"
+        },
+        {
+          "default": "900",
+          "description": "Seconds a parsed RSS feed window stays cached.",
+          "format": "string",
+          "name": "CISA_FEED_CACHE_TTL_SECONDS"
+        },
+        {
+          "default": "30000",
+          "description": "Per-request timeout in milliseconds for every upstream fetch.",
+          "format": "string",
+          "name": "CISA_HTTP_TIMEOUT_MS"
+        }
+      ],
+      "identifier": "@cyanheads/cisa-cybersecurity-mcp-server",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:3010/mcp"
+      },
+      "version": "0.6.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "09205e234f",
+    "published_at": "2026-11-28T01:17:26.882633Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.cyanheads/cisa-cybersecurity-mcp-server",
+    "server_version": "0.6.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-28T01:17:26.882633Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "0.6.0"
+}

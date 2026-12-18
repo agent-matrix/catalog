@@ -1,0 +1,88 @@
+{
+  "description": "WebDAV MCP server: your AI agent finds, reads, saves and organizes the files on any WebDAV server.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:41+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-langmail-webdav-mcp.stdio.d054eea3f8",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/langmail/webdav-mcp",
+    "homepage": "https://github.com/langmail/webdav-mcp",
+    "repository": "https://github.com/langmail/webdav-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "webdav-mcp@0.3.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.langmail/webdav-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "URL of your WebDAV folder, such as https://cloud.example.com/remote.php/dav/files/alex/",
+          "format": "string",
+          "isRequired": true,
+          "name": "WEBDAV_URL"
+        },
+        {
+          "description": "Username for the WebDAV server",
+          "format": "string",
+          "isRequired": true,
+          "name": "WEBDAV_USERNAME"
+        },
+        {
+          "description": "Password for the WebDAV server; an app password where the provider offers one",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "WEBDAV_PASSWORD"
+        },
+        {
+          "description": "Optional folder under WEBDAV_URL, such as /Documents, that every tool is confined to",
+          "format": "string",
+          "name": "WEBDAV_ROOT"
+        },
+        {
+          "choices": [
+            "read-only",
+            "no-delete",
+            "everything"
+          ],
+          "default": "everything",
+          "description": "What the agent may do: read-only reads and downloads files; no-delete also saves, creates, moves, copies and renames, but never overwrites or deletes; everything also overwrites and deletes",
+          "format": "string",
+          "name": "MCP_ACCESS"
+        }
+      ],
+      "identifier": "webdav-mcp",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.3.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "d054eea3f8",
+    "published_at": "2026-12-08T08:30:29.929123Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.langmail/webdav-mcp",
+    "server_version": "0.3.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-08T08:30:29.929123Z"
+  },
+  "title": "WebDAV files",
+  "type": "mcp_server",
+  "version": "0.3.0"
+}

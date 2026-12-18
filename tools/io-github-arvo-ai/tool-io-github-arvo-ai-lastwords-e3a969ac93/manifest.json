@@ -1,0 +1,94 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/arvo-ai/lastwords:v0.1.6"
+      }
+    }
+  ],
+  "description": "Heap histograms, Go profiles, crash logs and core dumps from Kubernetes pods before they died.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:09+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/Arvo-AI/lastwords",
+  "id": "tool.io-github-arvo-ai-lastwords.e3a969ac93",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/Arvo-AI/lastwords",
+    "homepage": "https://github.com/Arvo-AI/lastwords",
+    "repository": "https://github.com/Arvo-AI/lastwords"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Heap histograms, Go profiles, crash logs and core dumps from Kubernetes pods before they died.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.Arvo-AI/lastwords",
+      "request_type": "POST",
+      "url": "https://github.com/Arvo-AI/lastwords"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{kube_dir}:/kube:ro",
+            "variables": {
+              "kube_dir": {
+                "description": "Directory holding your kubeconfig, e.g. ~/.kube",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "isRequired": true,
+            "name": "-e",
+            "type": "named",
+            "value": "KUBECONFIG=/kube/config"
+          },
+          "ghcr.io/arvo-ai/lastwords:v0.1.6"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Arvo-AI/lastwords",
+  "provenance": {
+    "identity_key": "658ed4499b",
+    "promoted_from": "mcp.io-github-Arvo-AI-lastwords.stdio.658ed4499b",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Arvo-AI/lastwords",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-Arvo-AI-lastwords.stdio.658ed4499b",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/Arvo-AI/lastwords",
+  "summary": "Heap histograms, Go profiles, crash logs and core dumps from Kubernetes pods before they died.",
+  "tags": [
+    "core",
+    "crash",
+    "heap",
+    "histograms",
+    "lastwords",
+    "logs",
+    "profiles"
+  ],
+  "title": "lastwords",
+  "type": "tool",
+  "version": "0.1.6"
+}

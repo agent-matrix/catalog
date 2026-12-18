@@ -1,0 +1,94 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/sandstrompl/whyreach:0.1.0"
+      }
+    }
+  ],
+  "description": "Read-only Docker network diagnosis: why one container can't reach another, with evidence.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:55+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/SandstromPL/whyreach",
+  "id": "tool.io-github-sandstrompl-whyreach.4927dfc7d7",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/SandstromPL/whyreach",
+    "homepage": "https://github.com/SandstromPL/whyreach",
+    "repository": "https://github.com/SandstromPL/whyreach"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Read-only Docker network diagnosis: why one container can't reach another, with evidence.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.SandstromPL/whyreach",
+      "request_type": "POST",
+      "url": "https://github.com/SandstromPL/whyreach"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Puts whyreach in the host's network namespace, where it sees the host's interfaces, listening sockets and connections.",
+            "name": "--network",
+            "type": "named",
+            "value": "host"
+          },
+          {
+            "description": "Lets whyreach read the containers' listening sockets through /proc/<pid>/net, without probe containers.",
+            "name": "--pid",
+            "type": "named",
+            "value": "host"
+          },
+          {
+            "description": "The Docker API: whyreach reads metadata through an allowlist of endpoints and writes nothing unless you allow probe containers.",
+            "name": "-v",
+            "type": "named",
+            "value": "/var/run/docker.sock:/var/run/docker.sock"
+          },
+          "ghcr.io/sandstrompl/whyreach:0.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.SandstromPL/whyreach",
+  "provenance": {
+    "identity_key": "05304602e0",
+    "promoted_from": "mcp.io-github-SandstromPL-whyreach.stdio.05304602e0",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.SandstromPL/whyreach",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-SandstromPL-whyreach.stdio.05304602e0",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/SandstromPL/whyreach",
+  "summary": "Read-only Docker network diagnosis: why one container can't reach another, with evidence.",
+  "tags": [
+    "container",
+    "diagnosis",
+    "docker",
+    "network",
+    "only",
+    "read",
+    "whyreach"
+  ],
+  "title": "whyreach",
+  "type": "tool",
+  "version": "0.1.0"
+}

@@ -1,0 +1,92 @@
+{
+  "description": "Cross-client Google Workspace admin: 2SV gaps, license waste, sharing drift, safe offboarding.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:57+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Servosity-google-workspace-mcp.stdio.e439971edc",
+  "lifecycle": {
+    "reason": "Missing required package metadata (runtimeHint not provided and registryType='mcpb' not in the inference table)",
+    "status": "disabled"
+  },
+  "links": {
+    "documentation": "https://github.com/servosity/msp-skills",
+    "homepage": "https://github.com/servosity/msp-skills",
+    "repository": "https://github.com/servosity/msp-skills"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Servosity/google-workspace-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Default client tenant (from google-workspace-cli tenants list) for tool calls that name no tenant, including sql, search and raw API calls. Set it when more than one tenant is registered: without it sql and search refuse to answer.",
+          "name": "GOOGLE_WORKSPACE_TENANT"
+        },
+        {
+          "default": "1",
+          "description": "Set to exactly 1 to hide offboard, sync, export, tenants test, tenants remove, workflow archive, the raw API execute tool, and every tool that writes the local learning store (teach, teach-pattern, teach-lookup, teach-playbook, playbook amend, learnings confirm, learnings forget and learnings reject), so only reads reach Google (true or yes are ignored). Leave blank for the full tool set.",
+          "name": "GOOGLE_WORKSPACE_MCP_READ_ONLY"
+        },
+        {
+          "description": "Optional. Set to exactly 1 to keep no local copy of Google Workspace data: reads go to the API, the response cache is off, nothing new is written to the local store, and sync and workflow archive are refused. Leave blank to keep the local mirror.",
+          "name": "GOOGLE_WORKSPACE_NO_LOCAL_DATA"
+        },
+        {
+          "description": "Optional single-organization OAuth access token with Admin SDK scopes, for use instead of registering client tenants. Leave blank once tenants are registered.",
+          "isSecret": true,
+          "name": "GOOGLE_WORKSPACE_TOKEN"
+        },
+        {
+          "description": "Optional alternate name for GOOGLE_WORKSPACE_TOKEN. Leave blank.",
+          "isSecret": true,
+          "name": "ADMIN_ACCESS_TOKEN"
+        },
+        {
+          "description": "Required only when running the MCP server with --transport http. Not needed for the default local stdio transport.",
+          "isSecret": true,
+          "name": "GOOGLE_WORKSPACE_MCP_HTTP_TOKEN"
+        },
+        {
+          "description": "Overrides the https://admin.googleapis.com host, for testing against a mock server. Leave blank.",
+          "name": "GOOGLE_WORKSPACE_BASE_URL"
+        },
+        {
+          "description": "Overrides the User-Agent the CLI sends on Google requests. Leave blank.",
+          "name": "GOOGLE_WORKSPACE_USER_AGENT"
+        },
+        {
+          "description": "Has no effect for this connector (not a Google Workspace tenant). Leave blank.",
+          "name": "PRINTING_PRESS_CLIENT_PROFILE"
+        }
+      ],
+      "fileSha256": "a97258437f4276cf43d09ce785b0ee63ad1bba08cd43b3d73eca9326beed07ec",
+      "identifier": "https://github.com/Servosity/msp-skills/releases/download/google-workspace-v0.1.9/google-workspace-mcp.mcpb",
+      "registryType": "mcpb",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.9"
+    }
+  ],
+  "provenance": {
+    "identity_key": "e439971edc",
+    "published_at": "2026-11-12T05:32:39.922342Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Servosity/google-workspace-mcp",
+    "server_version": "0.1.9",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-12T05:32:39.922342Z"
+  },
+  "title": "Google Workspace MCP",
+  "type": "mcp_server",
+  "version": "0.1.9"
+}

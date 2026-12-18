@@ -1,0 +1,74 @@
+{
+  "description": "Query your Tenable Nessus scanner and .nessus reports from any MCP client",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:41+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-lanz-nessus-mcp.stdio.0ef792476c",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/lanz/nessus-mcp",
+    "homepage": "https://github.com/lanz/nessus-mcp",
+    "repository": "https://github.com/lanz/nessus-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/lanz/nessus-mcp:1.0.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.lanz/nessus-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "The scanner, such as https://nessus.example.com:8834; leave unset for the report tools only",
+          "name": "NESSUS_URL"
+        },
+        {
+          "description": "The API user's access key",
+          "isSecret": true,
+          "name": "NESSUS_ACCESS_KEY"
+        },
+        {
+          "description": "The API user's secret key",
+          "isSecret": true,
+          "name": "NESSUS_SECRET_KEY"
+        },
+        {
+          "description": "A PEM file of CA certificates to trust for the scanner, mounted into the container",
+          "name": "NESSUS_CA_BUNDLE"
+        },
+        {
+          "description": "The folders, mounted into the container, the report tools may read .nessus files from",
+          "name": "NESSUS_MCP_REPORT_DIRS"
+        }
+      ],
+      "identifier": "ghcr.io/lanz/nessus-mcp:1.0.0",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "0ef792476c",
+    "published_at": "2026-12-15T04:11:26.571102Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.lanz/nessus-mcp",
+    "server_version": "1.0.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-15T04:11:26.571102Z"
+  },
+  "title": "Nessus MCP",
+  "type": "mcp_server",
+  "version": "1.0.0"
+}

@@ -1,0 +1,114 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/benethos-hub/benethos-yahoo-finance-mcp:0.10.0"
+      }
+    }
+  ],
+  "description": "Unofficial read-only MCP server exposing Yahoo Finance data (via yfinance) over stdio or HTTP.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:26+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/benethos-hub/yahoo-finance-mcp",
+  "id": "tool.io-github-benethos-hub-benethos-yahoo-finance-mcp.004bb042be",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/benethos-hub/yahoo-finance-mcp",
+    "homepage": "https://github.com/benethos-hub/yahoo-finance-mcp",
+    "repository": "https://github.com/benethos-hub/yahoo-finance-mcp"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Unofficial read-only MCP server exposing Yahoo Finance data (via yfinance) over stdio or HTTP.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.benethos-hub/benethos-yahoo-finance-mcp",
+      "request_type": "POST",
+      "url": "https://github.com/benethos-hub/yahoo-finance-mcp"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "name": "-i",
+            "type": "named"
+          },
+          {
+            "name": "--rm",
+            "type": "named"
+          },
+          {
+            "name": "--no-healthcheck",
+            "type": "named"
+          },
+          {
+            "name": "--read-only",
+            "type": "named"
+          },
+          {
+            "name": "--tmpfs",
+            "type": "named",
+            "value": "/tmp"
+          },
+          {
+            "name": "--tmpfs",
+            "type": "named",
+            "value": "/home/appuser/.cache:uid=10001,gid=10001,mode=0700"
+          },
+          {
+            "name": "--cap-drop",
+            "type": "named",
+            "value": "ALL"
+          },
+          {
+            "name": "--security-opt",
+            "type": "named",
+            "value": "no-new-privileges:true"
+          },
+          "ghcr.io/benethos-hub/benethos-yahoo-finance-mcp:0.10.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.benethos-hub/benethos-yahoo-finance-mcp",
+  "provenance": {
+    "identity_key": "62a18269e6",
+    "promoted_from": "mcp.io-github-benethos-hub-benethos-yahoo-finance-mcp.stdio.62a18269e6",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.benethos-hub/benethos-yahoo-finance-mcp",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-benethos-hub-benethos-yahoo-finance-mcp.stdio.62a18269e6",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/benethos-hub/yahoo-finance-mcp",
+  "summary": "Unofficial read-only MCP server exposing Yahoo Finance data (via yfinance) over stdio or HTTP.",
+  "tags": [
+    "benethos",
+    "data",
+    "exposing",
+    "finance",
+    "only",
+    "read",
+    "unofficial",
+    "yahoo",
+    "yfinance"
+  ],
+  "title": "Benethos Yahoo Finance Mcp",
+  "type": "tool",
+  "version": "0.10.0"
+}

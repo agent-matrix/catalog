@@ -1,0 +1,114 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/hanochzhu/codeagent-memory:0.1.5"
+      }
+    }
+  ],
+  "description": "Local code graph and solution memory for coding agents via CLI and MCP.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:28+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/HanochZhu/codeagent_memory",
+  "id": "tool.io-github-hanochzhu-codeagent-memory.431ce5a622",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/HanochZhu/codeagent_memory",
+    "homepage": "https://github.com/HanochZhu/codeagent_memory",
+    "repository": "https://github.com/HanochZhu/codeagent_memory"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Local code graph and solution memory for coding agents via CLI and MCP.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.HanochZhu/codeagent-memory",
+      "request_type": "POST",
+      "url": "https://github.com/HanochZhu/codeagent_memory"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "type": "positional",
+            "value": "run"
+          },
+          {
+            "type": "positional",
+            "value": "-i"
+          },
+          {
+            "type": "positional",
+            "value": "--rm"
+          },
+          {
+            "type": "positional",
+            "value": "-v"
+          },
+          {
+            "type": "positional",
+            "value": "{workspace}:/work",
+            "valueHint": "workspace_mount",
+            "variables": {
+              "workspace": {
+                "description": "Absolute path of the project directory to index.",
+                "format": "filepath",
+                "isRequired": true,
+                "placeholder": "/path/to/project"
+              }
+            }
+          },
+          {
+            "type": "positional",
+            "value": "-w"
+          },
+          {
+            "type": "positional",
+            "value": "/work"
+          },
+          "ghcr.io/hanochzhu/codeagent-memory:0.1.5"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.HanochZhu/codeagent-memory",
+  "provenance": {
+    "identity_key": "cee257687f",
+    "promoted_from": "mcp.io-github-HanochZhu-codeagent-memory.stdio.cee257687f",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.HanochZhu/codeagent-memory",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-HanochZhu-codeagent-memory.stdio.cee257687f",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/HanochZhu/codeagent_memory",
+  "summary": "Local code graph and solution memory for coding agents via CLI and MCP.",
+  "tags": [
+    "agents",
+    "code",
+    "codeagent",
+    "coding",
+    "graph",
+    "local",
+    "memory",
+    "solution"
+  ],
+  "title": "codeagent-memory",
+  "type": "tool",
+  "version": "0.1.5"
+}

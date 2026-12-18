@@ -1,0 +1,77 @@
+{
+  "description": "Manage a self-hosted DNS firewall: block domains, create policies, read query logs and metrics.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:26+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-hydradns-hydra-mcp.stdio.1080f95e42",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/hydradns/hydradns",
+    "homepage": "https://github.com/hydradns/hydradns",
+    "repository": "https://github.com/hydradns/hydradns"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/hydradns/hydra-cli:0.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.hydradns/hydra-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "http://host.docker.internal:8080",
+          "description": "Base URL of the HydraDNS controlplane API. Inside a container, 'localhost' means the container itself, not the host running the controlplane. On Docker Desktop (Mac/Windows) the default below resolves automatically. On plain Docker Engine (Linux) either run the container with --add-host=host.docker.internal:host-gateway, or use --network host with http://localhost:8080 instead. Full instructions: docs/mcp.md in the repo, 'Running it -> As the container image'.",
+          "isRequired": true,
+          "name": "HYDRA_API_URL"
+        },
+        {
+          "description": "Bearer token for the HydraDNS API, obtained via `hydra login` or the setup wizard. Grants whatever access the token's account has; MCP_ROLE narrows what the MCP tool layer will call, not what the token itself can do against the API directly.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "HYDRA_TOKEN"
+        },
+        {
+          "default": "admin",
+          "description": "Permission scope for this MCP session: admin (default, every tool), operator (every mutating tool except toggle_engine), or reporter (read-only tools only). Any unrecognized value safe-defaults to reporter.",
+          "name": "MCP_ROLE"
+        }
+      ],
+      "identifier": "ghcr.io/hydradns/hydra-cli:0.1.0",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp",
+          "valueHint": "mcp"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "1080f95e42",
+    "published_at": "2026-09-21T04:27:23.27312Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.hydradns/hydra-mcp",
+    "server_version": "0.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-09-21T04:27:23.27312Z"
+  },
+  "title": "HydraDNS",
+  "type": "mcp_server",
+  "version": "0.1.0"
+}

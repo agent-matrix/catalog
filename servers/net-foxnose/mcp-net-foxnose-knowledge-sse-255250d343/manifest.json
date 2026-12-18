@@ -1,0 +1,69 @@
+{
+  "description": "Hybrid search, schema introspection and record CRUD over FoxNose collections",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:25:31+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.net-foxnose-knowledge.sse.255250d343",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {},
+  "mcp_registration": {
+    "server": {
+      "transport": "SSE",
+      "url": "https://{env_key}.fxns.io/{api_prefix}/_mcp"
+    }
+  },
+  "name": "net.foxnose/knowledge",
+  "provenance": {
+    "identity_key": "255250d343",
+    "published_at": "2026-09-14T11:34:18.570713Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "net.foxnose/knowledge",
+    "server_version": "1.0.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-09-14T11:34:18.570713Z"
+  },
+  "remotes": [
+    {
+      "headers": [
+        {
+          "description": "FoxNose API key pair. Scopes follow the key: a collection the key cannot read over REST is not reachable over MCP either.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "Authorization",
+          "value": "Simple {public_key}:{private_key}",
+          "variables": {
+            "private_key": {
+              "description": "Private part of the FoxNose API key pair",
+              "isRequired": true,
+              "isSecret": true
+            },
+            "public_key": {
+              "description": "Public part of the FoxNose API key pair",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "type": "streamable-http",
+      "url": "https://{env_key}.fxns.io/{api_prefix}/_mcp",
+      "variables": {
+        "api_prefix": {
+          "description": "Prefix of the API whose collections this server exposes",
+          "format": "string",
+          "isRequired": true
+        },
+        "env_key": {
+          "description": "Your FoxNose environment key, the fxns.io subdomain shown in the dashboard",
+          "format": "string",
+          "isRequired": true
+        }
+      }
+    }
+  ],
+  "title": "FoxNose Knowledge",
+  "type": "mcp_server",
+  "version": "1.0.0"
+}

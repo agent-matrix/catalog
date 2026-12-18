@@ -1,0 +1,98 @@
+{
+  "description": "MCP server for self-hosted Speedle and Speedle Cloud: authorization checks and policy management",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:11+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-teramoby-speedle-mcp.stdio.e9baf39f58",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/teramoby/speedle-mcp",
+    "homepage": "https://github.com/teramoby/speedle-mcp",
+    "repository": "https://github.com/teramoby/speedle-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@speedle/mcp@1.9.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.teramoby/speedle-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "PMS or Speedle Cloud base URL, for example http://127.0.0.1:6733 or https://cloud.speedle.io. A trailing /policy-mgmt/v1 is accepted.",
+          "isRequired": true,
+          "name": "SPEEDLE_PMS_ENDPOINT"
+        },
+        {
+          "description": "speedle-cloud or speedle. Defaults to speedle. SPEEDLE_PMS_TOKEN alone does not select Speedle Cloud.",
+          "name": "SPEEDLE_PMS_BACKEND"
+        },
+        {
+          "description": "API key (bearer token). Required for speedle-cloud, with scope pms:read or pms:write. The endpoint must use https://. Never logged or echoed.",
+          "isSecret": true,
+          "name": "SPEEDLE_PMS_TOKEN"
+        },
+        {
+          "description": "PEM client certificate for mutual TLS. Requires SPEEDLE_PMS_KEY. Cannot be combined with SPEEDLE_PMS_TOKEN.",
+          "name": "SPEEDLE_PMS_CERT"
+        },
+        {
+          "description": "PEM private key for mutual TLS. Requires SPEEDLE_PMS_CERT. Never logged or echoed.",
+          "isSecret": true,
+          "name": "SPEEDLE_PMS_KEY"
+        },
+        {
+          "description": "Set to true to allow http:// to a non-loopback host without credentials.",
+          "name": "SPEEDLE_PMS_ALLOW_INSECURE_HTTP"
+        },
+        {
+          "description": "Extra PEM CA certificate for a self-hosted https:// server.",
+          "name": "SPEEDLE_PMS_CA_CERT"
+        },
+        {
+          "description": "Set to true to register only the read tools. Same effect as passing --read-only.",
+          "name": "SPEEDLE_PMS_READ_ONLY"
+        }
+      ],
+      "identifier": "@speedle/mcp",
+      "packageArguments": [
+        {
+          "description": "Policy management mode. Registers only the management tools and reads only PMS configuration.",
+          "type": "positional",
+          "value": "manage",
+          "valueHint": "mode"
+        }
+      ],
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.9.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "e9baf39f58",
+    "published_at": "2026-11-17T09:56:13.063588Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.teramoby/speedle-mcp",
+    "server_version": "1.9.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-17T09:56:13.063588Z"
+  },
+  "title": "Speedle",
+  "type": "mcp_server",
+  "version": "1.9.0"
+}

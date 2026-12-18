@@ -1,0 +1,89 @@
+{
+  "description": "Diagnose Apache Flink jobs via the REST API and run read-only SQL via the SQL Gateway",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:21+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-hashroute3-mcp-server-flink.stdio.000d60b922",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/hashroute3/mcp-server-flink",
+    "homepage": "https://github.com/hashroute3/mcp-server-flink",
+    "repository": "https://github.com/hashroute3/mcp-server-flink"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "mcp-server-flink==0.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.hashroute3/mcp-server-flink",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "URL of the Flink JobManager REST API, e.g. http://localhost:8081",
+          "format": "string",
+          "isRequired": true,
+          "name": "FLINK_REST_URL"
+        },
+        {
+          "description": "URL of the Flink SQL Gateway; the SQL tools are off without it",
+          "format": "string",
+          "name": "FLINK_SQL_GATEWAY_URL"
+        },
+        {
+          "description": "Basic auth user name for Flink",
+          "format": "string",
+          "name": "FLINK_USERNAME"
+        },
+        {
+          "description": "Basic auth password for Flink",
+          "format": "string",
+          "isSecret": true,
+          "name": "FLINK_PASSWORD"
+        },
+        {
+          "description": "Bearer token for Flink",
+          "format": "string",
+          "isSecret": true,
+          "name": "FLINK_TOKEN"
+        },
+        {
+          "default": "false",
+          "description": "Set to true to register job control tools and allow any SQL statement",
+          "format": "boolean",
+          "name": "FLINK_MCP_ALLOW_WRITE"
+        }
+      ],
+      "identifier": "mcp-server-flink",
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "000d60b922",
+    "published_at": "2026-12-07T05:04:23.391086Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.hashroute3/mcp-server-flink",
+    "server_version": "0.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-07T05:04:23.391086Z"
+  },
+  "title": "Flink",
+  "type": "mcp_server",
+  "version": "0.1.0"
+}

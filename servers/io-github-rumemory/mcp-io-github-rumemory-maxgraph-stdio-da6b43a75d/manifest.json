@@ -1,0 +1,68 @@
+{
+  "description": "Self-hosted persistent memory for AI agents: knowledge graph and hybrid search.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:54+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-RuMemory-maxgraph.stdio.da6b43a75d",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/RuMemory/maxgraph",
+    "homepage": "https://github.com/RuMemory/maxgraph",
+    "repository": "https://github.com/RuMemory/maxgraph"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/rumemory/maxgraph:1.7.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.RuMemory/maxgraph",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Access token for the server (choose any strong value; the dashboard and MCP clients use the same one)",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "MEMORY_TOKEN"
+        }
+      ],
+      "identifier": "ghcr.io/rumemory/maxgraph:1.7.0",
+      "registryType": "oci",
+      "transport": {
+        "headers": [
+          {
+            "description": "Access token, same value as the MEMORY_TOKEN env var below",
+            "isRequired": true,
+            "isSecret": true,
+            "name": "Authorization",
+            "value": "Bearer {MEMORY_TOKEN}"
+          }
+        ],
+        "type": "streamable-http",
+        "url": "http://localhost:8787/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "da6b43a75d",
+    "published_at": "2026-10-23T04:46:46.96175Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.RuMemory/maxgraph",
+    "server_version": "1.7.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-23T04:46:46.96175Z"
+  },
+  "title": "MaxGraph",
+  "type": "mcp_server",
+  "version": "1.7.0"
+}

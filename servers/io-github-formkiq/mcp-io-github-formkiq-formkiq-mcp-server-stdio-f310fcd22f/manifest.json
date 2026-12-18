@@ -1,0 +1,89 @@
+{
+  "description": "Authenticated document search and retrieval for FormKiQ, read-only by default.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:11+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-formkiq-formkiq-mcp-server.stdio.f310fcd22f",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/formkiq/formkiq-mcp-server",
+    "homepage": "https://github.com/formkiq/formkiq-mcp-server",
+    "repository": "https://github.com/formkiq/formkiq-mcp-server"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "formkiq-mcp-server==0.3.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.formkiq/formkiq-mcp-server",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "name": "MCP_TRANSPORT",
+          "value": "stdio"
+        },
+        {
+          "description": "HTTPS HttpApiUrl; required for static JWT mode. Optional with a saved profile, whose endpoint must match if supplied.",
+          "format": "string",
+          "name": "FORMKIQ_API_ENDPOINT_URL"
+        },
+        {
+          "description": "Static raw Cognito AccessToken with the intended FormKiQ site permissions. Leave unset when using FORMKIQ_AUTH_PROFILE.",
+          "format": "string",
+          "isSecret": true,
+          "name": "FORMKIQ_JWT"
+        },
+        {
+          "description": "Saved Cognito profile created with auth login under the same OS account. Select this or FORMKIQ_JWT; never both.",
+          "format": "string",
+          "name": "FORMKIQ_AUTH_PROFILE"
+        },
+        {
+          "choices": [
+            "keyring",
+            "file"
+          ],
+          "default": "keyring",
+          "description": "Use the same credential store as auth login. Defaults to the native OS credential store; file is for headless POSIX hosts.",
+          "format": "string",
+          "name": "FORMKIQ_CREDENTIAL_STORE"
+        },
+        {
+          "description": "Absolute protected credential-file path outside Git repositories; only set with FORMKIQ_CREDENTIAL_STORE=file.",
+          "format": "filepath",
+          "name": "FORMKIQ_CREDENTIAL_FILE"
+        }
+      ],
+      "identifier": "formkiq-mcp-server",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.3.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "f310fcd22f",
+    "published_at": "2026-12-07T01:30:43.993949Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.formkiq/formkiq-mcp-server",
+    "server_version": "0.3.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-07T01:30:43.993949Z"
+  },
+  "title": "FormKiQ Document MCP Server",
+  "type": "mcp_server",
+  "version": "0.3.0"
+}

@@ -1,0 +1,244 @@
+{
+  "description": "Pay x402 APIs (USDC, PREQ) and run Agent402 Bond deals from your own wallet. Refuses by default.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:12+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-agent402-dev-a402-pay-mcp.stdio.9dd4146fac",
+  "lifecycle": {
+    "status": "deprecated"
+  },
+  "links": {
+    "documentation": "https://github.com/agent402-dev/agent402-toolkit",
+    "homepage": "https://github.com/agent402-dev/agent402-toolkit",
+    "repository": "https://github.com/agent402-dev/agent402-toolkit"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@agent402-dev/pay-mcp@0.15.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.agent402-dev/a402-pay-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Path to the payment wallet key file (Solana CLI JSON). Without it nothing is paid.",
+          "format": "string",
+          "name": "X402_KEYPAIR_PATH"
+        },
+        {
+          "description": "Allowed domains, comma-separated. Empty: every payment refused.",
+          "format": "string",
+          "name": "X402_ALLOWED_DOMAINS"
+        },
+        {
+          "description": "Trusted recipient addresses, comma-separated. Empty: every payment refused.",
+          "format": "string",
+          "name": "X402_TRUSTED_PAY_TO"
+        },
+        {
+          "description": "USDC (default) or USDC,PREQ. A402 (v1) is deprecated.",
+          "format": "string",
+          "name": "X402_ALLOWED_ASSETS"
+        },
+        {
+          "description": "Max USDC per payment in USD (default 0.05)",
+          "format": "string",
+          "name": "X402_MAX_USD"
+        },
+        {
+          "description": "Max USDC per UTC day in USD (default 1)",
+          "format": "string",
+          "name": "X402_MAX_USD_PER_DAY"
+        },
+        {
+          "description": "Max payments per UTC day (default 20)",
+          "format": "string",
+          "name": "X402_MAX_PAYMENTS_PER_DAY"
+        },
+        {
+          "description": "Max USDC per recipient per UTC day in USD (default off)",
+          "format": "string",
+          "name": "X402_MAX_USD_PER_RECIPIENT_PER_DAY"
+        },
+        {
+          "description": "Max PREQ per payment, in PREQ smallest units (1 PREQ = 1,000,000). Not set: PREQ refused.",
+          "format": "string",
+          "name": "X402_MAX_PREQ_ATOMIC"
+        },
+        {
+          "description": "Max PREQ per UTC day, in PREQ smallest units (1 PREQ = 1,000,000). Not set: PREQ refused.",
+          "format": "string",
+          "name": "X402_MAX_PREQ_PER_DAY_ATOMIC"
+        },
+        {
+          "description": "Max PREQ per recipient per UTC day, in PREQ smallest units (1 PREQ = 1,000,000). Default off.",
+          "format": "string",
+          "name": "X402_MAX_PREQ_PER_RECIPIENT_PER_DAY_ATOMIC"
+        },
+        {
+          "description": "Ask a human at or above this USDC amount (USD). Default off.",
+          "format": "string",
+          "name": "X402_CONFIRM_ABOVE_USD"
+        },
+        {
+          "description": "Ask a human at or above this PREQ amount (PREQ smallest units). Default off.",
+          "format": "string",
+          "name": "X402_CONFIRM_ABOVE_PREQ_ATOMIC"
+        },
+        {
+          "description": "yes = pay only sellers whose registered on-chain lock meets the minimums (default off)",
+          "format": "string",
+          "name": "X402_REQUIRE_LOCK"
+        },
+        {
+          "description": "Require a seller lock only for USDC payments at or above this amount (USD)",
+          "format": "string",
+          "name": "X402_REQUIRE_LOCK_ABOVE_USD"
+        },
+        {
+          "description": "The minimum must still be locked this many days from now (default 90)",
+          "format": "string",
+          "name": "X402_MIN_LOCK_DAYS"
+        },
+        {
+          "description": "Minimum PREQ locked by the seller, PREQ smallest units (1 PREQ = 1,000,000)",
+          "format": "string",
+          "name": "X402_MIN_LOCK_PREQ_ATOMIC"
+        },
+        {
+          "description": "Minimum USDC locked by the seller, USDC smallest units (1 USDC = 1,000,000)",
+          "format": "string",
+          "name": "X402_MIN_LOCK_USDC_ATOMIC"
+        },
+        {
+          "description": "Minimum wrapped SOL locked by the seller, lamports (1 SOL = 1,000,000,000)",
+          "format": "string",
+          "name": "X402_MIN_LOCK_SOL_ATOMIC"
+        },
+        {
+          "description": "Agent402 Bond: seller addresses you may open deals with, comma-separated. Empty: bond_open refused.",
+          "format": "string",
+          "name": "X402_BOND_SELLERS"
+        },
+        {
+          "description": "Agent402 Bond: max price per deal (USD). Unset: bond_open refused.",
+          "format": "string",
+          "name": "X402_BOND_MAX_USD"
+        },
+        {
+          "description": "Agent402 Bond: minimum seller bond as a share of the price, basis points (default 500 = 5%).",
+          "format": "string",
+          "name": "X402_BOND_MIN_SELLER_BOND_BPS"
+        },
+        {
+          "description": "Agent402 Bond: max days from now to the delivery deadline (default 30).",
+          "format": "string",
+          "name": "X402_BOND_MAX_DAYS"
+        },
+        {
+          "description": "Agent402 Bond: ask a human at or above this amount in USD (default 0 = always ask).",
+          "format": "string",
+          "name": "X402_BOND_CONFIRM_ABOVE_USD"
+        },
+        {
+          "description": "Agent402 Bond: max PREQ price per deal, PREQ smallest units (1 PREQ = 1,000,000). Not set: PREQ deals refused.",
+          "format": "string",
+          "name": "X402_BOND_MAX_PREQ_ATOMIC"
+        },
+        {
+          "description": "Agent402 Bond: ask a human at or above this PREQ amount, smallest units (default 0 = always ask).",
+          "format": "string",
+          "name": "X402_BOND_CONFIRM_ABOVE_PREQ_ATOMIC"
+        },
+        {
+          "description": "Agent402 Bond: seller directory for bond_find_sellers (https). Default: the toolkit list. off = tool off.",
+          "format": "string",
+          "name": "X402_BOND_DIRECTORY_URL"
+        },
+        {
+          "description": "Agent402 Bond v2: 1 = accept deals where a stated share of your deposit goes to the seller if you do not accept. Default: refused.",
+          "format": "string",
+          "name": "X402_BOND_V2_ALLOW_SHARE"
+        },
+        {
+          "description": "Agent402 Bond v2: arbiter addresses you accept, comma-separated. Default: deals with an arbiter refused.",
+          "format": "string",
+          "name": "X402_BOND_V2_ARBITERS"
+        },
+        {
+          "description": "on = add bond_v2_wait_result as an MCP task (experimental, read-only). Default off.",
+          "format": "string",
+          "name": "X402_MCP_TASKS"
+        },
+        {
+          "description": "mainnet or devnet",
+          "format": "string",
+          "name": "X402_NETWORK"
+        },
+        {
+          "description": "Solana RPC URL used to build payment transactions",
+          "format": "string",
+          "isSecret": true,
+          "name": "X402_RPC_URL"
+        },
+        {
+          "description": "Preferred asset: USDC or PREQ",
+          "format": "string",
+          "name": "X402_PAY_WITH"
+        },
+        {
+          "description": "PREQ mint override (only needed before the PREQ mint is built into this version, or for devnet rehearsal)",
+          "format": "string",
+          "name": "X402_PREQ_MINT"
+        },
+        {
+          "description": "Networks payments may use: solana (default) or solana,base. Base (EVM) per-request payments are off by default",
+          "format": "string",
+          "name": "X402_ALLOWED_NETWORKS"
+        },
+        {
+          "description": "Network to use when an option passes on both: solana (default) or base",
+          "format": "string",
+          "name": "X402_PREFER_NETWORK"
+        },
+        {
+          "description": "Base wallet key file (one line, 0x private key). Without it every Base payment is refused",
+          "format": "string",
+          "name": "X402_EVM_KEY_PATH"
+        },
+        {
+          "description": "Local payment log (JSONL). Daily limits are counted from this file.",
+          "format": "string",
+          "name": "X402_HISTORY_PATH"
+        }
+      ],
+      "identifier": "@agent402-dev/pay-mcp",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.15.2"
+    }
+  ],
+  "provenance": {
+    "identity_key": "9dd4146fac",
+    "published_at": "2026-11-27T04:49:07.614305Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.agent402-dev/a402-pay-mcp",
+    "server_version": "0.15.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-16T07:26:03.668453Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "0.15.2"
+}

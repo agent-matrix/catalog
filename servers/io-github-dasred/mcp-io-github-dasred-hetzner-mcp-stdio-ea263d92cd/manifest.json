@@ -1,0 +1,118 @@
+{
+  "description": "Query Hetzner Cloud servers, networks, IPs, volumes, DNS and prices. Read-only by default.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:19+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-DasRed-hetzner-mcp.stdio.ea263d92cd",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/DasRed/hetzner-mcp",
+    "homepage": "https://github.com/DasRed/hetzner-mcp",
+    "repository": "https://github.com/DasRed/hetzner-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "default": "3000:3000",
+            "description": "Port mapping host:container. The URL below assumes host port 3000.",
+            "isRequired": true,
+            "name": "-p",
+            "type": "named"
+          },
+          "ghcr.io/dasred/hetzner-mcp:1.1.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.DasRed/hetzner-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Hetzner Cloud API token of one project, a Read token is enough in read-only mode",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "HETZNER_API_TOKEN"
+        },
+        {
+          "description": "Separate token for Storage Boxes, falls back to HETZNER_API_TOKEN",
+          "isSecret": true,
+          "name": "HETZNER_STORAGE_API_TOKEN"
+        },
+        {
+          "default": "all",
+          "description": "all or a comma separated list of servers, networking, load-balancers, ips, storage, storage-boxes, config, dns",
+          "name": "MCP_SPLITS"
+        },
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "default": "true",
+          "description": "Only expose the read-only tools",
+          "format": "boolean",
+          "name": "MCP_READ_ONLY"
+        },
+        {
+          "description": "Comma separated tool names to keep, * as wildcard",
+          "name": "MCP_TOOLS_ALLOW",
+          "placeholder": "hetzner_list_*,hetzner_get_pricing"
+        },
+        {
+          "description": "Comma separated tool names to remove, * as wildcard",
+          "name": "MCP_TOOLS_DENY",
+          "placeholder": "hetzner_delete_*"
+        },
+        {
+          "description": "If set, the MCP endpoint requires Authorization: Bearer <token>",
+          "isSecret": true,
+          "name": "MCP_AUTH_TOKEN"
+        }
+      ],
+      "identifier": "ghcr.io/dasred/hetzner-mcp:1.1.1",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "default": "3000:3000",
+          "description": "Port mapping host:container. The URL below assumes host port 3000.",
+          "isRequired": true,
+          "name": "-p",
+          "type": "named"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "headers": [
+          {
+            "description": "\"Bearer <token>\", only needed when MCP_AUTH_TOKEN is set",
+            "isSecret": true,
+            "name": "Authorization"
+          }
+        ],
+        "type": "streamable-http",
+        "url": "http://localhost:3000/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "ea263d92cd",
+    "published_at": "2026-11-24T09:07:33.281808Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.DasRed/hetzner-mcp",
+    "server_version": "1.1.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-24T09:07:33.281808Z"
+  },
+  "title": "Hetzner Cloud",
+  "type": "mcp_server",
+  "version": "1.1.1"
+}

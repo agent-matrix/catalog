@@ -1,0 +1,91 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/francescor/oscura-atti:0.1.3"
+      }
+    }
+  ],
+  "description": "Redact personal data in documents with consistent labels (Person 1, Person 2...), locally, no cloud",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:11+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/francescor/oscura-atti",
+  "id": "tool.io-github-francescor-oscura-atti.41784b3b19",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/francescor/oscura-atti",
+    "homepage": "https://github.com/francescor/oscura-atti",
+    "repository": "https://github.com/francescor/oscura-atti"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Redact personal data in documents with consistent labels (Person 1, Person 2...), locally, no cloud",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.francescor/oscura-atti",
+      "request_type": "POST",
+      "url": "https://github.com/francescor/oscura-atti"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Folder with the documents, mounted as /data: the only folder the tools can read and write by path",
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{documents_dir}:/data",
+            "variables": {
+              "documents_dir": {
+                "description": "Folder on the host with the documents to redact",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/francescor/oscura-atti:0.1.3"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.francescor/oscura-atti",
+  "provenance": {
+    "identity_key": "5105a54d6d",
+    "promoted_from": "mcp.io-github-francescor-oscura-atti.stdio.5105a54d6d",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.francescor/oscura-atti",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-francescor-oscura-atti.stdio.5105a54d6d",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/francescor/oscura-atti",
+  "summary": "Redact personal data in documents with consistent labels (Person 1, Person 2...), locally, no cloud",
+  "tags": [
+    "atti",
+    "consistent",
+    "data",
+    "documents",
+    "labels",
+    "oscura",
+    "personal",
+    "redact"
+  ],
+  "title": "oscura-atti",
+  "type": "tool",
+  "version": "0.1.3"
+}

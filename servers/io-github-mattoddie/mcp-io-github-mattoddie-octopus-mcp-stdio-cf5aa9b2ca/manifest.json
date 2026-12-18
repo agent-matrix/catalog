@@ -1,0 +1,81 @@
+{
+  "description": "Octopus Energy usage and costs, tariffs, Agile prices, bills, EV charging and Saving Sessions",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:50+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-mattoddie-octopus-mcp.stdio.cf5aa9b2ca",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/mattoddie/octopus-mcp",
+    "homepage": "https://github.com/mattoddie/octopus-mcp",
+    "repository": "https://github.com/mattoddie/octopus-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/mattoddie/octopus-mcp:0.3.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.mattoddie/octopus-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "The image serves HTTP by default; this runs it over stdio.",
+          "name": "MCP_TRANSPORT",
+          "value": "stdio"
+        },
+        {
+          "description": "Your Octopus API key, from Personal details \u2192 API access in your Octopus account. It starts sk_live_.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "OCTOPUS_API_KEY"
+        },
+        {
+          "description": "Your account number, like A-1234ABCD. Optional when the key can see only one account.",
+          "name": "OCTOPUS_ACCOUNT"
+        },
+        {
+          "default": "false",
+          "description": "true lets the assistant change Intelligent Octopus charging and join Saving Sessions. false is read-only.",
+          "format": "boolean",
+          "name": "OCTOPUS_ALLOW_WRITES"
+        },
+        {
+          "description": "Comma-separated toolsets to expose: account, consumption, tariffs, intelligent, octoplus, raw. Empty means all.",
+          "name": "OCTOPUS_TOOLSETS"
+        },
+        {
+          "description": "stderr, or a file path, to record every change the assistant makes as a JSON line. A file needs a volume.",
+          "name": "OCTOPUS_AUDIT_LOG"
+        }
+      ],
+      "identifier": "ghcr.io/mattoddie/octopus-mcp:0.3.1",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "cf5aa9b2ca",
+    "published_at": "2026-10-22T17:22:01.450285Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.mattoddie/octopus-mcp",
+    "server_version": "0.3.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-22T17:22:01.450285Z"
+  },
+  "title": "Octopus Energy (octopus-mcp)",
+  "type": "mcp_server",
+  "version": "0.3.1"
+}

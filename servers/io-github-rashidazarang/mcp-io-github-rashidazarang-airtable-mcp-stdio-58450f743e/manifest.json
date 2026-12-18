@@ -1,0 +1,107 @@
+{
+  "description": "Runs locally: Airtable records, schema, comments, upserts, base/table allow-lists and PII masking",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:46+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-rashidazarang-airtable-mcp.stdio.58450f743e",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/rashidazarang/airtable-mcp",
+    "homepage": "https://github.com/rashidazarang/airtable-mcp",
+    "repository": "https://github.com/rashidazarang/airtable-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@rashidazarang/airtable-mcp@5.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.rashidazarang/airtable-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Airtable personal access token from https://airtable.com/create/tokens. Grant data.records, data.recordComments and schema.bases (read and write) and user.email:read.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "AIRTABLE_TOKEN"
+        },
+        {
+          "description": "Default base ID. When set, other bases are refused unless listed in AIRTABLE_ALLOWED_BASES. Leave unset to use every base the token can reach.",
+          "format": "string",
+          "name": "AIRTABLE_BASE_ID",
+          "placeholder": "appXXXXXXXXXXXXXX"
+        },
+        {
+          "description": "Comma-separated base IDs the server may use. Unset allows every base the token can reach.",
+          "format": "string",
+          "name": "AIRTABLE_ALLOWED_BASES",
+          "placeholder": "appXXXXXXXXXXXXXX,appYYYYYYYYYYYYYY"
+        },
+        {
+          "description": "Comma-separated baseId:tableName pairs. In a base listed here, only the listed tables are allowed.",
+          "format": "string",
+          "name": "AIRTABLE_ALLOWED_TABLES",
+          "placeholder": "appXXXXXXXXXXXXXX:Tasks"
+        },
+        {
+          "default": "full",
+          "description": "Tools to register: full (all tools), core (18 record tools, for clients that cap enabled tools) or a comma-separated list of tool names.",
+          "format": "string",
+          "name": "AIRTABLE_TOOLSET"
+        },
+        {
+          "description": "Path to a governance JSON file (allow-lists, allowed operations, PII field policies). Defaults to config/governance.json in the working directory, if present.",
+          "format": "filepath",
+          "name": "AIRTABLE_GOVERNANCE_PATH"
+        },
+        {
+          "choices": [
+            "error",
+            "warn",
+            "info",
+            "debug"
+          ],
+          "default": "info",
+          "description": "Log level. Logs go to stderr.",
+          "format": "string",
+          "name": "LOG_LEVEL"
+        },
+        {
+          "default": "500",
+          "description": "How many recent errors the list_exceptions tool keeps.",
+          "format": "number",
+          "name": "EXCEPTION_QUEUE_SIZE"
+        }
+      ],
+      "identifier": "@rashidazarang/airtable-mcp",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "5.1.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "58450f743e",
+    "published_at": "2026-11-19T00:30:12.612457Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.rashidazarang/airtable-mcp",
+    "server_version": "5.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-19T00:30:12.612457Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "5.1.0"
+}

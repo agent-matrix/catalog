@@ -1,0 +1,79 @@
+{
+  "description": "Real Word and Excel for agents: open your .docx/.xlsm, read, propose, apply, get it back intact.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:19:22+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.com-sumoffice-office.stdio.8140b3f042",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/SumOfficeApp/sumoffice-mcp",
+    "homepage": "https://github.com/SumOfficeApp/sumoffice-mcp",
+    "repository": "https://github.com/SumOfficeApp/sumoffice-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Folder with your documents, mounted at /work",
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{files_dir}:/work",
+            "variables": {
+              "files_dir": {
+                "description": "Absolute path to the folder with the files the agent may open",
+                "isRequired": true
+              }
+            }
+          },
+          "docker.io/hissih/sumoffice-mcp:0.3.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "com.sumoffice/office",
+  "packages": [
+    {
+      "identifier": "docker.io/hissih/sumoffice-mcp:0.3.1",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Folder with your documents, mounted at /work",
+          "isRequired": true,
+          "name": "-v",
+          "type": "named",
+          "value": "{files_dir}:/work",
+          "variables": {
+            "files_dir": {
+              "description": "Absolute path to the folder with the files the agent may open",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "8140b3f042",
+    "published_at": "2026-09-21T18:47:22.5886Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "com.sumoffice/office",
+    "server_version": "0.3.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-09-21T18:47:22.5886Z"
+  },
+  "title": "SumOffice \u2014 real Word and Excel for agents",
+  "type": "mcp_server",
+  "version": "0.3.1"
+}

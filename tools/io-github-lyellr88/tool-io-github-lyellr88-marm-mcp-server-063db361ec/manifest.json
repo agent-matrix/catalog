@@ -1,0 +1,116 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "lyellr88/marm-mcp-server:2.57.0"
+      }
+    }
+  ],
+  "description": "Universal MCP Server with advanced AI memory capabilities and semantic search.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:36+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/Lyellr88/marm-memory",
+  "id": "tool.io-github-lyellr88-marm-mcp-server.063db361ec",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/Lyellr88/marm-memory",
+    "homepage": "https://github.com/Lyellr88/marm-memory",
+    "repository": "https://github.com/Lyellr88/marm-memory"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Universal MCP Server with advanced AI memory capabilities and semantic search.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.Lyellr88/marm-mcp-server",
+      "request_type": "POST",
+      "url": "https://github.com/Lyellr88/marm-memory"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Keep stdin open for the STDIO session",
+            "name": "-i",
+            "type": "named"
+          },
+          {
+            "description": "Remove the container when the session ends; memory stays in the volume",
+            "name": "--rm",
+            "type": "named"
+          },
+          {
+            "description": "Keep memory in a named volume across the short-lived STDIO containers",
+            "name": "--mount",
+            "type": "named",
+            "value": "type=volume,src=marm-data,dst=/home/marm/.marm"
+          },
+          {
+            "description": "Home directory of the image's user",
+            "name": "-e",
+            "type": "named",
+            "value": "HOME=/home/marm"
+          },
+          {
+            "description": "Keep model and download caches in the data volume",
+            "name": "-e",
+            "type": "named",
+            "value": "XDG_CACHE_HOME=/home/marm/.marm/cache"
+          },
+          {
+            "description": "Keep code indexes in the data volume",
+            "name": "-e",
+            "type": "named",
+            "value": "CBM_CACHE_DIR=/home/marm/.marm/cache/codebase-memory-mcp"
+          },
+          {
+            "description": "Start the STDIO server directly, so nothing written while the HTTP settings load reaches the protocol stream",
+            "name": "--entrypoint",
+            "type": "named",
+            "value": "marm-mcp-stdio"
+          },
+          "lyellr88/marm-mcp-server:2.57.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Lyellr88/marm-mcp-server",
+  "provenance": {
+    "identity_key": "502401804b",
+    "promoted_from": "mcp.io-github-Lyellr88-marm-mcp-server.stdio.502401804b",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Lyellr88/marm-mcp-server",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-Lyellr88-marm-mcp-server.stdio.502401804b",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/Lyellr88/marm-memory",
+  "summary": "Universal MCP Server with advanced AI memory capabilities and semantic search.",
+  "tags": [
+    "advanced",
+    "capabilities",
+    "marm",
+    "memory",
+    "search",
+    "semantic",
+    "universal"
+  ],
+  "title": "Marm Mcp Server",
+  "type": "tool",
+  "version": "2.57.0"
+}

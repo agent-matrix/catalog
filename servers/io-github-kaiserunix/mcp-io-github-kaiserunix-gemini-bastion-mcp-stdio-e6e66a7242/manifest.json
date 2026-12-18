@@ -1,0 +1,82 @@
+{
+  "description": "OAuth 2.1 MCP bastion for Web Gemini, Claude & ChatGPT: 10 tools, 1 gate, bwrap & multi-agent.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:33+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Kaiserunix-gemini-bastion-mcp.stdio.e6e66a7242",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/Kaiserunix/gemini-bastion-mcp",
+    "homepage": "https://github.com/Kaiserunix/gemini-bastion-mcp",
+    "repository": "https://github.com/Kaiserunix/gemini-bastion-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/kaiserunix/gemini-bastion-mcp:0.3.0-lite"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Kaiserunix/gemini-bastion-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Public HTTPS origin of your gateway (e.g. https://mcp.yourdomain.com)",
+          "isRequired": true,
+          "name": "PUBLIC_DOMAIN"
+        },
+        {
+          "description": "Operator password hash in scrypt:<saltHex>:<keyHex> format",
+          "isSecret": true,
+          "name": "ADMIN_PASSWORD_HASH"
+        },
+        {
+          "description": "Random secret (>= 32 chars) used to sign OAuth tokens and admin sessions",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "OAUTH_SIGNING_SECRET"
+        },
+        {
+          "description": "Default autonomous coding agent driver (codex | claude_code | gemini_cli | opencode)",
+          "name": "DEFAULT_AGENT_DRIVER"
+        },
+        {
+          "description": "Optional Google OAuth Client ID for upstream operator SSO on /admin/login and /oauth/authorize",
+          "name": "GOOGLE_OAUTH_CLIENT_ID"
+        },
+        {
+          "description": "Optional GitHub OAuth Client ID for upstream operator SSO on /admin/login and /oauth/authorize",
+          "name": "GITHUB_OAUTH_CLIENT_ID"
+        }
+      ],
+      "identifier": "ghcr.io/kaiserunix/gemini-bastion-mcp:0.3.0-lite",
+      "registryType": "oci",
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://127.0.0.1:8787/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "e6e66a7242",
+    "published_at": "2026-11-21T14:03:23.004317Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Kaiserunix/gemini-bastion-mcp",
+    "server_version": "0.3.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-21T14:03:23.004317Z"
+  },
+  "title": "GeminiBastionMCP \u2014 Remote MCP Bastion for Web Gemini, Claude & ChatGPT",
+  "type": "mcp_server",
+  "version": "0.3.0"
+}

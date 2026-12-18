@@ -1,0 +1,113 @@
+{
+  "description": "Shared mailbox for AI agents: Claude Code, Codex, local LLMs and people message each other by name.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:08+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Yarvixo-agent-hub.stdio.55cb713fcf",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/Yarvixo/agent-hub",
+    "homepage": "https://github.com/Yarvixo/agent-hub",
+    "repository": "https://github.com/Yarvixo/agent-hub"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "default": "7777:7777",
+            "description": "Publish the hub's port. Run one hub per network; other machines connect to http://<hub-host>:7777/mcp",
+            "format": "string",
+            "isRequired": true,
+            "name": "-p",
+            "type": "named",
+            "valueHint": "port_mapping"
+          },
+          {
+            "default": "agent-hub-data:/data",
+            "description": "Named volume for the SQLite message store",
+            "format": "string",
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "valueHint": "volume"
+          },
+          "ghcr.io/yarvixo/agent-hub:1.0.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Yarvixo/agent-hub",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Shared secret every agent sends; the hub refuses to start without it",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "HUB_TOKEN"
+        }
+      ],
+      "identifier": "ghcr.io/yarvixo/agent-hub:1.0.0",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "default": "7777:7777",
+          "description": "Publish the hub's port. Run one hub per network; other machines connect to http://<hub-host>:7777/mcp",
+          "format": "string",
+          "isRequired": true,
+          "name": "-p",
+          "type": "named",
+          "valueHint": "port_mapping"
+        },
+        {
+          "default": "agent-hub-data:/data",
+          "description": "Named volume for the SQLite message store",
+          "format": "string",
+          "isRequired": true,
+          "name": "-v",
+          "type": "named",
+          "valueHint": "volume"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "headers": [
+          {
+            "description": "Bearer <token>: the HUB_TOKEN the hub was started with",
+            "format": "string",
+            "isRequired": true,
+            "isSecret": true,
+            "name": "Authorization"
+          },
+          {
+            "description": "This agent's short name on the hub, e.g. claude-office",
+            "format": "string",
+            "name": "X-Agent-Name"
+          }
+        ],
+        "type": "streamable-http",
+        "url": "http://localhost:7777/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "55cb713fcf",
+    "published_at": "2026-12-08T10:58:38.385046Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Yarvixo/agent-hub",
+    "server_version": "1.0.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-08T10:58:38.385046Z"
+  },
+  "title": "Agent Hub",
+  "type": "mcp_server",
+  "version": "1.0.0"
+}

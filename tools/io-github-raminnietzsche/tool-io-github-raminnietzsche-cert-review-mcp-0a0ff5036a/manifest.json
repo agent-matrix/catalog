@@ -1,0 +1,92 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "docker.io/raminnietzsche/cert-review-mcp:1.1.2"
+      }
+    }
+  ],
+  "description": "SEI CERT C/C++ code review: rule lookup, clang-tidy and cppcheck findings mapped to CERT rules",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:53+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/RaminNietzsche/cert-review-mcp",
+  "id": "tool.io-github-raminnietzsche-cert-review-mcp.0a0ff5036a",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/RaminNietzsche/cert-review-mcp",
+    "homepage": "https://github.com/RaminNietzsche/cert-review-mcp",
+    "repository": "https://github.com/RaminNietzsche/cert-review-mcp"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "SEI CERT C/C++ code review: rule lookup, clang-tidy and cppcheck findings mapped to CERT rules",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.RaminNietzsche/cert-review-mcp",
+      "request_type": "POST",
+      "url": "https://github.com/RaminNietzsche/cert-review-mcp"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Mount the project read-only at the same absolute path as on the host, so the paths the client passes to the tools resolve inside the container.",
+            "isRepeated": true,
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{project_dir}:{project_dir}:ro",
+            "variables": {
+              "project_dir": {
+                "description": "Absolute path of the C/C++ project directory on the host",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "docker.io/raminnietzsche/cert-review-mcp:1.1.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.RaminNietzsche/cert-review-mcp",
+  "provenance": {
+    "identity_key": "aea32ab4b7",
+    "promoted_from": "mcp.io-github-RaminNietzsche-cert-review-mcp.stdio.aea32ab4b7",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.RaminNietzsche/cert-review-mcp",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-RaminNietzsche-cert-review-mcp.stdio.aea32ab4b7",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/RaminNietzsche/cert-review-mcp",
+  "summary": "SEI CERT C/C++ code review: rule lookup, clang-tidy and cppcheck findings mapped to CERT rules",
+  "tags": [
+    "cert",
+    "clang",
+    "code",
+    "cppcheck",
+    "lookup",
+    "review",
+    "rule",
+    "tidy"
+  ],
+  "title": "cert-review",
+  "type": "tool",
+  "version": "1.1.2"
+}

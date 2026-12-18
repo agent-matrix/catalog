@@ -1,0 +1,81 @@
+{
+  "description": "Reads the status and settings of a FRITZ!Box router over TR-064. Never changes anything.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:20+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-udondan-fritz.stdio.60acb8bedc",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/udondan/fritz",
+    "homepage": "https://github.com/udondan/fritz",
+    "repository": "https://github.com/udondan/fritz"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "docker.io/udondan/fritz:0.2.3"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.udondan/fritz",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Address of the FRITZ!Box, like 192.168.178.1 (HTTPS on port 49443) or http://192.168.178.1:49000. Defaults to fritz.box.",
+          "name": "FRITZ_HOST"
+        },
+        {
+          "description": "User on the FRITZ!Box. Leave it out for devices with only a password.",
+          "name": "FRITZ_USERNAME"
+        },
+        {
+          "description": "Password of that user.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "FRITZ_PASSWORD"
+        },
+        {
+          "description": "SHA-256 fingerprint of the certificate of the box, from `fritz tls fingerprint`. Needed for HTTPS, the default.",
+          "name": "FRITZ_TLS_FINGERPRINT"
+        },
+        {
+          "description": "true also serves calls, phonebooks and the event log, which are personal.",
+          "format": "boolean",
+          "name": "FRITZ_MCP_PERSONAL"
+        }
+      ],
+      "identifier": "docker.io/udondan/fritz:0.2.3",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "60acb8bedc",
+    "published_at": "2026-11-27T11:31:41.65569Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.udondan/fritz",
+    "server_version": "0.2.3",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-27T11:31:41.65569Z"
+  },
+  "title": "FRITZ!Box (unofficial)",
+  "type": "mcp_server",
+  "version": "0.2.3"
+}

@@ -1,0 +1,130 @@
+{
+  "description": "MCP server that provides AI agent pattern expertise for designing agent systems",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:14+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-olk-agent-pattern-mcp.stdio.8e7599331d",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/olk/agent-pattern-mcp",
+    "homepage": "https://github.com/olk/agent-pattern-mcp",
+    "repository": "https://github.com/olk/agent-pattern-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Makes a TEI embedder/reranker running on the Docker host reachable from the container (needed on Linux; already provided by Docker Desktop).",
+            "name": "--add-host",
+            "type": "named",
+            "value": "host.docker.internal:host-gateway"
+          },
+          "docker.io/olkowa/agent-pattern-mcp:1.2.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.olk/agent-pattern-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "API key for the generator LLM (LiteLLM provider).",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "GENERATOR_API_KEY"
+        },
+        {
+          "default": "openai",
+          "description": "LiteLLM provider prefix, e.g. openai, anthropic, openrouter, minimax.",
+          "format": "string",
+          "name": "GENERATOR_PROVIDER"
+        },
+        {
+          "default": "gpt-4o-mini",
+          "description": "Model name, combined as <provider>/<model> via LiteLLM.",
+          "format": "string",
+          "name": "GENERATOR_MODEL"
+        },
+        {
+          "description": "OpenAI-compatible base URL (LiteLLM api_base).",
+          "format": "string",
+          "name": "GENERATOR_BASE_URL"
+        },
+        {
+          "default": "/app/pattern",
+          "description": "Directory with *-pattern.json files. The image bakes the 61-pattern catalog at /app/pattern.",
+          "format": "string",
+          "name": "PATTERN_DIRECTORY"
+        },
+        {
+          "default": "tei",
+          "description": "Embedding backend for pattern retrieval: tei, openai, ollama, vllm or hosted_vllm.",
+          "format": "string",
+          "name": "EMBEDDER_PROVIDER"
+        },
+        {
+          "description": "Embedder endpoint. For TEI sidecars on the host use http://host.docker.internal:8080/v1 (add --add-host=host.docker.internal:host-gateway on Linux).",
+          "format": "string",
+          "name": "EMBEDDER_BASE_URL"
+        },
+        {
+          "default": "not-needed",
+          "description": "API key for the embedder. Required for startup even with keyless TEI; use 'not-needed' there.",
+          "format": "string",
+          "isSecret": true,
+          "name": "EMBEDDER_API_KEY"
+        },
+        {
+          "description": "TEI cross-encoder reranker endpoint used during pattern retrieval.",
+          "format": "string",
+          "name": "RERANKER_BASE_URL"
+        }
+      ],
+      "identifier": "docker.io/olkowa/agent-pattern-mcp:1.2.0",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "--transport"
+        },
+        {
+          "type": "positional",
+          "value": "stdio"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Makes a TEI embedder/reranker running on the Docker host reachable from the container (needed on Linux; already provided by Docker Desktop).",
+          "name": "--add-host",
+          "type": "named",
+          "value": "host.docker.internal:host-gateway"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "8e7599331d",
+    "published_at": "2026-11-29T17:03:12.000283Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.olk/agent-pattern-mcp",
+    "server_version": "1.2.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-29T17:03:12.000283Z"
+  },
+  "title": "Agent Pattern MCP",
+  "type": "mcp_server",
+  "version": "1.2.0"
+}

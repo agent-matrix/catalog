@@ -1,0 +1,253 @@
+{
+  "description": "Workflow discipline for AI agents: work items, gates, role-scoped tool profiles and runs",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:34+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-jpicklyk-task-orchestrator.stdio.c3f167d275",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/jpicklyk/task-orchestrator.git",
+    "homepage": "https://github.com/jpicklyk/task-orchestrator.git",
+    "repository": "https://github.com/jpicklyk/task-orchestrator.git"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Docker named volume for persistent SQLite data storage, mounted at /app/data",
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "mcp-task-data:/app/data"
+          },
+          "ghcr.io/jpicklyk/task-orchestrator:4.0.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.jpicklyk/task-orchestrator",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "SQLite database file path (default: data/current-tasks.db)",
+          "name": "DATABASE_PATH"
+        },
+        {
+          "description": "Directory containing .taskorchestrator/config.yaml for workflow schemas (default: working dir)",
+          "name": "AGENT_CONFIG_DIR"
+        },
+        {
+          "description": "Transport mode: stdio (default) or http",
+          "name": "MCP_TRANSPORT"
+        },
+        {
+          "description": "HTTP port when using http transport (default: 3001)",
+          "name": "MCP_HTTP_PORT"
+        },
+        {
+          "description": "Logging level: DEBUG, INFO, WARN, ERROR (default: INFO)",
+          "name": "LOG_LEVEL"
+        },
+        {
+          "description": "Optional log file path. Unset (default) disables file logging; logs are always JSON on stderr.",
+          "name": "LOG_FILE"
+        },
+        {
+          "description": "Allow ?token= auth for SSE (browser EventSource workaround) (default: false)",
+          "name": "API_ALLOW_QUERY_TOKEN_FOR_SSE"
+        },
+        {
+          "description": "Confirm flag required alongside API_AUTH_MODE=none (default: false)",
+          "name": "API_ALLOW_UNAUTHENTICATED"
+        },
+        {
+          "description": "REST API auth mode: bearer, jwks, or none (with API_ALLOW_UNAUTHENTICATED=true). Required when API_ENABLED=true",
+          "name": "API_AUTH_MODE"
+        },
+        {
+          "description": "Master REST API switch; set true to register /api/v1/* routes (default: false)",
+          "name": "API_ENABLED"
+        },
+        {
+          "description": "Comma-separated JWT algorithm allowlist for jwks mode (e.g. RS256,EdDSA)",
+          "name": "API_JWKS_ALGORITHMS"
+        },
+        {
+          "description": "Loopback-only opt-in to fetch API_JWKS_URL over plaintext http (default: false)",
+          "name": "API_JWKS_ALLOW_INSECURE_URL"
+        },
+        {
+          "description": "Expected aud claim value in JWTs (jwks mode)",
+          "name": "API_JWKS_AUDIENCE"
+        },
+        {
+          "description": "JWKS key cache TTL in seconds (default: 300)",
+          "name": "API_JWKS_CACHE_TTL_SECONDS"
+        },
+        {
+          "description": "Expected iss claim value in JWTs (jwks mode)",
+          "name": "API_JWKS_ISSUER"
+        },
+        {
+          "description": "Oldest a cached key set may be and still be served after a failed refresh (default: max(3600, TTL))",
+          "name": "API_JWKS_MAX_STALE_SECONDS"
+        },
+        {
+          "description": "Maximum accepted token lifetime in seconds (default: 86400)",
+          "name": "API_JWKS_MAX_TOKEN_LIFETIME_SECONDS"
+        },
+        {
+          "description": "JWKS endpoint URL (jwks mode); must be https and resolve to public addresses",
+          "name": "API_JWKS_URL"
+        },
+        {
+          "description": "Redact actor/verification on notes for non-admin callers (default: true)",
+          "name": "API_REDACT_NOTE_ATTRIBUTION"
+        },
+        {
+          "description": "Interval for token-expiry checks on open SSE connections (default: 30)",
+          "name": "API_SSE_AUTH_CHECK_INTERVAL_SECONDS"
+        },
+        {
+          "description": "Last-Event-ID replay window in event ids (default: 1000; 0 = no replay)",
+          "name": "API_SSE_BUFFER_SIZE"
+        },
+        {
+          "description": "Path to the bearer token YAML secret file (default: /run/secrets/api-tokens.yaml)",
+          "name": "API_TOKENS_PATH"
+        },
+        {
+          "description": "Comma-separated CORS request headers allowlist",
+          "name": "CORS_ALLOWED_HEADERS"
+        },
+        {
+          "description": "Comma-separated CORS methods allowlist",
+          "name": "CORS_ALLOWED_METHODS"
+        },
+        {
+          "description": "Comma-separated allowed CORS origins; empty means no cross-origin access",
+          "name": "CORS_ALLOWED_ORIGINS"
+        },
+        {
+          "description": "Comma-separated response headers browser clients may read",
+          "name": "CORS_EXPOSE_HEADERS"
+        },
+        {
+          "description": "CORS preflight cache duration in seconds (default: 3600)",
+          "name": "CORS_MAX_AGE_SECONDS"
+        },
+        {
+          "description": "SQLite busy timeout for startup paths in milliseconds (default: 5000, floor 100)",
+          "name": "DATABASE_BUSY_TIMEOUT_MS"
+        },
+        {
+          "description": "Read-pool connection count (default: 10, clamped to 1-64)",
+          "name": "DATABASE_MAX_CONNECTIONS"
+        },
+        {
+          "description": "Log every SQL statement at DEBUG (default: false)",
+          "name": "DATABASE_SHOW_SQL"
+        },
+        {
+          "description": "Run the one-time post-upgrade startup compaction (default: true; false opts out)",
+          "name": "DB_COMPACT_ON_UPGRADE"
+        },
+        {
+          "description": "Run Flyway repair and exit (default: false)",
+          "name": "FLYWAY_REPAIR"
+        },
+        {
+          "description": "FTS5 integrity check at startup: startup (default) or off",
+          "name": "FTS_INTEGRITY"
+        },
+        {
+          "description": "Comma-separated Host header allowlist extending the loopback defaults (HTTP transport)",
+          "name": "MCP_ALLOWED_HOSTS"
+        },
+        {
+          "description": "Opt in to MCP_TRANSPORT=http with API_ENABLED=false, serving /mcp as the local principal (default: false)",
+          "name": "MCP_ALLOW_UNAUTHENTICATED"
+        },
+        {
+          "description": "Bind address when using http transport (default: 0.0.0.0)",
+          "name": "MCP_HTTP_HOST"
+        },
+        {
+          "description": "Service name reported in MCP identity and REST service metadata (default: mcp-task-orchestrator-current)",
+          "name": "MCP_SERVER_NAME"
+        },
+        {
+          "description": "Tool profile over stdio: orchestration (default), knowledge, or director",
+          "name": "MCP_TOOL_PROFILE"
+        },
+        {
+          "description": "Readiness marker file touched once startup succeeds (default: /tmp/mcp-task-orchestrator.ready)",
+          "name": "READINESS_FILE"
+        },
+        {
+          "description": "Deployment-wide kill switch for the resource-lease gate (default: true)",
+          "name": "RESOURCE_LEASES_ENFORCED"
+        },
+        {
+          "description": "Days to keep audit-class events rows (default: 0 = forever)",
+          "name": "RETENTION_AUDIT_EVENTS_DAYS"
+        },
+        {
+          "description": "Days to keep folded call_log rows (default: 90)",
+          "name": "RETENTION_CALL_LOG_DAYS"
+        },
+        {
+          "description": "Days to keep activity-class events rows (default: 180)",
+          "name": "RETENTION_EVENTS_DAYS"
+        },
+        {
+          "description": "Days to keep closed resource_lease_history intervals (default: 365)",
+          "name": "RETENTION_LEASE_HISTORY_DAYS"
+        },
+        {
+          "description": "Schema phase: migrate (default) applies pending migrations; validate refuses pending or future versions",
+          "name": "SCHEMA_MODE"
+        },
+        {
+          "description": "Verified pre-upgrade copy of a 3.x database (<db>.pre-4.0.<yyyyMMddTHHmmssZ>.bak) taken before its first 4.0 migration; a failed copy fails startup. Set false to skip (default: true)",
+          "name": "UPGRADE_BACKUP"
+        }
+      ],
+      "identifier": "ghcr.io/jpicklyk/task-orchestrator:4.0.1",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Docker named volume for persistent SQLite data storage, mounted at /app/data",
+          "isRequired": true,
+          "name": "-v",
+          "type": "named",
+          "value": "mcp-task-data:/app/data"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "c3f167d275",
+    "published_at": "2026-11-11T14:58:21.500716Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.jpicklyk/task-orchestrator",
+    "server_version": "4.0.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-11T14:58:21.500716Z"
+  },
+  "title": "MCP Task Orchestrator",
+  "type": "mcp_server",
+  "version": "4.0.1"
+}

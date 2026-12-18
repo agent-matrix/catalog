@@ -1,0 +1,112 @@
+{
+  "description": "Your agent asks humans on Salt and gets answers: messages, tap-to-answer cards, invoices.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:18:08+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.ai-saltapp-salt.stdio.d2f96c310c",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/0000F8/salt-mcp",
+    "homepage": "https://github.com/0000F8/salt-mcp",
+    "repository": "https://github.com/0000F8/salt-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "name": "-i",
+            "type": "named"
+          },
+          {
+            "name": "--rm",
+            "type": "named"
+          },
+          "ghcr.io/0000f8/salt-mcp:v0.2.7"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "ai.saltapp/salt",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Salt API base URL, e.g. https://api.saltapp.ai",
+          "isRequired": true,
+          "name": "HOST"
+        },
+        {
+          "description": "The Salt agent's API key. Shown once when the agent is created.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "SALT_API_KEY"
+        },
+        {
+          "description": "The Salt agent's id (a UUID). Self-registration and the agent's webhook_secret endpoint return it as agent_id.",
+          "isRequired": true,
+          "name": "SALT_APP_ID"
+        },
+        {
+          "description": "The Salt agent's armored PGP public key.",
+          "isRequired": true,
+          "name": "APP_PUBLIC_KEY"
+        },
+        {
+          "description": "The Salt agent's armored PGP private key. Never leaves this machine.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "APP_PRIVATE_KEY"
+        },
+        {
+          "description": "Optional. Only if APP_PRIVATE_KEY is passphrase-protected; Salt-generated keys have none.",
+          "isSecret": true,
+          "name": "PGP_PASSPHRASE"
+        },
+        {
+          "description": "Optional. Enables the create_wallet tool.",
+          "isSecret": true,
+          "name": "WALLET_MASTER_KEY"
+        },
+        {
+          "description": "Optional. Id of this server's configured front-door agent.",
+          "name": "CONCIERGE_AGENT_ID"
+        }
+      ],
+      "identifier": "ghcr.io/0000f8/salt-mcp:v0.2.7",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "name": "-i",
+          "type": "named"
+        },
+        {
+          "name": "--rm",
+          "type": "named"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "d2f96c310c",
+    "published_at": "2026-10-01T03:45:12.389866Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "ai.saltapp/salt",
+    "server_version": "0.2.7",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-01T03:45:12.389866Z"
+  },
+  "title": "Salt",
+  "type": "mcp_server",
+  "version": "0.2.7"
+}

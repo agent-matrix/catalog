@@ -1,0 +1,79 @@
+{
+  "description": "Solana swap safety for agents: free token screen, $0.01 swap verdict, $0.02 built swap via x402.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:18:14+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.ai-zendiq-mcp.stdio.c3d3e4d98b",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/ZendIQ/ZendIQ-Agent-API",
+    "homepage": "https://github.com/ZendIQ/ZendIQ-Agent-API",
+    "repository": "https://github.com/ZendIQ/ZendIQ-Agent-API"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@zendiq/mcp@1.0.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "ai.zendiq/mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "choices": [
+            "mainnet",
+            "devnet"
+          ],
+          "default": "mainnet",
+          "description": "Payment network: mainnet (default) or devnet. The free screen tool needs no payment.",
+          "format": "string",
+          "name": "ZENDIQ_AGENT_NETWORK"
+        },
+        {
+          "description": "Folder holding payer-mainnet.key.json (any file solana-keygen writes) and the budget ledger. Defaults to ~/.zendiq. Never inside the npm cache.",
+          "format": "filepath",
+          "name": "AGENT_STATE_DIR"
+        },
+        {
+          "description": "Spend-ceiling ledger every payment is reserved against. Defaults to <state dir>/budget-<network>.json, created by: npx -y @zendiq/mcp budget init 1.00",
+          "format": "filepath",
+          "name": "ZENDIQ_AGENT_BUDGET_FILE"
+        },
+        {
+          "description": "Devnet only: path to a Solana keypair JSON file holding devnet USDC.",
+          "format": "filepath",
+          "isSecret": true,
+          "name": "ZENDIQ_AGENT_KEYPAIR"
+        }
+      ],
+      "identifier": "@zendiq/mcp",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.0.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "c3d3e4d98b",
+    "published_at": "2026-10-04T12:24:23.15197Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "ai.zendiq/mcp",
+    "server_version": "1.0.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-04T12:24:23.15197Z"
+  },
+  "title": "ZendIQ",
+  "type": "mcp_server",
+  "version": "1.0.1"
+}

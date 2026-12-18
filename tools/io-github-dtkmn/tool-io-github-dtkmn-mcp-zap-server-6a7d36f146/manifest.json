@@ -1,0 +1,100 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "docker.io/dtkmn/mcp-zap-server:v0.14.0"
+      }
+    }
+  ],
+  "description": "Safe, self-hosted ZAP operator for guided AI security scans and reports.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:03+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/dtkmn/mcp-zap-server",
+  "id": "tool.io-github-dtkmn-mcp-zap-server.6a7d36f146",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/dtkmn/mcp-zap-server",
+    "homepage": "https://github.com/dtkmn/mcp-zap-server",
+    "repository": "https://github.com/dtkmn/mcp-zap-server"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Safe, self-hosted ZAP operator for guided AI security scans and reports.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.dtkmn/mcp-zap-server",
+      "request_type": "POST",
+      "url": "https://github.com/dtkmn/mcp-zap-server"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Docker network containing the separately running ZAP daemon.",
+            "name": "--network",
+            "type": "named",
+            "value": "mcp-zap-network"
+          },
+          {
+            "description": "Run with the standard zaproxy/zap-stable UID/GID so shared report workspace files remain writable by both containers.",
+            "name": "--user",
+            "type": "named",
+            "value": "1000:1000"
+          },
+          {
+            "description": "Expose the streamable HTTP MCP endpoint on localhost.",
+            "name": "-p",
+            "type": "named",
+            "value": "127.0.0.1:7456:7456"
+          },
+          {
+            "description": "Named report workspace volume. The external ZAP container must mount the same volume at /zap/wrk.",
+            "name": "-v",
+            "type": "named",
+            "value": "mcp-zap-wrk:/zap/wrk"
+          },
+          "docker.io/dtkmn/mcp-zap-server:v0.14.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.dtkmn/mcp-zap-server",
+  "provenance": {
+    "identity_key": "280d7cc3d5",
+    "promoted_from": "mcp.io-github-dtkmn-mcp-zap-server.stdio.280d7cc3d5",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.dtkmn/mcp-zap-server",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-dtkmn-mcp-zap-server.stdio.280d7cc3d5",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/dtkmn/mcp-zap-server",
+  "summary": "Safe, self-hosted ZAP operator for guided AI security scans and reports.",
+  "tags": [
+    "guided",
+    "hosted",
+    "operator",
+    "safe",
+    "security",
+    "self",
+    "zap"
+  ],
+  "title": "MCP ZAP Server",
+  "type": "tool",
+  "version": "0.14.0"
+}

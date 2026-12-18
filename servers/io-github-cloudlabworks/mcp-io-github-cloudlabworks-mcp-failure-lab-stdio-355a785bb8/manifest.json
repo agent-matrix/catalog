@@ -1,0 +1,75 @@
+{
+  "description": "Deliberately faulty MCP server for testing how agent clients handle tool errors and disconnects.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:39+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-cloudlabworks-mcp-failure-lab.stdio.355a785bb8",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/cloudlabworks/mcp-failure-lab",
+    "homepage": "https://github.com/cloudlabworks/mcp-failure-lab",
+    "repository": "https://github.com/cloudlabworks/mcp-failure-lab"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/cloudlabworks/mcp-failure-lab:0.1.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.cloudlabworks/mcp-failure-lab",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "choices": [
+            "healthy",
+            "tool-error",
+            "transient-error",
+            "delay",
+            "malformed",
+            "disconnect"
+          ],
+          "default": "healthy",
+          "description": "Fault to inject: healthy, tool-error, transient-error, delay, malformed, or disconnect",
+          "name": "LAB_SCENARIO"
+        },
+        {
+          "default": "1000",
+          "description": "Delay in milliseconds for the delay scenario (0 to 10000)",
+          "name": "LAB_DELAY_MS"
+        },
+        {
+          "default": "2",
+          "description": "Failing calls before success for the transient-error scenario (0 to 10)",
+          "name": "LAB_FAILURES"
+        }
+      ],
+      "identifier": "ghcr.io/cloudlabworks/mcp-failure-lab:0.1.1",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "355a785bb8",
+    "published_at": "2026-11-02T19:46:05.729635Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.cloudlabworks/mcp-failure-lab",
+    "server_version": "0.1.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-02T19:46:05.729635Z"
+  },
+  "title": "MCP Failure Lab",
+  "type": "mcp_server",
+  "version": "0.1.1"
+}

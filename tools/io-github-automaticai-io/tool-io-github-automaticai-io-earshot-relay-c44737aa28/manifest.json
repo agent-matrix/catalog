@@ -1,0 +1,105 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/automaticai-io/earshot-relay:1.1.3"
+      }
+    }
+  ],
+  "description": "Make Hermes and other agents speak on your Android phone. Own S3 bucket, receipts, opt-in alarm",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:10+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/AutomaticAI-io/earshot-relay",
+  "id": "tool.io-github-automaticai-io-earshot-relay.c44737aa28",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/AutomaticAI-io/earshot-relay",
+    "homepage": "https://github.com/AutomaticAI-io/earshot-relay",
+    "repository": "https://github.com/AutomaticAI-io/earshot-relay"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Make Hermes and other agents speak on your Android phone. Own S3 bucket, receipts, opt-in alarm",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.AutomaticAI-io/earshot-relay",
+      "request_type": "POST",
+      "url": "https://github.com/AutomaticAI-io/earshot-relay"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Where this container reaches your running relay (the stdio server only forwards to it). From Docker Desktop use http://host.docker.internal:8080; on Linux add --network host and use http://127.0.0.1:8080.",
+            "isRequired": true,
+            "name": "-e",
+            "type": "named",
+            "value": "EARSHOT_API_URL={relay_url}",
+            "variables": {
+              "relay_url": {
+                "default": "http://host.docker.internal:8080",
+                "description": "Base URL of your own earshot-relay, as seen from inside the container.",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "description": "The relay's EARSHOT_RELAY_TOKEN.",
+            "isRequired": true,
+            "name": "-e",
+            "type": "named",
+            "value": "EARSHOT_API_TOKEN={api_token}",
+            "variables": {
+              "api_token": {
+                "description": "Bearer token of your relay (its EARSHOT_RELAY_TOKEN). Sends and receipts are authorised by it.",
+                "isRequired": true,
+                "isSecret": true
+              }
+            }
+          },
+          "ghcr.io/automaticai-io/earshot-relay:1.1.3"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.AutomaticAI-io/earshot-relay",
+  "provenance": {
+    "identity_key": "b5dafcd97a",
+    "promoted_from": "mcp.io-github-AutomaticAI-io-earshot-relay.stdio.b5dafcd97a",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.AutomaticAI-io/earshot-relay",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-AutomaticAI-io-earshot-relay.stdio.b5dafcd97a",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/AutomaticAI-io/earshot-relay",
+  "summary": "Make Hermes and other agents speak on your Android phone. Own S3 bucket, receipts, opt-in alarm",
+  "tags": [
+    "agents",
+    "android",
+    "earshot",
+    "hermes",
+    "make",
+    "other",
+    "relay",
+    "speak"
+  ],
+  "title": "Earshot Relay",
+  "type": "tool",
+  "version": "1.1.3"
+}

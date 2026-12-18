@@ -1,0 +1,106 @@
+{
+  "description": "Governed Docker and Kubernetes operations for AI agents: scoped keys, guardrails, human approvals.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:36+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-LupusMalusDeviant-whiskers.stdio.310bd93d0d",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/LupusMalusDeviant/Whiskers",
+    "homepage": "https://github.com/LupusMalusDeviant/Whiskers",
+    "repository": "https://github.com/LupusMalusDeviant/Whiskers"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Publish the web UI and the MCP endpoint on localhost only.",
+            "name": "-p",
+            "type": "named",
+            "value": "127.0.0.1:5100:8080"
+          },
+          {
+            "description": "Persistent data: database, vault, keys and settings.",
+            "name": "-v",
+            "type": "named",
+            "value": "whiskers-data:/app/data"
+          },
+          {
+            "description": "Lets Whiskers manage the local Docker host. Omit it to manage remote hosts only.",
+            "name": "-v",
+            "type": "named",
+            "value": "/var/run/docker.sock:/var/run/docker.sock"
+          },
+          "ghcr.io/lupusmalusdeviant/whiskers:0.15.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.LupusMalusDeviant/whiskers",
+  "packages": [
+    {
+      "identifier": "ghcr.io/lupusmalusdeviant/whiskers:0.15.0",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Publish the web UI and the MCP endpoint on localhost only.",
+          "name": "-p",
+          "type": "named",
+          "value": "127.0.0.1:5100:8080"
+        },
+        {
+          "description": "Persistent data: database, vault, keys and settings.",
+          "name": "-v",
+          "type": "named",
+          "value": "whiskers-data:/app/data"
+        },
+        {
+          "description": "Lets Whiskers manage the local Docker host. Omit it to manage remote hosts only.",
+          "name": "-v",
+          "type": "named",
+          "value": "/var/run/docker.sock:/var/run/docker.sock"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "headers": [
+          {
+            "description": "MCP API key, created by an Admin under Settings \u2192 MCP after the first-run setup wizard. The key's scope (Read, Write or Admin) limits what the client can do.",
+            "isRequired": true,
+            "isSecret": true,
+            "name": "Authorization",
+            "value": "Bearer {whiskers_api_key}",
+            "variables": {
+              "whiskers_api_key": {
+                "description": "The Whiskers MCP API key.",
+                "isRequired": true,
+                "isSecret": true
+              }
+            }
+          }
+        ],
+        "type": "streamable-http",
+        "url": "http://localhost:5100/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "310bd93d0d",
+    "published_at": "2026-10-26T13:54:14.179812Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.LupusMalusDeviant/whiskers",
+    "server_version": "0.15.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-26T13:54:14.179812Z"
+  },
+  "title": "Whiskers",
+  "type": "mcp_server",
+  "version": "0.15.0"
+}

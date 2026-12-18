@@ -1,0 +1,138 @@
+{
+  "description": "Guarded FTP, FTPS, and SFTP transfers for AI coding: list, download, preview, and verified upload",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:36+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-jwjp-ftp-mcp.stdio.11fba17001",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/jwjp/ftp-mcp",
+    "homepage": "https://github.com/jwjp/ftp-mcp",
+    "repository": "https://github.com/jwjp/ftp-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@jwjp/ftp-mcp@0.13.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.jwjp/ftp-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "choices": [
+            "sftp",
+            "ftps",
+            "ftps-implicit",
+            "ftp"
+          ],
+          "description": "Transfer protocol",
+          "isRequired": true,
+          "name": "REMOTE_PROTOCOL"
+        },
+        {
+          "description": "Remote server hostname, without a URL scheme",
+          "isRequired": true,
+          "name": "REMOTE_HOST"
+        },
+        {
+          "description": "Remote username",
+          "isRequired": true,
+          "name": "REMOTE_USER"
+        },
+        {
+          "description": "FTP/FTPS password, or SFTP password when not using a private key",
+          "isSecret": true,
+          "name": "REMOTE_PASSWORD"
+        },
+        {
+          "description": "Absolute remote project directory, for example /site",
+          "isRequired": true,
+          "name": "REMOTE_ROOT"
+        },
+        {
+          "description": "Existing absolute local project directory",
+          "format": "filepath",
+          "isRequired": true,
+          "name": "LOCAL_ROOT"
+        },
+        {
+          "description": "Port; defaults to 21 (FTP/FTPS), 22 (SFTP), or 990 (implicit FTPS)",
+          "format": "number",
+          "name": "REMOTE_PORT"
+        },
+        {
+          "description": "SFTP: trusted SSH host key fingerprint, SHA256:...; without it, the keys in ~/.ssh/known_hosts for the server are trusted",
+          "name": "SFTP_HOST_KEY_SHA256"
+        },
+        {
+          "description": "SFTP private key file outside LOCAL_ROOT, instead of a password",
+          "format": "filepath",
+          "name": "SFTP_PRIVATE_KEY_FILE"
+        },
+        {
+          "description": "Passphrase for an encrypted SFTP private key",
+          "isSecret": true,
+          "name": "SFTP_PASSPHRASE"
+        },
+        {
+          "description": "SFTP inactivity timeout in milliseconds (default 30000)",
+          "format": "number",
+          "name": "SFTP_TIMEOUT_MS"
+        },
+        {
+          "description": "Comma-separated extra names or relative paths to exclude",
+          "name": "REMOTE_EXCLUDE"
+        },
+        {
+          "description": "Per-file size limit in bytes (default 10 MiB, maximum 100 MiB)",
+          "format": "number",
+          "name": "REMOTE_MAX_FILE_BYTES"
+        },
+        {
+          "description": "How long an unused connection stays open, in milliseconds (default 30000; 0 disables reuse)",
+          "format": "number",
+          "name": "REMOTE_IDLE_TIMEOUT_MS"
+        },
+        {
+          "choices": [
+            "false",
+            "true"
+          ],
+          "default": "false",
+          "description": "true adds tools that delete one previewed remote file (default false)",
+          "name": "REMOTE_ALLOW_DELETE"
+        }
+      ],
+      "identifier": "@jwjp/ftp-mcp",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.13.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "11fba17001",
+    "published_at": "2026-12-09T08:00:18.320522Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.jwjp/ftp-mcp",
+    "server_version": "0.13.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-09T08:00:18.320522Z"
+  },
+  "title": "FTP/SFTP workspace",
+  "type": "mcp_server",
+  "version": "0.13.1"
+}

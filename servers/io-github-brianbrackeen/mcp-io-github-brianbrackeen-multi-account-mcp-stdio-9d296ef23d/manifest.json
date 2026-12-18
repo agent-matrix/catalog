@@ -1,0 +1,79 @@
+{
+  "description": "Self-hosted mail, calendars and documents across many Gmail and Microsoft 365 accounts.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:28+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-brianbrackeen-multi-account-mcp.stdio.9d296ef23d",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/brianbrackeen/multi-account-mcp",
+    "homepage": "https://github.com/brianbrackeen/multi-account-mcp",
+    "repository": "https://github.com/brianbrackeen/multi-account-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "multi-account-mcp-server@0.1.12"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.brianbrackeen/multi-account-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "32 random bytes, base64-encoded (openssl rand -base64 32). Encrypts stored account tokens.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "ENCRYPTION_KEY"
+        },
+        {
+          "description": "At least 32 characters (openssl rand -base64 32). Signs admin sessions.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "SESSION_SECRET"
+        },
+        {
+          "description": "Public URL of the server. Defaults to http://localhost:8080.",
+          "format": "string",
+          "name": "APP_URL"
+        },
+        {
+          "description": "Directory for the SQLite database. Defaults to ./data.",
+          "format": "string",
+          "name": "DATA_DIR"
+        }
+      ],
+      "identifier": "multi-account-mcp-server",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:8080/mcp"
+      },
+      "version": "0.1.12"
+    }
+  ],
+  "provenance": {
+    "identity_key": "9d296ef23d",
+    "published_at": "2026-12-04T20:22:45.287615Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.brianbrackeen/multi-account-mcp",
+    "server_version": "0.1.12",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-04T20:22:45.287615Z"
+  },
+  "title": "Multi-Account MCP",
+  "type": "mcp_server",
+  "version": "0.1.12"
+}

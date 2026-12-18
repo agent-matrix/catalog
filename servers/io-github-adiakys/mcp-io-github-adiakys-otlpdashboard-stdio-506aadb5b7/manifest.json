@@ -1,0 +1,110 @@
+{
+  "description": "Query OpenTelemetry logs, traces and metrics from a self-hosted OTLP dashboard",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:04+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Adiakys-otlpdashboard.stdio.506aadb5b7",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/Adiakys/OtlpDashboard",
+    "homepage": "https://github.com/Adiakys/OtlpDashboard",
+    "repository": "https://github.com/Adiakys/OtlpDashboard"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "OTLP gRPC ingestion",
+            "name": "-p",
+            "type": "named",
+            "value": "4317:4317"
+          },
+          {
+            "description": "OTLP HTTP ingestion, web app and MCP endpoint",
+            "name": "-p",
+            "type": "named",
+            "value": "4318:4318"
+          },
+          {
+            "description": "Volume that keeps the telemetry database across restarts",
+            "name": "-v",
+            "type": "named",
+            "value": "otlp-data:/app/data"
+          },
+          "ghcr.io/adiakys/otlpdashboard:26.11"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Adiakys/otlpdashboard",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "true",
+          "description": "Mounts the MCP server at /mcp",
+          "isRequired": true,
+          "name": "Dashboard__Mcp__Enabled"
+        },
+        {
+          "description": "Bearer token for the web app, read API and MCP endpoint. Leave empty for open access",
+          "isSecret": true,
+          "name": "DASHBOARD__BROWSERTOKEN"
+        }
+      ],
+      "identifier": "ghcr.io/adiakys/otlpdashboard:26.11",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "OTLP gRPC ingestion",
+          "name": "-p",
+          "type": "named",
+          "value": "4317:4317"
+        },
+        {
+          "description": "OTLP HTTP ingestion, web app and MCP endpoint",
+          "name": "-p",
+          "type": "named",
+          "value": "4318:4318"
+        },
+        {
+          "description": "Volume that keeps the telemetry database across restarts",
+          "name": "-v",
+          "type": "named",
+          "value": "otlp-data:/app/data"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "headers": [
+          {
+            "description": "Bearer followed by DASHBOARD__BROWSERTOKEN, when that token is set",
+            "isSecret": true,
+            "name": "Authorization"
+          }
+        ],
+        "type": "streamable-http",
+        "url": "http://localhost:4318/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "506aadb5b7",
+    "published_at": "2026-11-01T15:10:42.307607Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Adiakys/otlpdashboard",
+    "server_version": "26.11",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-01T15:10:42.307607Z"
+  },
+  "title": "OtlpDashboard",
+  "type": "mcp_server",
+  "version": "26.11"
+}

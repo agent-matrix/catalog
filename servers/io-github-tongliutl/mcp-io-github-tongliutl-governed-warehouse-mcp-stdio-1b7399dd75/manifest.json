@@ -1,0 +1,129 @@
+{
+  "description": "Governed MCP server for warehouse data: semantic layer, scoped access, PII controls and SQL guard.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:18+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-tongliuTL-governed-warehouse-mcp.stdio.1b7399dd75",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/tongliuTL/governed-warehouse-mcp",
+    "homepage": "https://github.com/tongliuTL/governed-warehouse-mcp",
+    "repository": "https://github.com/tongliuTL/governed-warehouse-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Publish the Streamable HTTP port",
+            "name": "-p",
+            "type": "named",
+            "value": "8000:8000"
+          },
+          {
+            "description": "Run with a read-only root filesystem",
+            "name": "--read-only",
+            "type": "named"
+          },
+          {
+            "description": "Writable scratch space; the server writes nothing else",
+            "name": "--tmpfs",
+            "type": "named",
+            "value": "/tmp"
+          },
+          {
+            "description": "Directory holding public.pem, the Ed25519 key that verifies tokens",
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{keys_dir}:/keys:ro",
+            "variables": {
+              "keys_dir": {
+                "description": "Absolute path to the directory created by `gwm keys`",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/tongliutl/governed-warehouse-mcp:0.2.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.tongliuTL/governed-warehouse-mcp",
+  "packages": [
+    {
+      "identifier": "ghcr.io/tongliutl/governed-warehouse-mcp:0.2.1",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Publish the Streamable HTTP port",
+          "name": "-p",
+          "type": "named",
+          "value": "8000:8000"
+        },
+        {
+          "description": "Run with a read-only root filesystem",
+          "name": "--read-only",
+          "type": "named"
+        },
+        {
+          "description": "Writable scratch space; the server writes nothing else",
+          "name": "--tmpfs",
+          "type": "named",
+          "value": "/tmp"
+        },
+        {
+          "description": "Directory holding public.pem, the Ed25519 key that verifies tokens",
+          "isRequired": true,
+          "name": "-v",
+          "type": "named",
+          "value": "{keys_dir}:/keys:ro",
+          "variables": {
+            "keys_dir": {
+              "description": "Absolute path to the directory created by `gwm keys`",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "transport": {
+        "headers": [
+          {
+            "description": "Bearer token signed by the mounted key; create one with `gwm token --role analyst`",
+            "isRequired": true,
+            "isSecret": true,
+            "name": "Authorization",
+            "value": "Bearer {token}",
+            "variables": {
+              "token": {
+                "description": "Ed25519-signed JWT from `gwm token`",
+                "isRequired": true,
+                "isSecret": true
+              }
+            }
+          }
+        ],
+        "type": "streamable-http",
+        "url": "http://localhost:8000/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "1b7399dd75",
+    "published_at": "2026-11-27T16:57:23.433005Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.tongliuTL/governed-warehouse-mcp",
+    "server_version": "0.2.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-27T16:57:23.433005Z"
+  },
+  "title": "Governed Warehouse",
+  "type": "mcp_server",
+  "version": "0.2.1"
+}

@@ -1,0 +1,90 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/yuridivonis/whoop-mcp-server:1.2.0"
+      }
+    }
+  ],
+  "description": "Ask Claude about your WHOOP recovery, sleep, strain and workouts. Self-hosted, with sign-in.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:34+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/yuridivonis/whoop-mcp-server",
+  "id": "tool.io-github-yuridivonis-whoop-mcp-server.ce679ca54e",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/yuridivonis/whoop-mcp-server",
+    "homepage": "https://github.com/yuridivonis/whoop-mcp-server",
+    "repository": "https://github.com/yuridivonis/whoop-mcp-server"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Ask Claude about your WHOOP recovery, sleep, strain and workouts. Self-hosted, with sign-in.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.yuridivonis/whoop-mcp-server",
+      "request_type": "POST",
+      "url": "https://github.com/yuridivonis/whoop-mcp-server"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Publish the server's port on this computer.",
+            "isRequired": true,
+            "name": "-p",
+            "type": "named",
+            "value": "3000:3000"
+          },
+          {
+            "description": "Keep synced data and the encrypted WHOOP tokens in a named volume, so they survive restarts.",
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "whoop-data:/data"
+          },
+          "ghcr.io/yuridivonis/whoop-mcp-server:1.2.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.yuridivonis/whoop-mcp-server",
+  "provenance": {
+    "identity_key": "f5015bc398",
+    "promoted_from": "mcp.io-github-yuridivonis-whoop-mcp-server.stdio.f5015bc398",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.yuridivonis/whoop-mcp-server",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-yuridivonis-whoop-mcp-server.stdio.f5015bc398",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/yuridivonis/whoop-mcp-server",
+  "summary": "Ask Claude about your WHOOP recovery, sleep, strain and workouts. Self-hosted, with sign-in.",
+  "tags": [
+    "about",
+    "claude",
+    "recovery",
+    "sleep",
+    "strain",
+    "whoop",
+    "workouts"
+  ],
+  "title": "Whoop MCP Server",
+  "type": "tool",
+  "version": "1.2.0"
+}

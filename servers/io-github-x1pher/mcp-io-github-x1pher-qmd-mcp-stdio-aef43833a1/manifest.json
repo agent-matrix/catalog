@@ -1,0 +1,136 @@
+{
+  "description": "Local QMD search and bounded index maintenance through a Streamable HTTP MCP server.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:07+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-X1pheR-qmd-mcp.stdio.aef43833a1",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/X1pheR/qmd-mcp",
+    "homepage": "https://github.com/X1pheR/qmd-mcp",
+    "repository": "https://github.com/X1pheR/qmd-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "name": "--publish",
+            "type": "named",
+            "value": "127.0.0.1:8181:8181"
+          },
+          {
+            "name": "--volume",
+            "type": "named",
+            "value": "{configDir}:/config:ro",
+            "variables": {
+              "configDir": {
+                "description": "Host directory containing index.yml.",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "name": "--volume",
+            "type": "named",
+            "value": "{contentDir}:/vault:ro",
+            "variables": {
+              "contentDir": {
+                "description": "Host directory containing the files to index.",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "name": "--volume",
+            "type": "named",
+            "value": "{dataDir}:/data",
+            "variables": {
+              "dataDir": {
+                "description": "Host directory for the QMD index, model cache, and runtime state.",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/x1pher/qmd-mcp:v0.2.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.X1pheR/qmd-mcp",
+  "packages": [
+    {
+      "identifier": "ghcr.io/x1pher/qmd-mcp:v0.2.2",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "name": "--publish",
+          "type": "named",
+          "value": "127.0.0.1:8181:8181"
+        },
+        {
+          "name": "--volume",
+          "type": "named",
+          "value": "{configDir}:/config:ro",
+          "variables": {
+            "configDir": {
+              "description": "Host directory containing index.yml.",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        },
+        {
+          "name": "--volume",
+          "type": "named",
+          "value": "{contentDir}:/vault:ro",
+          "variables": {
+            "contentDir": {
+              "description": "Host directory containing the files to index.",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        },
+        {
+          "name": "--volume",
+          "type": "named",
+          "value": "{dataDir}:/data",
+          "variables": {
+            "dataDir": {
+              "description": "Host directory for the QMD index, model cache, and runtime state.",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://127.0.0.1:8181/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "aef43833a1",
+    "published_at": "2026-10-02T18:51:38.550195Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.X1pheR/qmd-mcp",
+    "server_version": "0.2.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-02T18:51:38.550195Z"
+  },
+  "title": "QMD MCP",
+  "type": "mcp_server",
+  "version": "0.2.2"
+}

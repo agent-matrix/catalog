@@ -1,0 +1,76 @@
+{
+  "description": "Shared task ledger for AI agents and humans: atomic claims, state machine, GitHub and Slack sync",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:13+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-ahmad-codex-workstream-mcp.stdio.8f9c0abfee",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/ahmad-codex/workstream-mcp",
+    "homepage": "https://github.com/ahmad-codex/workstream-mcp",
+    "repository": "https://github.com/ahmad-codex/workstream-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/ahmad-codex/workstream-mcp:0.1.4"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.ahmad-codex/workstream-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Npgsql connection string for the PostgreSQL 16 database",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "WORKSTREAM_DB_CONNECTION"
+        },
+        {
+          "description": "Bearer token for the /admin API, used to create users",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "WORKSTREAM_ADMIN_TOKEN"
+        },
+        {
+          "default": "http://localhost:8080",
+          "description": "Public base URL used when returning user MCP URLs",
+          "name": "WORKSTREAM_PUBLIC_BASE_URL"
+        },
+        {
+          "description": "Your user token from POST /admin/users. Only used to build the client URL; the server does not read it.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "WORKSTREAM_USER_TOKEN"
+        }
+      ],
+      "identifier": "ghcr.io/ahmad-codex/workstream-mcp:0.1.4",
+      "registryType": "oci",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:8080/{WORKSTREAM_USER_TOKEN}/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "8f9c0abfee",
+    "published_at": "2026-10-12T15:15:23.721125Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.ahmad-codex/workstream-mcp",
+    "server_version": "0.1.4",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-12T15:15:23.721125Z"
+  },
+  "title": "Workstream",
+  "type": "mcp_server",
+  "version": "0.1.4"
+}

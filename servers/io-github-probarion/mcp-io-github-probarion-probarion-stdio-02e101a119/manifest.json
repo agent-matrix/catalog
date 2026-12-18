@@ -1,0 +1,95 @@
+{
+  "description": "Let an AI agent pay in USDC on NEAR only inside owner-signed mandates, with a signed ledger.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:41+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-probarion-probarion.stdio.02e101a119",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/probarion/probarion",
+    "homepage": "https://github.com/probarion/probarion",
+    "repository": "https://github.com/probarion/probarion"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@probarion/mcp@0.1.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.probarion/probarion",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "The vault account, for example acme.vaults.probarion.testnet. A name ending in .near is on mainnet, one ending in .testnet on testnet",
+          "isRequired": true,
+          "name": "PROBARION_VAULT_ID"
+        },
+        {
+          "choices": [
+            "mainnet",
+            "testnet"
+          ],
+          "description": "mainnet or testnet. Needed only when the vault id ends in neither .near nor .testnet; when set, the vault id's ending must agree with it",
+          "name": "NEAR_NETWORK"
+        },
+        {
+          "description": "Absolute path of the keys file that probarion-mcp init wrote, which must exist. Default ~/.probarion/<vault>/keys.json, used when it exists. With no keys the server is read-only",
+          "format": "filepath",
+          "name": "PROBARION_KEYS_FILE"
+        },
+        {
+          "description": "The agent key's secret (ed25519:...), the vault's key that can only call spend, in place of a keys file. Set it with PROBARION_LEDGER_KEY, or neither",
+          "isSecret": true,
+          "name": "PROBARION_AGENT_KEY"
+        },
+        {
+          "description": "The ledger key's secret (ed25519:...), the vault's key that can only call anchor, in place of a keys file. Set it with PROBARION_AGENT_KEY, or neither",
+          "isSecret": true,
+          "name": "PROBARION_LEDGER_KEY"
+        },
+        {
+          "description": "Comma-separated https:// NEAR RPC URLs in failover order, with no user name or password (http:// only for a node on this machine). Default: the public RPCs @probarion/core lists for the network",
+          "name": "NEAR_RPC_URLS"
+        },
+        {
+          "description": "Comma-separated archival RPC URLs that verify reads old transactions from, with the same rules as NEAR_RPC_URLS. Default: FastNEAR's archival node",
+          "name": "NEAR_ARCHIVAL_RPC_URLS"
+        },
+        {
+          "description": "Absolute path of the ledger file: a relative one is taken from the folder the client starts the server in. Default ~/.probarion/<vault>/ledger.jsonl",
+          "format": "filepath",
+          "name": "PROBARION_LEDGER_PATH"
+        }
+      ],
+      "identifier": "@probarion/mcp",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.2"
+    }
+  ],
+  "provenance": {
+    "identity_key": "02e101a119",
+    "published_at": "2026-11-15T05:57:10.668754Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.probarion/probarion",
+    "server_version": "0.1.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-15T05:57:10.668754Z"
+  },
+  "title": "Probarion",
+  "type": "mcp_server",
+  "version": "0.1.2"
+}

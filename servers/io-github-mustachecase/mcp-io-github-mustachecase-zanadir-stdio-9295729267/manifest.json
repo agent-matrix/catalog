@@ -1,0 +1,103 @@
+{
+  "description": "Find what a repository's CI is missing, and which security checks cannot fail the build.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:39+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-MustacheCase-zanadir.stdio.9295729267",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/MustacheCase/zanadir",
+    "homepage": "https://github.com/MustacheCase/zanadir",
+    "repository": "https://github.com/MustacheCase/zanadir"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "The repository to read, mounted read-only; tools default to it",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={repository},dst=/workspace,readonly",
+            "variables": {
+              "repository": {
+                "description": "Path to the repository on this machine",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "name": "--workdir",
+            "type": "named",
+            "value": "/workspace"
+          },
+          "docker.io/mustachecase/zanadir:0.28.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.MustacheCase/zanadir",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Optional: a token for the repo argument, used only when the server is started with --repo-token",
+          "isSecret": true,
+          "name": "GITHUB_TOKEN"
+        }
+      ],
+      "identifier": "docker.io/mustachecase/zanadir:0.28.0",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "The repository to read, mounted read-only; tools default to it",
+          "isRequired": true,
+          "name": "--mount",
+          "type": "named",
+          "value": "type=bind,src={repository},dst=/workspace,readonly",
+          "variables": {
+            "repository": {
+              "description": "Path to the repository on this machine",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        },
+        {
+          "name": "--workdir",
+          "type": "named",
+          "value": "/workspace"
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "9295729267",
+    "published_at": "2026-11-01T19:22:32.729356Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.MustacheCase/zanadir",
+    "server_version": "0.28.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-01T19:22:32.729356Z"
+  },
+  "title": "zanadir",
+  "type": "mcp_server",
+  "version": "0.28.0"
+}

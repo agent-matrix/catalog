@@ -1,0 +1,99 @@
+{
+  "description": "Governed metrics, business rules and a glossary for AI agents, with evidence on every answer.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:06+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-WiliamRosa-cosmos-semantic.stdio.0cff014e4c",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/WiliamRosa/cosmos-semantic-platform",
+    "homepage": "https://github.com/WiliamRosa/cosmos-semantic-platform",
+    "repository": "https://github.com/WiliamRosa/cosmos-semantic-platform"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          {
+            "description": "The MCP server and a data source driver; use postgres, databricks, snowflake, bigquery, oracle, mysql or sqlserver for yours",
+            "name": "--with",
+            "type": "named",
+            "value": "cosmos-semantic[server,duckdb]"
+          },
+          "cosmos-semantic==0.5.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.WiliamRosa/cosmos-semantic",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "The caller's key; its user context feeds the model's row filters",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "COSMOS_API_KEY"
+        },
+        {
+          "description": "YAML file with development keys (local use); production uses an OIDC provider",
+          "name": "COSMOS_DEV_API_KEYS"
+        }
+      ],
+      "identifier": "cosmos-semantic",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        },
+        {
+          "description": "Directory with the semantic model (YAML)",
+          "isRequired": true,
+          "name": "--model",
+          "type": "named",
+          "valueHint": "semantic_dir"
+        },
+        {
+          "description": "connections.yml with the data sources",
+          "isRequired": true,
+          "name": "--connections",
+          "type": "named",
+          "valueHint": "connections_yml"
+        }
+      ],
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "runtimeArguments": [
+        {
+          "description": "The MCP server and a data source driver; use postgres, databricks, snowflake, bigquery, oracle, mysql or sqlserver for yours",
+          "name": "--with",
+          "type": "named",
+          "value": "cosmos-semantic[server,duckdb]"
+        }
+      ],
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.5.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "0cff014e4c",
+    "published_at": "2026-11-25T13:19:19.03851Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.WiliamRosa/cosmos-semantic",
+    "server_version": "0.5.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-25T13:19:19.03851Z"
+  },
+  "title": "Cosmos Semantic",
+  "type": "mcp_server",
+  "version": "0.5.0"
+}

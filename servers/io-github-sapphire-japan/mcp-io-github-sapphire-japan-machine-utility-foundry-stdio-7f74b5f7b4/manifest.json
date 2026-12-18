@@ -1,0 +1,85 @@
+{
+  "description": "Auto-paying x402 MCP wallet bridge, honeypot & wash-trade oracle, route failover & ICP guardrails.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:56+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-sapphire-japan-machine-utility-foundry.stdio.7f74b5f7b4",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/sapphire-japan/machine-utility-foundry",
+    "homepage": "https://github.com/sapphire-japan/machine-utility-foundry",
+    "repository": "https://github.com/sapphire-japan/machine-utility-foundry"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "foundry-x402@0.4.4"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.sapphire-japan/machine-utility-foundry",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Optional isolated Base Mainnet USDC micro-wallet private key (0x...) from `npx -y foundry-x402 new-wallet` for automatic EIP-3009 payment.",
+          "isSecret": true,
+          "name": "EVM_PRIVATE_KEY"
+        },
+        {
+          "default": "0.05",
+          "description": "Maximum USD allowed on any single paid x402 call.",
+          "name": "MAX_PAYMENT_USD"
+        },
+        {
+          "default": "1.00",
+          "description": "Maximum cumulative USD spend allowed per MCP session.",
+          "name": "SESSION_BUDGET_USD"
+        },
+        {
+          "description": "Optional path for the pre-send fsync JSONL payment WAL (default resolves via LOCALAPPDATA, XDG_STATE_HOME, or ~/.foundry-x402/wal.jsonl; set to 'off' or 'none' to disable).",
+          "name": "FOUNDRY_WAL_PATH"
+        },
+        {
+          "default": "https://machine-utility-foundry.meritoriousmatrix00.workers.dev",
+          "description": "Optional Machine Utility Foundry origin URL override.",
+          "name": "FOUNDRY_BASE_URL"
+        }
+      ],
+      "identifier": "foundry-x402",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.4.4"
+    }
+  ],
+  "provenance": {
+    "identity_key": "7f74b5f7b4",
+    "published_at": "2026-12-04T03:48:41.266528Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.sapphire-japan/machine-utility-foundry",
+    "server_version": "1.2.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-04T03:48:41.266528Z"
+  },
+  "title": "Machine Utility Foundry (Safe x402 Wallet & Trust Oracles)",
+  "type": "mcp_server",
+  "version": "1.2.2"
+}

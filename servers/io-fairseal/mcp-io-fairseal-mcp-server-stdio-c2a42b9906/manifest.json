@@ -1,0 +1,73 @@
+{
+  "description": "Verifiable entropy, provably-fair games, and receipt verification for AI agents (FairSeal API).",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:19:55+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-fairseal-mcp-server.stdio.c2a42b9906",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/ned-del/fairseal",
+    "homepage": "https://github.com/ned-del/fairseal",
+    "repository": "https://github.com/ned-del/fairseal"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@fairseal/mcp-server@0.2.4"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.fairseal/mcp-server",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "API key for gated tools (fairseal_entropy, fairseal_stats, fairseal_rng_generate, fairseal_notarize_decision, fairseal_anchor_submit). Key prefix: fsn_. Without a key these tools return 401; free tools (game reads, notarize_status, anchor_status) work without any key. x402 micropayment ($0.02 USDC on Base) is an alternative to the key for notarize/anchor.",
+          "isSecret": true,
+          "name": "FAIRSEAL_API_KEY"
+        },
+        {
+          "description": "Upstream API base URL (default https://api.fairseal.io).",
+          "name": "FAIRSEAL_API_URL"
+        },
+        {
+          "description": "Key override for the notary service only (POST /v1/notarize). Falls back to FAIRSEAL_API_KEY if not set. Key prefix: fsn_.",
+          "isSecret": true,
+          "name": "FAIRSEAL_NOTARY_API_KEY"
+        },
+        {
+          "description": "Key override for Anchor API v2 only (POST /v2/anchor). Falls back to FAIRSEAL_API_KEY if not set. Key prefix: anck_.",
+          "isSecret": true,
+          "name": "FAIRSEAL_ANCHOR_API_KEY"
+        }
+      ],
+      "identifier": "@fairseal/mcp-server",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.2.4"
+    }
+  ],
+  "provenance": {
+    "identity_key": "c2a42b9906",
+    "published_at": "2026-09-30T02:32:07.656741Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.fairseal/mcp-server",
+    "server_version": "0.2.4",
+    "source": "mcp-registry",
+    "updated_at": "2026-09-30T02:32:07.656741Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "0.2.4"
+}

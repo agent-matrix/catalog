@@ -1,0 +1,80 @@
+{
+  "description": "Read-only Grafana Loki for AI agents: label discovery, bounded LogQL queries, counts, exports",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:27+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-igorolv-loki-mcp-server.stdio.82b6d7a2fc",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/igorolv/loki-mcp-server",
+    "homepage": "https://github.com/igorolv/loki-mcp-server",
+    "repository": "https://github.com/igorolv/loki-mcp-server"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Host directory holding connections.json; the server also writes its logs and default exports there.",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={data_dir},dst=/data",
+            "variables": {
+              "data_dir": {
+                "description": "Host directory containing connections.json (for example ~/.loki-mcp-server)",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/igorolv/loki-mcp-server:0.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.igorolv/loki-mcp-server",
+  "packages": [
+    {
+      "identifier": "ghcr.io/igorolv/loki-mcp-server:0.1.0",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Host directory holding connections.json; the server also writes its logs and default exports there.",
+          "isRequired": true,
+          "name": "--mount",
+          "type": "named",
+          "value": "type=bind,src={data_dir},dst=/data",
+          "variables": {
+            "data_dir": {
+              "description": "Host directory containing connections.json (for example ~/.loki-mcp-server)",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "82b6d7a2fc",
+    "published_at": "2026-09-30T18:32:08.636327Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.igorolv/loki-mcp-server",
+    "server_version": "0.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-09-30T18:32:08.636327Z"
+  },
+  "title": "Loki MCP Server",
+  "type": "mcp_server",
+  "version": "0.1.0"
+}

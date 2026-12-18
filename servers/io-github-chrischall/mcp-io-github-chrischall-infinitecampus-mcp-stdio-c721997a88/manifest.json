@@ -1,0 +1,116 @@
+{
+  "description": "Infinite Campus (Campus Parent) for Claude \u2014 grades, attendance, assignments, messages",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:35+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-chrischall-infinitecampus-mcp.stdio.c721997a88",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/chrischall/infinitecampus-mcp",
+    "homepage": "https://github.com/chrischall/infinitecampus-mcp",
+    "repository": "https://github.com/chrischall/infinitecampus-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "infinitecampus-mcp@3.2.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.chrischall/infinitecampus-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Campus Parent portal base URL, e.g. https://campus.district.k12.example.us",
+          "format": "string",
+          "isRequired": true,
+          "name": "IC_BASE_URL"
+        },
+        {
+          "description": "Infinite Campus district app name (appName path segment from the portal URL)",
+          "format": "string",
+          "isRequired": true,
+          "name": "IC_DISTRICT"
+        },
+        {
+          "description": "Campus Parent portal username. Optional: leave unset to use the ContextMint Bridge browser-extension fallback.",
+          "format": "string",
+          "name": "IC_USERNAME"
+        },
+        {
+          "description": "Campus Parent portal password. Required only when IC_USERNAME is set.",
+          "format": "string",
+          "isSecret": true,
+          "name": "IC_PASSWORD"
+        },
+        {
+          "description": "Friendly name for the district (defaults to district appname)",
+          "format": "string",
+          "name": "IC_NAME"
+        },
+        {
+          "description": "Set to 1 to skip the ContextMint Bridge browser-extension fallback (missing creds become a hard error \u2014 useful in headless CI).",
+          "format": "string",
+          "name": "IC_DISABLE_FETCHPROXY"
+        },
+        {
+          "description": "Set to false to disable the on-disk session cache and re-authenticate on every process start. Defaults to enabled.",
+          "format": "string",
+          "name": "IC_SESSION_CACHE"
+        },
+        {
+          "description": "Absolute path for the session cache file. Defaults to $MCP_DATA_DIR/.infinitecampus-mcp/session-<district>.json.",
+          "format": "string",
+          "name": "IC_SESSION_FILE"
+        },
+        {
+          "description": "Absolute path of the only directory ic_download_document may write into. Defaults to ~/Downloads.",
+          "format": "string",
+          "name": "IC_DOWNLOAD_DIR"
+        },
+        {
+          "description": "Localhost concentrator port (default 37149). On one machine every MCP shares the concentrator, so move it for ALL of them or not at all.",
+          "format": "string",
+          "name": "FETCHPROXY_WS_PORT"
+        },
+        {
+          "description": "Bind interface (default 127.0.0.1; a literal IP only, anything else is ignored). Keep on loopback \u2014 it exists for ONE topology: a hosted child in its own network namespace.",
+          "format": "string",
+          "name": "FETCHPROXY_WS_HOST"
+        },
+        {
+          "description": "Where to store the long-term fetchproxy identity keypair (default ~/.fetchproxy/identity/; an absolute path only, anything else is ignored). Exists for a host that runs a separate child per caller, so they can share one identity.",
+          "format": "string",
+          "name": "FETCHPROXY_IDENTITY_DIR"
+        }
+      ],
+      "identifier": "infinitecampus-mcp",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "3.2.2"
+    }
+  ],
+  "provenance": {
+    "identity_key": "c721997a88",
+    "published_at": "2026-10-19T00:11:06.554014Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.chrischall/infinitecampus-mcp",
+    "server_version": "3.2.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-19T00:11:06.554014Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "3.2.2"
+}

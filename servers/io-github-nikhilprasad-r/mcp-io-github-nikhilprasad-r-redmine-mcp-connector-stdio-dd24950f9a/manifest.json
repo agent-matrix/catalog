@@ -1,0 +1,101 @@
+{
+  "description": "stdio MCP server wrapping the Redmine REST API: issues, projects, users, time, wiki, versions.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:41+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Nikhilprasad-r-redmine-mcp-connector.stdio.dd24950f9a",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/Nikhilprasad-r/redmine-mcp-server",
+    "homepage": "https://github.com/Nikhilprasad-r/redmine-mcp-server",
+    "repository": "https://github.com/Nikhilprasad-r/redmine-mcp-server"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "redmine-mcp-connector@1.0.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Nikhilprasad-r/redmine-mcp-connector",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Base URL of your Redmine instance, no trailing slash (e.g. https://redmine.example.com)",
+          "format": "string",
+          "isRequired": true,
+          "name": "REDMINE_BASE_URL"
+        },
+        {
+          "description": "Redmine API access key (My account -> Show API access key)",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "REDMINE_API_KEY"
+        },
+        {
+          "description": "Admin-only impersonation login, sets X-Redmine-Switch-User",
+          "format": "string",
+          "name": "REDMINE_IMPERSONATE_USER"
+        },
+        {
+          "default": "false",
+          "description": "If true, blocks all mutating HTTP methods (POST, PUT, PATCH, DELETE)",
+          "format": "string",
+          "name": "REDMINE_READONLY"
+        },
+        {
+          "default": "false",
+          "description": "If true, registers the redmine_request escape-hatch tool for arbitrary REST paths",
+          "format": "string",
+          "name": "REDMINE_ALLOW_RAW_REQUEST"
+        },
+        {
+          "default": "15000",
+          "description": "HTTP timeout in milliseconds",
+          "format": "string",
+          "name": "REDMINE_HTTP_TIMEOUT_MS"
+        },
+        {
+          "default": "20",
+          "description": "Max pages when using fetch_all on list tools",
+          "format": "string",
+          "name": "REDMINE_MAX_PAGES"
+        },
+        {
+          "default": "5242880",
+          "description": "Cap for redmine_attachment_download, in bytes (default 5 MiB)",
+          "format": "string",
+          "name": "REDMINE_MAX_DOWNLOAD_BYTES"
+        }
+      ],
+      "identifier": "redmine-mcp-connector",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.0.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "dd24950f9a",
+    "published_at": "2026-09-24T06:22:44.368228Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Nikhilprasad-r/redmine-mcp-connector",
+    "server_version": "1.0.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-09-24T06:22:44.368228Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "1.0.0"
+}

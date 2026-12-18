@@ -1,0 +1,107 @@
+{
+  "description": "Evidence-cited knowledge base for internal documents: audit trail, versioning, namespace isolation.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:31+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-yanglinfeng-mcp-memory-bridge.stdio.5d36f10db9",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/yanglinfeng/memory-bridge",
+    "homepage": "https://github.com/yanglinfeng/memory-bridge",
+    "repository": "https://github.com/yanglinfeng/memory-bridge"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Keep stdin open. Required by the stdio transport.",
+            "isRequired": true,
+            "name": "-i",
+            "type": "named"
+          },
+          {
+            "description": "Remove the container when the session ends.",
+            "name": "--rm",
+            "type": "named"
+          },
+          {
+            "description": "Persist the SQLite database and derived indexes. Without this volume every memory is lost when the container exits.",
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "memory-bridge-data:/data"
+          },
+          "ghcr.io/yanglinfeng/memory-bridge:1.0.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.yanglinfeng/mcp-memory-bridge",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Trusted local principal the stdio session acts as. The image defaults it to 'default'; the server refuses to start when both this and MEMORY_BRIDGE_MCP_TOKEN are absent.",
+          "format": "string",
+          "name": "MEMORY_BRIDGE_USER_ID"
+        },
+        {
+          "description": "Account credential used to resolve the startup principal. Alternative to MEMORY_BRIDGE_USER_ID.",
+          "format": "string",
+          "isSecret": true,
+          "name": "MEMORY_BRIDGE_MCP_TOKEN"
+        },
+        {
+          "description": "Base URL of the Ollama runtime used for generation and embeddings. Inside a container this is usually http://host.docker.internal:11434.",
+          "format": "string",
+          "name": "MEMORY_BRIDGE_OLLAMA_URL"
+        }
+      ],
+      "identifier": "ghcr.io/yanglinfeng/memory-bridge:1.0.1",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Keep stdin open. Required by the stdio transport.",
+          "isRequired": true,
+          "name": "-i",
+          "type": "named"
+        },
+        {
+          "description": "Remove the container when the session ends.",
+          "name": "--rm",
+          "type": "named"
+        },
+        {
+          "description": "Persist the SQLite database and derived indexes. Without this volume every memory is lost when the container exits.",
+          "isRequired": true,
+          "name": "-v",
+          "type": "named",
+          "value": "memory-bridge-data:/data"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "5d36f10db9",
+    "published_at": "2026-10-16T03:57:22.680332Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.yanglinfeng/mcp-memory-bridge",
+    "server_version": "1.0.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-16T03:57:22.680332Z"
+  },
+  "title": "Memory Bridge (\u5fc6\u6865)",
+  "type": "mcp_server",
+  "version": "1.0.1"
+}

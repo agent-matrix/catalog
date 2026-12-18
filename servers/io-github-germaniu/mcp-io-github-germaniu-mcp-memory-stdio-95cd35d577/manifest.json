@@ -1,0 +1,79 @@
+{
+  "description": "Local persistent memory for AI agents: SQLite + FTS5 (BM25) lexical search, zero external infra.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:26+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-GermaniU-mcp-memory.stdio.95cd35d577",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/GermaniU/mcp-memory",
+    "homepage": "https://github.com/GermaniU/mcp-memory",
+    "repository": "https://github.com/GermaniU/mcp-memory"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Docker volume where the SQLite file persists between sessions.",
+            "name": "--volume",
+            "type": "named",
+            "value": "mcp-memory-data:/data"
+          },
+          "ghcr.io/germaniu/mcp-memory:0.6.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.GermaniU/mcp-memory",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "/data/memory.db",
+          "description": "Path to the SQLite file inside the container. Keep it under the mounted volume (/data) so memories survive restarts.",
+          "format": "string",
+          "name": "DB_PATH"
+        }
+      ],
+      "identifier": "ghcr.io/germaniu/mcp-memory:0.6.0",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "--stdio"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Docker volume where the SQLite file persists between sessions.",
+          "name": "--volume",
+          "type": "named",
+          "value": "mcp-memory-data:/data"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "95cd35d577",
+    "published_at": "2026-10-17T09:45:57.011762Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.GermaniU/mcp-memory",
+    "server_version": "0.6.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-17T09:45:57.011762Z"
+  },
+  "title": "MCP Memory",
+  "type": "mcp_server",
+  "version": "0.6.0"
+}

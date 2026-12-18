@@ -1,0 +1,81 @@
+{
+  "description": "Deterministic, non-generative image transform MCP server: reproducible recipes, immutable originals.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:17+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-gridhra-atx-mcp.stdio.e89b4e9fbb",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/gridhra/atx-mcp",
+    "homepage": "https://github.com/gridhra/atx-mcp",
+    "repository": "https://github.com/gridhra/atx-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Bind-mount the host directory holding your images onto /workspace. Paths passed to import_asset and export_asset must be container paths under /workspace.",
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{host_workspace}:/workspace",
+            "variables": {
+              "host_workspace": {
+                "description": "Host directory used as the asset workspace.",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/gridhra/atx-mcp:0.6.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.gridhra/atx-mcp",
+  "packages": [
+    {
+      "identifier": "ghcr.io/gridhra/atx-mcp:0.6.2",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Bind-mount the host directory holding your images onto /workspace. Paths passed to import_asset and export_asset must be container paths under /workspace.",
+          "isRequired": true,
+          "name": "-v",
+          "type": "named",
+          "value": "{host_workspace}:/workspace",
+          "variables": {
+            "host_workspace": {
+              "description": "Host directory used as the asset workspace.",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "e89b4e9fbb",
+    "published_at": "2026-09-17T19:27:28.45504Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.gridhra/atx-mcp",
+    "server_version": "0.6.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-09-17T19:27:28.45504Z"
+  },
+  "title": "atx-mcp",
+  "type": "mcp_server",
+  "version": "0.6.2"
+}

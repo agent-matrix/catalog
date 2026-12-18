@@ -1,0 +1,75 @@
+{
+  "description": "Self-hosted agent teams and one MCP endpoint for your tasks, mail, calendar, contacts and finance.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:08+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-fastslack-kernl.stdio.ddaa4d729a",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/fastslack/kernl",
+    "homepage": "https://github.com/fastslack/kernl",
+    "repository": "https://github.com/fastslack/kernl"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/fastslack/kernl:0.6.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.fastslack/kernl",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Bearer token every MCP and API call must carry. Pick a long random value (openssl rand -hex 32).",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "KERNEL_AUTH_TOKEN"
+        }
+      ],
+      "identifier": "ghcr.io/fastslack/kernl:0.6.0",
+      "registryType": "oci",
+      "transport": {
+        "headers": [
+          {
+            "description": "The kernel's token, the same one set in KERNEL_AUTH_TOKEN.",
+            "isRequired": true,
+            "isSecret": true,
+            "name": "Authorization",
+            "value": "Bearer {token}",
+            "variables": {
+              "token": {
+                "description": "The value of KERNEL_AUTH_TOKEN.",
+                "isRequired": true,
+                "isSecret": true
+              }
+            }
+          }
+        ],
+        "type": "streamable-http",
+        "url": "http://localhost:3086/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "ddaa4d729a",
+    "published_at": "2026-12-03T15:02:36.641296Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.fastslack/kernl",
+    "server_version": "0.6.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-03T15:02:36.641296Z"
+  },
+  "title": "Kernl",
+  "type": "mcp_server",
+  "version": "0.6.0"
+}

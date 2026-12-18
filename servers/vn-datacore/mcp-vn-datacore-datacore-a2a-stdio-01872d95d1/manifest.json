@@ -1,0 +1,76 @@
+{
+  "description": "Normalise Vietnamese addresses and look up companies by name or tax code, through DataCore A2A.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:25:46+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.vn-datacore-datacore-a2a.stdio.01872d95d1",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/DataCore-VietNam/datacore-a2a-mcp",
+    "homepage": "https://github.com/DataCore-VietNam/datacore-a2a-mcp",
+    "repository": "https://github.com/DataCore-VietNam/datacore-a2a-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "datacore-a2a-mcp==0.2.4"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "vn.datacore/datacore-a2a",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Base URL of the DataCore gateway, for example https://gateway.datacore.vn. It must be the gateway \u2014 pointing straight at the orchestrator is always rejected with 401.",
+          "isRequired": true,
+          "name": "DATACORE_A2A_URL"
+        },
+        {
+          "description": "Long-lived credential shaped dck_..., created with POST /mcp/credentials \u2014 see the README. The server exchanges it for short-lived mandates and refreshes them itself, so it never has to be replaced on expiry. Either this or DATACORE_MANDATE is required.",
+          "isSecret": true,
+          "name": "DATACORE_API_KEY"
+        },
+        {
+          "description": "A hand-issued AP2 mandate, the older way. Not refreshed: when it expires you replace it and restart. Use it only if you were set up this way; otherwise use DATACORE_API_KEY.",
+          "isSecret": true,
+          "name": "DATACORE_MANDATE"
+        },
+        {
+          "description": "Comma-separated skill ids to narrow the tools that get exposed, or * for every skill the endpoint returns. Empty uses the default four.",
+          "name": "DATACORE_SKILLS"
+        },
+        {
+          "description": "Per-request timeout in seconds. Defaults to 30.",
+          "name": "DATACORE_TIMEOUT"
+        }
+      ],
+      "identifier": "datacore-a2a-mcp",
+      "registryType": "pypi",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.2.4"
+    }
+  ],
+  "provenance": {
+    "identity_key": "01872d95d1",
+    "published_at": "2026-10-27T04:25:34.219952Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "vn.datacore/datacore-a2a",
+    "server_version": "0.2.4",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-27T04:25:34.219952Z"
+  },
+  "title": "DataCore A2A",
+  "type": "mcp_server",
+  "version": "0.2.4"
+}

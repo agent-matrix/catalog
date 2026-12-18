@@ -1,0 +1,69 @@
+{
+  "description": "Read-only GitHub MCP server (5 tools) over bare git \u2014 plain-text output, deny-by-default.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:38+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-kitepon-repopeek-mcp.stdio.c6cb185a0e",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/kitepon/repopeek-mcp",
+    "homepage": "https://github.com/kitepon/repopeek-mcp",
+    "repository": "https://github.com/kitepon/repopeek-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/kitepon/repopeek-mcp:0.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.kitepon/repopeek-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Comma-separated allowlist of owner/name or owner/* repositories (empty refuses all)",
+          "isRequired": true,
+          "name": "ALLOWED_REPOS"
+        },
+        {
+          "description": "SHA-256 hex digest of the shared Bearer token",
+          "isRequired": true,
+          "name": "REPOPEEK_TOKEN_SHA256"
+        },
+        {
+          "description": "Optional read-only fine-grained PAT for private repositories",
+          "isSecret": true,
+          "name": "GITHUB_TOKEN"
+        }
+      ],
+      "identifier": "ghcr.io/kitepon/repopeek-mcp:0.1.0",
+      "registryType": "oci",
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://127.0.0.1:39230/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "c6cb185a0e",
+    "published_at": "2026-12-06T10:07:11.493824Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.kitepon/repopeek-mcp",
+    "server_version": "0.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-06T10:07:11.493824Z"
+  },
+  "title": "RepoPeek",
+  "type": "mcp_server",
+  "version": "0.1.0"
+}

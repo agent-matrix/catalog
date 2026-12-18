@@ -1,0 +1,97 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/kolapsis/maintenant:1.10.1"
+      }
+    }
+  ],
+  "description": "Docker monitoring for AI agents: logs, history, alerts. Can ack alerts; never touches containers.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:36+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/kOlapsis/maintenant",
+  "id": "tool.io-github-kolapsis-maintenant.dfa0e07a4a",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/kOlapsis/maintenant",
+    "homepage": "https://github.com/kOlapsis/maintenant",
+    "repository": "https://github.com/kOlapsis/maintenant"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Docker monitoring for AI agents: logs, history, alerts. Can ack alerts; never touches containers.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.kOlapsis/maintenant",
+      "request_type": "POST",
+      "url": "https://github.com/kOlapsis/maintenant"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Docker volume holding the maintenant database of the running instance, mounted at /data.",
+            "isRequired": true,
+            "name": "--volume",
+            "type": "named",
+            "value": "{data_volume}:/data",
+            "variables": {
+              "data_volume": {
+                "default": "maintenant-data",
+                "description": "Name of the volume your maintenant container mounts at /data.",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "description": "Docker socket, read-only, needed by the tools that read containers and logs.",
+            "isRequired": true,
+            "name": "--volume",
+            "type": "named",
+            "value": "/var/run/docker.sock:/var/run/docker.sock:ro"
+          },
+          "ghcr.io/kolapsis/maintenant:1.10.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.kOlapsis/maintenant",
+  "provenance": {
+    "identity_key": "e3de3f7e74",
+    "promoted_from": "mcp.io-github-kOlapsis-maintenant.stdio.e3de3f7e74",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.kOlapsis/maintenant",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-kOlapsis-maintenant.stdio.e3de3f7e74",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/kOlapsis/maintenant",
+  "summary": "Docker monitoring for AI agents: logs, history, alerts. Can ack alerts; never touches containers.",
+  "tags": [
+    "agents",
+    "alerts",
+    "docker",
+    "history",
+    "logs",
+    "maintenant",
+    "monitoring"
+  ],
+  "title": "maintenant",
+  "type": "tool",
+  "version": "1.10.1"
+}

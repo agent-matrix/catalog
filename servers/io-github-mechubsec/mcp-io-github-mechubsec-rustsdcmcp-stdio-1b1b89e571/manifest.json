@@ -1,0 +1,203 @@
+{
+  "description": "Juniper Security Director Cloud MCP server: scoped, audited change control. Rust.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:55+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-mechubsec-rustsdcmcp.stdio.1b1b89e571",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/mechubsec/rustsdcmcp",
+    "homepage": "https://github.com/mechubsec/rustsdcmcp",
+    "repository": "https://github.com/mechubsec/rustsdcmcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "isRequired": true,
+            "type": "positional",
+            "value": "--rm"
+          },
+          {
+            "isRequired": true,
+            "type": "positional",
+            "value": "-i"
+          },
+          {
+            "isRequired": true,
+            "name": "--user",
+            "type": "named",
+            "value": "65532:65532"
+          },
+          {
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{config_file}:/etc/rustsdcmcp/sdc.json:ro",
+            "variables": {
+              "config_file": {
+                "description": "Absolute host path to sdc.json. Credential material stays in the environment variable named by that file, not in this manifest.",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{state_dir}:/var/lib/sdcmcp",
+            "variables": {
+              "state_dir": {
+                "description": "Absolute host directory for change-set state. Must be writable by UID 65532.",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{runtime_dir}:/var/lib/rustsdcmcp",
+            "variables": {
+              "runtime_dir": {
+                "description": "Absolute host directory for the audit HMAC key file (audit-hmac.key). Must be writable by UID 65532. The image creates the key on first start when the file is absent.",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "isRequired": true,
+            "name": "-e",
+            "type": "named",
+            "value": "{credential_env}",
+            "variables": {
+              "credential_env": {
+                "default": "SDC_API_TOKEN",
+                "description": "Environment variable name referenced by sdc.json credential_env. Pass the name only, as in docker -e NAME, so the value is not written into this argument.",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/mechubsec/rustsdcmcp:0.7.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.mechubsec/rustsdcmcp",
+  "packages": [
+    {
+      "identifier": "ghcr.io/mechubsec/rustsdcmcp:0.7.0",
+      "packageArguments": [
+        {
+          "isRequired": true,
+          "name": "--transport",
+          "type": "named",
+          "value": "stdio"
+        },
+        {
+          "isRequired": true,
+          "name": "--state-file",
+          "type": "named",
+          "value": "/var/lib/sdcmcp/changeset-state.json"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "isRequired": true,
+          "type": "positional",
+          "value": "--rm"
+        },
+        {
+          "isRequired": true,
+          "type": "positional",
+          "value": "-i"
+        },
+        {
+          "isRequired": true,
+          "name": "--user",
+          "type": "named",
+          "value": "65532:65532"
+        },
+        {
+          "isRequired": true,
+          "name": "-v",
+          "type": "named",
+          "value": "{config_file}:/etc/rustsdcmcp/sdc.json:ro",
+          "variables": {
+            "config_file": {
+              "description": "Absolute host path to sdc.json. Credential material stays in the environment variable named by that file, not in this manifest.",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        },
+        {
+          "isRequired": true,
+          "name": "-v",
+          "type": "named",
+          "value": "{state_dir}:/var/lib/sdcmcp",
+          "variables": {
+            "state_dir": {
+              "description": "Absolute host directory for change-set state. Must be writable by UID 65532.",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        },
+        {
+          "isRequired": true,
+          "name": "-v",
+          "type": "named",
+          "value": "{runtime_dir}:/var/lib/rustsdcmcp",
+          "variables": {
+            "runtime_dir": {
+              "description": "Absolute host directory for the audit HMAC key file (audit-hmac.key). Must be writable by UID 65532. The image creates the key on first start when the file is absent.",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        },
+        {
+          "isRequired": true,
+          "name": "-e",
+          "type": "named",
+          "value": "{credential_env}",
+          "variables": {
+            "credential_env": {
+              "default": "SDC_API_TOKEN",
+              "description": "Environment variable name referenced by sdc.json credential_env. Pass the name only, as in docker -e NAME, so the value is not written into this argument.",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "1b1b89e571",
+    "published_at": "2026-11-10T03:52:23.830177Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.mechubsec/rustsdcmcp",
+    "server_version": "0.7.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-10T03:52:23.830177Z"
+  },
+  "title": "rustsdcmcp",
+  "type": "mcp_server",
+  "version": "0.7.0"
+}

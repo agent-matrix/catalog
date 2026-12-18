@@ -1,0 +1,86 @@
+{
+  "description": "Multi-model LLM chat, comparison, routing, cost estimation, and image generation via Norma.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:12+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-normahubcc-mcp-server-normahub.stdio.5c8b9fa703",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/normahubcc/mcp-server-normahub",
+    "homepage": "https://github.com/normahubcc/mcp-server-normahub",
+    "repository": "https://github.com/normahubcc/mcp-server-normahub"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/normahubcc/mcp-server:1.0.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.normahubcc/mcp-server-normahub",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Static Bearer token required by the HTTP server when not using passthrough mode.",
+          "isSecret": true,
+          "name": "NORMAHUB_MCP_AUTH_TOKEN"
+        },
+        {
+          "default": "1",
+          "description": "Set to 1 to forward caller Authorization Bearer key directly to Norma API.",
+          "name": "NORMAHUB_MCP_PASSTHROUGH_AUTH"
+        },
+        {
+          "description": "Server-side Norma API key when NORMAHUB_MCP_AUTH_TOKEN protects the endpoint.",
+          "isSecret": true,
+          "name": "NORMAHUB_API_KEY"
+        },
+        {
+          "default": "3001",
+          "description": "HTTP listen port.",
+          "name": "PORT"
+        },
+        {
+          "default": "0.0.0.0",
+          "description": "Bind address (defaults to 127.0.0.1 outside containers).",
+          "name": "HOST"
+        },
+        {
+          "description": "Comma-separated allowed Host headers (or * behind TLS proxy) for DNS rebinding protection.",
+          "name": "NORMAHUB_MCP_ALLOWED_HOSTS"
+        },
+        {
+          "description": "Comma-separated allowed browser Origin headers for CORS and Origin enforcement.",
+          "name": "NORMAHUB_MCP_ALLOWED_ORIGINS"
+        }
+      ],
+      "identifier": "ghcr.io/normahubcc/mcp-server:1.0.0",
+      "registryType": "oci",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:3001/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "5c8b9fa703",
+    "published_at": "2026-12-06T09:18:36.055281Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.normahubcc/mcp-server-normahub",
+    "server_version": "1.0.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-06T09:18:36.055281Z"
+  },
+  "title": "Norma AI Gateway",
+  "type": "mcp_server",
+  "version": "1.0.0"
+}

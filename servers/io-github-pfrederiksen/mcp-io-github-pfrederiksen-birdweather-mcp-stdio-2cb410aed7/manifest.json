@@ -1,0 +1,100 @@
+{
+  "description": "MCP server for BirdWeather station detections, species, and stats.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:19+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-pfrederiksen-birdweather-mcp.stdio.2cb410aed7",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/pfrederiksen/birdweather-mcp",
+    "homepage": "https://github.com/pfrederiksen/birdweather-mcp",
+    "repository": "https://github.com/pfrederiksen/birdweather-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/pfrederiksen/birdweather-mcp:0.2.5"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.pfrederiksen/birdweather-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Optional station REST API token (never logged).",
+          "isSecret": true,
+          "name": "BIRDWEATHER_STATION_TOKEN"
+        },
+        {
+          "default": "60",
+          "description": "In-memory upstream cache TTL in seconds. Set 0 to disable.",
+          "name": "BIRDWEATHER_CACHE_TTL"
+        },
+        {
+          "default": "256",
+          "description": "Max cached GraphQL/REST responses.",
+          "name": "BIRDWEATHER_CACHE_MAX_ENTRIES"
+        },
+        {
+          "description": "Set false/0/no/off to disable caching; true/1/yes/on to force on. Default: enabled when TTL > 0.",
+          "name": "BIRDWEATHER_CACHE_ENABLED"
+        },
+        {
+          "default": "5",
+          "description": "Retries with exponential backoff on HTTP 429/5xx and timeouts (min effective 1).",
+          "name": "BIRDWEATHER_MAX_RETRIES"
+        },
+        {
+          "default": "stdio",
+          "description": "Transport: stdio, streamable-http, or sse.",
+          "name": "MCP_TRANSPORT"
+        },
+        {
+          "default": "127.0.0.1",
+          "description": "Bind host for HTTP transports. Inside Docker use 0.0.0.0 and restrict on the host.",
+          "name": "MCP_HOST"
+        },
+        {
+          "default": "8000",
+          "description": "Bind port for HTTP transports.",
+          "name": "MCP_PORT"
+        },
+        {
+          "description": "Comma-separated Host header patterns for streamable-HTTP (e.g. nas.example.local:*). Unset = loopback only; * = any host.",
+          "name": "MCP_ALLOWED_HOSTS"
+        },
+        {
+          "description": "Optional bearer token required for HTTP /mcp (not /health).",
+          "isSecret": true,
+          "name": "MCP_AUTH_TOKEN"
+        }
+      ],
+      "identifier": "ghcr.io/pfrederiksen/birdweather-mcp:0.2.5",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "2cb410aed7",
+    "published_at": "2026-11-15T09:18:18.383301Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.pfrederiksen/birdweather-mcp",
+    "server_version": "0.2.5",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-15T09:18:18.383301Z"
+  },
+  "title": "BirdWeather",
+  "type": "mcp_server",
+  "version": "0.2.5"
+}

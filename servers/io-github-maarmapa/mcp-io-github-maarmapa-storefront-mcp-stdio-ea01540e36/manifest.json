@@ -1,0 +1,102 @@
+{
+  "description": "E-commerce storefront over MCP: public catalog tools plus token-gated back-office tools.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:37+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Maarmapa-storefront-mcp.stdio.ea01540e36",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/Maarmapa/storefront-mcp",
+    "homepage": "https://github.com/Maarmapa/storefront-mcp",
+    "repository": "https://github.com/Maarmapa/storefront-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "storefront-mcp@2.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Maarmapa/storefront-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "memory",
+          "description": "Which catalog adapter to use: \"memory\" (bundled demo catalog, no setup) or \"woocommerce\" (Store API skeleton).",
+          "name": "CATALOG_ADAPTER"
+        },
+        {
+          "description": "Unlocks the sensitive back-office tools (stock, orders, sales) when the adapter provides them. On stdio the presence of this variable in the server process env unlocks them; leave it unset to expose only the public tools.",
+          "isSecret": true,
+          "name": "MCP_SECRET"
+        },
+        {
+          "default": "storefront-mcp",
+          "description": "Override the advertised server name.",
+          "name": "MCP_SERVER_NAME"
+        },
+        {
+          "default": "dry",
+          "description": "Kill switch for create_checkout: \"off\" (not announced), \"dry\" (runs every guard rail and creates nothing) or \"live\". Only the exact string \"live\" arms it.",
+          "name": "CHECKOUT_MODE"
+        },
+        {
+          "default": "dry",
+          "description": "Kill switch for subscribe_stock_alert: \"off\", \"dry\" (no email leaves) or \"live\". Only the exact string \"live\" arms it.",
+          "name": "STOCK_ALERT_MODE"
+        },
+        {
+          "description": "HMAC key for double opt-in confirmation links, minimum 32 characters. Without a usable one no link can be issued and subscribe_stock_alert refuses \u2014 it never subscribes anyone without confirmation.",
+          "isSecret": true,
+          "name": "STOCK_ALERT_SIGNING_SECRET"
+        },
+        {
+          "description": "Public URL of the opt-in confirmation page (GET renders a button, POST performs the write). Required for STOCK_ALERT_MODE=live: with no URL the tool refuses instead of mailing a dead link. `storefront-mcp --http` serves that page at /api/stock-alert/confirm.",
+          "name": "STOCK_ALERT_CONFIRM_URL"
+        },
+        {
+          "default": "refuse",
+          "description": "In live mode, what to do when the inventory adapter cannot HOLD units: \"refuse\" (default, no order is created) or \"allow\" (accepts that concurrent calls can oversell).",
+          "name": "CHECKOUT_UNRESERVED"
+        },
+        {
+          "description": "Name of the header your edge writes with the client IP (e.g. x-vercel-forwarded-for, cf-connecting-ip). Unset means forwarding headers are ignored, because without a proxy a caller can write them.",
+          "name": "TRUSTED_PROXY_HEADER"
+        },
+        {
+          "default": "en",
+          "description": "Language of the customer-facing opt-in confirmation page: \"en\" (default) or \"es\".",
+          "name": "STOCK_ALERT_PAGE_LOCALE"
+        }
+      ],
+      "identifier": "storefront-mcp",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "2.1.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "ea01540e36",
+    "published_at": "2026-12-15T01:10:14.155883Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Maarmapa/storefront-mcp",
+    "server_version": "2.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-15T01:10:14.155883Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "2.1.0"
+}

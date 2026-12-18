@@ -1,0 +1,102 @@
+{
+  "description": "Shared memory for coding agents: projects, reusable code, sessions and commits across machines",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:32+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-jeang42-codemem.stdio.15d8f783df",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/jeang42/codemem",
+    "homepage": "https://github.com/jeang42/codemem",
+    "repository": "https://github.com/jeang42/codemem"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "codemem-mcp==0.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.jeang42/codemem",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "~/.codemem",
+          "description": "Directory for the database and backups",
+          "format": "filepath",
+          "name": "CODEMEM_DATA"
+        },
+        {
+          "description": "Path to the SQLite database (overrides CODEMEM_DATA)",
+          "format": "filepath",
+          "name": "CODEMEM_DB"
+        },
+        {
+          "default": "0.0.0.0",
+          "description": "Address to bind. The server has no authentication; use 127.0.0.1 unless the network is trusted",
+          "name": "CODEMEM_HOST"
+        },
+        {
+          "default": "8055",
+          "description": "Port for MCP (/mcp) and the web UI. The transport URL assumes 8055",
+          "format": "number",
+          "name": "CODEMEM_PORT"
+        },
+        {
+          "default": "http://127.0.0.1:11434",
+          "description": "Ollama base URL for embeddings (semantic search). Without it, search is BM25 only",
+          "name": "OLLAMA_URL"
+        },
+        {
+          "default": "true",
+          "description": "Set to false to disable embeddings entirely",
+          "format": "boolean",
+          "name": "CODEMEM_EMBED"
+        },
+        {
+          "default": "/srv/git",
+          "description": "Directory of bare git repos to read for the commit feed",
+          "format": "filepath",
+          "name": "GIT_ROOT"
+        }
+      ],
+      "identifier": "codemem-mcp",
+      "packageArguments": [
+        {
+          "description": "Run the MCP server and web UI",
+          "type": "positional",
+          "value": "serve"
+        }
+      ],
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:8055/mcp"
+      },
+      "version": "0.1.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "15d8f783df",
+    "published_at": "2026-09-25T16:11:50.715859Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.jeang42/codemem",
+    "server_version": "0.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-09-25T16:11:50.715859Z"
+  },
+  "title": "codemem",
+  "type": "mcp_server",
+  "version": "0.1.0"
+}

@@ -1,0 +1,91 @@
+{
+  "description": "Buy at cash-only or unsupported shops with BTC via a proxy shopper and 2-of-3 escrow, or earn as one",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:17+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-pad01g-proxy-shopping.stdio.aa801351cc",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/pad01g/proxy-shopping-web",
+    "homepage": "https://github.com/pad01g/proxy-shopping-web",
+    "repository": "https://github.com/pad01g/proxy-shopping-web"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "default": "proxy-shopping-mcp:/data",
+            "description": "Volume that keeps this agent's key (a BIP39 mnemonic, created on first run) and its orders across runs",
+            "name": "-v",
+            "type": "named",
+            "value": "proxy-shopping-mcp:/data"
+          },
+          "ghcr.io/pad01g/proxy-shopping-mcp:0.1.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.pad01g/proxy-shopping",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "choices": [
+            "ps-main",
+            "lab"
+          ],
+          "default": "ps-main",
+          "description": "ps-main (the public network: Nostr relays, BTC signet) or lab (the local docker compose lab)",
+          "name": "PS_NETWORK"
+        },
+        {
+          "default": "/data",
+          "description": "Directory of the mnemonic and order state inside the container; mount a volume there",
+          "name": "PS_DATA_DIR"
+        },
+        {
+          "default": "http://host.docker.internal:8888",
+          "description": "Lab only: the lab demo server as seen from the container",
+          "name": "PS_LAB_URL"
+        },
+        {
+          "description": "Optional URL of a web-app config.json (relays, coordinators, chains) that overrides the network preset",
+          "name": "PS_CONFIG_URL"
+        }
+      ],
+      "identifier": "ghcr.io/pad01g/proxy-shopping-mcp:0.1.2",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "default": "proxy-shopping-mcp:/data",
+          "description": "Volume that keeps this agent's key (a BIP39 mnemonic, created on first run) and its orders across runs",
+          "name": "-v",
+          "type": "named",
+          "value": "proxy-shopping-mcp:/data"
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "aa801351cc",
+    "published_at": "2026-09-30T13:54:38.095309Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.pad01g/proxy-shopping",
+    "server_version": "0.1.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-09-30T13:54:38.095309Z"
+  },
+  "title": "proxy-shopping: buy anywhere with crypto through a proxy shopper",
+  "type": "mcp_server",
+  "version": "0.1.2"
+}

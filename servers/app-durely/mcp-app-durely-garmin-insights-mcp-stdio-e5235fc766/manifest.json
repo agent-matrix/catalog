@@ -1,0 +1,119 @@
+{
+  "description": "Your full Garmin history, kept locally, analysed down to the second, via the official Personal API.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:18:16+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.app-durely-garmin-insights-mcp.stdio.e5235fc766",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/durely/garmin-insights-mcp",
+    "homepage": "https://github.com/durely/garmin-insights-mcp",
+    "repository": "https://github.com/durely/garmin-insights-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Your Garmin Personal API key file, mounted read-only.",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={key_file},dst=/run/secrets/garmin_api_key,readonly",
+            "variables": {
+              "key_file": {
+                "description": "Full path to the file that holds your key, e.g. /Users/you/.config/garmin/connect-personal-api-key.",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "description": "Docker volume for the local cache of your Garmin history.",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=volume,src={volume},dst=/data",
+            "variables": {
+              "volume": {
+                "default": "garmin-mcp-data",
+                "description": "Name of the Docker volume.",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/durely/garmin-insights-mcp:0.5.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "app.durely/garmin-insights-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Your time zone, e.g. Europe/Brussels. The container doesn't know your computer's time zone, so set it.",
+          "isRequired": true,
+          "name": "GARMIN_MCP_TIMEZONE"
+        },
+        {
+          "description": "The date your key expires, e.g. 2027-10-24, so the server can warn you in time.",
+          "name": "GARMIN_API_KEY_EXPIRES"
+        }
+      ],
+      "identifier": "ghcr.io/durely/garmin-insights-mcp:0.5.2",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Your Garmin Personal API key file, mounted read-only.",
+          "isRequired": true,
+          "name": "--mount",
+          "type": "named",
+          "value": "type=bind,src={key_file},dst=/run/secrets/garmin_api_key,readonly",
+          "variables": {
+            "key_file": {
+              "description": "Full path to the file that holds your key, e.g. /Users/you/.config/garmin/connect-personal-api-key.",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        },
+        {
+          "description": "Docker volume for the local cache of your Garmin history.",
+          "isRequired": true,
+          "name": "--mount",
+          "type": "named",
+          "value": "type=volume,src={volume},dst=/data",
+          "variables": {
+            "volume": {
+              "default": "garmin-mcp-data",
+              "description": "Name of the Docker volume.",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "e5235fc766",
+    "published_at": "2026-10-29T20:41:00.082853Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "app.durely/garmin-insights-mcp",
+    "server_version": "0.5.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-29T20:41:00.082853Z"
+  },
+  "title": "durely insights MCP for Garmin",
+  "type": "mcp_server",
+  "version": "0.5.2"
+}

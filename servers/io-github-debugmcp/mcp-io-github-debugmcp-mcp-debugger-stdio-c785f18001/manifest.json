@@ -1,0 +1,89 @@
+{
+  "description": "Step-through debugging for AI agents: breakpoints, stepping and live variables in ten languages",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:58+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-debugmcp-mcp-debugger.stdio.c785f18001",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/debugmcp/mcp-debugger",
+    "homepage": "https://github.com/debugmcp/mcp-debugger",
+    "repository": "https://github.com/debugmcp/mcp-debugger"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Mount the project to debug at /workspace; the container resolves source paths under it",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={workspace_path},dst=/workspace",
+            "variables": {
+              "workspace_path": {
+                "description": "Host directory containing the code to debug",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "docker.io/debugmcp/mcp-debugger:0.27.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.debugmcp/mcp-debugger",
+  "packages": [
+    {
+      "identifier": "docker.io/debugmcp/mcp-debugger:0.27.0",
+      "packageArguments": [
+        {
+          "description": "Serve MCP over stdio",
+          "type": "positional",
+          "value": "stdio",
+          "valueHint": "transport"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Mount the project to debug at /workspace; the container resolves source paths under it",
+          "isRequired": true,
+          "name": "--mount",
+          "type": "named",
+          "value": "type=bind,src={workspace_path},dst=/workspace",
+          "variables": {
+            "workspace_path": {
+              "description": "Host directory containing the code to debug",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "c785f18001",
+    "published_at": "2026-11-27T16:03:06.15343Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.debugmcp/mcp-debugger",
+    "server_version": "0.27.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-27T16:03:06.15343Z"
+  },
+  "title": "mcp-debugger",
+  "type": "mcp_server",
+  "version": "0.27.0"
+}

@@ -1,0 +1,110 @@
+{
+  "description": "Zola wedding planning for Claude \u2014 vendors, budget, guests, seating, registry, and RSVPs",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:37+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-chrischall-zola-mcp.stdio.12b51eb036",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/chrischall/zola-mcp",
+    "homepage": "https://github.com/chrischall/zola-mcp",
+    "repository": "https://github.com/chrischall/zola-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "zola-mcp@2.1.12"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.chrischall/zola-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Zola refresh token JWT (~1 year lifetime). Optional \u2014 when unset, the MCP falls back to the ContextMint Bridge browser extension to read the `usr` cookie from your signed-in zola.com tab, and caches it so later starts need no browser.",
+          "format": "string",
+          "isSecret": true,
+          "name": "ZOLA_REFRESH_TOKEN"
+        },
+        {
+          "description": "Set to '1' to opt out of the fetchproxy browser fallback (headless / CI). With it set and no ZOLA_REFRESH_TOKEN, auth is a hard error unless a previous bootstrap already cached a token \u2014 reading that file is not opening a browser, so the cache stays readable.",
+          "format": "string",
+          "name": "ZOLA_DISABLE_FETCHPROXY"
+        },
+        {
+          "description": "Set to 'false' to disable the on-disk refresh-token cache and ask the browser on every start. Defaults to enabled. Inert when ZOLA_REFRESH_TOKEN is set \u2014 there is no bootstrap to skip.",
+          "format": "string",
+          "name": "ZOLA_TOKEN_CACHE"
+        },
+        {
+          "description": "Absolute path for the refresh-token cache file. Defaults to $MCP_DATA_DIR/.zola-mcp/refresh-token.json, else the same path under $HOME.",
+          "format": "string",
+          "name": "ZOLA_TOKEN_FILE"
+        },
+        {
+          "description": "Overrides the account id normally read from GET /v3/users/me/context. Set it only to pin a specific account.",
+          "format": "string",
+          "name": "ZOLA_ACCOUNT_ID"
+        },
+        {
+          "description": "Overrides the registry id normally read from the same context call.",
+          "format": "string",
+          "name": "ZOLA_REGISTRY_ID"
+        },
+        {
+          "description": "Overrides the wedding id normally read from the same context call.",
+          "format": "string",
+          "name": "ZOLA_WEDDING_ID"
+        },
+        {
+          "description": "A seed session token (JWT). The client refreshes it about five minutes before its exp, so this is a starting point rather than a long-lived credential.",
+          "format": "string",
+          "isSecret": true,
+          "name": "ZOLA_SESSION_TOKEN"
+        },
+        {
+          "description": "Localhost port of the fetchproxy concentrator the ContextMint Bridge extension connects to (default 37149). Every MCP on one machine shares it, so move it for all of them or not at all.",
+          "format": "string",
+          "name": "FETCHPROXY_WS_PORT"
+        },
+        {
+          "description": "Bind interface for the fetchproxy concentrator, a literal IP only (default 127.0.0.1). Keep on loopback; it exists for hosted deployments that run each MCP in its own network namespace.",
+          "format": "string",
+          "name": "FETCHPROXY_WS_HOST"
+        },
+        {
+          "description": "Absolute path where the fetchproxy long-term identity keypair is stored (default ~/.fetchproxy/identity/).",
+          "format": "string",
+          "name": "FETCHPROXY_IDENTITY_DIR"
+        }
+      ],
+      "identifier": "zola-mcp",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "2.1.12"
+    }
+  ],
+  "provenance": {
+    "identity_key": "12b51eb036",
+    "published_at": "2026-11-02T21:43:51.132118Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.chrischall/zola-mcp",
+    "server_version": "2.1.12",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-02T21:43:51.132118Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "2.1.12"
+}

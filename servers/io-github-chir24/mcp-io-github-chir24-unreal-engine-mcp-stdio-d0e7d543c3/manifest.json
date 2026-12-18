@@ -1,0 +1,121 @@
+{
+  "description": "Automate the Unreal Editor (UE 5.0-5.8): levels, Blueprints, UI, materials, VFX and more.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:14+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-ChiR24-unreal-engine-mcp.stdio.d0e7d543c3",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/ChiR24/Unreal_mcp.git",
+    "homepage": "https://github.com/ChiR24/Unreal_mcp.git",
+    "repository": "https://github.com/ChiR24/Unreal_mcp.git"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "unreal-engine-mcp-server@0.6.0-beta-c"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.ChiR24/unreal-engine-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Your Unreal project folder or its .uproject file. The server reads the capability token from <project>/Saved/MCP/capability-token and the WebSocket port from the project settings.",
+          "format": "filepath",
+          "isRequired": true,
+          "name": "UE_PROJECT_PATH",
+          "placeholder": "C:/Users/YourName/Documents/Unreal Projects/MyGame"
+        },
+        {
+          "description": "Capability token to present to the editor. Only needed when the server cannot read the project folder, for example over LAN.",
+          "isSecret": true,
+          "name": "MCP_AUTOMATION_CAPABILITY_TOKEN"
+        },
+        {
+          "description": "Editor WebSocket port. Default: the first Listen Ports entry in the project settings, else 8090.",
+          "format": "number",
+          "name": "MCP_AUTOMATION_PORT",
+          "placeholder": "8090"
+        },
+        {
+          "default": "127.0.0.1",
+          "description": "Editor host to connect to. A LAN address also needs MCP_AUTOMATION_ALLOW_NON_LOOPBACK=true and Allow Non Loopback in the plugin settings.",
+          "name": "MCP_AUTOMATION_HOST"
+        },
+        {
+          "default": "false",
+          "description": "SECURITY: allow a non-loopback MCP_AUTOMATION_HOST. Enable only on a trusted network.",
+          "format": "boolean",
+          "name": "MCP_AUTOMATION_ALLOW_NON_LOOPBACK"
+        },
+        {
+          "default": "false",
+          "description": "Connect with wss:// instead of ws://.",
+          "format": "boolean",
+          "name": "MCP_AUTOMATION_USE_TLS"
+        },
+        {
+          "description": "Extra content roots to allow besides /Game, /Engine, /Script, /Temp and /Niagara, comma-separated. Example: /MyPluginContent/",
+          "name": "MCP_ADDITIONAL_PATH_PREFIXES"
+        },
+        {
+          "default": "5000",
+          "description": "How long to wait for the editor connection, in milliseconds.",
+          "format": "number",
+          "name": "MCP_CONNECTION_TIMEOUT_MS"
+        },
+        {
+          "description": "Overrides every per-capability request timeout, in milliseconds. Leave unset: each capability gets a budget that fits its cost.",
+          "format": "number",
+          "name": "MCP_REQUEST_TIMEOUT_MS"
+        },
+        {
+          "default": "600",
+          "description": "Inbound messages per minute from the editor before the server disconnects.",
+          "format": "number",
+          "name": "MCP_AUTOMATION_MAX_MESSAGES_PER_MINUTE"
+        },
+        {
+          "choices": [
+            "debug",
+            "info",
+            "warn",
+            "error"
+          ],
+          "default": "info",
+          "description": "Log level. Logs go to stderr.",
+          "name": "LOG_LEVEL"
+        }
+      ],
+      "identifier": "unreal-engine-mcp-server",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.6.0-beta-c"
+    }
+  ],
+  "provenance": {
+    "identity_key": "d0e7d543c3",
+    "published_at": "2026-10-02T15:46:42.676813Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.ChiR24/unreal-engine-mcp",
+    "server_version": "0.6.0-beta-c",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-02T15:46:42.676813Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "0.6.0-beta-c"
+}

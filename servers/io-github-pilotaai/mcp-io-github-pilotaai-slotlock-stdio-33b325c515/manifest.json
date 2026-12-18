@@ -1,0 +1,160 @@
+{
+  "description": "Calendars for AI agents: free/busy, next free slot, and bookings PostgreSQL never double-books.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:50+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-PILOTAAI-slotlock.stdio.33b325c515",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/PILOTAAI/slotlock",
+    "homepage": "https://github.com/PILOTAAI/slotlock",
+    "repository": "https://github.com/PILOTAAI/slotlock"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Publish the server on this machine's loopback interface only.",
+            "name": "-p",
+            "type": "named",
+            "value": "127.0.0.1:{PORT}:{PORT}",
+            "variables": {
+              "PORT": {
+                "default": "8080",
+                "description": "The same value as the PORT environment variable.",
+                "format": "number",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/pilotaai/slotlock:0.1.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.PILOTAAI/slotlock",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "postgres:// URL of a PostgreSQL 16 database the container can reach, as a role that is not a superuser and has no BYPASSRLS: serve refuses one, since row-level security would not confine it. Without SLOTLOCK_MIGRATE_DATABASE_URL this role also applies the schema, so it must be able to create it.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "DATABASE_URL"
+        },
+        {
+          "description": "Bearer token MCP and A2A clients must send: at least 32 random characters (openssl rand -hex 32).",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "SLOTLOCK_AUTH_TOKEN"
+        },
+        {
+          "description": "Signs pending write confirmations: at least 32 random characters, different from the token. Not needed when SLOTLOCK_CONFIRM_WRITES is none.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "SLOTLOCK_CONFIRMATION_SECRET"
+        },
+        {
+          "default": "8080",
+          "description": "Port the server listens on inside the container.",
+          "format": "number",
+          "name": "PORT"
+        },
+        {
+          "description": "postgres:// URL of the schema owner. When set, migration runs as this role and grants the DATABASE_URL role only what it needs at runtime.",
+          "isSecret": true,
+          "name": "SLOTLOCK_MIGRATE_DATABASE_URL"
+        },
+        {
+          "default": "all",
+          "description": "Writes that wait for a person to confirm them: all, none, or a comma-separated list of slotlock_create_event, slotlock_update_event, slotlock_delete_event. Clients without MCP 2026-07-28 form elicitation have guarded writes refused.",
+          "name": "SLOTLOCK_CONFIRM_WRITES"
+        },
+        {
+          "description": "JSON array of weekly bookable-hours rules, e.g. [{\"rrule\":\"FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR\",\"startMinutes\":540,\"durationMinutes\":480}]. Without rules no slot is ever offered.",
+          "name": "SLOTLOCK_AVAILABILITY"
+        },
+        {
+          "default": "off",
+          "description": "on: also serve the tools as a REST API under /v1, described by an OpenAPI 3.1 document at /openapi.json. Writes that wait for confirmation answer 428 there.",
+          "name": "SLOTLOCK_REST_API"
+        },
+        {
+          "default": "default",
+          "description": "The tenant every request acts in.",
+          "name": "SLOTLOCK_TENANT"
+        }
+      ],
+      "identifier": "ghcr.io/pilotaai/slotlock:0.1.1",
+      "packageArguments": [
+        {
+          "description": "Serve MCP and A2A over HTTP.",
+          "type": "positional",
+          "value": "serve"
+        },
+        {
+          "description": "Apply the schema first (idempotent).",
+          "type": "positional",
+          "value": "--migrate"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Publish the server on this machine's loopback interface only.",
+          "name": "-p",
+          "type": "named",
+          "value": "127.0.0.1:{PORT}:{PORT}",
+          "variables": {
+            "PORT": {
+              "default": "8080",
+              "description": "The same value as the PORT environment variable.",
+              "format": "number",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "headers": [
+          {
+            "description": "The bearer token the server was started with (SLOTLOCK_AUTH_TOKEN).",
+            "isRequired": true,
+            "isSecret": true,
+            "name": "Authorization",
+            "value": "Bearer {SLOTLOCK_AUTH_TOKEN}",
+            "variables": {
+              "SLOTLOCK_AUTH_TOKEN": {
+                "description": "The same value as the SLOTLOCK_AUTH_TOKEN environment variable.",
+                "isRequired": true,
+                "isSecret": true
+              }
+            }
+          }
+        ],
+        "type": "streamable-http",
+        "url": "http://localhost:{PORT}/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "33b325c515",
+    "published_at": "2026-10-22T22:49:30.650616Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.PILOTAAI/slotlock",
+    "server_version": "0.1.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-22T22:49:30.650616Z"
+  },
+  "title": "Slotlock",
+  "type": "mcp_server",
+  "version": "0.1.1"
+}

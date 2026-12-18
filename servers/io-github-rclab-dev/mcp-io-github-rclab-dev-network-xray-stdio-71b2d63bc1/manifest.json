@@ -1,0 +1,91 @@
+{
+  "description": "Why a BGP/OSPF route won in a containerlab, netlab or CML lab, from the lab's collected state",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:46+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-rclab-dev-network-xray.stdio.71b2d63bc1",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/rclab-dev/network-xray",
+    "homepage": "https://github.com/rclab-dev/network-xray",
+    "repository": "https://github.com/rclab-dev/network-xray"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "The folder with the lab's state files (xray-states.js), mounted read-only",
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{lab_state_dir}:/lab:ro",
+            "variables": {
+              "lab_state_dir": {
+                "description": "Absolute path of the folder with the lab's state files (xray-states.js)",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/rclab-dev/network-xray:1.5.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.rclab-dev/network-xray",
+  "packages": [
+    {
+      "identifier": "ghcr.io/rclab-dev/network-xray:1.5.2",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        },
+        {
+          "name": "--path",
+          "type": "named",
+          "value": "/lab"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "The folder with the lab's state files (xray-states.js), mounted read-only",
+          "isRequired": true,
+          "name": "-v",
+          "type": "named",
+          "value": "{lab_state_dir}:/lab:ro",
+          "variables": {
+            "lab_state_dir": {
+              "description": "Absolute path of the folder with the lab's state files (xray-states.js)",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "71b2d63bc1",
+    "published_at": "2026-11-22T05:28:23.410296Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.rclab-dev/network-xray",
+    "server_version": "1.5.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-22T05:28:23.410296Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "1.5.2"
+}

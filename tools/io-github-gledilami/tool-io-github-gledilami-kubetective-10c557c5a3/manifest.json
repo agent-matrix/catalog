@@ -1,0 +1,95 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/gledilami/kubetective:1.0.3"
+      }
+    }
+  ],
+  "description": "Deterministic Kubernetes incident investigation: evidence-scored root causes linked to Git changes.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:26+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/GlediLami/kubetective",
+  "id": "tool.io-github-gledilami-kubetective.10c557c5a3",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/GlediLami/kubetective",
+    "homepage": "https://github.com/GlediLami/kubetective",
+    "repository": "https://github.com/GlediLami/kubetective"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Deterministic Kubernetes incident investigation: evidence-scored root causes linked to Git changes.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.GlediLami/kubetective",
+      "request_type": "POST",
+      "url": "https://github.com/GlediLami/kubetective"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Mount the kubeconfig read-only into the container",
+            "name": "-v",
+            "type": "named",
+            "value": "{kubeconfig}:/kube/config:ro",
+            "variables": {
+              "kubeconfig": {
+                "default": "~/.kube/config",
+                "description": "Path to your kubeconfig file",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "name": "-e",
+            "type": "named",
+            "value": "KUBECONFIG=/kube/config"
+          },
+          "ghcr.io/gledilami/kubetective:1.0.3"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.GlediLami/kubetective",
+  "provenance": {
+    "identity_key": "6ceec636e2",
+    "promoted_from": "mcp.io-github-GlediLami-kubetective.stdio.6ceec636e2",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.GlediLami/kubetective",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-GlediLami-kubetective.stdio.6ceec636e2",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/GlediLami/kubetective",
+  "summary": "Deterministic Kubernetes incident investigation: evidence-scored root causes linked to Git changes.",
+  "tags": [
+    "deterministic",
+    "evidence",
+    "incident",
+    "investigation",
+    "kubernetes",
+    "kubetective",
+    "scored"
+  ],
+  "title": "KubeTective",
+  "type": "tool",
+  "version": "1.0.3"
+}

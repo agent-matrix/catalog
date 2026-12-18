@@ -1,0 +1,85 @@
+{
+  "description": "Every Tactical RMM endpoint as a typed command, plus an offline SQLite mirror and cross-entity",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:57+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Servosity-tactical-rmm-mcp.stdio.e2f33002ac",
+  "lifecycle": {
+    "reason": "Missing required package metadata (runtimeHint not provided and registryType='mcpb' not in the inference table)",
+    "status": "disabled"
+  },
+  "links": {
+    "documentation": "https://github.com/servosity/msp-skills",
+    "homepage": "https://github.com/servosity/msp-skills",
+    "repository": "https://github.com/servosity/msp-skills"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Servosity/tactical-rmm-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Base URL of your Tactical RMM API host, e.g. https://api.rmm.example.com. It is the api.* hostname from your Tactical RMM install, not the web UI hostname. The shipped default points at an example host.",
+          "isRequired": true,
+          "name": "TACTICAL_RMM_BASE_URL"
+        },
+        {
+          "description": "Set the TRMM_API_KEY credential for the Tactical RMM MCP server.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "TRMM_API_KEY"
+        },
+        {
+          "description": "Optional. Set to exactly 1 to expose only read-only tools and refuse any state-changing execute call.",
+          "name": "TACTICAL_RMM_MCP_READ_ONLY"
+        },
+        {
+          "description": "Optional. Set to 1 to keep no local copy of API responses: reads go to the API and the response cache is off.",
+          "name": "TACTICAL_RMM_NO_LOCAL_DATA"
+        },
+        {
+          "description": "Overrides the User-Agent the CLI sends on Tactical RMM requests.",
+          "name": "TACTICAL_RMM_USER_AGENT"
+        },
+        {
+          "description": "Required only when running the MCP server with --transport http. Not needed for the default local stdio transport.",
+          "isSecret": true,
+          "name": "TACTICAL_RMM_MCP_HTTP_TOKEN"
+        },
+        {
+          "description": "Optional: binds the MCP server to an existing tenant-gated Printing Press client profile. Leave unset for a single-tenant install.",
+          "isSecret": true,
+          "name": "PRINTING_PRESS_CLIENT_PROFILE"
+        }
+      ],
+      "fileSha256": "b9bcbf8f6a68c9dfb7194a0ddefc889022c83d87a17253364e07549e5e473509",
+      "identifier": "https://github.com/Servosity/msp-skills/releases/download/tactical-rmm-v0.1.14/tactical-rmm-mcp.mcpb",
+      "registryType": "mcpb",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.14"
+    }
+  ],
+  "provenance": {
+    "identity_key": "e2f33002ac",
+    "published_at": "2026-12-17T23:37:25.016351Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Servosity/tactical-rmm-mcp",
+    "server_version": "0.1.14",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-17T23:37:25.016351Z"
+  },
+  "title": "Tactical RMM MCP",
+  "type": "mcp_server",
+  "version": "0.1.14"
+}

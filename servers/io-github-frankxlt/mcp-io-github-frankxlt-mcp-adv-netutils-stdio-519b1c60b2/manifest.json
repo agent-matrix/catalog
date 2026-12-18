@@ -1,0 +1,88 @@
+{
+  "description": "Pure-Go L2-L7 network diagnostics, triage recipes, 30-day cron monitor, and Operator Studio.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:25+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-FrankXLT-mcp-adv-netutils.stdio.519b1c60b2",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/FrankXLT/mcp-adv-netutils",
+    "homepage": "https://github.com/FrankXLT/mcp-adv-netutils",
+    "repository": "https://github.com/FrankXLT/mcp-adv-netutils"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/frankxlt/mcp-adv-netutils:2.2.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.FrankXLT/mcp-adv-netutils",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Optional 64-hex SHA-256 deadbolt passphrase hash for 30-minute unlock of sensitive diagnostics and watchlist mutations.",
+          "format": "string",
+          "isSecret": true,
+          "name": "PASS_HASH"
+        },
+        {
+          "description": "Optional high-entropy path secret protecting the remote HTTP MCP doorway (/{PATH_SECRET}/mcp).",
+          "format": "string",
+          "isSecret": true,
+          "name": "PATH_SECRET"
+        },
+        {
+          "description": "Optional token protecting the RFC1918-only LAN doorway (/lan/{LAN_MCP_TOKEN}/mcp).",
+          "format": "string",
+          "isSecret": true,
+          "name": "LAN_MCP_TOKEN"
+        },
+        {
+          "description": "Optional comma-separated CIDR allowlist restricting active diagnostic probe targets.",
+          "format": "string",
+          "name": "NETUTILS_ALLOW_CIDRS"
+        },
+        {
+          "description": "Optional comma-separated CIDR denylist blocking probe targets (169.254.0.0/16 is always blocked).",
+          "format": "string",
+          "name": "NETUTILS_DENY_CIDRS"
+        }
+      ],
+      "identifier": "ghcr.io/frankxlt/mcp-adv-netutils:2.2.0",
+      "packageArguments": [
+        {
+          "description": "Run mcp-adv-netutils over standard input/output without HTTP listeners or PATH_SECRET.",
+          "isRequired": true,
+          "type": "positional",
+          "value": "--stdio"
+        }
+      ],
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "519b1c60b2",
+    "published_at": "2026-11-29T00:02:26.566207Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.FrankXLT/mcp-adv-netutils",
+    "server_version": "2.2.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-29T00:02:26.566207Z"
+  },
+  "title": "Advanced Network Utilities",
+  "type": "mcp_server",
+  "version": "2.2.0"
+}

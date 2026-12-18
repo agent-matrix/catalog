@@ -1,0 +1,117 @@
+{
+  "description": "Restore or download CloudAlly mailboxes as of a past date, and find failing backups",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:56+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Servosity-cloudally-mcp.stdio.5cdd58e89a",
+  "lifecycle": {
+    "reason": "Missing required package metadata (runtimeHint not provided and registryType='mcpb' not in the inference table)",
+    "status": "disabled"
+  },
+  "links": {
+    "documentation": "https://github.com/servosity/msp-skills",
+    "homepage": "https://github.com/servosity/msp-skills",
+    "repository": "https://github.com/servosity/msp-skills"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Servosity/cloudally-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "The client-id of your CloudAlly API application (partner portal > Integrations > REST API), sent as the client-id header on every request.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "CLOUDALLY_CLIENT_ID"
+        },
+        {
+          "description": "The client-secret of the same API application, sent as the client-secret header on every request.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "CLOUDALLY_CLIENT_SECRET"
+        },
+        {
+          "description": "Optional override; leave blank. Run `cloudally-cli auth login --partner` (or `auth login` for one company) in a terminal instead, which saves and refreshes the token. A pasted token expires and keeps overriding the saved one.",
+          "isSecret": true,
+          "name": "CLOUDALLY_ACCESS_TOKEN"
+        },
+        {
+          "description": "Optional. Company account login used by `auth login`; every command is then limited to that one company. Most operators run `auth login` once in a terminal and leave this blank.",
+          "name": "CLOUDALLY_EMAIL"
+        },
+        {
+          "description": "Optional. Password for the company account login above.",
+          "isSecret": true,
+          "name": "CLOUDALLY_PASSWORD"
+        },
+        {
+          "description": "Optional. Partner portal login used by `auth login --partner`; it reaches every customer account and is needed for the distributor and reseller commands, `auth use-account`, past backup dates and downloads.",
+          "name": "CLOUDALLY_PARTNER_EMAIL"
+        },
+        {
+          "description": "Optional. Password for the partner portal login above.",
+          "isSecret": true,
+          "name": "CLOUDALLY_PARTNER_PASSWORD"
+        },
+        {
+          "description": "Optional; leave blank. Sends every CloudAlly API call to this base URL instead of https://api.cloudally.com, for tests and mock servers.",
+          "name": "CLOUDALLY_BASE_URL"
+        },
+        {
+          "description": "Optional; leave blank. The customer portal origin used for past backup dates, restores resolved from them and downloads (default https://app.cloudally.com). It must be https (plain http only on a loopback test host), and portal credentials go only to https://app.cloudally.com or the CLOUDALLY_BASE_URL origin, so any other portal is refused before anything is sent. Needed when CLOUDALLY_BASE_URL points away from api.cloudally.com: portal commands then refuse to assume the production portal.",
+          "name": "CLOUDALLY_PORTAL_URL"
+        },
+        {
+          "description": "Optional. Set to 1 to list only read-only tools: it removes cloudally_execute, restore_submit, download_submit, download_start, download_link, sync, export, workflow_archive, jobs_prune and the learn-store writers, and cloudally_read refuses every state-changing endpoint. The tools it keeps can still write the learn journal and create an empty local store.",
+          "name": "CLOUDALLY_MCP_READ_ONLY"
+        },
+        {
+          "description": "Optional. Set to 1 to keep no local copy of API responses: reads go to the API, the response cache is off, and sync refuses to run. Leave blank to keep the local store.",
+          "name": "CLOUDALLY_NO_LOCAL_DATA"
+        },
+        {
+          "description": "Required only when running the MCP server with --transport http (a remote/hosted deployment); callers must send a matching Authorization: Bearer header. Leave blank for Claude Desktop.",
+          "isSecret": true,
+          "name": "CLOUDALLY_MCP_HTTP_TOKEN"
+        },
+        {
+          "description": "Optional. Overrides the User-Agent the CLI sends to CloudAlly. Leave blank to use the built-in one.",
+          "name": "CLOUDALLY_USER_AGENT"
+        },
+        {
+          "description": "Only used when the MCP server is bound to a tenant-gated client profile. This connector registers no tenant-gated source, so leave it blank.",
+          "isSecret": true,
+          "name": "PRINTING_PRESS_CLIENT_PROFILE"
+        }
+      ],
+      "fileSha256": "b570e7084df5cfe137decc06eaf9486febe3cd39ddaeb09aadc5681465198b15",
+      "identifier": "https://github.com/Servosity/msp-skills/releases/download/cloudally-v0.2.4/cloudally-mcp.mcpb",
+      "registryType": "mcpb",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.2.4"
+    }
+  ],
+  "provenance": {
+    "identity_key": "5cdd58e89a",
+    "published_at": "2026-11-12T04:07:06.806029Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Servosity/cloudally-mcp",
+    "server_version": "0.2.4",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-12T04:07:06.806029Z"
+  },
+  "title": "CloudAlly MCP",
+  "type": "mcp_server",
+  "version": "0.2.4"
+}

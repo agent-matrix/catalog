@@ -1,0 +1,84 @@
+{
+  "description": "Discover and call remote MCP tools as your own authenticated Agent Mesh member.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:16+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-google-agentmesh.stdio.f101d22433",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/google/agentmesh",
+    "homepage": "https://github.com/google/agentmesh",
+    "repository": "https://github.com/google/agentmesh"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@agentmesh-p2p/sdk@0.4.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.google/agentmesh",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Control plane URL supplied by your mesh operator. HTTPS is required beyond loopback unless explicitly permitted below.",
+          "format": "string",
+          "isRequired": true,
+          "name": "AGENTMESH_CONTROL_PLANE_URL"
+        },
+        {
+          "description": "Absolute path to a bootstrap token file for first enrollment. Set this OR AGENTMESH_JWT_PATH; leave both empty only when resuming saved credentials.",
+          "format": "filepath",
+          "isSecret": true,
+          "name": "AGENTMESH_BOOTSTRAP_TOKEN_PATH"
+        },
+        {
+          "description": "Absolute path to an OIDC/workload token file. Alternative to the bootstrap token; reread during credential refresh.",
+          "format": "filepath",
+          "isSecret": true,
+          "name": "AGENTMESH_JWT_PATH"
+        },
+        {
+          "description": "Absolute directory for this client identity. Use a distinct directory per client and mesh. If omitted, uses ~/.config/agentmesh/mcp.",
+          "format": "filepath",
+          "name": "AGENTMESH_STATE_DIR"
+        },
+        {
+          "default": "false",
+          "description": "Allow plaintext HTTP beyond loopback. Development only: exposes enrollment traffic to the network.",
+          "format": "boolean",
+          "name": "AGENTMESH_INSECURE_CONTROL_PLANE"
+        }
+      ],
+      "identifier": "@agentmesh-p2p/sdk",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.4.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "f101d22433",
+    "published_at": "2026-12-11T16:09:40.228568Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.google/agentmesh",
+    "server_version": "0.4.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-11T16:09:40.228568Z"
+  },
+  "title": "Agent Mesh",
+  "type": "mcp_server",
+  "version": "0.4.0"
+}

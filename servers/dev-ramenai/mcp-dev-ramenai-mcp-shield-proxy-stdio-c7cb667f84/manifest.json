@@ -1,0 +1,94 @@
+{
+  "description": "Stdio proxy that checks MCP tool calls against ramen ai policy bundles and verifies signed receipts",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:19:44+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.dev-ramenai-mcp-shield-proxy.stdio.c7cb667f84",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/ramen-ai-dev/mcp-shield-proxy",
+    "homepage": "https://github.com/ramen-ai-dev/mcp-shield-proxy",
+    "repository": "https://github.com/ramen-ai-dev/mcp-shield-proxy"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@ramen-ai/mcp-shield-proxy@0.2.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "dev.ramenai/mcp-shield-proxy",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "ramen ai API key. Leave unset to use the keyless public trial (10 evaluations per day per network, one bundle). When set it is always used and never downgraded to the trial.",
+          "isSecret": true,
+          "name": "RAMEN_API_KEY"
+        },
+        {
+          "description": "Optional OpenAI provider key (BYOK), used only with RAMEN_API_KEY.",
+          "isSecret": true,
+          "name": "OPENAI_API_KEY"
+        },
+        {
+          "description": "Optional Anthropic provider key (BYOK), used only with RAMEN_API_KEY.",
+          "isSecret": true,
+          "name": "ANTHROPIC_API_KEY"
+        },
+        {
+          "description": "Provider override: openai, anthropic or google. Used only with a provider key.",
+          "name": "RAMEN_PROVIDER"
+        },
+        {
+          "description": "Override the ramen ai API base URL.",
+          "name": "RAMEN_BASE_URL"
+        }
+      ],
+      "identifier": "@ramen-ai/mcp-shield-proxy",
+      "packageArguments": [
+        {
+          "description": "Policy bundle slug to evaluate tool calls against. The keyless trial accepts exactly one.",
+          "format": "string",
+          "isRequired": true,
+          "name": "--bundle-ids",
+          "type": "named",
+          "value": "ramen__shield_core_it"
+        },
+        {
+          "description": "Downstream MCP server command and arguments, placed after --.",
+          "isRepeated": true,
+          "isRequired": true,
+          "type": "positional",
+          "valueHint": "target_command"
+        }
+      ],
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.2.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "c7cb667f84",
+    "published_at": "2026-11-24T09:02:40.187653Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "dev.ramenai/mcp-shield-proxy",
+    "server_version": "0.2.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-24T09:02:40.187653Z"
+  },
+  "title": "mcp shield proxy",
+  "type": "mcp_server",
+  "version": "0.2.0"
+}

@@ -1,0 +1,104 @@
+{
+  "description": "Check SMS88 balance, query OTP prices, order temporary SMS/voice numbers, poll codes, and cancel.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:25:44+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.tw-com-sms88-mcp-server.stdio.00640f409b",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {},
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@sms88/mcp-server@0.2.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "tw.com.sms88/mcp-server",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "SMS88 v1 API key (sk_live_...) from https://sms88.com.tw/developers",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "SMS88_API_KEY"
+        },
+        {
+          "choices": [
+            "strict",
+            "quote_precheck"
+          ],
+          "default": "strict",
+          "description": "Spend-cap mode: strict (default, sends server-enforced max_price_twd >= 30 TWD) or quote_precheck",
+          "format": "string",
+          "name": "SMS88_SPEND_CAP_MODE"
+        },
+        {
+          "default": "3.00",
+          "description": "Maximum single-order spend ceiling in USD (positive decimal, default 3.00)",
+          "format": "number",
+          "name": "SMS88_MAX_ORDER_USD"
+        },
+        {
+          "default": "32.5",
+          "description": "USD-to-TWD exchange rate (TWD per 1 USD) for exact max_price_twd and USD estimates (default 32.5)",
+          "format": "number",
+          "name": "SMS88_USD_TO_TWD"
+        },
+        {
+          "default": "15000",
+          "description": "Per-request HTTP timeout in integer milliseconds (default 15000)",
+          "format": "number",
+          "name": "SMS88_TIMEOUT_MS"
+        },
+        {
+          "default": "false",
+          "description": "Set to true to allow voice orders (still capped by max_price_twd in strict mode; default false)",
+          "format": "boolean",
+          "name": "SMS88_ALLOW_UNPRICED_VOICE"
+        },
+        {
+          "default": "false",
+          "description": "Set to true to allow strict mode on a non-default SMS88_BASE_URL verified to enforce max_price_twd (default false)",
+          "format": "boolean",
+          "name": "SMS88_TRUST_CUSTOM_BASE_URL_HARD_CAP"
+        },
+        {
+          "default": "https://sms88.com.tw",
+          "description": "SMS88 API base URL (https required off-localhost; default https://sms88.com.tw)",
+          "format": "string",
+          "name": "SMS88_BASE_URL"
+        }
+      ],
+      "identifier": "@sms88/mcp-server",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.2.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "00640f409b",
+    "published_at": "2026-12-17T06:20:37.987698Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "tw.com.sms88/mcp-server",
+    "server_version": "0.2.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-17T06:20:37.987698Z"
+  },
+  "title": "SMS88 OTP Verification API",
+  "type": "mcp_server",
+  "version": "0.2.0"
+}

@@ -1,0 +1,110 @@
+{
+  "description": "Zero-code proxy: policy, human gate, read-back and a hash-chained ledger for any MCP server.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:59+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-dev-prathap-attest-proxy.stdio.815fb7086d",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/dev-prathap/ATTEST",
+    "homepage": "https://github.com/dev-prathap/ATTEST",
+    "repository": "https://github.com/dev-prathap/ATTEST"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "attestlayer==0.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.dev-prathap/attest-proxy",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Path to a policy YAML",
+          "format": "filepath",
+          "name": "ATTEST_POLICY"
+        },
+        {
+          "description": "Ledger SQLite path (default .attest/ledger.sqlite)",
+          "format": "filepath",
+          "name": "ATTEST_LEDGER"
+        },
+        {
+          "description": "URL of the confirm inbox (attest serve) linked from Slack cards",
+          "name": "ATTEST_INBOX_URL"
+        },
+        {
+          "description": "Slack bot token for confirm cards",
+          "isSecret": true,
+          "name": "SLACK_BOT_TOKEN"
+        },
+        {
+          "description": "Slack channel for confirm cards",
+          "name": "ATTEST_SLACK_CHANNEL"
+        }
+      ],
+      "identifier": "attestlayer",
+      "packageArguments": [
+        {
+          "description": "Run the MCP proxy",
+          "type": "positional",
+          "value": "proxy",
+          "valueHint": "proxy"
+        },
+        {
+          "description": "Command that starts the real MCP server, e.g. \"npx -y @modelcontextprotocol/server-gmail\"",
+          "isRequired": true,
+          "name": "--upstream",
+          "type": "named",
+          "valueHint": "command"
+        },
+        {
+          "description": "System name for tools without a prefix (gmail, slack, hubspot, \u2026)",
+          "name": "--server",
+          "type": "named",
+          "valueHint": "system"
+        },
+        {
+          "choices": [
+            "block",
+            "pending",
+            "auto"
+          ],
+          "default": "block",
+          "description": "block (wait for the inbox / Slack), pending (return a resume token), auto (dev)",
+          "name": "--mode",
+          "type": "named"
+        }
+      ],
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "815fb7086d",
+    "published_at": "2026-09-19T07:41:53.258053Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.dev-prathap/attest-proxy",
+    "server_version": "0.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-09-19T07:41:53.258053Z"
+  },
+  "title": "Attest proxy",
+  "type": "mcp_server",
+  "version": "0.1.0"
+}

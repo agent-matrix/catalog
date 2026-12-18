@@ -1,0 +1,73 @@
+{
+  "description": "Self-hosted remote MCP for TrueNAS SCALE: alerts, pool, disk and app health, app updates.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:43+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-corytron-truenas-remote-mcp.stdio.c40a126fb9",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/corytron/truenas-remote-mcp",
+    "homepage": "https://github.com/corytron/truenas-remote-mcp",
+    "repository": "https://github.com/corytron/truenas-remote-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/corytron/truenas-remote-mcp:v1.0-beta.13"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.corytron/truenas-remote-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Public https origin of this server; the MCP URL is this plus /mcp",
+          "isRequired": true,
+          "name": "TRUENAS_MCP_PUBLIC_URL"
+        },
+        {
+          "description": "TrueNAS API WebSocket URL, wss://<nas>/api/current",
+          "isRequired": true,
+          "name": "TRUENAS_MCP_NAS_URL"
+        },
+        {
+          "description": "SHA-256 of the NAS certificate (the log shows it when unset)",
+          "name": "TRUENAS_MCP_NAS_FINGERPRINT"
+        },
+        {
+          "description": "API key of the dedicated TrueNAS user truenas-mcp",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "TRUENAS_MCP_NAS_API_KEY"
+        }
+      ],
+      "identifier": "ghcr.io/corytron/truenas-remote-mcp:v1.0-beta.13",
+      "registryType": "oci",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:8080/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "c40a126fb9",
+    "published_at": "2026-12-14T17:26:39.675427Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.corytron/truenas-remote-mcp",
+    "server_version": "1.0-beta.13",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-14T17:26:39.675427Z"
+  },
+  "title": "TrueNAS Remote MCP",
+  "type": "mcp_server",
+  "version": "1.0-beta.13"
+}

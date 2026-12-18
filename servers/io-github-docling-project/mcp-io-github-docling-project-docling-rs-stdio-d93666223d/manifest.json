@@ -1,0 +1,93 @@
+{
+  "description": "Documents to Markdown for agents: PDF layout, tables and OCR, Office, HTML, scans. docling in Rust.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:01+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-docling-project-docling-rs.stdio.d93666223d",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/docling-project/docling.rs",
+    "homepage": "https://github.com/docling-project/docling.rs",
+    "repository": "https://github.com/docling-project/docling.rs"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "The documents directory, mounted at /data \u2014 the image's working directory and the server's root.",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={documents_dir},dst=/data",
+            "variables": {
+              "documents_dir": {
+                "description": "Directory on the host with the documents to convert",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/docling-project/docling-rs:2.84.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.docling-project/docling-rs",
+  "packages": [
+    {
+      "identifier": "ghcr.io/docling-project/docling-rs:2.84.0",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp",
+          "valueHint": "subcommand"
+        },
+        {
+          "description": "The mounted documents directory.",
+          "name": "--root",
+          "type": "named",
+          "value": "/data"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "The documents directory, mounted at /data \u2014 the image's working directory and the server's root.",
+          "isRequired": true,
+          "name": "--mount",
+          "type": "named",
+          "value": "type=bind,src={documents_dir},dst=/data",
+          "variables": {
+            "documents_dir": {
+              "description": "Directory on the host with the documents to convert",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "d93666223d",
+    "published_at": "2026-11-14T15:42:08.716125Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.docling-project/docling-rs",
+    "server_version": "2.84.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-14T15:42:08.716125Z"
+  },
+  "title": "docling.rs",
+  "type": "mcp_server",
+  "version": "2.84.0"
+}

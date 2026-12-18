@@ -1,0 +1,70 @@
+{
+  "description": "Code search for AI agents across repos: call graph, frontend-to-API routes, docs. Self-hosted.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:30+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-xamresor-postgres-knowledge-index.stdio.5e5e936e0c",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/xamresor/postgres-knowledge-index",
+    "homepage": "https://github.com/xamresor/postgres-knowledge-index",
+    "repository": "https://github.com/xamresor/postgres-knowledge-index"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/xamresor/postgres-knowledge-index:0.17.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.xamresor/postgres-knowledge-index",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Postgres 17 with pgvector, e.g. postgresql://ki:<password>@db:5432/ki. The full stack is docker/compose.postgres.yml.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "KI_DATABASE_URL"
+        },
+        {
+          "description": "OpenAI-compatible embedding endpoint, e.g. http://embed:11435/v1 (the embed service in docker/compose.postgres.yml).",
+          "isRequired": true,
+          "name": "KI_EMBED_URL"
+        },
+        {
+          "description": "Bearer token the MCP clients send to this server.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "KI_API_TOKEN"
+        }
+      ],
+      "identifier": "ghcr.io/xamresor/postgres-knowledge-index:0.17.0",
+      "registryType": "oci",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:8899/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "5e5e936e0c",
+    "published_at": "2026-12-03T20:45:11.519462Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.xamresor/postgres-knowledge-index",
+    "server_version": "0.17.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-03T20:45:11.519462Z"
+  },
+  "title": "Knowledge Index (KI)",
+  "type": "mcp_server",
+  "version": "0.17.0"
+}

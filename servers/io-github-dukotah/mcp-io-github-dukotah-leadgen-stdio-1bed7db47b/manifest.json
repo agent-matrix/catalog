@@ -1,0 +1,87 @@
+{
+  "description": "Find local-business leads from free open data: qualified, emails checked, no API keys. Runs locally.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:21+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Dukotah-leadgen.stdio.1bed7db47b",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/Dukotah/leadgen",
+    "homepage": "https://github.com/Dukotah/leadgen",
+    "repository": "https://github.com/Dukotah/leadgen"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "name": "--rm",
+            "type": "named"
+          },
+          {
+            "name": "-i",
+            "type": "named"
+          },
+          {
+            "description": "Mount a folder so exported CSV/XLSX files and run history survive the container",
+            "name": "-v",
+            "type": "named",
+            "valueHint": "/path/to/Lead Engine:/data"
+          },
+          "ghcr.io/dukotah/leadgen:1.4.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Dukotah/leadgen",
+  "packages": [
+    {
+      "identifier": "ghcr.io/dukotah/leadgen:1.4.1",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "leadgen-mcp"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "name": "--rm",
+          "type": "named"
+        },
+        {
+          "name": "-i",
+          "type": "named"
+        },
+        {
+          "description": "Mount a folder so exported CSV/XLSX files and run history survive the container",
+          "name": "-v",
+          "type": "named",
+          "valueHint": "/path/to/Lead Engine:/data"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "1bed7db47b",
+    "published_at": "2026-12-12T02:31:43.621043Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Dukotah/leadgen",
+    "server_version": "1.4.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-12T02:31:43.621043Z"
+  },
+  "title": "Lead Engine",
+  "type": "mcp_server",
+  "version": "1.4.1"
+}

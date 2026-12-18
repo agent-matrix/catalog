@@ -1,0 +1,100 @@
+{
+  "description": "Read and monitor WAGO PLC parameters over the WDA REST API. Read-only unless writes are allowed.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:05+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-WagoAlex-wago-plc-mcp-server.stdio.14d2438bd3",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/WagoAlex/wago-plc-mcp-server",
+    "homepage": "https://github.com/WagoAlex/wago-plc-mcp-server",
+    "repository": "https://github.com/WagoAlex/wago-plc-mcp-server"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "wago-plc-mcp-server==2.4.7"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.WagoAlex/wago-plc-mcp-server",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "MCP transport. Fixed to stdio for this package.",
+          "isRequired": true,
+          "name": "TRANSPORT",
+          "value": "stdio"
+        },
+        {
+          "description": "Comma-separated IPs of the WAGO PLCs, reachable from this machine",
+          "isRequired": true,
+          "name": "WAGO_PLC_HOSTS",
+          "placeholder": "192.168.1.10,192.168.1.11"
+        },
+        {
+          "default": "admin",
+          "description": "WBM username on the PLCs",
+          "isRequired": true,
+          "name": "DEFAULT_PLC_USERNAME"
+        },
+        {
+          "description": "WBM password, same on all listed PLCs",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "DEFAULT_PLC_PASSWORD"
+        },
+        {
+          "default": "45",
+          "description": "WDA request timeout. CC100 needs 45 or more, other controllers work with 15",
+          "format": "number",
+          "name": "WAGO_TIMEOUT_SECONDS"
+        },
+        {
+          "choices": [
+            "false",
+            "true"
+          ],
+          "default": "false",
+          "description": "true lets the agent change parameters, run methods and upload files. Anything else keeps every PLC read-only",
+          "format": "boolean",
+          "isRequired": true,
+          "name": "WAGO_ALLOW_WRITES"
+        },
+        {
+          "description": "Optional path for the tamper-evident audit log of writes and refusals",
+          "format": "filepath",
+          "name": "AUDIT_LOG_FILE"
+        }
+      ],
+      "identifier": "wago-plc-mcp-server",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "2.4.7"
+    }
+  ],
+  "provenance": {
+    "identity_key": "14d2438bd3",
+    "published_at": "2026-11-12T13:23:10.31198Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.WagoAlex/wago-plc-mcp-server",
+    "server_version": "2.4.7",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-12T13:23:10.31198Z"
+  },
+  "title": "WAGO PLC",
+  "type": "mcp_server",
+  "version": "2.4.7"
+}

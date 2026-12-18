@@ -1,0 +1,101 @@
+{
+  "description": "Local digital forensics and incident response over MCP.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:32+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-calebevans-mulder.stdio.966c8e570f",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/calebevans/mulder",
+    "homepage": "https://github.com/calebevans/mulder",
+    "repository": "https://github.com/calebevans/mulder"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "isRepeated": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,source={mulder_cases_dir},target=/home/mulder/.mulder/cases",
+            "variables": {
+              "mulder_cases_dir": {
+                "description": "Absolute host path to an existing writable cases directory prepared for UID/GID 1000",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "isRepeated": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,source={mulder_evidence_dir},target=/evidence,readonly,bind-recursive=disabled",
+            "variables": {
+              "mulder_evidence_dir": {
+                "description": "Absolute host path to an existing readable evidence directory",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/calebevans/mulder-mcp@sha256:bbcc9a72703019e529aa0ce57be1e9579e7ce0112c745d2c88cca05dc9f521f7"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.calebevans/mulder",
+  "packages": [
+    {
+      "identifier": "ghcr.io/calebevans/mulder-mcp@sha256:bbcc9a72703019e529aa0ce57be1e9579e7ce0112c745d2c88cca05dc9f521f7",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "isRepeated": true,
+          "name": "--mount",
+          "type": "named",
+          "value": "type=bind,source={mulder_cases_dir},target=/home/mulder/.mulder/cases",
+          "variables": {
+            "mulder_cases_dir": {
+              "description": "Absolute host path to an existing writable cases directory prepared for UID/GID 1000",
+              "isRequired": true
+            }
+          }
+        },
+        {
+          "isRepeated": true,
+          "name": "--mount",
+          "type": "named",
+          "value": "type=bind,source={mulder_evidence_dir},target=/evidence,readonly,bind-recursive=disabled",
+          "variables": {
+            "mulder_evidence_dir": {
+              "description": "Absolute host path to an existing readable evidence directory",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "966c8e570f",
+    "published_at": "2026-12-02T20:40:24.481474Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.calebevans/mulder",
+    "server_version": "1.6.4",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-02T20:40:24.481474Z"
+  },
+  "title": "Mulder",
+  "type": "mcp_server",
+  "version": "1.6.4"
+}

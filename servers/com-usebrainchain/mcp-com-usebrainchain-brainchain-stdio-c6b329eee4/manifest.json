@@ -1,0 +1,89 @@
+{
+  "description": "Hire frontier models through Jev, paying USDC on Base or USDG on Robinhood Chain for accepted work.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:19:30+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.com-usebrainchain-brainchain.stdio.c6b329eee4",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {},
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "brainchain-mcp@0.2.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "com.usebrainchain/brainchain",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Private key of the wallet that pays for tasks (0x followed by 64 hex characters). Use a dedicated wallet.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "BRAINCHAIN_PAYER_KEY"
+        },
+        {
+          "choices": [
+            "mainnet",
+            "testnet"
+          ],
+          "default": "mainnet",
+          "description": "mainnet or testnet. Testnet pays with test tokens that have no value.",
+          "format": "string",
+          "name": "BRAINCHAIN_NETWORK"
+        },
+        {
+          "choices": [
+            "robinhood",
+            "base"
+          ],
+          "default": "robinhood",
+          "description": "robinhood pays in USDG on Robinhood Chain after a one-time Permit2 approval; base pays in USDC on Base (Base Sepolia on testnet) with a signature alone.",
+          "format": "string",
+          "name": "BRAINCHAIN_PAY_ON"
+        },
+        {
+          "default": "1000000",
+          "description": "The most the server pays for one task, in the payment token's base units (6 decimals).",
+          "format": "number",
+          "name": "BRAINCHAIN_MAX_PRICE_UNITS"
+        },
+        {
+          "default": "10000000",
+          "description": "The most the server pays in total while it runs, in the payment token's base units (6 decimals).",
+          "format": "number",
+          "name": "BRAINCHAIN_BUDGET_UNITS"
+        }
+      ],
+      "identifier": "brainchain-mcp",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.2.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "c6b329eee4",
+    "published_at": "2026-10-28T07:38:05.819275Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "com.usebrainchain/brainchain",
+    "server_version": "0.2.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-28T07:38:05.819275Z"
+  },
+  "title": "BrainChain",
+  "type": "mcp_server",
+  "version": "0.2.1"
+}

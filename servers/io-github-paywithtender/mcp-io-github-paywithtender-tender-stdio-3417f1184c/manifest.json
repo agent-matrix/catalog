@@ -1,0 +1,89 @@
+{
+  "description": "Let AI agents pay x402 APIs with any token on Robinhood Chain. Merchants get exact USDG.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:18+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-paywithtender-tender.stdio.3417f1184c",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/paywithtender/tender",
+    "homepage": "https://github.com/paywithtender/tender",
+    "repository": "https://github.com/paywithtender/tender"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@paywithtender/mcp@0.1.9"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.paywithtender/tender",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Private key of a dedicated agent wallet. Leave out to run read-only.",
+          "format": "string",
+          "isSecret": true,
+          "name": "TENDER_PRIVATE_KEY"
+        },
+        {
+          "description": "Token address to pay with. Defaults to USDG.",
+          "format": "string",
+          "name": "TENDER_PAY_WITH"
+        },
+        {
+          "description": "Refuse any API priced above this, in USD. Default 1.",
+          "format": "string",
+          "name": "TENDER_MAX_PER_CALL_USD"
+        },
+        {
+          "description": "Total the agent may spend per UTC day, in USD. Default 10.",
+          "format": "string",
+          "name": "TENDER_DAILY_LIMIT_USD"
+        },
+        {
+          "description": "Token approval to Permit2, in days of the daily limit. Default 7. Set to 'unlimited' for a one-time unlimited approval.",
+          "format": "string",
+          "name": "TENDER_APPROVAL_DAYS"
+        },
+        {
+          "description": "Convert this much of a non-USDG pay-with token to USDG at a time, then pay USDG-accepting APIs from it with no per-call swap. Default 1. Set 0 to swap on every call.",
+          "format": "string",
+          "name": "TENDER_BATCH_USD"
+        },
+        {
+          "description": "Address of a TenderVault holding the agent's funds. The wallet tops itself up from it, only within the daily limits its owner set on-chain.",
+          "format": "string",
+          "name": "TENDER_VAULT"
+        }
+      ],
+      "identifier": "@paywithtender/mcp",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.9"
+    }
+  ],
+  "provenance": {
+    "identity_key": "3417f1184c",
+    "published_at": "2026-11-30T20:42:59.753902Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.paywithtender/tender",
+    "server_version": "0.1.9",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-30T20:42:59.753902Z"
+  },
+  "title": "Tender",
+  "type": "mcp_server",
+  "version": "0.1.9"
+}

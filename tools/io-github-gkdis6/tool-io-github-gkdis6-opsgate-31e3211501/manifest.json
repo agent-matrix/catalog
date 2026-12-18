@@ -1,0 +1,100 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/gkdis6/opsgate:v0.5.0"
+      }
+    }
+  ],
+  "description": "Kubernetes MCP server where AI proposes changes and you approve each with a passkey on your phone.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:16+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/gkdis6/opsgate",
+  "id": "tool.io-github-gkdis6-opsgate.31e3211501",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/gkdis6/opsgate",
+    "homepage": "https://github.com/gkdis6/opsgate",
+    "repository": "https://github.com/gkdis6/opsgate"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Kubernetes MCP server where AI proposes changes and you approve each with a passkey on your phone.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.gkdis6/opsgate",
+      "request_type": "POST",
+      "url": "https://github.com/gkdis6/opsgate"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Mount your opsgate.yaml (write it with `opsgate init`)",
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{config_file}:/etc/opsgate/opsgate.yaml:ro",
+            "variables": {
+              "config_file": {
+                "description": "Absolute path of your opsgate.yaml",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "description": "Mount the kubeconfig the configuration uses (kubeconfig: /home/nonroot/.kube/config)",
+            "name": "-v",
+            "type": "named",
+            "value": "{kubeconfig}:/home/nonroot/.kube/config:ro",
+            "variables": {
+              "kubeconfig": {
+                "description": "Absolute path of a kubeconfig with the access you want opsgate to have"
+              }
+            }
+          },
+          "ghcr.io/gkdis6/opsgate:v0.5.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.gkdis6/opsgate",
+  "provenance": {
+    "identity_key": "3e33e277b0",
+    "promoted_from": "mcp.io-github-gkdis6-opsgate.stdio.3e33e277b0",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.gkdis6/opsgate",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-gkdis6-opsgate.stdio.3e33e277b0",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/gkdis6/opsgate",
+  "summary": "Kubernetes MCP server where AI proposes changes and you approve each with a passkey on your phone.",
+  "tags": [
+    "approve",
+    "changes",
+    "each",
+    "kubernetes",
+    "opsgate",
+    "proposes",
+    "where"
+  ],
+  "title": "opsgate",
+  "type": "tool",
+  "version": "0.5.0"
+}

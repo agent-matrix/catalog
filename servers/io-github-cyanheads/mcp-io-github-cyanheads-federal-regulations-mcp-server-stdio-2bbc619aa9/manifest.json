@@ -1,0 +1,115 @@
+{
+  "description": "Search and trace US federal rules across the Federal Register, eCFR, and Regulations.gov.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:48+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-cyanheads-federal-regulations-mcp-server.stdio.2bbc619aa9",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/cyanheads/federal-regulations-mcp-server",
+    "homepage": "https://github.com/cyanheads/federal-regulations-mcp-server",
+    "repository": "https://github.com/cyanheads/federal-regulations-mcp-server"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@cyanheads/federal-regulations-mcp-server@0.6.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.cyanheads/federal-regulations-mcp-server",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Selects the HTTP transport.",
+          "format": "string",
+          "name": "MCP_TRANSPORT_TYPE",
+          "value": "http"
+        },
+        {
+          "default": "127.0.0.1",
+          "description": "The hostname for the HTTP server.",
+          "format": "string",
+          "name": "MCP_HTTP_HOST"
+        },
+        {
+          "default": "3010",
+          "description": "The port to run the HTTP server on.",
+          "format": "string",
+          "name": "MCP_HTTP_PORT"
+        },
+        {
+          "default": "/mcp",
+          "description": "The endpoint path for the MCP server.",
+          "format": "string",
+          "name": "MCP_HTTP_ENDPOINT_PATH"
+        },
+        {
+          "default": "none",
+          "description": "Authentication mode to use: 'none', 'jwt', or 'oauth'.",
+          "format": "string",
+          "name": "MCP_AUTH_MODE"
+        },
+        {
+          "description": "api.data.gov key for the Regulations.gov tools (get_docket, find_comments). Free at https://api.data.gov/signup/. The Federal Register and eCFR tools work without it.",
+          "format": "string",
+          "isSecret": true,
+          "name": "REGULATIONS_GOV_API_KEY"
+        },
+        {
+          "description": "Cron expression for an in-process eCFR mirror refresh (e.g. '0 4 * * 0'). Unset registers no job. Each run re-harvests every configured title in full, and a tick is skipped until mirror:init has completed once.",
+          "format": "string",
+          "name": "ECFR_MIRROR_REFRESH_CRON"
+        },
+        {
+          "default": "true",
+          "description": "Accept Federal Register agency names and acronyms alongside slugs. Set false for slug-only filters.",
+          "format": "boolean",
+          "name": "REGULATIONS_RESOLVE_AGENCIES"
+        },
+        {
+          "default": "true",
+          "description": "Serve a per_page or max_chars above its ceiling at the ceiling, with a notice. Set false to advertise and enforce the ceiling as a schema maximum instead.",
+          "format": "boolean",
+          "name": "REGULATIONS_CLAMP_LIMITS"
+        },
+        {
+          "default": "info",
+          "description": "Sets the minimum log level for output (e.g., 'debug', 'info', 'warn').",
+          "format": "string",
+          "name": "MCP_LOG_LEVEL"
+        }
+      ],
+      "identifier": "@cyanheads/federal-regulations-mcp-server",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:3010/mcp"
+      },
+      "version": "0.6.2"
+    }
+  ],
+  "provenance": {
+    "identity_key": "2bbc619aa9",
+    "published_at": "2026-11-13T16:44:52.122584Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.cyanheads/federal-regulations-mcp-server",
+    "server_version": "0.6.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-13T16:44:52.122584Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "0.6.2"
+}

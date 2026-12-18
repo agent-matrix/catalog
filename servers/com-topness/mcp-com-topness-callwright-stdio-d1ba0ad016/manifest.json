@@ -1,0 +1,125 @@
+{
+  "description": "Self-hosted MCP voice agent that places and answers calls via OpenAI GPT-Live and Twilio.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:19:28+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.com-topness-callwright.stdio.d1ba0ad016",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/ptopness/callwright",
+    "homepage": "https://github.com/ptopness/callwright",
+    "repository": "https://github.com/ptopness/callwright"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "callwright@2.0.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "com.topness/callwright",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Twilio Account SID (starts with AC)",
+          "format": "string",
+          "isRequired": true,
+          "name": "TWILIO_ACCOUNT_SID"
+        },
+        {
+          "description": "Twilio Standard API key SID (starts with SK)",
+          "format": "string",
+          "isRequired": true,
+          "name": "TWILIO_API_KEY_SID"
+        },
+        {
+          "description": "Twilio API key secret",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "TWILIO_API_KEY_SECRET"
+        },
+        {
+          "description": "Twilio Auth Token; used to verify Twilio's webhook signatures",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "TWILIO_AUTH_TOKEN"
+        },
+        {
+          "description": "Your Twilio number in E.164, used for calls and texts",
+          "format": "string",
+          "isRequired": true,
+          "name": "TWILIO_PHONE_NUMBER"
+        },
+        {
+          "description": "Public host Twilio reaches this server on, without a scheme",
+          "format": "string",
+          "isRequired": true,
+          "name": "TWILIO_VOICE_PUBLIC_DOMAIN"
+        },
+        {
+          "description": "OpenAI API key with GPT-Live access and a credit balance",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "OPENAI_API_KEY"
+        },
+        {
+          "description": "name:token pairs for MCP clients; required when exposed beyond localhost",
+          "format": "string",
+          "isSecret": true,
+          "name": "CALLWRIGHT_MCP_TOKENS"
+        },
+        {
+          "description": "allowlist (default) or confirm",
+          "format": "string",
+          "name": "CALLWRIGHT_DIAL_POLICY"
+        },
+        {
+          "description": "Numbers always allowed to dial; the only ones under the allowlist policy",
+          "format": "string",
+          "name": "CALLWRIGHT_ALLOWED_NUMBERS"
+        },
+        {
+          "description": "Persistent directory for config.json and call/text records",
+          "format": "string",
+          "name": "CALLWRIGHT_DATA_DIR"
+        },
+        {
+          "description": "Port the HTTP MCP server listens on (default 8000)",
+          "format": "string",
+          "name": "PORT"
+        }
+      ],
+      "identifier": "callwright",
+      "registryType": "npm",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:8000/mcp"
+      },
+      "version": "2.0.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "d1ba0ad016",
+    "published_at": "2026-12-01T21:30:16.121398Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "com.topness/callwright",
+    "server_version": "2.0.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-01T21:30:16.121398Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "2.0.0"
+}

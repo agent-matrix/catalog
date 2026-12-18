@@ -1,0 +1,149 @@
+{
+  "description": "Drive a self-hosted Reelsaw: turn long videos into vertical clips, edit, re-render and export them.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:16+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-osbytes-reelsaw.stdio.d62bdf69a3",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/osbytes/reelsaw",
+    "homepage": "https://github.com/osbytes/reelsaw",
+    "repository": "https://github.com/osbytes/reelsaw"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Keep stdin open: stdio is the protocol channel",
+            "type": "positional",
+            "value": "-i",
+            "valueHint": "-i"
+          },
+          {
+            "description": "Remove the bridge container when the client exits",
+            "type": "positional",
+            "value": "--rm",
+            "valueHint": "--rm"
+          },
+          {
+            "description": "The Reelsaw instance to drive (its public URL; the bridge calls /api/mcp on it)",
+            "isRequired": true,
+            "name": "-e",
+            "type": "named",
+            "value": "REELSAW_URL={url}",
+            "variables": {
+              "url": {
+                "description": "Base URL of your Reelsaw, e.g. https://reelsaw.example.com",
+                "format": "string",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "description": "An API key from Settings \u2192 API keys and MCP on that instance",
+            "isRequired": true,
+            "name": "-e",
+            "type": "named",
+            "value": "REELSAW_API_KEY={key}",
+            "variables": {
+              "key": {
+                "description": "API key (rs_\u2026)",
+                "format": "string",
+                "isRequired": true,
+                "isSecret": true
+              }
+            }
+          },
+          "ghcr.io/osbytes/reelsaw:0.59.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.osbytes/reelsaw",
+  "packages": [
+    {
+      "identifier": "ghcr.io/osbytes/reelsaw:0.59.2",
+      "packageArguments": [
+        {
+          "description": "The operator CLI inside the image",
+          "type": "positional",
+          "value": "reelsaw",
+          "valueHint": "reelsaw"
+        },
+        {
+          "description": "Run the MCP server over stdio, forwarding every tool call to REELSAW_URL",
+          "type": "positional",
+          "value": "mcp",
+          "valueHint": "mcp"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Keep stdin open: stdio is the protocol channel",
+          "type": "positional",
+          "value": "-i",
+          "valueHint": "-i"
+        },
+        {
+          "description": "Remove the bridge container when the client exits",
+          "type": "positional",
+          "value": "--rm",
+          "valueHint": "--rm"
+        },
+        {
+          "description": "The Reelsaw instance to drive (its public URL; the bridge calls /api/mcp on it)",
+          "isRequired": true,
+          "name": "-e",
+          "type": "named",
+          "value": "REELSAW_URL={url}",
+          "variables": {
+            "url": {
+              "description": "Base URL of your Reelsaw, e.g. https://reelsaw.example.com",
+              "format": "string",
+              "isRequired": true
+            }
+          }
+        },
+        {
+          "description": "An API key from Settings \u2192 API keys and MCP on that instance",
+          "isRequired": true,
+          "name": "-e",
+          "type": "named",
+          "value": "REELSAW_API_KEY={key}",
+          "variables": {
+            "key": {
+              "description": "API key (rs_\u2026)",
+              "format": "string",
+              "isRequired": true,
+              "isSecret": true
+            }
+          }
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "d62bdf69a3",
+    "published_at": "2026-12-04T22:25:09.56974Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.osbytes/reelsaw",
+    "server_version": "0.59.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-04T22:25:09.56974Z"
+  },
+  "title": "Reelsaw",
+  "type": "mcp_server",
+  "version": "0.59.2"
+}

@@ -1,0 +1,100 @@
+{
+  "description": "Action1 MCP server \u2014 endpoint inventory, patch visibility, and policy automation via REST API.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:05+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-WYRE-AI-action1-mcp.stdio.4d306e26ef",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/WYRE-AI/action1-mcp",
+    "homepage": "https://github.com/WYRE-AI/action1-mcp",
+    "repository": "https://github.com/WYRE-AI/action1-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/wyre-ai/action1-mcp:v1.1.10"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.WYRE-AI/action1-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Action1 API key \u2014 the client_id of an API key created under Settings \u2192 API & Integrations.",
+          "format": "string",
+          "isRequired": true,
+          "name": "ACTION1_API_KEY"
+        },
+        {
+          "description": "Action1 API secret \u2014 the client_secret paired with ACTION1_API_KEY.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "ACTION1_SECRET"
+        },
+        {
+          "choices": [
+            "NorthAmerica",
+            "NorthAmerica-2",
+            "Europe",
+            "Australia"
+          ],
+          "default": "NorthAmerica",
+          "description": "Action1 hosting region, which selects the API host: NorthAmerica (app.action1.com), NorthAmerica-2 (app.na-2.action1.com), Europe (app.eu.action1.com), or Australia (app.au.action1.com).",
+          "format": "string",
+          "name": "ACTION1_REGION"
+        },
+        {
+          "description": "Organization id used when a tool call omits organization_id. Leave unset to require it explicitly on every call.",
+          "format": "string",
+          "name": "ACTION1_DEFAULT_ORG_ID"
+        },
+        {
+          "default": "stdio",
+          "description": "Transport mode for the server. Set to 'stdio' for local CLI use; the image defaults to 'http' for gateway hosting.",
+          "format": "string",
+          "name": "MCP_TRANSPORT"
+        },
+        {
+          "default": "env",
+          "description": "Credential source: 'env' reads vars locally, 'gateway' expects header injection from the WYRE MCP Gateway.",
+          "format": "string",
+          "name": "AUTH_MODE"
+        },
+        {
+          "default": "info",
+          "description": "Log verbosity: debug, info, warn, error",
+          "format": "string",
+          "name": "LOG_LEVEL"
+        }
+      ],
+      "identifier": "ghcr.io/wyre-ai/action1-mcp:v1.1.10",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "4d306e26ef",
+    "published_at": "2026-12-14T16:30:06.363462Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.WYRE-AI/action1-mcp",
+    "server_version": "1.1.10",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-14T16:30:06.363462Z"
+  },
+  "title": "Action1",
+  "type": "mcp_server",
+  "version": "1.1.10"
+}

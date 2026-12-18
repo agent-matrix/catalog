@@ -1,0 +1,100 @@
+{
+  "description": "Read, organize, draft and send email on any JMAP server, with OAuth sign-in and zero configuration",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:36+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-kOlapsis-jmap-mcp.stdio.72590d464e",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/kOlapsis/jmap-mcp",
+    "homepage": "https://github.com/kOlapsis/jmap-mcp",
+    "repository": "https://github.com/kOlapsis/jmap-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "type": "positional",
+            "value": "-i"
+          },
+          {
+            "description": "Named volume keeping the connected accounts between runs",
+            "name": "--volume",
+            "type": "named",
+            "value": "jmap-mcp-data:/data"
+          },
+          "ghcr.io/kolapsis/jmap-mcp:0.1.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.kOlapsis/jmap-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "default": "false",
+          "description": "Allow sending email; every message is still confirmed by the user",
+          "name": "JMAP_MCP_ENABLE_SEND"
+        },
+        {
+          "choices": [
+            "debug",
+            "info",
+            "warn",
+            "error"
+          ],
+          "default": "info",
+          "description": "Log level",
+          "name": "JMAP_MCP_LOG_LEVEL"
+        }
+      ],
+      "identifier": "ghcr.io/kolapsis/jmap-mcp:0.1.1",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "stdio"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "type": "positional",
+          "value": "-i"
+        },
+        {
+          "description": "Named volume keeping the connected accounts between runs",
+          "name": "--volume",
+          "type": "named",
+          "value": "jmap-mcp-data:/data"
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "72590d464e",
+    "published_at": "2026-10-23T15:42:22.723991Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.kOlapsis/jmap-mcp",
+    "server_version": "0.1.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-23T15:42:22.723991Z"
+  },
+  "title": "JMAP mail",
+  "type": "mcp_server",
+  "version": "0.1.1"
+}

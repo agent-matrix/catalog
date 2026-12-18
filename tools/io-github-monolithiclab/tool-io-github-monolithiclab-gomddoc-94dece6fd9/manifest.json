@@ -1,0 +1,100 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/monolithiclab/gomddoc:0.5.0"
+      }
+    }
+  ],
+  "description": "Search and read a Markdown documentation directory: pages, sections, table of contents.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:00+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/monolithiclab/gomddoc",
+  "id": "tool.io-github-monolithiclab-gomddoc.94dece6fd9",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/monolithiclab/gomddoc",
+    "homepage": "https://github.com/monolithiclab/gomddoc",
+    "repository": "https://github.com/monolithiclab/gomddoc"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Search and read a Markdown documentation directory: pages, sections, table of contents.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.monolithiclab/gomddoc",
+      "request_type": "POST",
+      "url": "https://github.com/monolithiclab/gomddoc"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Keep stdin open: the server speaks MCP over stdio",
+            "type": "positional",
+            "value": "-i"
+          },
+          {
+            "description": "Remove the container when the client stops the server",
+            "type": "positional",
+            "value": "--rm"
+          },
+          {
+            "description": "Mount the documentation directory into the container, read-only",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={docs_dir},dst=/docs,readonly",
+            "variables": {
+              "docs_dir": {
+                "description": "Markdown documentation directory on the host",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/monolithiclab/gomddoc:0.5.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.monolithiclab/gomddoc",
+  "provenance": {
+    "identity_key": "fce2cb9dcc",
+    "promoted_from": "mcp.io-github-monolithiclab-gomddoc.stdio.fce2cb9dcc",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.monolithiclab/gomddoc",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-monolithiclab-gomddoc.stdio.fce2cb9dcc",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/monolithiclab/gomddoc",
+  "summary": "Search and read a Markdown documentation directory: pages, sections, table of contents.",
+  "tags": [
+    "directory",
+    "documentation",
+    "gomddoc",
+    "markdown",
+    "pages",
+    "read",
+    "search"
+  ],
+  "title": "gomddoc",
+  "type": "tool",
+  "version": "0.5.0"
+}

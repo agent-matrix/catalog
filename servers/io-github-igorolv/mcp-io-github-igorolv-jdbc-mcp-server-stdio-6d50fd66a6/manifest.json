@@ -1,0 +1,87 @@
+{
+  "description": "Read-only SQL, plans, schema for AI agents: PostgreSQL, Oracle, SQL Server, Firebird, SQLite, JDBC",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:27+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-igorolv-jdbc-mcp-server.stdio.6d50fd66a6",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/igorolv/jdbc-mcp-server",
+    "homepage": "https://github.com/igorolv/jdbc-mcp-server",
+    "repository": "https://github.com/igorolv/jdbc-mcp-server"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Host directory holding connections.json; the server also keeps its local catalogs and logs there.",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={data_dir},dst=/data",
+            "variables": {
+              "data_dir": {
+                "description": "Host directory containing connections.json (for example ~/.jdbc-mcp-server)",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/igorolv/jdbc-mcp-server:0.2.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.igorolv/jdbc-mcp-server",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "false",
+          "description": "Also expose catalog-qualified MCP resources for table and column metadata",
+          "name": "JDBC_MCP_RESOURCES_ENABLED"
+        }
+      ],
+      "identifier": "ghcr.io/igorolv/jdbc-mcp-server:0.2.0",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Host directory holding connections.json; the server also keeps its local catalogs and logs there.",
+          "isRequired": true,
+          "name": "--mount",
+          "type": "named",
+          "value": "type=bind,src={data_dir},dst=/data",
+          "variables": {
+            "data_dir": {
+              "description": "Host directory containing connections.json (for example ~/.jdbc-mcp-server)",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "6d50fd66a6",
+    "published_at": "2026-09-25T18:42:20.881185Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.igorolv/jdbc-mcp-server",
+    "server_version": "0.2.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-09-25T18:42:20.881185Z"
+  },
+  "title": "JDBC MCP Server",
+  "type": "mcp_server",
+  "version": "0.2.0"
+}

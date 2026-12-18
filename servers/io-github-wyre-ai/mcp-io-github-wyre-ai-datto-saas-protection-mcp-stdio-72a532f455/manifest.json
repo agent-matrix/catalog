@@ -1,0 +1,84 @@
+{
+  "description": "MCP server for Datto SaaS Protection \u2014 customers, seats, backup status, bulk seat licensing.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:05+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-WYRE-AI-datto-saas-protection-mcp.stdio.72a532f455",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/WYRE-AI/datto-saas-protection-mcp",
+    "homepage": "https://github.com/WYRE-AI/datto-saas-protection-mcp",
+    "repository": "https://github.com/WYRE-AI/datto-saas-protection-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/wyre-ai/datto-saas-protection-mcp:v3.0.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.WYRE-AI/datto-saas-protection-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Datto REST API public key (Partner Portal > Admin > Integrations > API Keys)",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "DATTO_SAAS_PUBLIC_KEY"
+        },
+        {
+          "description": "Datto REST API secret key",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "DATTO_SAAS_SECRET_KEY"
+        },
+        {
+          "default": "stdio",
+          "description": "Transport mode for the server. Set to 'stdio' for local CLI use; the image defaults to 'http' for gateway hosting.",
+          "format": "string",
+          "name": "MCP_TRANSPORT"
+        },
+        {
+          "default": "env",
+          "description": "Credential source: 'env' reads vars locally, 'gateway' expects header injection from the WYRE MCP Gateway.",
+          "format": "string",
+          "name": "AUTH_MODE"
+        },
+        {
+          "default": "info",
+          "description": "Log verbosity: debug, info, warn, error",
+          "format": "string",
+          "name": "LOG_LEVEL"
+        }
+      ],
+      "identifier": "ghcr.io/wyre-ai/datto-saas-protection-mcp:v3.0.0",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "72a532f455",
+    "published_at": "2026-10-08T14:25:20.493052Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.WYRE-AI/datto-saas-protection-mcp",
+    "server_version": "3.0.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-08T14:25:20.493052Z"
+  },
+  "title": "Datto SaaS Protection",
+  "type": "mcp_server",
+  "version": "3.0.0"
+}

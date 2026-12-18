@@ -1,0 +1,127 @@
+{
+  "description": "MCP server that provides design-pattern selection expertise to AI coding agents",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:14+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-olk-design-pattern-mcp.stdio.31557f4142",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/olk/design-pattern-mcp",
+    "homepage": "https://github.com/olk/design-pattern-mcp",
+    "repository": "https://github.com/olk/design-pattern-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Makes a TEI embedder/reranker running on the Docker host reachable from the container (needed on Linux; already provided by Docker Desktop).",
+            "name": "--add-host",
+            "type": "named",
+            "value": "host.docker.internal:host-gateway"
+          },
+          "docker.io/olkowa/design-pattern-mcp:1.0.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.olk/design-pattern-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "API key for the generator LLM (LiteLLM provider).",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "DESIGN_PATTERN_GENERATOR_API_KEY"
+        },
+        {
+          "default": "openai",
+          "description": "LiteLLM provider prefix, e.g. openai, anthropic, openrouter.",
+          "format": "string",
+          "name": "DESIGN_PATTERN_GENERATOR_PROVIDER"
+        },
+        {
+          "default": "gpt-4o-mini",
+          "description": "Model name, combined as <provider>/<model> via LiteLLM.",
+          "format": "string",
+          "name": "DESIGN_PATTERN_GENERATOR_MODEL"
+        },
+        {
+          "default": "https://api.openai.com/v1",
+          "description": "OpenAI-compatible base URL (LiteLLM api_base).",
+          "format": "string",
+          "name": "DESIGN_PATTERN_GENERATOR_BASE_URL"
+        },
+        {
+          "default": "/app/pattern",
+          "description": "Directory with the catalog records (*.json main records plus per-language files). The image bakes the 438-record catalogue at /app/pattern.",
+          "format": "string",
+          "name": "DESIGN_PATTERN_PATTERN_DIRECTORY"
+        },
+        {
+          "description": "Required: the dense retrieval leg embeds the 438-record catalogue during startup warmup and the server refuses to start when the endpoint is unreachable. TEI embeddings endpoint: on the Docker host use http://host.docker.internal:8080 (add --add-host=host.docker.internal:host-gateway on Linux); on a shared Docker network use http://design-pattern-tei-embed:8080.",
+          "format": "string",
+          "isRequired": true,
+          "name": "DESIGN_PATTERN_EMBEDDER_BASE_URL"
+        },
+        {
+          "default": "not-needed",
+          "description": "API key for the embedder. Keyless TEI accepts any non-empty value; use 'not-needed' there.",
+          "format": "string",
+          "isSecret": true,
+          "name": "DESIGN_PATTERN_EMBEDDER_API_KEY"
+        },
+        {
+          "description": "Required: retrieval runs a mandatory TEI cross-encoder rerank whenever the fused pool has more than one candidate. On the Docker host use http://host.docker.internal:8080; on a shared Docker network use http://design-pattern-tei-rerank:8080.",
+          "format": "string",
+          "isRequired": true,
+          "name": "DESIGN_PATTERN_RERANKER_BASE_URL"
+        }
+      ],
+      "identifier": "docker.io/olkowa/design-pattern-mcp:1.0.1",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "--transport"
+        },
+        {
+          "type": "positional",
+          "value": "stdio"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Makes a TEI embedder/reranker running on the Docker host reachable from the container (needed on Linux; already provided by Docker Desktop).",
+          "name": "--add-host",
+          "type": "named",
+          "value": "host.docker.internal:host-gateway"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "31557f4142",
+    "published_at": "2026-10-10T13:54:12.279867Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.olk/design-pattern-mcp",
+    "server_version": "1.0.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-10T13:54:12.279867Z"
+  },
+  "title": "Design Pattern MCP",
+  "type": "mcp_server",
+  "version": "1.0.1"
+}

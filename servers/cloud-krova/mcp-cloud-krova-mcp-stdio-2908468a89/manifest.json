@@ -1,0 +1,86 @@
+{
+  "description": "Provision and manage Krova Cloud Cubes \u2014 Firecracker microVMs with sudo SSH, domains and TCP ports.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:18:27+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.cloud-krova-mcp.stdio.2908468a89",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/krovacloud/krova-node",
+    "homepage": "https://github.com/krovacloud/krova-node",
+    "repository": "https://github.com/krovacloud/krova-node"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@krovacloud/mcp@0.6.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "cloud.krova/mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "A Krova Cloud API key, created under Settings \u2192 API keys. Scoped to one Space and inherits the permissions of the membership that created it.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "KROVA_API_KEY"
+        },
+        {
+          "description": "Optional. A Space id the Cube tools default to, so a client does not have to name a Space on every call.",
+          "format": "string",
+          "name": "KROVA_SPACE_ID"
+        },
+        {
+          "description": "Optional. Overrides the API base URL. Only needed against a non-production environment.",
+          "format": "string",
+          "name": "KROVA_BASE_URL"
+        },
+        {
+          "description": "Optional. Path of a private key file (mode 600) whose public key is in the Cube's authorized_keys. Turns on the tools that run commands and read, write, list and delete files on a Cube over its own SSH. Without it those tools are not offered.",
+          "format": "string",
+          "name": "KROVA_SSH_KEY_FILE"
+        },
+        {
+          "description": "Optional. The passphrase of an encrypted KROVA_SSH_KEY_FILE.",
+          "format": "string",
+          "isSecret": true,
+          "name": "KROVA_SSH_KEY_PASSPHRASE"
+        },
+        {
+          "description": "Optional. Absolute path of the one local folder that the cube_sync tool may copy from and into. A tool call names a folder inside it, relative to it; absolute paths, .. and links that lead out are refused. cube_sync is offered only when this and KROVA_SSH_KEY_FILE are both set.",
+          "format": "string",
+          "name": "KROVA_SYNC_ROOT"
+        }
+      ],
+      "identifier": "@krovacloud/mcp",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.6.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "2908468a89",
+    "published_at": "2026-12-08T11:47:02.189241Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "cloud.krova/mcp",
+    "server_version": "0.6.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-08T11:47:02.189241Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "0.6.0"
+}

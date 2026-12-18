@@ -1,0 +1,89 @@
+{
+  "description": "Read a WooCommerce store (orders, products, customers) with PII masked; writes need human approval",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:26+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-walidsadfi-evolurise-woocommerce-mcp-server.stdio.18a81bfb62",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/walidsadfi-evolurise/woocommerce-mcp-server",
+    "homepage": "https://github.com/walidsadfi-evolurise/woocommerce-mcp-server",
+    "repository": "https://github.com/walidsadfi-evolurise/woocommerce-mcp-server"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/walidsadfi-evolurise/woocommerce-mcp-server:v0.2.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.walidsadfi-evolurise/woocommerce-mcp-server",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Store URL, e.g. https://shop.example.com",
+          "format": "string",
+          "isRequired": true,
+          "name": "WOO_URL"
+        },
+        {
+          "description": "WooCommerce REST API consumer key (read permission is enough for the read tools)",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "WOO_CONSUMER_KEY"
+        },
+        {
+          "description": "WooCommerce REST API consumer secret",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "WOO_CONSUMER_SECRET"
+        },
+        {
+          "default": "false",
+          "description": "Set to true to let approved proposals be applied; default false (read-only)",
+          "format": "boolean",
+          "name": "WOO_ALLOW_WRITES"
+        },
+        {
+          "default": "true",
+          "description": "Mask customer emails, phones, names and street addresses; default true",
+          "format": "boolean",
+          "name": "WOO_REDACT_PII"
+        }
+      ],
+      "identifier": "ghcr.io/walidsadfi-evolurise/woocommerce-mcp-server:v0.2.1",
+      "packageArguments": [
+        {
+          "description": "Start the stdio transport (the image defaults to the HTTP transport).",
+          "type": "positional",
+          "value": "stdio"
+        }
+      ],
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "18a81bfb62",
+    "published_at": "2026-12-01T08:48:24.041305Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.walidsadfi-evolurise/woocommerce-mcp-server",
+    "server_version": "0.2.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-01T08:48:24.041305Z"
+  },
+  "title": "WooCommerce (human approval gate)",
+  "type": "mcp_server",
+  "version": "0.2.1"
+}

@@ -1,0 +1,111 @@
+{
+  "description": "Compile timelines of TTS speech, music and SFX into ducked, loudness-mastered audio with subtitles",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:21+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-user-github-me-soniccraft.stdio.ed94cbae5e",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/user-github-me/soniccraft",
+    "homepage": "https://github.com/user-github-me/soniccraft",
+    "repository": "https://github.com/user-github-me/soniccraft"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Host directory mounted at /work: timelines and assets are read from it and renders are written to it (as uid 1000)",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={work_dir},dst=/work",
+            "variables": {
+              "work_dir": {
+                "description": "Absolute path of the host directory with your timelines and audio assets",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/user-github-me/soniccraft:0.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.user-github-me/soniccraft",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "ElevenLabs API key for the elevenlabs TTS provider (optional)",
+          "isSecret": true,
+          "name": "ELEVENLABS_API_KEY"
+        },
+        {
+          "description": "OpenAI API key for the openai TTS provider (optional)",
+          "isSecret": true,
+          "name": "OPENAI_API_KEY"
+        },
+        {
+          "description": "Cartesia API key for the cartesia TTS provider (optional)",
+          "isSecret": true,
+          "name": "CARTESIA_API_KEY"
+        }
+      ],
+      "identifier": "ghcr.io/user-github-me/soniccraft:0.1.0",
+      "packageArguments": [
+        {
+          "description": "Run the SonicCraft MCP server on stdio",
+          "type": "positional",
+          "value": "mcp"
+        },
+        {
+          "description": "Resolve relative timeline, asset and output paths against the mounted directory",
+          "name": "--base-dir",
+          "type": "named",
+          "value": "/work"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Host directory mounted at /work: timelines and assets are read from it and renders are written to it (as uid 1000)",
+          "isRequired": true,
+          "name": "--mount",
+          "type": "named",
+          "value": "type=bind,src={work_dir},dst=/work",
+          "variables": {
+            "work_dir": {
+              "description": "Absolute path of the host directory with your timelines and audio assets",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "ed94cbae5e",
+    "published_at": "2026-10-20T01:02:55.848382Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.user-github-me/soniccraft",
+    "server_version": "0.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-20T01:02:55.848382Z"
+  },
+  "title": "SonicCraft",
+  "type": "mcp_server",
+  "version": "0.1.0"
+}

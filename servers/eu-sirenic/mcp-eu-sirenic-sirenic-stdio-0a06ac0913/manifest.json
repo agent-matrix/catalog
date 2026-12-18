@@ -1,0 +1,78 @@
+{
+  "description": "Official French and European company data for AI agents, paid per call (x402) or by API key.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:19:50+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.eu-sirenic-sirenic.stdio.0a06ac0913",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/sirenic-eu/sirenic-mcp",
+    "homepage": "https://github.com/sirenic-eu/sirenic-mcp",
+    "repository": "https://github.com/sirenic-eu/sirenic-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "sirenic-mcp@0.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "eu.sirenic/sirenic",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Sirenic API key (srn_live_...): pays with prepaid credits, 150 free calls a month up to EUR 2 of value on fixed-price routes, within a daily limit of 100 free calls shared by all accounts on model-backed routes, and 100 free lines a month on /v1/identite/lot. Takes precedence over the wallet.",
+          "format": "string",
+          "isSecret": true,
+          "name": "SIRENIC_API_KEY"
+        },
+        {
+          "description": "Private key of a local x402 wallet (USDC on Base) that pays each call, within the caps below. Never written to disk.",
+          "format": "string",
+          "isSecret": true,
+          "name": "SIRENIC_WALLET_KEY"
+        },
+        {
+          "default": "0.05",
+          "description": "x402 cap per call in USD (alias SIRENIC_MAX_PER_CALL). A quote above it is refused, nothing is signed.",
+          "format": "number",
+          "name": "SIRENIC_MAX_PAR_APPEL"
+        },
+        {
+          "default": "0.50",
+          "description": "x402 cap per session (server process) in USD (alias SIRENIC_MAX_PER_SESSION).",
+          "format": "number",
+          "name": "SIRENIC_MAX_PAR_SESSION"
+        }
+      ],
+      "identifier": "sirenic-mcp",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "0a06ac0913",
+    "published_at": "2026-11-17T15:29:07.203468Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "eu.sirenic/sirenic",
+    "server_version": "1.2.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-17T15:29:07.203468Z"
+  },
+  "title": "Sirenic",
+  "type": "mcp_server",
+  "version": "1.2.1"
+}

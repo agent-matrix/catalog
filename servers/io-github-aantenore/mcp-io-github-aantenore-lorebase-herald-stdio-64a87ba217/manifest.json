@@ -1,0 +1,83 @@
+{
+  "description": "Read and change a governed, versioned knowledge graph on Postgres through typed tools.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:10+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-aantenore-lorebase-herald.stdio.64a87ba217",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/aantenore/lorebase",
+    "homepage": "https://github.com/aantenore/lorebase",
+    "repository": "https://github.com/aantenore/lorebase"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/aantenore/lorebase:0.5.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.aantenore/lorebase-herald",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Origin of the Keeper REST API as seen from the container",
+          "format": "string",
+          "isRequired": true,
+          "name": "LOREBASE_URL"
+        },
+        {
+          "description": "Domain used when a tool call names none",
+          "format": "string",
+          "name": "LOREBASE_DOMAIN"
+        },
+        {
+          "description": "API key of the agent's service principal; not needed when Keeper runs with authentication off",
+          "format": "string",
+          "isSecret": true,
+          "name": "LOREBASE_API_KEY"
+        }
+      ],
+      "identifier": "ghcr.io/aantenore/lorebase:0.5.0",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "python"
+        },
+        {
+          "type": "positional",
+          "value": "-m"
+        },
+        {
+          "type": "positional",
+          "value": "lorebase_herald"
+        }
+      ],
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "64a87ba217",
+    "published_at": "2026-11-17T19:16:09.605965Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.aantenore/lorebase-herald",
+    "server_version": "0.5.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-17T19:16:09.605965Z"
+  },
+  "title": "Lorebase",
+  "type": "mcp_server",
+  "version": "0.5.0"
+}

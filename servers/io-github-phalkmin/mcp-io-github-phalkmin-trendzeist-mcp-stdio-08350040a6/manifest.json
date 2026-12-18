@@ -1,0 +1,101 @@
+{
+  "description": "Keyless MCP for content ideation and AEO: Google Trends, News, Wikipedia and citable-answer briefs.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:19+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-phalkmin-trendzeist-mcp.stdio.08350040a6",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/phalkmin/trendzeist-mcp",
+    "homepage": "https://github.com/phalkmin/trendzeist-mcp",
+    "repository": "https://github.com/phalkmin/trendzeist-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "trendzeist-mcp==0.7.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.phalkmin/trendzeist-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Pin the Google Trends and Autocomplete language, e.g. en-US or pt-BR. When unset, language follows geo.",
+          "format": "string",
+          "name": "TRENDZEIST_HL"
+        },
+        {
+          "default": "2.0",
+          "description": "Minimum seconds between requests to Google (rate-limit protection).",
+          "format": "number",
+          "name": "TRENDZEIST_MIN_INTERVAL"
+        },
+        {
+          "default": "60",
+          "description": "Seconds a source refuses uncached requests after an HTTP 429 (fail fast with retry_after; a Retry-After header wins when seen; 0 disables).",
+          "format": "number",
+          "name": "TRENDZEIST_COOLDOWN"
+        },
+        {
+          "default": "0.5",
+          "description": "Minimum seconds between requests to Wikimedia (separate lane from Google).",
+          "format": "number",
+          "name": "TRENDZEIST_WIKI_MIN_INTERVAL"
+        },
+        {
+          "description": "Optional comma-separated proxy URLs for rotation.",
+          "format": "string",
+          "isSecret": true,
+          "name": "TRENDZEIST_PROXIES"
+        },
+        {
+          "default": "1",
+          "description": "Set to 0 to disable the local observation archive behind what_changed / trend_history / recurring_topics.",
+          "format": "string",
+          "name": "TRENDZEIST_ARCHIVE"
+        },
+        {
+          "default": "365",
+          "description": "Retention in days for observation archive rows.",
+          "format": "number",
+          "name": "TRENDZEIST_ARCHIVE_DAYS"
+        },
+        {
+          "default": "1",
+          "description": "Set to 0 to stop validate_topic sending the topic to Hacker News search (a supporting signal only).",
+          "format": "string",
+          "name": "TRENDZEIST_HN"
+        }
+      ],
+      "identifier": "trendzeist-mcp",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.7.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "08350040a6",
+    "published_at": "2026-12-09T01:13:03.964419Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.phalkmin/trendzeist-mcp",
+    "server_version": "0.7.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-09T01:13:03.964419Z"
+  },
+  "title": "Trendzeist \u2013 Google Trends for content ideation",
+  "type": "mcp_server",
+  "version": "0.7.0"
+}
