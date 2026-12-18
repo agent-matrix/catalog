@@ -207,6 +207,81 @@ class Validation(unittest.TestCase):
         self.assertEqual(m["packages"][0]["identifier"], "@acme/weather-mcp")
 
 
+class SubmissionLinks(unittest.TestCase):
+    def test_link_fields_are_form_ids_and_round_trip(self):
+        import urllib.parse
+        import yaml
+        forms = Path(__file__).resolve().parents[1] / ".github" / "ISSUE_TEMPLATE"
+        sub = {"type": "tool", "name": "PDF Tables", "version": "0.3.0", "summary": "Extracts tables.",
+               "package": "uvx pdf-tables-mcp", "package_obj": S._parse_package("uvx pdf-tables-mcp"),
+               "repository": "https://github.com/acme/pdf-tables", "tags": ["pdf"], "license": "MIT"}
+        r = S.build_manifest(sub)
+        url = S.submission_link(r, sub)
+        q = dict(urllib.parse.parse_qsl(urllib.parse.urlparse(url).query))
+        self.assertEqual(q["template"], "add-tool.yml")
+        form = yaml.safe_load((forms / q["template"]).read_text())
+        ids = {b.get("id") for b in form["body"] if b.get("id")}
+        self.assertLessEqual(set(q) - {"template", "title"}, ids)
+        self.assertNotIn("connection", q)                   # dropdowns are not pre-filled
+        # what the bot sees when the form comes back filled the same way
+        body = "\n\n".join(f"### {b['attributes']['label']}\n\n{q.get(b['id'], '') or '_No response_'}"
+                             for b in form["body"] if b.get("id"))
+        r2 = S.build_manifest(S.submission_from_issue(body, q["title"]))
+        self.assertEqual(r2.status, "ok", r2.errors)
+        self.assertEqual((r2.folder, r2.manifest["packages"][0]["identifier"]), ("tools/pdf-tables", "pdf-tables-mcp"))
+
+    def test_auth_survives_the_link(self):
+        import urllib.parse
+        sub = {"type": "agent", "name": "Acme Agent", "version": "1.0.0", "summary": "Does research.",
+               "remote_url": "https://agent.acme.example/mcp", "auth": "OAuth"}
+        q = dict(urllib.parse.parse_qsl(urllib.parse.urlparse(S.submission_link(S.build_manifest(sub), sub)).query))
+        body = "\n\n".join(f"### {k}\n\n{v}" for k, v in (("Name", q["name"]), ("Version", q["version"]),
+                            ("Summary", q["summary"]), ("Description", q["description"]), ("Remote URL", q["remote_url"])))
+        r = S.build_manifest(S.submission_from_issue(body, q["title"]))
+        self.assertEqual(r.manifest.get("authentication"), "OAuth")
+
+    def test_forms_do_not_require_the_dropdown(self):
+        import yaml
+        forms = Path(__file__).resolve().parents[1] / ".github" / "ISSUE_TEMPLATE"
+        for f in forms.glob("add-*.yml"):
+            conn = next(b for b in yaml.safe_load(f.read_text())["body"] if b.get("id") == "connection")
+            self.assertFalse((conn.get("validations") or {}).get("required", False), f.name)
+
+
+class AiDocs(unittest.TestCase):
+    """docs/ai: the chat prompt's link template and the example links match the real forms."""
+    ROOT = Path(__file__).resolve().parents[1]
+
+    def form_ids(self, name):
+        import yaml
+        form = yaml.safe_load((self.ROOT / ".github" / "ISSUE_TEMPLATE" / name).read_text())
+        return {b["id"] for b in form["body"] if b.get("id")}
+
+    def test_prompt_template_uses_real_fields_and_forms(self):
+        import re
+        prompt = (self.ROOT / "docs" / "ai" / "chat-prompt.txt").read_text()
+        params = set(re.findall(r"[?&]([a-z_]+)=<", prompt)) - {"template", "title"}
+        for form in ("add-server.yml", "add-agent.yml", "add-tool.yml"):
+            self.assertIn(form, prompt)
+            self.assertLessEqual(params, self.form_ids(form), form)
+
+    def test_example_links_are_valid_submissions(self):
+        import re
+        import urllib.parse
+        doc = (self.ROOT / "docs" / "ai" / "README.md").read_text()
+        links = re.findall(r"<(https://github\.com/agent-matrix/catalog/issues/new\?[^>]+)>", doc)
+        self.assertEqual(len(links), 4)
+        for url in links:
+            q = dict(urllib.parse.parse_qsl(urllib.parse.urlparse(url).query))
+            self.assertLessEqual(set(q) - {"template", "title"}, self.form_ids(q["template"]))
+            body = "\n\n".join(f"### {k}\n\n{v}" for k, v in (
+                ("Name", q["name"]), ("Version", q.get("version", "")), ("Summary", q["summary"]),
+                ("Description", q.get("description", "")), ("Remote URL", q.get("remote_url", "")),
+                ("Package", q.get("package", "")), ("Source repository", q.get("repository", ""))) if v)
+            r = S.build_manifest(S.submission_from_issue(body, q["title"]))
+            self.assertEqual(r.status, "ok", (url, r.errors))
+
+
 class CommunityIndexing(unittest.TestCase):
     def test_agents_and_tools_reach_the_root_index(self):
         root = Path(tempfile.mkdtemp())
