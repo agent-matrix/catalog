@@ -268,6 +268,17 @@ class AiDocs(unittest.TestCase):
             self.assertIn(form, prompt)
             self.assertLessEqual(params, self.form_ids(form), form)
 
+    def test_assistant_buttons_match_the_prompt(self):
+        sys.path.insert(0, str(self.ROOT / "scripts"))
+        import ai_links
+        links = ai_links.links()
+        for doc in ("README.md", "docs/ai/README.md"):
+            text = (self.ROOT / doc).read_text()
+            for name, url in links.items():
+                self.assertIn(f"({url})", text, f"{doc}: re-run scripts/ai_links.py for {name}")
+        for url in links.values():
+            self.assertLess(len(url), 2000)     # stays far below typical URL limits
+
     def test_example_links_are_valid_submissions(self):
         import re
         import urllib.parse
