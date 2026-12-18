@@ -7,10 +7,10 @@ on:
   workflow_dispatch:
     inputs:
       force_pull_request:
-        description: "Force a Pull Request instead of direct push"
+        description: "Open a Pull Request (untick only to push directly to main)"
         required: false
         type: boolean
-        default: false
+        default: true
       registry_base_url:
         description: "MCP Registry API base URL"
         required: false
@@ -25,7 +25,7 @@ on:
         required: false
         default: "https://github.com/modelcontextprotocol/servers"
       limit_servers:
-        description: "Limit number of servers (0 = unlimited, for testing)"
+        description: "Limit number of servers (0 = unlimited; a limited harvest is never published)"
         required: false
         default: "0"
       shrink_threshold_pct:
@@ -67,7 +67,10 @@ jobs:
       LIMIT_SERVERS: ${{ inputs.limit_servers || '0' }}
       ENABLE_GITHUB_ENRICHMENT: ${{ inputs.enable_github_enrichment || false }}
       # Default to PR mode for scheduled runs (safer); manual runs can flip via input.
-      FORCE_PR: ${{ inputs.force_pull_request || (github.event_name == 'schedule') }}
+      FORCE_PR: ${{ github.event_name == 'schedule' || inputs.force_pull_request }}
+      # A --top harvest is a partial catalog: validate it, never publish it.
+      PUBLISH: ${{ (inputs.limit_servers || '0') == '0' }}
+      SYNC_BRANCH: sync/registry
       SHRINK_THRESHOLD_PCT: ${{ inputs.shrink_threshold_pct || '50' }}
       # BUGFIX: previous expression compared inputs.promote_tools to boolean
       # `false`. On scheduled runs the input is null, and `null == false`
@@ -89,6 +92,8 @@ jobs:
       - name: Snapshot previous index for shrink-guard
         shell: bash
         run: |
+          # The merge step refuses the PR unless main is still this commit.
+          echo "BASE_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
           if [ -f index.json ]; then
             cp index.json /tmp/prev_index.json
             echo "Snapshotted previous index ($(jq -r '.counts.active_manifests // 0' /tmp/prev_index.json) active items)."
@@ -174,16 +179,22 @@ jobs:
       - name: Install Context Forge helper dependencies
         run: python -m pip install httpx pyyaml
 
-      - name: Retain indexed IBM servers across registry rebuilds
+      - name: Retain IBM and community entries across registry rebuilds
         run: |
-          if [[ -f /tmp/prev_index.json ]]; then
-            PYTHONPATH=scripts python -B - <<'PYTHON'
+          PYTHONPATH=scripts python -B - <<'PYTHON'
           import json
           from pathlib import Path
-          from sync_from_context_forge import preserve_addons
-          preserve_addons(Path.cwd(), json.loads(Path("/tmp/prev_index.json").read_text()))
+          from sync_from_context_forge import include_community, preserve_addons
+          root = Path.cwd()
+          prev = Path("/tmp/prev_index.json")
+          if prev.exists():
+              preserve_addons(root, json.loads(prev.read_text()))
+          skipped = []
+          for path in include_community(root, skipped):
+              print(f"indexed community submission {path}")
+          for path in skipped:
+              print(f"::warning::community manifest not indexed (invalid or duplicate id): {path}")
           PYTHON
-          fi
 
       - name: Validate catalog index
         shell: bash
@@ -275,6 +286,10 @@ jobs:
           else
             echo "has_changes=false" >> "$GITHUB_OUTPUT"
           fi
+          if [[ "${PUBLISH}" != true ]]; then
+            echo "::notice::limit_servers=${LIMIT_SERVERS}: partial harvest validated but not published."
+            echo "has_changes=false" >> "$GITHUB_OUTPUT"
+          fi
 
       # OPTION 1: Direct Push — only when explicitly chosen via manual dispatch.
       - name: Commit and Push (Direct)
@@ -287,6 +302,8 @@ jobs:
           git commit -m "chore(sync): catalog update (active=${{ steps.stats.outputs.active }} mcp=${{ steps.stats.outputs.mcp }} tools=${{ steps.stats.outputs.tools }} agents=${{ steps.stats.outputs.agents }})"
           git push
 
+      # One stable branch per source: a new run refreshes the open PR from the
+      # current main instead of opening another one.
       - name: Create or refresh catalog pull request
         id: catalog_pr
         if: steps.changes.outputs.has_changes == 'true' && env.FORCE_PR == 'true'
@@ -294,7 +311,7 @@ jobs:
         with:
           token: ${{ env.EFFECTIVE_TOKEN }}
           base: main
-          branch: sync/registry${{ github.event_name == 'schedule' && '-scheduled' || '-manual' }}
+          branch: ${{ env.SYNC_BRANCH }}
           add-paths: |
             index.json
             servers/**
@@ -307,7 +324,12 @@ jobs:
             Active ${{ steps.stats.outputs.active }}, MCP servers ${{ steps.stats.outputs.mcp }},
             tools ${{ steps.stats.outputs.tools }}, agents ${{ steps.stats.outputs.agents }}.
 
-      - name: Request squash merge of the validated revision
+      # The repository has auto-merge disabled and no required checks, and
+      # checks never start for PRs pushed with GITHUB_TOKEN. The validation
+      # above is the gate; sync_pr.py merges exactly the generated SHA, and
+      # only while main is still the commit the harvest started from.
+      - name: Merge the validated revision
+        id: merge
         if: |
           steps.catalog_pr.outputs.pull-request-number != ''
           && github.ref == 'refs/heads/main'
@@ -321,7 +343,34 @@ jobs:
           SHA: ${{ steps.catalog_pr.outputs.pull-request-head-sha }}
         run: |
           test -n "$SHA"
-          gh pr merge "$PR" --auto --squash --match-head-commit "$SHA"
+          out=$(python -B scripts/sync_pr.py merge --repo "$GITHUB_REPOSITORY" --pr "$PR" \
+            --sha "$SHA" --base-sha "$BASE_SHA" --branch "$SYNC_BRANCH" \
+            --title "chore(sync): MCP Registry catalog update")
+          echo "$out"
+          echo "result=${out%%;*}" >> "$GITHUB_OUTPUT"
+
+      # No change means main already matches the source, so an open PR on the
+      # stable branch is obsolete: disarm it and make it a draft (not closed).
+      - name: Quarantine an obsolete sync pull request
+        if: steps.changes.outputs.has_changes == 'false' && env.PUBLISH == 'true'
+        env:
+          GH_TOKEN: ${{ env.EFFECTIVE_TOKEN }}
+        run: python -B scripts/sync_pr.py quarantine --repo "$GITHUB_REPOSITORY" --branch "$SYNC_BRANCH"
+
+      - name: Ask matrixhub-db to ingest the merged catalog
+        if: steps.merge.outputs.result == 'merged' || (success() && steps.changes.outputs.has_changes == 'true' && env.FORCE_PR != 'true')
+        env:
+          GH_TOKEN: ${{ secrets.MATRIXHUB_DB_DISPATCH_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::notice::MATRIXHUB_DB_DISPATCH_TOKEN is not set; DB ingestion waits for its weekly schedule."
+            exit 0
+          fi
+          gh api repos/agent-matrix/matrixhub-db/dispatches -f event_type=catalog-updated \
+            -f "client_payload[active]=${{ steps.stats.outputs.active }}" \
+            -f "client_payload[mcp]=${{ steps.stats.outputs.mcp }}" \
+            -f "client_payload[tools]=${{ steps.stats.outputs.tools }}" \
+            -f "client_payload[agents]=${{ steps.stats.outputs.agents }}"
 
       - name: Failure summary
         if: failure()

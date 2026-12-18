@@ -23,6 +23,9 @@ Production-safety invariants enforced here:
   3. Pruning of disappeared upstream entries is OPT-IN via --prune-removed.
   4. A shrink-guard in the calling workflow validates the post-merge
      active-manifest count before any commit is made.
+  5. Community submissions (servers/<slug>/manifest.json) are indexed by
+     both sync workflows, and a registry rebuild restores every row it did
+     not produce itself (see preserve_addons and include_community).
 
 The script is idempotent: re-running on an unchanged upstream produces zero
 file diffs and an empty `summary` action list.
@@ -422,6 +425,35 @@ def merge_into_index(
     return idx
 
 
+COMMUNITY_SOURCE = "community"
+_TYPES = {"mcp_server", "tool", "agent"}
+
+
+def _is_community_path(path: str) -> bool:
+    """Issue submissions live at servers/<slug>/manifest.json (one level)."""
+    parts = (path or "").split("/")
+    return (len(parts) == 3 and parts[0] == "servers" and parts[2] == "manifest.json"
+            and parts[1] != PROVIDER_DIR)
+
+
+def _row_source(path: str) -> str:
+    if path.startswith(f"servers/{PROVIDER_DIR}/"):
+        return OUR_SOURCE
+    if _is_community_path(path):
+        return COMMUNITY_SOURCE
+    return "registry"
+
+
+def _registry_owned(root: Path, path: str) -> bool:
+    """True when the file on disk was written by the registry harvester."""
+    try:
+        m = json.loads((root / path).read_text())
+    except Exception:
+        return False
+    src = str((m.get("provenance") or {}).get("source") or "")
+    return src == "mcp-registry" or src.startswith("promotion:")
+
+
 def recount(idx):
     active = set(idx["manifests"])
     rows = idx["items"]
@@ -429,35 +461,93 @@ def recount(idx):
                       and it.get("status", "active") == "active")
     if sum(by_type.values()) != len(active) or len(active) != len(idx["manifests"]):
         raise ValueError("active item and manifest counts disagree")
-    ibm = sum((it.get("manifest_path") or "").startswith(f"servers/{PROVIDER_DIR}/")
-              for it in rows)
+    sources = Counter(_row_source(it.get("manifest_path") or "") for it in rows)
     idx.setdefault("counts", {}).update(
         active_manifests=len(active), total_items=len(rows), by_type=dict(by_type),
-        sources={OUR_SOURCE: ibm, "registry": len(rows) - ibm},
+        sources={OUR_SOURCE: sources[OUR_SOURCE], COMMUNITY_SOURCE: sources[COMMUNITY_SOURCE],
+                 "registry": sources["registry"]},
     )
+
+
+def _store(root, idx, items, manifests):
+    items = sorted(items, key=lambda it: (it.get("id") or "", it.get("manifest_path") or ""))
+    manifests = sorted(set(manifests))
+    if items == idx.get("items") and manifests == idx.get("manifests"):
+        return idx
+    idx["items"], idx["manifests"] = items, manifests
+    recount(idx)
+    save_index(root, idx)
+    return idx
 
 
 def preserve_addons(root, previous):
-    """Carry the IBM portion forward when the registry rebuilds index.json."""
+    """Carry non-registry rows forward when the registry rebuilds index.json.
+
+    The registry harvester writes index.json from scratch, so it drops every
+    row it did not produce itself: IBM context-forge entries and community
+    submissions. Rows whose manifest still exists and was not written by the
+    harvester are restored from the previous index with their status.
+    Registry-owned rows that the registry no longer lists stay dropped.
+    """
+    root = Path(root)
     prefix = f"servers/{PROVIDER_DIR}/"
-    old = [it for it in previous["items"] if (it.get("manifest_path") or "").startswith(prefix)]
-    if not old:
-        return
-    for it in old:
-        path = it["manifest_path"]
-        if existing_source(root, path) != OUR_SOURCE:
-            raise ValueError(f"missing or overwritten IBM manifest: {path}")
     idx = load_index(root)
-    idx["items"] = sorted(
-        [it for it in idx["items"] if not (it.get("manifest_path") or "").startswith(prefix)] + old,
-        key=lambda it: it.get("id") or "",
-    )
-    idx["manifests"] = sorted(
-        [m for m in idx["manifests"] if not m.startswith(prefix)] +
-        [m for m in previous["manifests"] if m.startswith(prefix)]
-    )
-    recount(idx)
-    save_index(root, idx)
+    present = {it.get("manifest_path") for it in idx["items"]}
+    was_active = set(previous.get("manifests") or [])
+    carried = []
+    for it in previous.get("items") or []:
+        path = it.get("manifest_path") or ""
+        if not path or path in present:
+            continue
+        if path.startswith(prefix):
+            if existing_source(root, path) != OUR_SOURCE:
+                raise ValueError(f"missing or overwritten IBM manifest: {path}")
+        elif not (root / path).exists() or _registry_owned(root, path):
+            continue
+        carried.append(it)
+        present.add(path)
+    return _store(root, idx, idx["items"] + carried,
+                  idx["manifests"] + [it["manifest_path"] for it in carried
+                                      if it["manifest_path"] in was_active])
+
+
+def include_community(root, skipped=None):
+    """Index merged issue submissions (servers/<slug>/manifest.json).
+
+    A submission PR only adds the folder, so before this step an accepted
+    entry never reached the root index that MatrixHub ingests. Rows that
+    already exist keep their status, so a maintainer can still disable one.
+    A manifest whose id is already indexed under another path is skipped.
+    """
+    root = Path(root)
+    idx = load_index(root)
+    present = {it.get("manifest_path") for it in idx["items"]}
+    ids = {it.get("id") for it in idx["items"]}
+    added, items = [], list(idx["items"])
+    for p in sorted((root / "servers").glob("*/manifest.json")):
+        path = p.relative_to(root).as_posix()
+        if not _is_community_path(path) or path in present:
+            continue
+        try:
+            m = json.loads(p.read_text())
+        except Exception:
+            m = None
+        ok = (isinstance(m, dict) and m.get("type") in _TYPES
+              and all(isinstance(m.get(k), str) and m[k].strip() for k in ("id", "name", "version")))
+        if not ok or m["id"] in ids:
+            if skipped is not None:
+                skipped.append(path)
+            continue
+        server = (m.get("mcp_registration") or {}).get("server") or {}
+        items.append({
+            "id": m["id"], "manifest_path": path, "name": m["name"], "status": "active",
+            "transport": server.get("transport") or m.get("transport"),
+            "type": m["type"], "version": m["version"],
+        })
+        ids.add(m["id"])
+        added.append(path)
+    _store(root, idx, items, idx["manifests"] + added)
+    return added
 
 
 # --------------------------- main ---------------------------
@@ -513,6 +603,13 @@ def main() -> int:
 
     # 3) Merge.
     merge_into_index(repo_root, entries, prune_removed=args.prune_removed, report=report)
+    # Both sync workflows apply the same overlay so they never undo each other.
+    # A bad submission is reported but does not block IBM updates.
+    community_skipped: List[str] = []
+    for path in include_community(repo_root, community_skipped):
+        print(f"indexed community submission {path}")
+    for path in community_skipped:
+        print(f"::warning::community manifest not indexed (invalid or duplicate id): {path}")
 
     summary = report.summary()
     print("summary:", json.dumps(summary, indent=2))

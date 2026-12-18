@@ -70,6 +70,7 @@ jobs:
       PRUNE_REMOVED: ${{ inputs.prune_removed || false }}
       SHRINK_THRESHOLD_PCT: ${{ inputs.shrink_threshold_pct || '50' }}
       DRY_RUN: ${{ inputs.dry_run || false }}
+      SYNC_BRANCH: sync/context-forge
 
     steps:
       - name: Checkout catalog
@@ -81,6 +82,8 @@ jobs:
       - name: Snapshot previous index for shrink-guard and PR diff
         shell: bash
         run: |
+          # The merge step refuses the PR unless main is still this commit.
+          echo "BASE_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
           if [ -f index.json ]; then
             cp index.json /tmp/prev_index.json
             echo "snapshot_active=$(jq -r '.counts.active_manifests // 0' /tmp/prev_index.json)" >> "$GITHUB_ENV"
@@ -192,7 +195,8 @@ jobs:
         with:
           token: ${{ env.EFFECTIVE_TOKEN }}
           base: main
-          branch: sync/context-forge${{ github.event_name == 'schedule' && '-scheduled' || '-manual' }}
+          # One stable branch: a new run refreshes the open PR from main.
+          branch: ${{ env.SYNC_BRANCH }}
           add-paths: |
             index.json
             servers/ibm-context-forge/**/manifest.json
@@ -203,7 +207,11 @@ jobs:
             removed ${{ steps.sync.outputs.removed }}, skipped ${{ steps.sync.outputs.skipped_collisions }}.
             Source `${{ env.SOURCE_REPO }}@${{ env.SOURCE_REF }}`. Pruning `${{ env.PRUNE_REMOVED }}`.
 
-      - name: Request squash merge of the validated revision
+      # Auto-merge is disabled on the repository and checks never start for
+      # PRs pushed with GITHUB_TOKEN, so the validation above is the gate.
+      # sync_pr.py merges exactly the generated SHA while main is unchanged.
+      - name: Merge the validated revision
+        id: merge
         if: |
           steps.catalog_pr.outputs.pull-request-number != ''
           && github.ref == 'refs/heads/main'
@@ -216,7 +224,32 @@ jobs:
           SHA: ${{ steps.catalog_pr.outputs.pull-request-head-sha }}
         run: |
           test -n "$SHA"
-          gh pr merge "$PR" --auto --squash --match-head-commit "$SHA"
+          out=$(python -B scripts/sync_pr.py merge --repo "$GITHUB_REPOSITORY" --pr "$PR" \
+            --sha "$SHA" --base-sha "$BASE_SHA" --branch "$SYNC_BRANCH" \
+            --title "chore(sync): IBM/mcp-context-forge catalog update")
+          echo "$out"
+          echo "result=${out%%;*}" >> "$GITHUB_OUTPUT"
+
+      # No change means main already matches upstream, so an open PR on the
+      # stable branch is obsolete: disarm it and make it a draft (not closed).
+      - name: Quarantine an obsolete sync pull request
+        if: steps.changes.outputs.has_changes == 'false' && env.DRY_RUN != 'true'
+        env:
+          GH_TOKEN: ${{ env.EFFECTIVE_TOKEN }}
+        run: python -B scripts/sync_pr.py quarantine --repo "$GITHUB_REPOSITORY" --branch "$SYNC_BRANCH"
+
+      - name: Ask matrixhub-db to ingest the merged catalog
+        if: steps.merge.outputs.result == 'merged'
+        env:
+          GH_TOKEN: ${{ secrets.MATRIXHUB_DB_DISPATCH_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::notice::MATRIXHUB_DB_DISPATCH_TOKEN is not set; DB ingestion waits for its weekly schedule."
+            exit 0
+          fi
+          gh api repos/agent-matrix/matrixhub-db/dispatches -f event_type=catalog-updated \
+            -f "client_payload[added]=${{ steps.sync.outputs.added }}" \
+            -f "client_payload[updated]=${{ steps.sync.outputs.updated }}"
 
       - name: Failure summary
         if: failure()
