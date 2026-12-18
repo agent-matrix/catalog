@@ -1,0 +1,80 @@
+{
+  "description": "Extract schema-valid JSON from text/HTML or document images. Pay with x402 on Base or MPP on Tempo.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:11+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-noamjose-schemasure.stdio.e4838f0afb",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/noamjose/schemasure",
+    "homepage": "https://github.com/noamjose/schemasure",
+    "repository": "https://github.com/noamjose/schemasure"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@noamjose/schemasure@0.4.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.noamjose/schemasure",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "https://schemasure.com",
+          "description": "Base URL of SchemaSure. Text has free V1 evaluation without a wallet; image extraction is V2-only and always requires a wallet.",
+          "name": "SCHEMASURE_API_URL"
+        },
+        {
+          "default": "90000",
+          "description": "Per-call request timeout in milliseconds.",
+          "name": "SCHEMASURE_TIMEOUT_MS"
+        },
+        {
+          "description": "Optional EVM key for a dedicated spending wallet. Signs x402 Base or MPP Tempo payments locally; never sent to SchemaSure.",
+          "isSecret": true,
+          "name": "SCHEMASURE_PRIVATE_KEY"
+        },
+        {
+          "default": "0.10",
+          "description": "Client-side spend cap in USD per call (paid mode). The client refuses to pay more than this, even if the server advertises a higher price.",
+          "name": "SCHEMASURE_MAX_PRICE_USD"
+        },
+        {
+          "default": "x402",
+          "description": "Payment protocol: x402 (USDC on Base) or mpp (USDC.e on Tempo). Signing stays local.",
+          "name": "SCHEMASURE_PAYMENT_PROTOCOL"
+        }
+      ],
+      "identifier": "@noamjose/schemasure",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.4.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "e4838f0afb",
+    "published_at": "2026-10-15T15:37:17.298381Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.noamjose/schemasure",
+    "server_version": "0.4.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-15T15:37:17.298381Z"
+  },
+  "title": "SchemaSure \u2014 structured extraction",
+  "type": "mcp_server",
+  "version": "0.4.0"
+}

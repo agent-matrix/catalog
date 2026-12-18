@@ -1,0 +1,90 @@
+{
+  "description": "Operate IBM Aspera products: transfers, packages, files and administration",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:29+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-IBM-aspera-cli.stdio.00b6bac0b9",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/IBM/aspera-cli",
+    "homepage": "https://github.com/IBM/aspera-cli",
+    "repository": "https://github.com/IBM/aspera-cli"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Configuration folder of ascli (presets, vault), mounted in the container",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={config_folder},dst=/home/cliuser/.aspera/ascli",
+            "variables": {
+              "config_folder": {
+                "description": "Configuration folder of ascli on the host, e.g. $HOME/.aspera/ascli",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "docker.io/martinlaurent/ascli:4.29.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.IBM/aspera-cli",
+  "packages": [
+    {
+      "identifier": "docker.io/martinlaurent/ascli:4.29.1",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        },
+        {
+          "type": "positional",
+          "value": "server"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Configuration folder of ascli (presets, vault), mounted in the container",
+          "isRequired": true,
+          "name": "--mount",
+          "type": "named",
+          "value": "type=bind,src={config_folder},dst=/home/cliuser/.aspera/ascli",
+          "variables": {
+            "config_folder": {
+              "description": "Configuration folder of ascli on the host, e.g. $HOME/.aspera/ascli",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "00b6bac0b9",
+    "published_at": "2026-11-20T18:31:32.21386Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.IBM/aspera-cli",
+    "server_version": "4.29.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-20T18:31:32.21386Z"
+  },
+  "title": "IBM Aspera CLI",
+  "type": "mcp_server",
+  "version": "4.29.1"
+}

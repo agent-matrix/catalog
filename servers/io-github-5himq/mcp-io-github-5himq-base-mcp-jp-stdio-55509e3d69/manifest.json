@@ -1,0 +1,92 @@
+{
+  "description": "Japanese MCP server for BASE shops: items, stock, orders, sales, reports. All 37 official endpoints.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:19:56+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-5himq-base-mcp-jp.stdio.55509e3d69",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/5himq/base-mcp-jp",
+    "homepage": "https://github.com/5himq/base-mcp-jp",
+    "repository": "https://github.com/5himq/base-mcp-jp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "base-mcp-jp@0.11.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.5himq/base-mcp-jp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "BASE Personal Access Token (user.read / items.read / orders.read recommended)",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "BASE_ACCESS_TOKEN"
+        },
+        {
+          "description": "Set to 1 to enable write tools (drafts, stock, variations, images, categories; each also needs confirm=true, dry-run by default)",
+          "name": "BASE_MCP_ENABLE_WRITE"
+        },
+        {
+          "description": "Slack or Discord incoming webhook URL for low-stock notifications",
+          "isSecret": true,
+          "name": "BASE_MCP_WEBHOOK_URL"
+        },
+        {
+          "description": "Comma-separated shop aliases for multi_shop_summary; tokens in BASE_MCP_TOKEN_<ALIAS>",
+          "name": "BASE_MCP_SHOPS"
+        },
+        {
+          "description": "Set to 1 (with BASE_MCP_ENABLE_WRITE=1) to enable delete tools; each also needs confirm=true and confirm_target_id matching the target",
+          "name": "BASE_MCP_ENABLE_DELETE"
+        },
+        {
+          "description": "Set to 1 (with BASE_MCP_ENABLE_WRITE=1) to enable item visibility toggling",
+          "name": "BASE_MCP_ENABLE_PUBLISH"
+        },
+        {
+          "description": "Set to 1 (with BASE_MCP_ENABLE_WRITE=1) to enable order dispatch and cancellation",
+          "name": "BASE_MCP_ENABLE_DISPATCH_CANCEL"
+        },
+        {
+          "description": "Set to 1 (with BASE_MCP_ENABLE_WRITE=1) to enable order amount/email/shipping-address/delivery-datetime updates",
+          "name": "BASE_MCP_ENABLE_ORDER_PERSONAL_UPDATE"
+        },
+        {
+          "description": "Optional file path for dangerous-operation audit log (time, tool, group, target ID, result only; no personal data). Defaults to stderr",
+          "name": "BASE_MCP_AUDIT_LOG"
+        }
+      ],
+      "identifier": "base-mcp-jp",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.11.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "55509e3d69",
+    "published_at": "2026-12-13T10:25:48.861354Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.5himq/base-mcp-jp",
+    "server_version": "0.11.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-13T10:25:48.861354Z"
+  },
+  "title": "BASE MCP (Japanese)",
+  "type": "mcp_server",
+  "version": "0.11.0"
+}

@@ -1,0 +1,92 @@
+{
+  "description": "Kia Access for Claude \u2014 vehicle status, location, doors, climate, and charging",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:36+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-chrischall-kiaaccess-mcp.stdio.4b9131b4c7",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/chrischall/kiaaccess-mcp",
+    "homepage": "https://github.com/chrischall/kiaaccess-mcp",
+    "repository": "https://github.com/chrischall/kiaaccess-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "kiaaccess-mcp@2.0.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.chrischall/kiaaccess-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Your Kia Owners Portal / Kia Access account email address.",
+          "format": "string",
+          "isRequired": true,
+          "name": "KIA_USERNAME"
+        },
+        {
+          "description": "Your Kia Owners Portal / Kia Access account password.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "KIA_PASSWORD"
+        },
+        {
+          "description": "Write-tool gate: \"none\" registers no vehicle commands; \"comfort\" registers climate and charging only; \"all\" adds door lock/unlock (default \"comfort\"). Unrecognized values fail closed to \"none\".",
+          "format": "string",
+          "name": "KIA_WRITE_MODE"
+        },
+        {
+          "description": "Optional stable device UUID used for the app login handshake. Generated and cached under ~/.kiaaccess-mcp/ when omitted.",
+          "format": "string",
+          "name": "KIA_DEVICE_ID"
+        },
+        {
+          "description": "Optional. A remember-me token from a completed MFA bootstrap elsewhere (copy `rmtoken` out of that machine's ~/.kiaaccess-mcp/session.json). Set it and the one-time bootstrap is skipped entirely; set KIA_DEVICE_ID to the SAME value that was in effect during the bootstrap.",
+          "format": "string",
+          "isSecret": true,
+          "name": "KIA_RMTOKEN"
+        },
+        {
+          "description": "Optional. Per-request deadline for Kia API calls, in milliseconds (default 30000).",
+          "format": "number",
+          "name": "KIA_REQUEST_TIMEOUT_MS"
+        },
+        {
+          "description": "Optional. Where the session store lives (default ~/.kiaaccess-mcp/session.json).",
+          "format": "filepath",
+          "name": "KIA_SESSION_FILE"
+        }
+      ],
+      "identifier": "kiaaccess-mcp",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "2.0.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "4b9131b4c7",
+    "published_at": "2026-10-09T23:23:47.717257Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.chrischall/kiaaccess-mcp",
+    "server_version": "2.0.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-09T23:23:47.717257Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "2.0.0"
+}

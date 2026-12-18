@@ -1,0 +1,105 @@
+{
+  "description": "Run and test MCP servers inside a real sandbox: allowlisted tools, no egress, full audit log.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:10+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-techeretic-sandy.stdio.f4d4450c51",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/techeretic/sandy",
+    "homepage": "https://github.com/techeretic/sandy",
+    "repository": "https://github.com/techeretic/sandy"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Mount the project folder at the same path inside the container",
+            "name": "-v",
+            "type": "named",
+            "value": "{project}:{project}",
+            "variables": {
+              "project": {
+                "description": "Absolute path of the folder that holds sandy.json (run `sandy init` there to create one)",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "description": "Work in the project folder",
+            "name": "-w",
+            "type": "named",
+            "value": "{project}",
+            "variables": {
+              "project": {
+                "description": "The same project folder",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/techeretic/sandy:0.4.3"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.techeretic/sandy",
+  "packages": [
+    {
+      "identifier": "ghcr.io/techeretic/sandy:0.4.3",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Mount the project folder at the same path inside the container",
+          "name": "-v",
+          "type": "named",
+          "value": "{project}:{project}",
+          "variables": {
+            "project": {
+              "description": "Absolute path of the folder that holds sandy.json (run `sandy init` there to create one)",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        },
+        {
+          "description": "Work in the project folder",
+          "name": "-w",
+          "type": "named",
+          "value": "{project}",
+          "variables": {
+            "project": {
+              "description": "The same project folder",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "f4d4450c51",
+    "published_at": "2026-12-11T05:59:48.955636Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.techeretic/sandy",
+    "server_version": "0.4.3",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-11T05:59:48.955636Z"
+  },
+  "title": "Sandy",
+  "type": "mcp_server",
+  "version": "0.4.3"
+}

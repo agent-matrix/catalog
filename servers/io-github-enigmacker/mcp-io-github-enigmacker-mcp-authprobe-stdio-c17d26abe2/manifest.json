@@ -1,0 +1,87 @@
+{
+  "description": "Active OAuth tests for remote MCP servers you own: tokens, PKCE, redirect_uri, audience, CSRF.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:22+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Enigmacker-mcp-authprobe.stdio.c17d26abe2",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/Enigmacker/mcp-authprobe",
+    "homepage": "https://github.com/Enigmacker/mcp-authprobe",
+    "repository": "https://github.com/Enigmacker/mcp-authprobe"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "mcp-authprobe@0.5.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Enigmacker/mcp-authprobe",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Path to the ownership secret (create it with `mcp-authprobe ownership init <host>`). Without a secret, only discovery runs.",
+          "format": "filepath",
+          "name": "MCP_AUTHPROBE_SECRET_FILE"
+        },
+        {
+          "description": "Ownership secret, if not read from MCP_AUTHPROBE_SECRET_FILE.",
+          "isSecret": true,
+          "name": "MCP_AUTHPROBE_SECRET"
+        },
+        {
+          "description": "Path to a test grant written by `mcp-authprobe login`, for the refresh token checks. It is consumed by a scan.",
+          "format": "filepath",
+          "name": "MCP_AUTHPROBE_CREDENTIALS_FILE"
+        },
+        {
+          "description": "Set to 1 to allow loopback and private targets (local labs only).",
+          "name": "MCP_AUTHPROBE_ALLOW_PRIVATE"
+        },
+        {
+          "description": "Comma-separated lab origins exempt from the ownership proof, e.g. http://127.0.0.1:8080.",
+          "name": "MCP_AUTHPROBE_LAB_ORIGINS"
+        },
+        {
+          "description": "Per-request timeout in milliseconds (default 10000).",
+          "format": "number",
+          "name": "MCP_AUTHPROBE_TIMEOUT_MS"
+        }
+      ],
+      "identifier": "mcp-authprobe",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.5.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "c17d26abe2",
+    "published_at": "2026-11-01T17:30:21.420243Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Enigmacker/mcp-authprobe",
+    "server_version": "0.5.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-01T17:30:21.420243Z"
+  },
+  "title": "mcp-authprobe",
+  "type": "mcp_server",
+  "version": "0.5.0"
+}

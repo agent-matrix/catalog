@@ -1,0 +1,101 @@
+{
+  "description": "Access LinkedIn profiles, companies, jobs and messages through your own logged-in browser session.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:06+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-stickerdaniel-linkedin-mcp-server.stdio.b12acef26c",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/stickerdaniel/linkedin-mcp-server",
+    "homepage": "https://github.com/stickerdaniel/linkedin-mcp-server",
+    "repository": "https://github.com/stickerdaniel/linkedin-mcp-server"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Persist the LinkedIn session outside the container. Without this mount every run starts logged out.",
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{session_dir}:/home/pwuser/.linkedin-mcp",
+            "variables": {
+              "session_dir": {
+                "description": "Absolute path on the host holding the session, such as /Users/you/.linkedin-mcp. Create it before the first run; the container writes as its own user. A leading ~ is not expanded here and Docker refuses it as a mount source.",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "docker.io/stickerdaniel/linkedin-mcp-server:4.32.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.stickerdaniel/linkedin-mcp-server",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Optional. Route the browser through a proxy, as scheme://host:port (http, https, socks4 or socks5). May also include credentials, as http://user:password@host:port. Only browser traffic is routed.",
+          "isSecret": true,
+          "name": "PROXY_SERVER"
+        },
+        {
+          "description": "Optional. Username for the proxy, if it requires one.",
+          "isSecret": true,
+          "name": "PROXY_USERNAME"
+        },
+        {
+          "description": "Optional. Password for the proxy. Chromium cannot authenticate to a SOCKS proxy, so credentials require an http or https endpoint.",
+          "isSecret": true,
+          "name": "PROXY_PASSWORD"
+        },
+        {
+          "description": "Optional. Comma-separated hosts to reach directly instead of through the proxy.",
+          "name": "PROXY_BYPASS"
+        }
+      ],
+      "identifier": "docker.io/stickerdaniel/linkedin-mcp-server:4.32.0",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Persist the LinkedIn session outside the container. Without this mount every run starts logged out.",
+          "isRequired": true,
+          "name": "-v",
+          "type": "named",
+          "value": "{session_dir}:/home/pwuser/.linkedin-mcp",
+          "variables": {
+            "session_dir": {
+              "description": "Absolute path on the host holding the session, such as /Users/you/.linkedin-mcp. Create it before the first run; the container writes as its own user. A leading ~ is not expanded here and Docker refuses it as a mount source.",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "b12acef26c",
+    "published_at": "2026-12-18T06:26:05.546537Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.stickerdaniel/linkedin-mcp-server",
+    "server_version": "4.32.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-18T06:26:05.546537Z"
+  },
+  "title": "MCP Server for LinkedIn",
+  "type": "mcp_server",
+  "version": "4.32.0"
+}

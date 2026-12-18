@@ -1,0 +1,89 @@
+{
+  "description": "Solo lectura sobre BMW CarData: mantenimiento, neumaticos y bateria de 12V. No afiliado a BMW AG.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:59+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-sergioprats-pitwall-mcp.stdio.a44d42371b",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/sergioprats/pitwall-mcp",
+    "homepage": "https://github.com/sergioprats/pitwall-mcp",
+    "repository": "https://github.com/sergioprats/pitwall-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "pitwall-mcp==0.1.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.sergioprats/pitwall-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Client id de tu aplicacion BMW CarData, creada en https://bmw-cardata.bmwgroup.com. Se obtiene en el portal; no lo comparte nadie contigo.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "PITWALL_CLIENT_ID"
+        },
+        {
+          "description": "VIN del vehiculo, 17 caracteres. Debe estar mapeado como PRIMARY en la cuenta.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "PITWALL_VIN"
+        },
+        {
+          "description": "Id del contenedor telematico creado por scripts/bootstrap_containers.py. El servidor solo lo consume: nunca crea ni borra contenedores.",
+          "isRequired": true,
+          "name": "PITWALL_CONTAINER_ID"
+        },
+        {
+          "description": "Ruta del fichero de tokens OAuth. Por defecto ~/.config/pitwall-mcp/tokens.json, con permisos 600 y fuera del repositorio.",
+          "name": "PITWALL_TOKEN_FILE"
+        },
+        {
+          "description": "Ruta de la base SQLite con la cache, el registro de cuota y el historico. Por defecto ~/.local/share/pitwall-mcp/pitwall.db.",
+          "name": "PITWALL_DB_PATH"
+        },
+        {
+          "default": "20",
+          "description": "Tope duro de peticiones REST al dia. BMW permite 50 cada 24 h por cuenta; el valor por defecto es 20 para dejar margen. Nunca puede superar 50.",
+          "name": "PITWALL_DAILY_QUOTA"
+        },
+        {
+          "default": "INFO",
+          "description": "DEBUG, INFO, WARNING o ERROR. Los logs van a stderr: stdout es el canal MCP.",
+          "name": "PITWALL_LOG_LEVEL"
+        }
+      ],
+      "identifier": "pitwall-mcp",
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "a44d42371b",
+    "published_at": "2026-09-22T03:23:25.909184Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.sergioprats/pitwall-mcp",
+    "server_version": "0.1.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-09-22T03:23:25.909184Z"
+  },
+  "title": "pitwall-mcp",
+  "type": "mcp_server",
+  "version": "0.1.1"
+}

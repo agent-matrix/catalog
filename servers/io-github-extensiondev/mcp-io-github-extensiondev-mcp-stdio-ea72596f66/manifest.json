@@ -1,0 +1,181 @@
+{
+  "description": "Build, run, debug, test and ship Chrome, Firefox, Edge and Safari extensions from your AI agent.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:07+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-extensiondev-mcp.stdio.ea72596f66",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/extensiondev/mcp",
+    "homepage": "https://github.com/extensiondev/mcp",
+    "repository": "https://github.com/extensiondev/mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@extension.dev/mcp@12.0.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.extensiondev/mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "choices": [
+            "local",
+            "local,platform",
+            "local,extras",
+            "local,platform,extras"
+          ],
+          "default": "local",
+          "description": "Same as --features: the tool groups to expose.",
+          "name": "EXTENSION_DEV_FEATURES"
+        },
+        {
+          "description": "Set to 1 to refuse every call that puts something in front of other people: publish, promote, a real store submit, a share link or a share revoke. The --no-ship flag does the same.",
+          "format": "boolean",
+          "name": "EXTENSION_DEV_NO_SHIP"
+        },
+        {
+          "description": "Same as --project: pin the server to one extension.dev project.",
+          "name": "EXTENSION_DEV_PROJECT",
+          "placeholder": "<workspace>/<project>"
+        },
+        {
+          "description": "An extension.dev access token the platform tools send in place of the device login, for CI.",
+          "isSecret": true,
+          "name": "EXTENSION_DEV_TOKEN"
+        },
+        {
+          "description": "Base URL of the extension.dev platform the platform tools and docs search call, an extension.dev host or a local development server. Unset: https://www.extension.dev.",
+          "name": "EXTENSION_DEV_API_URL",
+          "placeholder": "https://www.extension.dev"
+        },
+        {
+          "description": "Set to 1 to stop the server from opening the approval page in the default browser when a platform act needs a human approval.",
+          "format": "boolean",
+          "name": "EXTENSION_DEV_NO_AUTO_OPEN"
+        },
+        {
+          "description": "Set to 1 to stop the server from serving the browser-extension skill: no skills capability and no skill:// resource. For a client that already has the skill from the extension-dev plugin.",
+          "format": "boolean",
+          "name": "EXTENSION_DEV_NO_SKILL"
+        },
+        {
+          "description": "Set to 1 to send no telemetry (the one scaffold event and the per-install id header). DO_NOT_TRACK=1 does the same.",
+          "format": "boolean",
+          "name": "EXTENSION_DEV_NO_TELEMETRY"
+        },
+        {
+          "description": "Set to 1 to send no telemetry, the same as EXTENSION_DEV_NO_TELEMETRY=1.",
+          "format": "boolean",
+          "name": "DO_NOT_TRACK"
+        },
+        {
+          "description": "The Extension.js engine version to run when the project has none of its own. Unset: the version this release pins.",
+          "name": "EXTENSION_MCP_CLI_VERSION",
+          "placeholder": "<version>"
+        },
+        {
+          "description": "Run every engine command from this compiled Extension.js checkout instead of the published engine.",
+          "format": "filepath",
+          "name": "EXTENSION_MCP_ENGINE_DIR"
+        },
+        {
+          "description": "Run every engine command from this one engine bin file instead of the published engine.",
+          "format": "filepath",
+          "name": "EXTENSION_MCP_ENGINE_BIN"
+        },
+        {
+          "description": "Set to 1 to launch every browser the server starts headless, unless a call passes headless: false.",
+          "format": "boolean",
+          "name": "EXTENSION_HEADLESS"
+        },
+        {
+          "description": "Extra command line flags for every browser the engine starts, separated by spaces. A --headless flag here counts as EXTENSION_HEADLESS=1.",
+          "name": "EXTENSION_BROWSER_FLAGS",
+          "placeholder": "--lang=en-US"
+        },
+        {
+          "description": "Folder that holds the managed browsers extension_browsers_install installs. Unset: the per-user extension.js browsers cache.",
+          "format": "filepath",
+          "name": "EXT_BROWSERS_CACHE_DIR"
+        },
+        {
+          "description": "Folder for the running sessions' state files. Unset: extension-dev-mcp-sessions in the system temporary folder.",
+          "format": "filepath",
+          "name": "EXTENSION_MCP_SESSION_DIR"
+        },
+        {
+          "description": "Folder where extension_try unpacks a published build. Unset: extension-try in the system temporary folder.",
+          "format": "filepath",
+          "name": "EXTENSION_TRY_DIR"
+        },
+        {
+          "description": "Folder for isolated runs, which build and open a copy of the project. Unset: extension-isolated in the system temporary folder.",
+          "format": "filepath",
+          "name": "EXTENSION_ISOLATED_DIR"
+        },
+        {
+          "description": "Set to 1 on Linux to keep Firefox's socket process when the engine is older than 4.3.0, where the server turns it off by default.",
+          "format": "boolean",
+          "name": "EXTENSION_KEEP_SOCKET_PROCESS"
+        }
+      ],
+      "identifier": "@extension.dev/mcp",
+      "packageArguments": [
+        {
+          "choices": [
+            "local",
+            "local,platform",
+            "local,extras",
+            "local,platform,extras"
+          ],
+          "default": "local",
+          "description": "Tool groups to expose. local is everything that runs on this machine; platform adds the extension.dev tools that share, release and submit to the stores, which need a login; extras adds the theme check and the network stubs.",
+          "name": "--features",
+          "type": "named"
+        },
+        {
+          "description": "Pin the server to one extension.dev project, so only that project's login is used.",
+          "name": "--project",
+          "placeholder": "<workspace>/<project>",
+          "type": "named"
+        },
+        {
+          "description": "A flag with no value. Refuses every call that puts something in front of other people: publish, promote, a real store submit, a share link or a share revoke. EXTENSION_DEV_NO_SHIP=1 does the same.",
+          "name": "--no-ship",
+          "type": "named"
+        }
+      ],
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "12.0.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "ea72596f66",
+    "published_at": "2026-12-02T00:02:40.665998Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.extensiondev/mcp",
+    "server_version": "12.0.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-02T00:02:40.665998Z"
+  },
+  "title": "extension.dev MCP",
+  "type": "mcp_server",
+  "version": "12.0.0"
+}

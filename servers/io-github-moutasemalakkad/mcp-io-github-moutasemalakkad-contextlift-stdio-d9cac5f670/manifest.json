@@ -1,0 +1,90 @@
+{
+  "description": "Certified read-only business context MCP server backed by contextlift specs and attestations.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:01+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-moutasemalakkad-contextlift.stdio.d9cac5f670",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/moutasemalakkad/context-lift",
+    "homepage": "https://github.com/moutasemalakkad/context-lift",
+    "repository": "https://github.com/moutasemalakkad/context-lift"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          {
+            "name": "--with",
+            "type": "named",
+            "value": "pyyaml>=6"
+          },
+          "contextlift==0.3.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.moutasemalakkad/contextlift",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "HMAC-SHA256 verification key for signed attestation.json bundles.",
+          "isSecret": true,
+          "name": "CONTEXTLIFT_SIGN_KEY"
+        }
+      ],
+      "identifier": "contextlift",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "serve-mcp"
+        },
+        {
+          "default": "spec/",
+          "description": "Path to the verified contextlift spec directory.",
+          "isRequired": true,
+          "name": "--spec",
+          "type": "named"
+        },
+        {
+          "description": "Optional path to attestation.json verifying the served spec.",
+          "name": "--attestation",
+          "type": "named"
+        }
+      ],
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "runtimeArguments": [
+        {
+          "name": "--with",
+          "type": "named",
+          "value": "pyyaml>=6"
+        }
+      ],
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.3.2"
+    }
+  ],
+  "provenance": {
+    "identity_key": "d9cac5f670",
+    "published_at": "2026-12-05T01:20:05.566355Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.moutasemalakkad/contextlift",
+    "server_version": "0.3.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-05T01:20:05.566355Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "0.3.2"
+}

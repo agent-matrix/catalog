@@ -1,0 +1,97 @@
+{
+  "description": "Governance proxy for MCP servers: allowlist, forced dry run, human confirmation, blast radius, audit",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:57+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Shalimov04-mcp-airlock.stdio.b01a0857a9",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/Shalimov04/mcp-airlock",
+    "homepage": "https://github.com/Shalimov04/mcp-airlock",
+    "repository": "https://github.com/Shalimov04/mcp-airlock"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "mcp-airlock==0.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Shalimov04/mcp-airlock",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "HS256 secret for verifying bearer tokens (or set AIRLOCK_JWKS_URL for OIDC)",
+          "isSecret": true,
+          "name": "AIRLOCK_JWT_SECRET"
+        },
+        {
+          "description": "Key for signing confirmation tokens; set it when running more than one replica",
+          "isSecret": true,
+          "name": "AIRLOCK_SECRET"
+        }
+      ],
+      "identifier": "mcp-airlock",
+      "packageArguments": [
+        {
+          "description": "Policy YAML: which tools are allowed and at which tier per environment",
+          "format": "filepath",
+          "isRequired": true,
+          "name": "--policy",
+          "type": "named",
+          "valueHint": "policy.yaml"
+        },
+        {
+          "description": "The MCP server being proxied",
+          "isRequired": true,
+          "name": "--upstream",
+          "type": "named",
+          "valueHint": "http://127.0.0.1:8080/mcp"
+        },
+        {
+          "default": "prod",
+          "description": "Environment name, selects the tier column in the policy",
+          "name": "--env",
+          "type": "named"
+        }
+      ],
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "headers": [
+          {
+            "description": "Bearer JWT identifying the caller; the proxy refuses calls without a principal",
+            "isRequired": true,
+            "isSecret": true,
+            "name": "Authorization"
+          }
+        ],
+        "type": "streamable-http",
+        "url": "http://127.0.0.1:9000/mcp"
+      },
+      "version": "0.1.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "b01a0857a9",
+    "published_at": "2026-09-14T21:51:11.88956Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Shalimov04/mcp-airlock",
+    "server_version": "0.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-09-14T21:51:11.88956Z"
+  },
+  "title": "mcp-airlock",
+  "type": "mcp_server",
+  "version": "0.1.0"
+}

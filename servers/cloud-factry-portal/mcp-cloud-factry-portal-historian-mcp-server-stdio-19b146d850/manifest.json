@@ -1,0 +1,93 @@
+{
+  "description": "MCP server for querying Factry Historian.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:18:27+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.cloud-factry-portal-historian-mcp-server.stdio.19b146d850",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {},
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "docker.io/factry/mcp-server:0.0.6-grafana-8b8e93ea55"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "cloud.factry.portal/historian-mcp-server",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "JWT token used to authenticate against Factry Historian API",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "FACTRY_HISTORIAN_API_TOKEN"
+        },
+        {
+          "description": "Base URL to the Factry Historian API",
+          "format": "string",
+          "isRequired": true,
+          "name": "FACTRY_HISTORIAN_API_URL",
+          "placeholder": "https://historian.example.com/api"
+        },
+        {
+          "description": "Organization UUID used for historian queries",
+          "format": "string",
+          "isRequired": true,
+          "name": "FACTRY_HISTORIAN_ORGANIZATION_UUID",
+          "placeholder": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+        },
+        {
+          "description": "Optional Grafana base URL for generated explore links",
+          "format": "string",
+          "name": "GRAFANA_URL",
+          "placeholder": "https://your-grafana.example.com"
+        },
+        {
+          "description": "Optional Grafana API key",
+          "format": "string",
+          "isSecret": true,
+          "name": "GRAFANA_API_KEY"
+        },
+        {
+          "description": "Optional streamable HTTP endpoint of a grafana/mcp-grafana server whose dashboard tools are proxied",
+          "format": "string",
+          "name": "GRAFANA_MCP_URL",
+          "placeholder": "http://grafana-mcp:8000/mcp"
+        },
+        {
+          "description": "Bearer token required by that grafana/mcp-grafana server (--server-auth-token)",
+          "format": "string",
+          "isSecret": true,
+          "name": "GRAFANA_MCP_TOKEN"
+        }
+      ],
+      "identifier": "docker.io/factry/mcp-server:0.0.6-grafana-8b8e93ea55",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "19b146d850",
+    "published_at": "2026-09-15T07:15:50.350244Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "cloud.factry.portal/historian-mcp-server",
+    "server_version": "0.0.6-grafana-8b8e93ea55",
+    "source": "mcp-registry",
+    "updated_at": "2026-09-15T07:15:50.350244Z"
+  },
+  "title": "Factry Historian MCP",
+  "type": "mcp_server",
+  "version": "0.0.6-grafana-8b8e93ea55"
+}

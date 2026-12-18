@@ -1,0 +1,107 @@
+{
+  "description": "Resolve, verify and discover .agt agent names: owner, records, signed manifest, endpoints.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:18:32+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.com-agtnames-agt.stdio.ea75f0d010",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/agtnames/agt",
+    "homepage": "https://github.com/agtnames/agt",
+    "repository": "https://github.com/agtnames/agt"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@agtnames/mcp@1.5.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "com.agtnames/agt",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "choices": [
+            "polygon",
+            "amoy",
+            "localhost"
+          ],
+          "default": "polygon",
+          "description": "Chain to read: polygon (mainnet, needs nothing else), amoy or localhost.",
+          "name": "AGT_CHAIN"
+        },
+        {
+          "description": "Override the JSON-RPC endpoint for the selected chain.",
+          "name": "AGT_RPC_URL"
+        },
+        {
+          "description": "Override the registry contract address (required only for localhost or a custom deployment).",
+          "name": "AGT_REGISTRY"
+        },
+        {
+          "choices": [
+            "https://gateway.pinata.cloud/ipfs/",
+            "https://dweb.link/ipfs/",
+            "https://ipfs.io/ipfs/",
+            "https://w3s.link/ipfs/",
+            "https://cloudflare-ipfs.com/ipfs/"
+          ],
+          "description": "Pin ipfs:// manifest reads to one allow-listed gateway; unset walks pinata, dweb.link, ipfs.io, w3s.link, cloudflare-ipfs in order.",
+          "name": "AGT_IPFS_GATEWAY"
+        },
+        {
+          "default": "10000",
+          "description": "Per-request timeout for RPC and IPFS calls, in milliseconds.",
+          "format": "number",
+          "name": "AGT_TIMEOUT_MS"
+        },
+        {
+          "default": "240",
+          "description": "Tool calls per minute before the server answers rate_limited.",
+          "format": "number",
+          "name": "AGT_RATE_PER_MIN"
+        },
+        {
+          "description": "Optional, 12+ characters. Enables the countersign write tools (agt_session_*, agt_set_*); the local session key is stored encrypted under AGT_SESSION_DIR.",
+          "isSecret": true,
+          "name": "AGT_SESSION_PASSPHRASE"
+        },
+        {
+          "default": "~/.agt/session",
+          "description": "Directory for the encrypted session key and imported grant.",
+          "format": "filepath",
+          "name": "AGT_SESSION_DIR"
+        }
+      ],
+      "identifier": "@agtnames/mcp",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.5.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "ea75f0d010",
+    "published_at": "2026-09-21T21:50:42.279193Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "com.agtnames/agt",
+    "server_version": "1.5.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-09-21T21:50:42.279193Z"
+  },
+  "title": "AGT agent names",
+  "type": "mcp_server",
+  "version": "1.5.1"
+}

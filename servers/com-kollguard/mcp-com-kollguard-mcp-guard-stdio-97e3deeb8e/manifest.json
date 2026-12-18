@@ -1,0 +1,79 @@
+{
+  "description": "Proxy that enforces KollGuard allow / approve / deny tool policy in front of any MCP server.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:18:59+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.com-kollguard-mcp-guard.stdio.97e3deeb8e",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {},
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@kollguard/mcp-guard@0.1.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "com.kollguard/mcp-guard",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "The calling agent's kgw_ token from KollGuard Agent Watch.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "KOLLGUARD_AGENT_TOKEN"
+        },
+        {
+          "description": "Authorization header value to send to a remote upstream, for example \"Bearer ...\".",
+          "isSecret": true,
+          "name": "UPSTREAM_AUTHORIZATION"
+        },
+        {
+          "description": "Override the KollGuard API base URL (private deployments only).",
+          "name": "KOLLGUARD_API_URL"
+        }
+      ],
+      "identifier": "@kollguard/mcp-guard",
+      "packageArguments": [
+        {
+          "description": "URL of the remote (Streamable HTTP) MCP server to put the policy in front of. Use this or --upstream-command.",
+          "format": "string",
+          "name": "--upstream",
+          "type": "named"
+        },
+        {
+          "description": "Command that starts a local (stdio) MCP server to wrap, for example \"npx -y @modelcontextprotocol/server-filesystem /repo\". Use this or --upstream.",
+          "format": "string",
+          "name": "--upstream-command",
+          "type": "named"
+        }
+      ],
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "97e3deeb8e",
+    "published_at": "2026-11-19T05:00:52.869789Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "com.kollguard/mcp-guard",
+    "server_version": "0.1.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-19T05:00:52.869789Z"
+  },
+  "title": "KollGuard MCP Guard",
+  "type": "mcp_server",
+  "version": "0.1.1"
+}

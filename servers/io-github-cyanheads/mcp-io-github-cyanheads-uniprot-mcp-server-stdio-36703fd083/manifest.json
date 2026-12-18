@@ -1,0 +1,122 @@
+{
+  "description": "Protein research over UniProtKB: search by function, fetch curated records, map IDs, proteomes.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:54+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-cyanheads-uniprot-mcp-server.stdio.36703fd083",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/cyanheads/uniprot-mcp-server",
+    "homepage": "https://github.com/cyanheads/uniprot-mcp-server",
+    "repository": "https://github.com/cyanheads/uniprot-mcp-server"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@cyanheads/uniprot-mcp-server@0.4.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.cyanheads/uniprot-mcp-server",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Selects the HTTP transport.",
+          "format": "string",
+          "name": "MCP_TRANSPORT_TYPE",
+          "value": "http"
+        },
+        {
+          "default": "127.0.0.1",
+          "description": "The hostname for the HTTP server.",
+          "format": "string",
+          "name": "MCP_HTTP_HOST"
+        },
+        {
+          "default": "3010",
+          "description": "The port to run the HTTP server on.",
+          "format": "string",
+          "name": "MCP_HTTP_PORT"
+        },
+        {
+          "default": "/mcp",
+          "description": "The endpoint path for the MCP server.",
+          "format": "string",
+          "name": "MCP_HTTP_ENDPOINT_PATH"
+        },
+        {
+          "default": "none",
+          "description": "Authentication mode to use: 'none', 'jwt', or 'oauth'.",
+          "format": "string",
+          "name": "MCP_AUTH_MODE"
+        },
+        {
+          "default": "info",
+          "description": "Sets the minimum log level for output (e.g., 'debug', 'info', 'warn').",
+          "format": "string",
+          "name": "MCP_LOG_LEVEL"
+        },
+        {
+          "default": "https://rest.uniprot.org",
+          "description": "UniProt REST base URL. Override for a private mirror or testing.",
+          "format": "string",
+          "name": "UNIPROT_BASE_URL"
+        },
+        {
+          "default": "30000",
+          "description": "Per-request HTTP timeout in milliseconds.",
+          "format": "string",
+          "name": "UNIPROT_TIMEOUT_MS"
+        },
+        {
+          "default": "8000",
+          "description": "Milliseconds uniprot_map_ids polls a mapping job inline before returning a resumable ticket. Keep it below UNIPROT_TIMEOUT_MS.",
+          "format": "string",
+          "name": "UNIPROT_ID_MAPPING_BUDGET_MS"
+        },
+        {
+          "default": "25",
+          "description": "Page size (1\u2013500) for search and proteome protein listing when the caller leaves size unset.",
+          "format": "string",
+          "name": "UNIPROT_DEFAULT_PAGE_SIZE"
+        },
+        {
+          "default": "true",
+          "description": "Serve an over-the-cap size at 500 with a notice, accept any section_limit, and accept up to 500 accessions on uniprot_get_entry (the first 20 distinct fetched, the rest deferred). Set false to reject them instead (size and section_limit above 500, more than 20 accessions).",
+          "format": "string",
+          "name": "UNIPROT_CLAMP_LIMITS"
+        }
+      ],
+      "identifier": "@cyanheads/uniprot-mcp-server",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:3010/mcp"
+      },
+      "version": "0.4.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "36703fd083",
+    "published_at": "2026-11-18T06:31:09.589956Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.cyanheads/uniprot-mcp-server",
+    "server_version": "0.4.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-18T06:31:09.589956Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "0.4.1"
+}

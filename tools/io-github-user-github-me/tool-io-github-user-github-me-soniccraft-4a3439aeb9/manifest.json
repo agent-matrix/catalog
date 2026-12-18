@@ -1,0 +1,90 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/user-github-me/soniccraft:0.1.0"
+      }
+    }
+  ],
+  "description": "Compile timelines of TTS speech, music and SFX into ducked, loudness-mastered audio with subtitles",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:21+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/user-github-me/soniccraft",
+  "id": "tool.io-github-user-github-me-soniccraft.4a3439aeb9",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/user-github-me/soniccraft",
+    "homepage": "https://github.com/user-github-me/soniccraft",
+    "repository": "https://github.com/user-github-me/soniccraft"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Compile timelines of TTS speech, music and SFX into ducked, loudness-mastered audio with subtitles",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.user-github-me/soniccraft",
+      "request_type": "POST",
+      "url": "https://github.com/user-github-me/soniccraft"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Host directory mounted at /work: timelines and assets are read from it and renders are written to it (as uid 1000)",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={work_dir},dst=/work",
+            "variables": {
+              "work_dir": {
+                "description": "Absolute path of the host directory with your timelines and audio assets",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/user-github-me/soniccraft:0.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.user-github-me/soniccraft",
+  "provenance": {
+    "identity_key": "ed94cbae5e",
+    "promoted_from": "mcp.io-github-user-github-me-soniccraft.stdio.ed94cbae5e",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.user-github-me/soniccraft",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-user-github-me-soniccraft.stdio.ed94cbae5e",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/user-github-me/soniccraft",
+  "summary": "Compile timelines of TTS speech, music and SFX into ducked, loudness-mastered audio with subtitles",
+  "tags": [
+    "compile",
+    "ducked",
+    "into",
+    "music",
+    "soniccraft",
+    "speech",
+    "timelines"
+  ],
+  "title": "SonicCraft",
+  "type": "tool",
+  "version": "0.1.0"
+}

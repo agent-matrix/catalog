@@ -1,0 +1,83 @@
+{
+  "description": "MCP server for Printix's Cloud Print API.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:05+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-WYRE-AI-printix-mcp.stdio.faa30956db",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/WYRE-AI/printix-mcp",
+    "homepage": "https://github.com/WYRE-AI/printix-mcp",
+    "repository": "https://github.com/WYRE-AI/printix-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/wyre-ai/printix-mcp:v1.0.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.WYRE-AI/printix-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Printix client ID, issued per-tenant through the Printix Administrator dashboard.",
+          "format": "string",
+          "isRequired": true,
+          "name": "PRINTIX_CLIENT_ID"
+        },
+        {
+          "description": "Printix client secret paired with the client ID.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "PRINTIX_CLIENT_SECRET"
+        },
+        {
+          "default": "stdio",
+          "description": "Transport mode for the server. Set to 'stdio' for local CLI use; the image defaults to 'http' for gateway hosting.",
+          "format": "string",
+          "name": "MCP_TRANSPORT"
+        },
+        {
+          "default": "env",
+          "description": "Credential source: 'env' reads vars locally, 'gateway' expects header injection from the WYRE MCP Gateway.",
+          "format": "string",
+          "name": "AUTH_MODE"
+        },
+        {
+          "default": "info",
+          "description": "Log verbosity: debug, info, warn, error",
+          "format": "string",
+          "name": "LOG_LEVEL"
+        }
+      ],
+      "identifier": "ghcr.io/wyre-ai/printix-mcp:v1.0.2",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "faa30956db",
+    "published_at": "2026-11-20T18:39:26.369225Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.WYRE-AI/printix-mcp",
+    "server_version": "1.0.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-20T18:39:26.369225Z"
+  },
+  "title": "Printix",
+  "type": "mcp_server",
+  "version": "1.0.2"
+}

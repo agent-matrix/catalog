@@ -1,0 +1,88 @@
+{
+  "description": "Security-first MySQL MCP server: read-only by default, with a fail-closed SQL classifier.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:17+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-pantoniades-sakila-mcp.stdio.9bd12ad6aa",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/pantoniades/sakila-mcp",
+    "homepage": "https://github.com/pantoniades/sakila-mcp",
+    "repository": "https://github.com/pantoniades/sakila-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "sakila-mcp==0.2.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.pantoniades/sakila-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "MySQL account name. Give it read-only grants.",
+          "format": "string",
+          "isRequired": true,
+          "name": "SAKILA_MCP_USER"
+        },
+        {
+          "description": "Password of the MySQL account. Empty if the account has none.",
+          "format": "string",
+          "isSecret": true,
+          "name": "SAKILA_MCP_PASSWORD"
+        },
+        {
+          "default": "127.0.0.1",
+          "description": "MySQL host.",
+          "format": "string",
+          "name": "SAKILA_MCP_HOST"
+        },
+        {
+          "default": "3306",
+          "description": "MySQL port.",
+          "format": "number",
+          "name": "SAKILA_MCP_PORT"
+        },
+        {
+          "description": "Comma-separated databases the agent may query. Empty means every non-system database.",
+          "format": "string",
+          "name": "SAKILA_MCP_DATABASE_ALLOWLIST"
+        },
+        {
+          "description": "Comma-separated capabilities beyond read-only queries. 'procedures' lets the agent call stored procedures that read. Empty by default.",
+          "format": "string",
+          "name": "SAKILA_MCP_ALLOW"
+        }
+      ],
+      "identifier": "sakila-mcp",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.2.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "9bd12ad6aa",
+    "published_at": "2026-11-26T17:30:37.528197Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.pantoniades/sakila-mcp",
+    "server_version": "0.2.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-26T17:30:37.528197Z"
+  },
+  "title": "Sakila MCP",
+  "type": "mcp_server",
+  "version": "0.2.0"
+}

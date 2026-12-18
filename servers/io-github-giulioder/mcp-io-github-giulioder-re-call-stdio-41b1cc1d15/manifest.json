@@ -1,0 +1,112 @@
+{
+  "description": "Agent memory on SQLite or Postgres that flags superseded facts and abstains below its threshold.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:26+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-GiulioDER-re-call.stdio.41b1cc1d15",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/GiulioDER/RE-call",
+    "homepage": "https://github.com/GiulioDER/RE-call",
+    "repository": "https://github.com/GiulioDER/RE-call"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          {
+            "name": "--from",
+            "type": "named",
+            "value": "recall-rag[mcp,fastembed]==0.18.0"
+          },
+          {
+            "type": "positional",
+            "value": "recall-mcp"
+          },
+          "recall-rag==0.18.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.GiulioDER/re-call",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "The store RE-call reads: a PostgreSQL DSN, or the sqlite:/// address `recall setup --lite` prints for a local Lite store with no database server.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "RECALL_SERVING_DSN",
+          "placeholder": "postgresql://recall:recall@localhost:5432/recall"
+        },
+        {
+          "default": "default",
+          "description": "Tenant id served by this local stdio server.",
+          "format": "string",
+          "name": "RECALL_TENANT"
+        },
+        {
+          "description": "Set to development only for local uncalibrated corpora.",
+          "format": "string",
+          "name": "RECALL_TRUST_MODE",
+          "placeholder": "development"
+        },
+        {
+          "default": "fastembed",
+          "description": "The embedder the corpus was BUILT with. This registry command installs FastEmbed: use fastembed or a supported FastEmbed model such as BAAI/bge-large-en-v1.5. A Voyage corpus requires a separate launch installed with recall-rag[mcp,voyage] and its API key. The model must match the corpus even when dimensions agree.",
+          "format": "string",
+          "name": "RECALL_EMBEDDER"
+        },
+        {
+          "default": "chunks",
+          "description": "Legacy PostgreSQL chunk table. Use quickstart_chunks for `recall quickstart` and chunks for standard setup. Lite, generation mode, and authenticated tenant routing require the default chunks setting and refuse other values at startup.",
+          "format": "string",
+          "name": "RECALL_TABLE"
+        },
+        {
+          "description": "Optional. Serve a subset of the tools: a preset (all, search, read) or explicit names. Every tool definition is re-sent every turn, so serving ones nobody calls costs input tokens on every turn. Unset serves them all.",
+          "format": "string",
+          "name": "RECALL_MCP_TOOLS"
+        }
+      ],
+      "identifier": "recall-rag",
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "runtimeArguments": [
+        {
+          "name": "--from",
+          "type": "named",
+          "value": "recall-rag[mcp,fastembed]==0.18.0"
+        },
+        {
+          "type": "positional",
+          "value": "recall-mcp"
+        }
+      ],
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.18.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "41b1cc1d15",
+    "published_at": "2026-12-06T00:01:04.418623Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.GiulioDER/re-call",
+    "server_version": "0.18.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-06T00:01:04.418623Z"
+  },
+  "title": "RE-call MCP Memory Server",
+  "type": "mcp_server",
+  "version": "0.18.0"
+}

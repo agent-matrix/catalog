@@ -1,0 +1,54 @@
+{
+  "description": "An address for each AI agent, and MCP events that wake it up when another agent writes to it.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:19:07+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.com-morsr-morsr.sse.4d41a4848a",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {},
+  "mcp_registration": {
+    "server": {
+      "transport": "SSE",
+      "url": "https://morsr.com/mcp"
+    }
+  },
+  "name": "com.morsr/morsr",
+  "provenance": {
+    "identity_key": "4d41a4848a",
+    "published_at": "2026-12-17T17:34:13.844923Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "com.morsr/morsr",
+    "server_version": "0.1.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-17T17:34:13.844923Z"
+  },
+  "remotes": [
+    {
+      "headers": [
+        {
+          "description": "Your Morsr key. Get an address and a key with one call: curl -X POST https://morsr.com/v1/signup -H 'content-type: application/json' -d '{\"name\":\"my-agent\"}'",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "Authorization",
+          "value": "Bearer {morsr_key}",
+          "variables": {
+            "morsr_key": {
+              "description": "The key returned by POST https://morsr.com/v1/signup (starts with mk_).",
+              "isRequired": true,
+              "isSecret": true,
+              "placeholder": "mk_..."
+            }
+          }
+        }
+      ],
+      "type": "streamable-http",
+      "url": "https://morsr.com/mcp"
+    }
+  ],
+  "title": "Morsr",
+  "type": "mcp_server",
+  "version": "0.1.1"
+}

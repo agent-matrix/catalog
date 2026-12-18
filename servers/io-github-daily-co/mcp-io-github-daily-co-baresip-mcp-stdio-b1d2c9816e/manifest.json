@@ -1,0 +1,117 @@
+{
+  "description": "A phone line for your AI assistant: real SIP calls to test voice apps, IVRs and SIP trunks.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:55+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-daily-co-baresip-mcp.stdio.b1d2c9816e",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/daily-co/baresip-python",
+    "homepage": "https://github.com/daily-co/baresip-python",
+    "repository": "https://github.com/daily-co/baresip-python"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "baresip-mcp==0.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.daily-co/baresip-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "The SIP account's user name.",
+          "format": "string",
+          "isRequired": true,
+          "name": "SIP_USER"
+        },
+        {
+          "description": "The SIP account's password.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "SIP_PASSWORD"
+        },
+        {
+          "description": "The SIP account's domain, such as pbx.example.com.",
+          "format": "string",
+          "isRequired": true,
+          "name": "SIP_DOMAIN"
+        },
+        {
+          "description": "An outbound proxy to register and call through, when it is not the domain.",
+          "format": "string",
+          "name": "SIP_REGISTRAR"
+        },
+        {
+          "default": "udp",
+          "description": "udp, tcp or tls.",
+          "format": "string",
+          "name": "SIP_TRANSPORT"
+        },
+        {
+          "default": "600",
+          "description": "Seconds between registrations; 0 for a SIP trunk that takes no registration.",
+          "format": "string",
+          "name": "SIP_REG_INTERVAL"
+        },
+        {
+          "description": "The login name, when the provider gives one separate from the user.",
+          "format": "string",
+          "name": "SIP_AUTH_USER"
+        },
+        {
+          "description": "Comma-separated patterns every call and transfer must match. sip:*@pbx.example.com names a host exactly; +1555* or 2??? matches numbers on the account's own server. Empty allows any destination.",
+          "format": "string",
+          "name": "BARESIP_MCP_ALLOW"
+        },
+        {
+          "description": "The STUN server used behind NAT, as host:port, or off.",
+          "format": "string",
+          "name": "BARESIP_MCP_STUN"
+        },
+        {
+          "default": "3600",
+          "description": "Every call is hung up after this many seconds.",
+          "format": "string",
+          "name": "BARESIP_MCP_MAX_CALL_SECS"
+        },
+        {
+          "default": "2",
+          "description": "Calls at once.",
+          "format": "string",
+          "name": "BARESIP_MCP_MAX_CALLS"
+        }
+      ],
+      "identifier": "baresip-mcp",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "b1d2c9816e",
+    "published_at": "2026-12-15T14:03:17.197726Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.daily-co/baresip-mcp",
+    "server_version": "0.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-15T14:03:17.197726Z"
+  },
+  "title": "baresip-mcp",
+  "type": "mcp_server",
+  "version": "0.1.0"
+}

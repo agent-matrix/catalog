@@ -1,0 +1,94 @@
+{
+  "description": "Read, search and render the PDFs in one folder; merge, extract and create them from Markdown.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:31+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-yarenty-emperor-pdf.stdio.173b5d588f",
+  "lifecycle": {
+    "reason": "Missing required package metadata (runtimeHint not provided and registryType='cargo' not in the inference table)",
+    "status": "disabled"
+  },
+  "links": {
+    "documentation": "https://github.com/yarenty/emperor-pdf",
+    "homepage": "https://github.com/yarenty/emperor-pdf",
+    "repository": "https://github.com/yarenty/emperor-pdf"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.yarenty/emperor-pdf",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "false",
+          "description": "Same as --writable: true, 1, yes or on offers pdf_pages and pdf_create and allows saving rendered pages; unset, empty, false, 0, no or off keeps the server read-only; any other value is refused at start-up.",
+          "format": "boolean",
+          "name": "PDF_WRITABLE"
+        }
+      ],
+      "identifier": "emperor-pdf",
+      "packageArguments": [
+        {
+          "description": "Run the MCP server.",
+          "isRequired": true,
+          "type": "positional",
+          "value": "serve",
+          "valueHint": "command"
+        },
+        {
+          "description": "Speak MCP over stdin/stdout.",
+          "isRequired": true,
+          "type": "positional",
+          "value": "--stdio",
+          "valueHint": "stdio"
+        },
+        {
+          "description": "The only folder the server can see; tool paths are relative to it.",
+          "format": "filepath",
+          "isRequired": true,
+          "name": "--root",
+          "type": "named",
+          "valueHint": "root_dir"
+        },
+        {
+          "description": "Folder holding the PDFium library (scripts/fetch-pdfium.sh); without it text falls back to lopdf and rendering is off.",
+          "format": "filepath",
+          "name": "--pdfium-dir",
+          "type": "named",
+          "valueHint": "pdfium_dir"
+        },
+        {
+          "description": "Offer pdf_pages and pdf_create and allow saving rendered pages inside the root folder.",
+          "type": "positional",
+          "value": "--writable",
+          "valueHint": "writable"
+        }
+      ],
+      "registryType": "cargo",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.3"
+    }
+  ],
+  "provenance": {
+    "identity_key": "173b5d588f",
+    "published_at": "2026-11-02T13:01:19.977426Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.yarenty/emperor-pdf",
+    "server_version": "0.1.3",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-02T13:01:19.977426Z"
+  },
+  "title": "emperor-pdf",
+  "type": "mcp_server",
+  "version": "0.1.3"
+}

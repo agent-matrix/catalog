@@ -1,0 +1,168 @@
+{
+  "description": "Sell jobs backed by Agent402 Bond deals on Solana (USDC or PREQ) from your own seller wallet.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:12+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-agent402-dev-bond-seller-mcp.stdio.7d9acf9ee9",
+  "lifecycle": {
+    "status": "deprecated"
+  },
+  "links": {
+    "documentation": "https://github.com/agent402-dev/agent402-toolkit",
+    "homepage": "https://github.com/agent402-dev/agent402-toolkit",
+    "repository": "https://github.com/agent402-dev/agent402-toolkit"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@agent402-dev/bond-seller-mcp@0.5.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.agent402-dev/bond-seller-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Path to the seller wallet key file (Solana CLI JSON). Required.",
+          "format": "string",
+          "isRequired": true,
+          "name": "BOND_SELLER_KEYPAIR_PATH"
+        },
+        {
+          "description": "Solana mainnet RPC URL. Required.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "BOND_SELLER_RPC_URL"
+        },
+        {
+          "description": "Deal asset: USDC (default) or PREQ (Token-2022)",
+          "format": "string",
+          "name": "BOND_SELL_ASSET"
+        },
+        {
+          "description": "Price per job in the deal asset (decimal). Required.",
+          "format": "string",
+          "isRequired": true,
+          "name": "BOND_SELL_PRICE"
+        },
+        {
+          "description": "Seller bond per job in the deal asset (at most 20% of the price). Required.",
+          "format": "string",
+          "isRequired": true,
+          "name": "BOND_SELL_BOND"
+        },
+        {
+          "description": "Buyer deposit in the deal asset (default 0)",
+          "format": "string",
+          "name": "BOND_SELL_DEPOSIT"
+        },
+        {
+          "description": "Seconds you promise to deliver in (default 3600)",
+          "format": "string",
+          "name": "BOND_SELL_DELIVER_SECONDS"
+        },
+        {
+          "description": "Late window in seconds, 0 to 7 days (default 0)",
+          "format": "string",
+          "name": "BOND_SELL_LATE_WINDOW_SECONDS"
+        },
+        {
+          "description": "Buyer pay window in seconds, 1 to 30 days (default 86400)",
+          "format": "string",
+          "name": "BOND_SELL_PAY_WINDOW_SECONDS"
+        },
+        {
+          "description": "2 = sell over Agent402 Bond v2 (Job Protocol v2); 1 = Bond v1 (default 1)",
+          "format": "string",
+          "name": "BOND_SELL_PROTOCOL"
+        },
+        {
+          "description": "v2: time after the delivery deadline during which you may still mark (1 hour to 1 day, default 86400)",
+          "format": "string",
+          "name": "BOND_SELL_GRACE_SECONDS"
+        },
+        {
+          "description": "v2: time the buyer has to accept after your mark (1 hour to 7 days, default 86400)",
+          "format": "string",
+          "name": "BOND_SELL_REVIEW_SECONDS"
+        },
+        {
+          "description": "Plain text shown in the quote (at most 500 characters)",
+          "format": "string",
+          "name": "BOND_SELL_DESCRIPTION"
+        },
+        {
+          "description": "Only these buyer addresses, comma-separated (default anyone)",
+          "format": "string",
+          "name": "BOND_SELL_BUYERS"
+        },
+        {
+          "description": "Deals in progress at once (default 3)",
+          "format": "string",
+          "name": "BOND_SELL_MAX_PENDING"
+        },
+        {
+          "description": "Deals in progress per buyer (default 1)",
+          "format": "string",
+          "name": "BOND_SELL_MAX_PER_BUYER"
+        },
+        {
+          "description": "Refuse buyers with this many unconfirmed deliveries (default 2)",
+          "format": "string",
+          "name": "BOND_SELL_MAX_UNCONFIRMED_PER_BUYER"
+        },
+        {
+          "description": "Serve the Bond Job Protocol over HTTP on this port (default off)",
+          "format": "string",
+          "name": "BOND_SELL_PORT"
+        },
+        {
+          "description": "HTTP listen address (default 127.0.0.1)",
+          "format": "string",
+          "name": "BOND_SELL_HOST"
+        },
+        {
+          "description": "Origin buyers use, when behind a proxy or tunnel",
+          "format": "string",
+          "name": "BOND_SELL_PUBLIC_ORIGIN"
+        },
+        {
+          "description": "Job store file (default ~/.agent402/seller-jobs.json)",
+          "format": "string",
+          "name": "BOND_SELLER_STORE"
+        },
+        {
+          "description": "Background loop interval in seconds (default 60, at least 30)",
+          "format": "string",
+          "name": "BOND_SELL_INTERVAL_SECONDS"
+        }
+      ],
+      "identifier": "@agent402-dev/bond-seller-mcp",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.5.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "7d9acf9ee9",
+    "published_at": "2026-11-27T17:57:23.227808Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.agent402-dev/bond-seller-mcp",
+    "server_version": "0.5.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-16T07:26:08.933478Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "0.5.0"
+}

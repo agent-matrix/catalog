@@ -1,0 +1,109 @@
+{
+  "description": "Write and validate ScienceLogo workflows from any AI agent.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:56+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-ScienceLogo-sciencelogo-mcp.stdio.5186e6b30f",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/ScienceLogo/MCP",
+    "homepage": "https://github.com/ScienceLogo/MCP",
+    "repository": "https://github.com/ScienceLogo/MCP"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Shares the agent's working folder with the server, at the same path.",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={folder},dst={folder}",
+            "variables": {
+              "folder": {
+                "description": "The folder the agent works in. The server reads and writes ScienceLogo files only there.",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "description": "Starts the server in that folder.",
+            "isRequired": true,
+            "name": "--workdir",
+            "type": "named",
+            "value": "{folder}",
+            "variables": {
+              "folder": {
+                "description": "The folder the agent works in. The server reads and writes ScienceLogo files only there.",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/sciencelogo/sciencelogo-mcp:0.2.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.ScienceLogo/sciencelogo-mcp",
+  "packages": [
+    {
+      "identifier": "ghcr.io/sciencelogo/sciencelogo-mcp:0.2.0",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Shares the agent's working folder with the server, at the same path.",
+          "isRequired": true,
+          "name": "--mount",
+          "type": "named",
+          "value": "type=bind,src={folder},dst={folder}",
+          "variables": {
+            "folder": {
+              "description": "The folder the agent works in. The server reads and writes ScienceLogo files only there.",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        },
+        {
+          "description": "Starts the server in that folder.",
+          "isRequired": true,
+          "name": "--workdir",
+          "type": "named",
+          "value": "{folder}",
+          "variables": {
+            "folder": {
+              "description": "The folder the agent works in. The server reads and writes ScienceLogo files only there.",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "5186e6b30f",
+    "published_at": "2026-11-09T14:48:13.966592Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.ScienceLogo/sciencelogo-mcp",
+    "server_version": "0.2.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-09T14:48:13.966592Z"
+  },
+  "title": "ScienceLogo",
+  "type": "mcp_server",
+  "version": "0.2.0"
+}

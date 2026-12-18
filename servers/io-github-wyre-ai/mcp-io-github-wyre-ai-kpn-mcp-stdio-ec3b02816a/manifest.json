@@ -1,0 +1,100 @@
+{
+  "description": "MCP server for KPN: outage checks, address availability, SIM swap and business mobile (MSM).",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:05+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-WYRE-AI-kpn-mcp.stdio.ec3b02816a",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/WYRE-AI/kpn-mcp",
+    "homepage": "https://github.com/WYRE-AI/kpn-mcp",
+    "repository": "https://github.com/WYRE-AI/kpn-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/wyre-ai/kpn-mcp:v1.0.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.WYRE-AI/kpn-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "KPN API Store project client ID (developer.kpn.com \u2192 Dashboard \u2192 Projects)",
+          "format": "string",
+          "isRequired": true,
+          "name": "KPN_CLIENT_ID"
+        },
+        {
+          "description": "KPN API Store project client secret",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "KPN_CLIENT_SECRET"
+        },
+        {
+          "description": "Optional customer GRIP-bound Mobile Services Management app ID (falls back to KPN_CLIENT_ID)",
+          "format": "string",
+          "name": "KPN_MSM_CLIENT_ID"
+        },
+        {
+          "description": "Optional MSM app secret; must be set together with KPN_MSM_CLIENT_ID",
+          "format": "string",
+          "isSecret": true,
+          "name": "KPN_MSM_CLIENT_SECRET"
+        },
+        {
+          "default": "https://api-prd.kpn.com",
+          "description": "KPN API base URL (env mode only)",
+          "format": "string",
+          "name": "KPN_BASE_URL"
+        },
+        {
+          "default": "stdio",
+          "description": "Transport mode. Set to 'stdio' for local CLI use; the image defaults to 'http' for gateway hosting.",
+          "format": "string",
+          "name": "MCP_TRANSPORT"
+        },
+        {
+          "default": "env",
+          "description": "Credential source: 'env' reads vars locally, 'gateway' expects header injection from the WYRE MCP Gateway.",
+          "format": "string",
+          "name": "AUTH_MODE"
+        },
+        {
+          "default": "info",
+          "description": "Log verbosity: debug, info, warn, error",
+          "format": "string",
+          "name": "LOG_LEVEL"
+        }
+      ],
+      "identifier": "ghcr.io/wyre-ai/kpn-mcp:v1.0.0",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "ec3b02816a",
+    "published_at": "2026-09-25T21:54:39.191907Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.WYRE-AI/kpn-mcp",
+    "server_version": "1.0.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-09-25T21:54:39.191907Z"
+  },
+  "title": "KPN",
+  "type": "mcp_server",
+  "version": "1.0.0"
+}

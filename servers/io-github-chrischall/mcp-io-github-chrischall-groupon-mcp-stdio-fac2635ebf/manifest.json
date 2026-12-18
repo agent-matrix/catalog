@@ -1,0 +1,89 @@
+{
+  "description": "Groupon deals for Claude \u2014 search and browse local, goods, and travel deals",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:35+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-chrischall-groupon-mcp.stdio.fac2635ebf",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/chrischall/groupon-mcp",
+    "homepage": "https://github.com/chrischall/groupon-mcp",
+    "repository": "https://github.com/chrischall/groupon-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "groupon-mcp@1.2.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.chrischall/groupon-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Optional, and only for the cart tools. Leave unset to have the ContextMint Bridge browser extension pick up your signed-in groupon.com session. Otherwise paste the full Cookie request header from a signed-in www.groupon.com /mobilenextapi/graphql request (DevTools \u2192 Network). It authorizes changes to your Groupon cart, so treat it like a password.",
+          "format": "string",
+          "isSecret": true,
+          "name": "GROUPON_SESSION_COOKIE"
+        },
+        {
+          "description": "Set to 1/true to disable the fetchproxy browser-bridge fallback (then the cart path relies solely on GROUPON_SESSION_COOKIE).",
+          "format": "string",
+          "name": "GROUPON_DISABLE_FETCHPROXY"
+        },
+        {
+          "description": "Override the GraphQL endpoint (defaults to https://www.groupon.com/mobilenextapi/graphql). The cart tools send your session cookie, so they refuse any override that is not an https://*.groupon.com URL.",
+          "format": "string",
+          "name": "GROUPON_GRAPHQL_URL"
+        },
+        {
+          "description": "Response-cache TTL for reads in seconds (0 = off; default 60).",
+          "format": "string",
+          "name": "GROUPON_CACHE_TTL"
+        },
+        {
+          "description": "Localhost port of the fetchproxy concentrator the ContextMint Bridge extension connects to (default 37149). Every MCP on one machine shares it, so move it for all of them or not at all.",
+          "format": "string",
+          "name": "FETCHPROXY_WS_PORT"
+        },
+        {
+          "description": "Bind interface for the fetchproxy concentrator, a literal IP only (default 127.0.0.1). Keep on loopback; it exists for hosted deployments that run each MCP in its own network namespace.",
+          "format": "string",
+          "name": "FETCHPROXY_WS_HOST"
+        },
+        {
+          "description": "Absolute path where the fetchproxy long-term identity keypair is stored (default ~/.fetchproxy/identity/).",
+          "format": "string",
+          "name": "FETCHPROXY_IDENTITY_DIR"
+        }
+      ],
+      "identifier": "groupon-mcp",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.2.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "fac2635ebf",
+    "published_at": "2026-11-04T16:40:40.930403Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.chrischall/groupon-mcp",
+    "server_version": "1.2.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-04T16:40:40.930403Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "1.2.0"
+}

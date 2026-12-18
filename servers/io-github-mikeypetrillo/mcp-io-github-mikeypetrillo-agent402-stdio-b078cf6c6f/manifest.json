@@ -1,0 +1,81 @@
+{
+  "description": "Payment and trust layer for agentic commerce (Agentic Finance): pay and verify over x402 and MPP",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:38+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-MikeyPetrillo-agent402.stdio.b078cf6c6f",
+  "lifecycle": {
+    "status": "deprecated"
+  },
+  "links": {
+    "documentation": "https://github.com/MikeyPetrillo/Agent402",
+    "homepage": "https://github.com/MikeyPetrillo/Agent402",
+    "repository": "https://github.com/MikeyPetrillo/Agent402"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "agent402-mcp@0.17.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.MikeyPetrillo/agent402",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Hex private key of an EVM wallet funded with USDC on any EVM rail the server offers (Base, Polygon, Arbitrum One, Monad, Celo, Avalanche C-Chain, Sei, OP Mainnet, Arc, Ink) or USDG on Robinhood Chain; use SOLANA_AGENT_KEY for Solana. Stellar and Algorand are not signed by this package. Unset = proof-of-work mode (free pure-CPU tools).",
+          "isSecret": true,
+          "name": "AGENT_KEY"
+        },
+        {
+          "description": "Optional hard cap on total USD spent per session (e.g. 1.00; unset or off = no session cap). Enforced on the payment that is signed.",
+          "name": "AGENT402_BUDGET"
+        },
+        {
+          "description": "Max USD price for any single call (default 5; e.g. 0.05; 0 or off = no per-call cap). Enforced on the payment that is signed.",
+          "name": "AGENT402_MAX_PER_CALL"
+        },
+        {
+          "description": "Prepaid credits key (a402_...) for Agent402's own services. With it set and no wallet key, every tool except the wallet-scoped ones (memory, usage) and the outside-seller routes (router.execute, seller-payability, decide.execute, the flight tools) is debited from the key; the list price is debited only on a successful call.",
+          "isSecret": true,
+          "name": "AGENT402_CREDITS_KEY"
+        },
+        {
+          "description": "Optional base58 (or JSON byte-array) secret key of a Solana wallet funded with USDC on Solana.",
+          "isSecret": true,
+          "name": "SOLANA_AGENT_KEY"
+        },
+        {
+          "description": "Optional: restrict and order the chains to pay on (e.g. \"base,solana\" or a CAIP-2 like eip155:4663).",
+          "name": "AGENT402_NETWORKS"
+        }
+      ],
+      "identifier": "agent402-mcp",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.17.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "b078cf6c6f",
+    "published_at": "2026-11-25T16:59:32.164241Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.MikeyPetrillo/agent402",
+    "server_version": "0.17.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-28T16:07:10.937035Z"
+  },
+  "title": "Agent402.Tools: payments and trust for AI agents",
+  "type": "mcp_server",
+  "version": "0.17.1"
+}

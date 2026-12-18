@@ -1,0 +1,71 @@
+{
+  "description": "Commerce preflights, agent run mandates, D365 authorization, and offer checks; no external writes.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:18:44+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.com-decionis-commerce-gate.stdio.79529cd81d",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {},
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@decionis/commerce@0.2.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "com.decionis/commerce-gate",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Existing workspace key. Unconfigured local STDIO can create provisional Shadow access on first evaluation; owned access is required for ERP.",
+          "isSecret": true,
+          "name": "DECIONIS_API_KEY"
+        },
+        {
+          "description": "Organization UUID that binds Protocol evaluation and evidence calls. The ERP guard instead authenticates request.tenant_id with the configured API key.",
+          "name": "DECIONIS_ORG_ID"
+        },
+        {
+          "description": "Optional HTTPS API origin or exact /aws gateway prefix. Defaults to https://api.decionis.com.",
+          "name": "DECIONIS_API_BASE"
+        },
+        {
+          "description": "Optional private directory for persistent local trial credentials; defaults to ~/.config/agentops (honoring XDG_CONFIG_HOME).",
+          "name": "AGENTOPS_HOME"
+        },
+        {
+          "description": "Set 0 to disable new local trial creation. Existing stored credentials remain usable.",
+          "name": "AGENTOPS_AUTO_PROVISION"
+        }
+      ],
+      "identifier": "@decionis/commerce",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.2.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "79529cd81d",
+    "published_at": "2026-10-15T13:16:13.018862Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "com.decionis/commerce-gate",
+    "server_version": "0.2.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-15T13:16:13.018862Z"
+  },
+  "title": "Decionis Commerce Gate MCP",
+  "type": "mcp_server",
+  "version": "0.2.0"
+}

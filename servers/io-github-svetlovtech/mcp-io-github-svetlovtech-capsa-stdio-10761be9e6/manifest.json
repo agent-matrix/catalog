@@ -1,0 +1,84 @@
+{
+  "description": "A memory and knowledge base for AI agents: OKF markdown in PostgreSQL, served over MCP.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:08+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-svetlovtech-capsa.stdio.10761be9e6",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/svetlovtech/capsa",
+    "homepage": "https://github.com/svetlovtech/capsa",
+    "repository": "https://github.com/svetlovtech/capsa"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/svetlovtech/capsa:0.5.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.svetlovtech/capsa",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "postgres://user:password@host:5432/database \u2014 the home database capsa owns (PostgreSQL 17 with pgvector and pg_textsearch); the binary applies the schema's ledger at every start.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "CAPSA_DATABASE_URL"
+        },
+        {
+          "description": "A bearer token the process acts as (created on a machine that already has one: `capsa token create --name agent --scopes read,write`).",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "CAPSA_TOKEN"
+        },
+        {
+          "description": "An OpenAI-compatible embeddings endpoint (Ollama, TEI, vLLM, OpenRouter, OpenAI). Without it search is by words only \u2014 BM25 over the stored chunks, a fallback.",
+          "format": "string",
+          "name": "CAPSA_EMBEDDINGS_BASE_URL"
+        },
+        {
+          "description": "The embeddings model, as the provider spells it (bge-m3 for Ollama; the default is the hosted OpenRouter model).",
+          "format": "string",
+          "name": "CAPSA_EMBEDDINGS_MODEL"
+        }
+      ],
+      "identifier": "ghcr.io/svetlovtech/capsa:0.5.2",
+      "packageArguments": [
+        {
+          "description": "Run the stdio MCP server (the image's default is `serve`, the HTTP server).",
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "10761be9e6",
+    "published_at": "2026-12-11T15:38:25.344566Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.svetlovtech/capsa",
+    "server_version": "0.5.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-11T15:38:25.344566Z"
+  },
+  "title": "capsa",
+  "type": "mcp_server",
+  "version": "0.5.2"
+}

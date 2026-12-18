@@ -1,0 +1,104 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "docker.io/vericto/vericto-proxy:5.2.0@sha256:0fa68edbf196818ed43cca4c2c381e1913c39c9cc84fa63f7321b7358d4dded1"
+      }
+    }
+  ],
+  "description": "Read-only PostgreSQL and MySQL for AI agents: every statement is checked before it runs. No account.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:19:31+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/vericto/vericto-proxy",
+  "id": "tool.com-vericto-vericto-proxy.3bbbbf62c8",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/vericto/vericto-proxy",
+    "homepage": "https://github.com/vericto/vericto-proxy",
+    "repository": "https://github.com/vericto/vericto-proxy"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Read-only PostgreSQL and MySQL for AI agents: every statement is checked before it runs. No account.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "com.vericto/vericto-proxy",
+      "request_type": "POST",
+      "url": "https://github.com/vericto/vericto-proxy"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Your uid:gid (the output of `id -u`:`id -g`), so the container can read your 0600 URL file",
+            "isRequired": true,
+            "name": "--user",
+            "type": "named",
+            "value": "{uid_gid}",
+            "variables": {
+              "uid_gid": {
+                "description": "uid:gid, for example 1000:1000",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "description": "Mount the file that holds the postgres:// URL of a read-only role, read-only",
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{db_url_file}:/run/secrets/db.url:ro",
+            "variables": {
+              "db_url_file": {
+                "description": "Absolute path of the URL file, for example /home/me/.config/vericto/shop.url (mode 0600)",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "docker.io/vericto/vericto-proxy:5.2.0@sha256:0fa68edbf196818ed43cca4c2c381e1913c39c9cc84fa63f7321b7358d4dded1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "com.vericto/vericto-proxy",
+  "provenance": {
+    "identity_key": "3b0ade27cf",
+    "promoted_from": "mcp.com-vericto-vericto-proxy.stdio.3b0ade27cf",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "com.vericto/vericto-proxy",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.com-vericto-vericto-proxy.stdio.3b0ade27cf",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/vericto/vericto-proxy",
+  "summary": "Read-only PostgreSQL and MySQL for AI agents: every statement is checked before it runs. No account.",
+  "tags": [
+    "agents",
+    "every",
+    "mysql",
+    "only",
+    "postgresql",
+    "proxy",
+    "read",
+    "vericto"
+  ],
+  "title": "Vericto Proxy mode (local, PostgreSQL and MySQL)",
+  "type": "tool",
+  "version": "5.2.0"
+}

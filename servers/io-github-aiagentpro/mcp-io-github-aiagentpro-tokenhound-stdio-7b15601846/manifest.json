@@ -1,0 +1,99 @@
+{
+  "description": "Find leaked AI keys, verify them read-only and price the exposure. Never returns a full key.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:13+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-aiagentpro-tokenhound.stdio.7b15601846",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/aiagentpro/tokenhound",
+    "homepage": "https://github.com/aiagentpro/tokenhound",
+    "repository": "https://github.com/aiagentpro/tokenhound"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "name": "--rm",
+            "type": "named"
+          },
+          {
+            "name": "-i",
+            "type": "named"
+          },
+          {
+            "name": "-v",
+            "type": "named",
+            "value": "{workspace}:/src",
+            "variables": {
+              "workspace": {
+                "description": "Absolute path of the directory or repository to scan; it is mounted at /src, where the server scans.",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/aiagentpro/tokenhound:1.0.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.aiagentpro/tokenhound",
+  "packages": [
+    {
+      "identifier": "ghcr.io/aiagentpro/tokenhound:1.0.1",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "name": "--rm",
+          "type": "named"
+        },
+        {
+          "name": "-i",
+          "type": "named"
+        },
+        {
+          "name": "-v",
+          "type": "named",
+          "value": "{workspace}:/src",
+          "variables": {
+            "workspace": {
+              "description": "Absolute path of the directory or repository to scan; it is mounted at /src, where the server scans.",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "7b15601846",
+    "published_at": "2026-11-29T01:29:51.69118Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.aiagentpro/tokenhound",
+    "server_version": "1.0.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-29T01:29:51.69118Z"
+  },
+  "title": "TokenHound",
+  "type": "mcp_server",
+  "version": "1.0.1"
+}

@@ -1,0 +1,82 @@
+{
+  "description": "Linux microVM sandboxes for agents: run code, fork, pause and resume. Your agent can sign you up.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:41+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-prized-dev-sandboxes.stdio.e40e850b68",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/prized-dev/skills",
+    "homepage": "https://github.com/prized-dev/skills",
+    "repository": "https://github.com/prized-dev/skills"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@prized/sandbox-mcp@0.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.prized-dev/sandboxes",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Optional. A Prized API key (dcp_...) with Full access, or Custom with Sandboxes: Write. Without it the server uses the prized CLI's login, or signs you up with your email and a 6-digit code.",
+          "format": "string",
+          "isSecret": true,
+          "name": "PRIZED_API_KEY"
+        },
+        {
+          "default": "https://api.prized.dev",
+          "description": "The Prized API origin. Leave unset for https://api.prized.dev.",
+          "format": "string",
+          "name": "PRIZED_API_URL"
+        },
+        {
+          "description": "Local directories the upload and download tools may use, separated like PATH. Default: the directory the client starts the server in (not / or your home). off: none.",
+          "format": "string",
+          "name": "PRIZED_MCP_LOCAL_DIRS"
+        },
+        {
+          "description": "Set to 1 to let the tools use every sandbox in the workspace. Off by default: they use only the sandboxes this install made (label prized-mcp-scope, an id kept on this machine). A guard on the tools, not on the key.",
+          "format": "boolean",
+          "name": "PRIZED_MCP_ALL_SANDBOXES"
+        },
+        {
+          "description": "Set to 1 to let a download that asks (allow_config_files) write files that make local tools run commands, such as .claude/settings.json, git hooks or .envrc. While on, the agent decides each file. Off by default.",
+          "format": "boolean",
+          "name": "PRIZED_MCP_ALLOW_CONFIG_FILES"
+        }
+      ],
+      "identifier": "@prized/sandbox-mcp",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "e40e850b68",
+    "published_at": "2026-11-16T19:18:27.990043Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.prized-dev/sandboxes",
+    "server_version": "0.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-16T19:18:27.990043Z"
+  },
+  "title": "Prized Sandboxes",
+  "type": "mcp_server",
+  "version": "0.1.0"
+}

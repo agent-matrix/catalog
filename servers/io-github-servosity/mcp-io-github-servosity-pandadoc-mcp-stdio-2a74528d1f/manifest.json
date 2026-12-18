@@ -1,0 +1,84 @@
+{
+  "description": "Every PandaDoc endpoint, plus an offline document pipeline no other PandaDoc tool has  -  stalled",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:57+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Servosity-pandadoc-mcp.stdio.2a74528d1f",
+  "lifecycle": {
+    "reason": "Missing required package metadata (runtimeHint not provided and registryType='mcpb' not in the inference table)",
+    "status": "disabled"
+  },
+  "links": {
+    "documentation": "https://github.com/servosity/msp-skills",
+    "homepage": "https://github.com/servosity/msp-skills",
+    "repository": "https://github.com/servosity/msp-skills"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Servosity/pandadoc-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Set the PANDADOC_API_KEY credential for the PandaDoc MCP server.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "PANDADOC_API_KEY"
+        },
+        {
+          "default": "https://api.pandadoc.com/public/v1",
+          "description": "Base URL for the PandaDoc API. Leave the prefilled default unless your account uses a different regional or self-hosted host.",
+          "name": "PANDADOC_BASE_URL"
+        },
+        {
+          "description": "Optional. Set to 1 to list only read-only tools.",
+          "name": "PANDADOC_MCP_READ_ONLY"
+        },
+        {
+          "description": "Required only when running the MCP server with --transport http (a remote/hosted deployment). Callers must send a matching Authorization: Bearer header. Not needed for the default local stdio transport that Claude Desktop uses.",
+          "isSecret": true,
+          "name": "PANDADOC_MCP_HTTP_TOKEN"
+        },
+        {
+          "description": "Optional. Set to 1 to keep no local copy of API responses: reads go to the API instead of the local store. Leave blank to keep the local store.",
+          "name": "PANDADOC_NO_LOCAL_DATA"
+        },
+        {
+          "description": "Overrides the User-Agent the CLI sends on PandaDoc requests. Leave blank to use the CLI's own built-in User-Agent.",
+          "name": "PANDADOC_USER_AGENT"
+        },
+        {
+          "description": "Optional. Leave blank. Reserved for MCP file uploads: the PandaDoc MCP server refuses every upload in this release (a user CSV, a catalog file, a product image or PDF) and names the CLI command to run instead, so the server never opens a local path and this setting has no effect.",
+          "name": "PANDADOC_MCP_UPLOAD_ROOT"
+        }
+      ],
+      "fileSha256": "da544ff1da78cfcd7c7e674b2d01ef411bc02ded8501c5d22542a3a25abebea2",
+      "identifier": "https://github.com/Servosity/msp-skills/releases/download/pandadoc-v0.1.12/pandadoc-mcp.mcpb",
+      "registryType": "mcpb",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.12"
+    }
+  ],
+  "provenance": {
+    "identity_key": "2a74528d1f",
+    "published_at": "2026-12-17T18:43:14.074518Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Servosity/pandadoc-mcp",
+    "server_version": "0.1.12",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-17T18:43:14.074518Z"
+  },
+  "title": "PandaDoc MCP",
+  "type": "mcp_server",
+  "version": "0.1.12"
+}

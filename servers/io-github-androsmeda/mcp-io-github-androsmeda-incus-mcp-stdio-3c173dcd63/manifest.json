@@ -1,0 +1,148 @@
+{
+  "description": "Reads an Incus server or cluster and changes it through a reviewed plan and one apply.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:17+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-androsmeda-incus-mcp.stdio.3c173dcd63",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/androsmeda/incus-mcp",
+    "homepage": "https://github.com/androsmeda/incus-mcp",
+    "repository": "https://github.com/androsmeda/incus-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Mount the certificate directory read-only at /certs",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={certs_dir},dst=/certs,readonly",
+            "variables": {
+              "certs_dir": {
+                "description": "Host directory with client.crt and client.key (a client certificate Incus trusts) and server.crt (the Incus server's certificate, pinned)",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/androsmeda/incus-mcp:v0.2.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.androsmeda/incus-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Address of the Incus server, e.g. https://incus.example:8443",
+          "isRequired": true,
+          "name": "INCUS_MCP_URL"
+        },
+        {
+          "description": "The image serves HTTP by default; MCP clients that start the container need stdio",
+          "name": "INCUS_MCP_TRANSPORT",
+          "value": "stdio"
+        },
+        {
+          "description": "Client certificate inside the container",
+          "name": "INCUS_MCP_CLIENT_CERT",
+          "value": "/certs/client.crt"
+        },
+        {
+          "description": "Client key inside the container",
+          "name": "INCUS_MCP_CLIENT_KEY",
+          "value": "/certs/client.key"
+        },
+        {
+          "description": "Pinned server certificate inside the container",
+          "name": "INCUS_MCP_SERVER_CERT",
+          "value": "/certs/server.crt"
+        },
+        {
+          "default": "default",
+          "description": "Incus project for tools called without one",
+          "name": "INCUS_MCP_PROJECT"
+        },
+        {
+          "choices": [
+            "read",
+            "all"
+          ],
+          "default": "read",
+          "description": "read for the read tools only, all to add incus_plan and incus_apply and their critical pair",
+          "name": "INCUS_MCP_TOOLS"
+        },
+        {
+          "choices": [
+            "0",
+            "1"
+          ],
+          "default": "0",
+          "description": "1 lets an apply create and change things",
+          "name": "INCUS_MCP_WRITE"
+        },
+        {
+          "choices": [
+            "0",
+            "1"
+          ],
+          "default": "0",
+          "description": "1 also lets an apply delete things and restore snapshots",
+          "name": "INCUS_MCP_DELETE"
+        },
+        {
+          "choices": [
+            "0",
+            "1"
+          ],
+          "default": "0",
+          "description": "1 lets an apply run commands inside instances",
+          "name": "INCUS_MCP_EXEC"
+        }
+      ],
+      "identifier": "ghcr.io/androsmeda/incus-mcp:v0.2.0",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Mount the certificate directory read-only at /certs",
+          "isRequired": true,
+          "name": "--mount",
+          "type": "named",
+          "value": "type=bind,src={certs_dir},dst=/certs,readonly",
+          "variables": {
+            "certs_dir": {
+              "description": "Host directory with client.crt and client.key (a client certificate Incus trusts) and server.crt (the Incus server's certificate, pinned)",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "3c173dcd63",
+    "published_at": "2026-12-05T15:45:09.175794Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.androsmeda/incus-mcp",
+    "server_version": "0.2.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-05T15:45:09.175794Z"
+  },
+  "title": "Incus",
+  "type": "mcp_server",
+  "version": "0.2.0"
+}

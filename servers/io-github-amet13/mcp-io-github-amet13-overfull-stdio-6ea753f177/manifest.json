@@ -1,0 +1,93 @@
+{
+  "description": "LaTeX preflight: build log, PDF, references, PDF/UA and venue rules, with rule ids and fixes",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:07+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Amet13-overfull.stdio.6ea753f177",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/Amet13/overfull",
+    "homepage": "https://github.com/Amet13/overfull",
+    "repository": "https://github.com/Amet13/overfull"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "The LaTeX project folder, mounted where the server works",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={project_dir},dst=/work",
+            "variables": {
+              "project_dir": {
+                "description": "The LaTeX project folder (the one with overfull.yml)",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/amet13/overfull:4.1.0-check"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Amet13/overfull",
+  "packages": [
+    {
+      "identifier": "ghcr.io/amet13/overfull:4.1.0-check",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "overfull",
+          "valueHint": "program"
+        },
+        {
+          "type": "positional",
+          "value": "mcp",
+          "valueHint": "command"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "The LaTeX project folder, mounted where the server works",
+          "isRequired": true,
+          "name": "--mount",
+          "type": "named",
+          "value": "type=bind,src={project_dir},dst=/work",
+          "variables": {
+            "project_dir": {
+              "description": "The LaTeX project folder (the one with overfull.yml)",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "6ea753f177",
+    "published_at": "2026-12-05T18:26:58.157895Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Amet13/overfull",
+    "server_version": "4.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-05T18:26:58.157895Z"
+  },
+  "title": "Overfull",
+  "type": "mcp_server",
+  "version": "4.1.0"
+}

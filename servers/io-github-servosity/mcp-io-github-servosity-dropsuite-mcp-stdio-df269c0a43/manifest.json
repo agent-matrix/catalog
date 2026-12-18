@@ -1,0 +1,99 @@
+{
+  "description": "Every Dropsuite (NinjaOne SaaS Backup) read, plus fleet-wide backup health, coverage gaps and",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:57+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Servosity-dropsuite-mcp.stdio.df269c0a43",
+  "lifecycle": {
+    "reason": "Missing required package metadata (runtimeHint not provided and registryType='mcpb' not in the inference table)",
+    "status": "disabled"
+  },
+  "links": {
+    "documentation": "https://github.com/servosity/msp-skills",
+    "homepage": "https://github.com/servosity/msp-skills",
+    "repository": "https://github.com/servosity/msp-skills"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Servosity/dropsuite-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Set the DROPSUITE_ACCESS_TOKEN credential for the Dropsuite (NinjaOne) MCP server.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "DROPSUITE_ACCESS_TOKEN"
+        },
+        {
+          "default": "dropsuite.us",
+          "description": "Your Dropsuite region's host (for example dropsuite.us), used as https://<host>/api.",
+          "name": "DROPSUITE_HOST"
+        },
+        {
+          "description": "Set the DROPSUITE_RESELLER_TOKEN credential for the Dropsuite (NinjaOne) MCP server.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "DROPSUITE_RESELLER_TOKEN"
+        },
+        {
+          "default": "1",
+          "description": "Optional. Set to exactly 1 to expose only read-only tools and refuse any non-GET execute call. Preset to 1; clear it only when you want the agent to run the tools this switch hides.",
+          "name": "DROPSUITE_MCP_READ_ONLY"
+        },
+        {
+          "description": "Optional. Set to 1 to keep no local copy of API responses: reads go to the API, the response cache is off, and sync refuses to run. Leave blank to keep the local store.",
+          "name": "DROPSUITE_NO_LOCAL_DATA"
+        },
+        {
+          "description": "Optional. The whole API base URL, such as https://dropsuite.us/api. Leave blank to build it from the region host above.",
+          "name": "DROPSUITE_BASE_URL"
+        },
+        {
+          "description": "Optional. An organization id or owner email that points the per-organization tools at one client; the server resolves that organization's token from the organization list. Leave blank to name it on each call.",
+          "name": "DROPSUITE_ORG"
+        },
+        {
+          "description": "Overrides the User-Agent the CLI sends on Dropsuite requests. Leave blank to use the CLI's own built-in User-Agent.",
+          "name": "DROPSUITE_USER_AGENT"
+        },
+        {
+          "description": "Bearer token required by `dropsuite-mcp --transport http`; unused by the default stdio transport.",
+          "isSecret": true,
+          "name": "DROPSUITE_MCP_HTTP_TOKEN"
+        },
+        {
+          "description": "Binds this MCP server to one tenant-gated client profile, so every call answers for that customer. Leave blank to use the profile configured as default_client_profile.",
+          "name": "PRINTING_PRESS_CLIENT_PROFILE"
+        }
+      ],
+      "fileSha256": "a46b6ca0da97ea2038f3496e58ef4c4b797a5d6fe78e051cd340bb609e39a64e",
+      "identifier": "https://github.com/Servosity/msp-skills/releases/download/dropsuite-v0.1.3/dropsuite-mcp.mcpb",
+      "registryType": "mcpb",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.3"
+    }
+  ],
+  "provenance": {
+    "identity_key": "df269c0a43",
+    "published_at": "2026-11-11T10:30:44.521691Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Servosity/dropsuite-mcp",
+    "server_version": "0.1.3",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-11T10:30:44.521691Z"
+  },
+  "title": "Dropsuite (NinjaOne) MCP",
+  "type": "mcp_server",
+  "version": "0.1.3"
+}

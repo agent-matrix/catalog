@@ -1,0 +1,79 @@
+{
+  "description": "Local MCP server that signs x402 USDC payments (Solana, EVM) to buy PrivadoVPN access",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:41+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-privadovpn-x402-mcp.stdio.d1bc191e39",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/privadovpn/x402-mcp",
+    "homepage": "https://github.com/privadovpn/x402-mcp",
+    "repository": "https://github.com/privadovpn/x402-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@privadovpn/x402-mcp@1.1.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.privadovpn/x402-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Base58-encoded Solana secret key used to sign and pay in SPL USDC. At least one of SOLANA_PRIVATE_KEY or EVM_PRIVATE_KEY is required.",
+          "isSecret": true,
+          "name": "SOLANA_PRIVATE_KEY"
+        },
+        {
+          "description": "Hex-encoded EVM private key used to sign EIP-3009 USDC authorizations. At least one of SOLANA_PRIVATE_KEY or EVM_PRIVATE_KEY is required.",
+          "isSecret": true,
+          "name": "EVM_PRIVATE_KEY"
+        },
+        {
+          "description": "Which network to prefer when a quote offers both. Accepts 'solana' or 'evm' ('eip155' is an accepted alias for 'evm'). Defaults to 'solana' if SOLANA_PRIVATE_KEY is set, else 'evm'.",
+          "name": "PREFERRED_NETWORK"
+        },
+        {
+          "description": "Base URL of the x402 payment backend used for catalog, quote, and fulfillment requests. Defaults to https://x402.privadovpn.com.",
+          "name": "X402_BASE_URL"
+        },
+        {
+          "description": "Solana RPC endpoint used to check balances and broadcast transactions. Defaults to https://api.mainnet-beta.solana.com.",
+          "name": "SOLANA_RPC_URL"
+        },
+        {
+          "description": "EVM RPC endpoint used to check balances and broadcast transactions. Required for EVM payments.",
+          "name": "EVM_RPC_URL"
+        }
+      ],
+      "identifier": "@privadovpn/x402-mcp",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.1.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "d1bc191e39",
+    "published_at": "2026-10-30T10:21:30.807917Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.privadovpn/x402-mcp",
+    "server_version": "1.1.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-30T10:21:30.807917Z"
+  },
+  "title": "PrivadoVPN x402 Payer",
+  "type": "mcp_server",
+  "version": "1.1.1"
+}

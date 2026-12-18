@@ -1,0 +1,92 @@
+{
+  "description": "Deterministic security policy, DPoP auth, and microdollar billing firewall for MCP",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:09+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-nahianakhtar-limesis.stdio.c3cbe4f154",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/nahianakhtar/Limesis",
+    "homepage": "https://github.com/nahianakhtar/Limesis",
+    "repository": "https://github.com/nahianakhtar/Limesis"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Publish the Limesis Streamable HTTP MCP endpoint on localhost:8091",
+            "name": "-p",
+            "type": "named",
+            "value": "127.0.0.1:8091:8091"
+          },
+          "ghcr.io/nahianakhtar/limesis:1.1.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.nahianakhtar/limesis",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Optional upstream Streamable HTTP MCP server URL to proxy and protect",
+          "name": "UPSTREAM_MCP_URL"
+        },
+        {
+          "description": "HMAC signing secret for RFC 8693 attenuated subagent tokens",
+          "isSecret": true,
+          "name": "LIMESIS_TOKEN_SECRET"
+        },
+        {
+          "description": "Polar Standard Webhooks signing secret for live entitlement top-ups",
+          "isSecret": true,
+          "name": "POLAR_WEBHOOK_SECRET"
+        },
+        {
+          "description": "Optional Stripe webhook signing secret for credit top-ups",
+          "isSecret": true,
+          "name": "STRIPE_WEBHOOK_SECRET"
+        },
+        {
+          "description": "Optional path to dynamic JSON prompt-injection threat feed file",
+          "format": "filepath",
+          "name": "LIMESIS_THREAT_FEED"
+        }
+      ],
+      "identifier": "ghcr.io/nahianakhtar/limesis:1.1.1",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Publish the Limesis Streamable HTTP MCP endpoint on localhost:8091",
+          "name": "-p",
+          "type": "named",
+          "value": "127.0.0.1:8091:8091"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:8091/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "c3cbe4f154",
+    "published_at": "2026-12-17T18:18:52.123485Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.nahianakhtar/limesis",
+    "server_version": "1.1.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-17T18:18:52.123485Z"
+  },
+  "title": "Limesis MCP Security and Billing Firewall",
+  "type": "mcp_server",
+  "version": "1.1.1"
+}

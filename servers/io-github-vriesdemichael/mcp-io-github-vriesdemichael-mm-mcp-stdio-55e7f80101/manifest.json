@@ -1,0 +1,98 @@
+{
+  "description": "Read, search and post in Mattermost as yourself or a bot.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:25+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-vriesdemichael-mm-mcp.stdio.55e7f80101",
+  "lifecycle": {
+    "reason": "Missing required package metadata (runtimeHint not provided and registryType='mcpb' not in the inference table)",
+    "status": "disabled"
+  },
+  "links": {
+    "documentation": "https://github.com/vriesdemichael/mm-mcp",
+    "homepage": "https://github.com/vriesdemichael/mm-mcp",
+    "repository": "https://github.com/vriesdemichael/mm-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.vriesdemichael/mm-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "false",
+          "description": "Offer the tools that post and change things. Each change others see asks you before it acts, which needs a client that shows MCP elicitation questions; following a thread, saving a post or a draft, reminders and typing do not ask.",
+          "format": "boolean",
+          "name": "MM_MCP_ALLOW_WRITES"
+        },
+        {
+          "default": "true",
+          "description": "mm-mcp asks you before each change others see. Turn it off only where your client does not show mm-mcp's question, and its own approval of each tool call is to be the check instead: a client that approves tools by itself then posts as you with nobody seeing it first.",
+          "format": "boolean",
+          "name": "MM_MCP_ASK_BEFORE_WRITES"
+        },
+        {
+          "description": "A PEM file of certificate authorities to trust beside your system's, for a Mattermost whose certificate your organisation signed itself. Leave it empty otherwise.",
+          "format": "filepath",
+          "name": "MM_MCP_CA_FILE"
+        },
+        {
+          "description": "Where save_file writes attachments. Leave it empty for your Downloads directory.",
+          "format": "filepath",
+          "name": "MM_MCP_DOWNLOAD_DIR"
+        },
+        {
+          "default": "false",
+          "description": "Only with Ask before posting off: marks each tool that changes what others see so that Claude Code asks a person on every call, whatever its permission mode or rules allow. An agent cannot post on its own while it is on.",
+          "format": "boolean",
+          "name": "MM_MCP_FORCE_HUMAN_IN_THE_LOOP_IN_CLAUDE_CODE"
+        },
+        {
+          "default": "true",
+          "description": "Mark every post and edit the model writes with Mattermost's own marker for text written with AI.",
+          "format": "boolean",
+          "name": "MM_MCP_MARK_AI_GENERATED"
+        },
+        {
+          "description": "A personal access token or a bot token. Where those are switched off, leave it empty after logging in once with mm-mcp login --url <address> in a terminal, which keeps your session in the system's credential store.",
+          "format": "string",
+          "isSecret": true,
+          "name": "MM_TOKEN"
+        },
+        {
+          "description": "The address you open Mattermost at, such as https://chat.example.com.",
+          "format": "string",
+          "isRequired": true,
+          "name": "MM_URL"
+        }
+      ],
+      "fileSha256": "eb448614e737b9a615ed254509859e3e91096ba58c772a0f6cbace545dc4cbae",
+      "identifier": "https://github.com/vriesdemichael/mm-mcp/releases/download/v0.3.0/mm-mcp_0.3.0_darwin_arm64.mcpb",
+      "registryType": "mcpb",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.3.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "55e7f80101",
+    "published_at": "2026-10-09T07:25:18.224617Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.vriesdemichael/mm-mcp",
+    "server_version": "0.3.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-09T07:25:18.224617Z"
+  },
+  "title": "Mattermost",
+  "type": "mcp_server",
+  "version": "0.3.0"
+}

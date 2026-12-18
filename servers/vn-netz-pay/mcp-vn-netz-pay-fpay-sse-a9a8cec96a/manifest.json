@@ -1,0 +1,61 @@
+{
+  "description": "Vietnam 78-bank NAPAS 247 & USDT QR, payment webhooks & Cloud Cron (11 MCP tools, OAuth 2.1).",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:25:46+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.vn-netz-pay-fpay.sse.a9a8cec96a",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/phamdoanduc/fpay-plugin-repo",
+    "homepage": "https://github.com/phamdoanduc/fpay-plugin-repo",
+    "repository": "https://github.com/phamdoanduc/fpay-plugin-repo"
+  },
+  "mcp_registration": {
+    "server": {
+      "transport": "SSE",
+      "url": "https://pay.netz.vn/mcp"
+    }
+  },
+  "name": "vn.netz.pay/fpay",
+  "provenance": {
+    "identity_key": "a9a8cec96a",
+    "published_at": "2026-12-15T11:52:35.303271Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "vn.netz.pay/fpay",
+    "server_version": "1.2.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-15T11:52:35.303271Z"
+  },
+  "remotes": [
+    {
+      "headers": [
+        {
+          "description": "Optional scoped AI Token (fp_mcp_... from https://pay.netz.vn/mcp/permissions) for account & transaction tools; 7 public tools work without auth.",
+          "isSecret": true,
+          "name": "Authorization",
+          "value": "Bearer {mcp_token}",
+          "variables": {
+            "mcp_token": {
+              "description": "Scoped AI / MCP Token created at https://pay.netz.vn/mcp/permissions",
+              "isSecret": true,
+              "placeholder": "fp_mcp_..."
+            }
+          }
+        },
+        {
+          "description": "Optional merchant bank/crypto gateway token for get_transactions and verify_payment.",
+          "isSecret": true,
+          "name": "X-Fpay-Token"
+        }
+      ],
+      "type": "streamable-http",
+      "url": "https://pay.netz.vn/mcp"
+    }
+  ],
+  "title": "Fpay.vn \u2014 Vietnam Bank & USDT Payment Reconciliation MCP",
+  "type": "mcp_server",
+  "version": "1.2.0"
+}

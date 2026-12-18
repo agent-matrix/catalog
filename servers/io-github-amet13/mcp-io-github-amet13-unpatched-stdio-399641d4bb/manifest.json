@@ -1,0 +1,88 @@
+{
+  "description": "Is the software you run affected by a vulnerability? Verdicts with evidence and fixed versions",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:07+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Amet13-unpatched.stdio.399641d4bb",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/Amet13/unpatched",
+    "homepage": "https://github.com/Amet13/unpatched",
+    "repository": "https://github.com/Amet13/unpatched"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "The folder with unpatched.yml, mounted where the server works",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={stack_dir},dst=/work",
+            "variables": {
+              "stack_dir": {
+                "description": "The folder that holds unpatched.yml",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/amet13/unpatched:3.0.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Amet13/unpatched",
+  "packages": [
+    {
+      "identifier": "ghcr.io/amet13/unpatched:3.0.0",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp",
+          "valueHint": "command"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "The folder with unpatched.yml, mounted where the server works",
+          "isRequired": true,
+          "name": "--mount",
+          "type": "named",
+          "value": "type=bind,src={stack_dir},dst=/work",
+          "variables": {
+            "stack_dir": {
+              "description": "The folder that holds unpatched.yml",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "399641d4bb",
+    "published_at": "2026-11-24T23:23:54.255538Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Amet13/unpatched",
+    "server_version": "3.0.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-24T23:23:54.255538Z"
+  },
+  "title": "unpatched",
+  "type": "mcp_server",
+  "version": "3.0.0"
+}

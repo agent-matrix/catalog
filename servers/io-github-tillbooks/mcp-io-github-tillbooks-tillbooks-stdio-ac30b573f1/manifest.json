@@ -1,0 +1,78 @@
+{
+  "description": "Agent-first ERP for Swiss SMEs: accounting, QR-bill, MWST/VAT. 50 MCP tools by default, 1164 in all.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:17+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-tillbooks-tillbooks.stdio.ac30b573f1",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/tillbooks/tillbooks",
+    "homepage": "https://github.com/tillbooks/tillbooks",
+    "repository": "https://github.com/tillbooks/tillbooks"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "tillbooks@1.0.0-beta.10"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.tillbooks/tillbooks",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Path to your TILL SQLite ledger. Leave unset for the default (~/.till/till.db); TILL bundles no database.",
+          "name": "TILL_DB_PATH"
+        },
+        {
+          "description": "Where TILL keeps machine-scoped state (diagnostics, backups). Leave unset for the default (~/.till).",
+          "name": "TILL_SUPPORT_DIR"
+        },
+        {
+          "choices": [
+            "essentials",
+            "full"
+          ],
+          "default": "essentials",
+          "description": "Which tools the server lists: essentials (the default, 50 everyday tools; get_api_catalog and call_tool reach almost every other verb) or full (all 1164 verbs).",
+          "name": "TILL_MCP_PROFILE"
+        }
+      ],
+      "identifier": "tillbooks",
+      "packageArguments": [
+        {
+          "description": "Start the TILL MCP server on stdio (the agent interface).",
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.0.0-beta.10"
+    }
+  ],
+  "provenance": {
+    "identity_key": "ac30b573f1",
+    "published_at": "2026-12-14T19:57:39.205809Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.tillbooks/tillbooks",
+    "server_version": "1.0.0-beta.10",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-14T19:57:39.205809Z"
+  },
+  "title": "TILL: Swiss accounting and bookkeeping, an open-source bexio alternative",
+  "type": "mcp_server",
+  "version": "1.0.0-beta.10"
+}

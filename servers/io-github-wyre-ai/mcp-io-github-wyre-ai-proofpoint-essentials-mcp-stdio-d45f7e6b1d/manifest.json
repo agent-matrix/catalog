@@ -1,0 +1,89 @@
+{
+  "description": "MCP server for Proofpoint Essentials -- MSP org, domain, user, licensing, and reporting management.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:05+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-WYRE-AI-proofpoint-essentials-mcp.stdio.d45f7e6b1d",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/WYRE-AI/proofpoint-essentials-mcp",
+    "homepage": "https://github.com/WYRE-AI/proofpoint-essentials-mcp",
+    "repository": "https://github.com/WYRE-AI/proofpoint-essentials-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/wyre-ai/proofpoint-essentials-mcp:v1.1.4"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.WYRE-AI/proofpoint-essentials-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Proofpoint Essentials org-administrator username (used for the X-User header)",
+          "format": "string",
+          "isRequired": true,
+          "name": "PROOFPOINT_ESSENTIALS_USERNAME"
+        },
+        {
+          "description": "Proofpoint Essentials org-administrator password (used for the X-Password header)",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "PROOFPOINT_ESSENTIALS_PASSWORD"
+        },
+        {
+          "default": "us1",
+          "description": "Region subdomain, e.g. 'us1' or 'eu1'. Defaults to 'us1'.",
+          "format": "string",
+          "name": "PROOFPOINT_ESSENTIALS_REGION"
+        },
+        {
+          "default": "stdio",
+          "description": "Transport mode. Set to 'stdio' for local CLI use; the image defaults to 'http' for gateway hosting.",
+          "format": "string",
+          "name": "MCP_TRANSPORT"
+        },
+        {
+          "default": "env",
+          "description": "Credential source: 'env' reads vars locally, 'gateway' expects header injection from the WYRE MCP Gateway.",
+          "format": "string",
+          "name": "AUTH_MODE"
+        },
+        {
+          "default": "info",
+          "description": "Log verbosity: debug, info, warn, error",
+          "format": "string",
+          "name": "LOG_LEVEL"
+        }
+      ],
+      "identifier": "ghcr.io/wyre-ai/proofpoint-essentials-mcp:v1.1.4",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "d45f7e6b1d",
+    "published_at": "2026-12-17T17:27:23.439628Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.WYRE-AI/proofpoint-essentials-mcp",
+    "server_version": "1.1.4",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-17T17:27:23.439628Z"
+  },
+  "title": "Proofpoint Essentials",
+  "type": "mcp_server",
+  "version": "1.1.4"
+}

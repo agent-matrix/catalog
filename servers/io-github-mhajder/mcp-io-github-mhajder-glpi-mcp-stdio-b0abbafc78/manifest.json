@@ -1,0 +1,182 @@
+{
+  "description": "MCP server for GLPI IT service management (tickets, assets, users, knowledge base)",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:56+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-mhajder-glpi-mcp.stdio.b0abbafc78",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/mhajder/glpi-mcp",
+    "homepage": "https://github.com/mhajder/glpi-mcp",
+    "repository": "https://github.com/mhajder/glpi-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "glpi-mcp-server==0.3.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.mhajder/glpi-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "GLPI root URL without /api.php (e.g., https://glpi.example.com); needs GLPI 11.0.6+ or 12",
+          "isRequired": true,
+          "name": "GLPI_URL"
+        },
+        {
+          "description": "OAuth client ID from GLPI Setup > OAuth clients",
+          "isRequired": true,
+          "name": "GLPI_CLIENT_ID"
+        },
+        {
+          "description": "OAuth client secret from GLPI Setup > OAuth clients",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "GLPI_CLIENT_SECRET"
+        },
+        {
+          "description": "GLPI user the tools act as (OAuth password grant)",
+          "isRequired": true,
+          "name": "GLPI_USERNAME"
+        },
+        {
+          "description": "Password of the GLPI user",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "GLPI_PASSWORD"
+        },
+        {
+          "default": "api user",
+          "description": "OAuth scopes to request, space- or comma-separated (add graphql for GraphQL)",
+          "name": "GLPI_SCOPES"
+        },
+        {
+          "default": "auto",
+          "description": "High-Level API version: auto, 2.3 or 3.0",
+          "name": "GLPI_API_VERSION"
+        },
+        {
+          "description": "Entity ID to work in (GLPI-Entity header)",
+          "name": "GLPI_ENTITY"
+        },
+        {
+          "default": "false",
+          "description": "Include sub-entities of GLPI_ENTITY",
+          "name": "GLPI_ENTITY_RECURSIVE"
+        },
+        {
+          "description": "Profile ID to work with (GLPI-Profile header)",
+          "name": "GLPI_PROFILE"
+        },
+        {
+          "default": "true",
+          "description": "Verify SSL certificates",
+          "name": "GLPI_VERIFY_SSL"
+        },
+        {
+          "default": "30",
+          "description": "Total seconds allowed for one request, retries included",
+          "name": "GLPI_TIMEOUT"
+        },
+        {
+          "description": "Custom User-Agent header for outbound GLPI HTTP requests",
+          "name": "GLPI_USER_AGENT"
+        },
+        {
+          "default": "false",
+          "description": "Enable read-only mode to restrict write operations",
+          "name": "READ_ONLY_MODE"
+        },
+        {
+          "default": "false",
+          "description": "Write tools return the request they would send instead of changing GLPI",
+          "name": "DRY_RUN_MODE"
+        },
+        {
+          "description": "Comma-separated list of tags to disable tools for",
+          "name": "DISABLED_TAGS"
+        },
+        {
+          "description": "Maximum size of a tool response in bytes (empty = unlimited)",
+          "name": "RESPONSE_MAX_SIZE"
+        },
+        {
+          "default": "INFO",
+          "description": "Logging level (DEBUG, INFO, WARNING, ERROR, CRITICAL)",
+          "name": "LOG_LEVEL"
+        },
+        {
+          "default": "false",
+          "description": "Enable rate limiting",
+          "name": "RATE_LIMIT_ENABLED"
+        },
+        {
+          "default": "60",
+          "description": "Maximum requests per rate limit window",
+          "name": "RATE_LIMIT_MAX_REQUESTS"
+        },
+        {
+          "default": "1",
+          "description": "Rate limit window in minutes",
+          "name": "RATE_LIMIT_WINDOW_MINUTES"
+        },
+        {
+          "default": "false",
+          "description": "Enable FastMCP tool search transform",
+          "name": "TOOL_SEARCH_ENABLED"
+        },
+        {
+          "default": "bm25",
+          "description": "Tool search strategy (bm25 or regex)",
+          "name": "TOOL_SEARCH_STRATEGY"
+        },
+        {
+          "default": "5",
+          "description": "Maximum tool search results returned by search_tools",
+          "name": "TOOL_SEARCH_MAX_RESULTS"
+        },
+        {
+          "default": "8000",
+          "description": "Port for HTTP server (default: 8000)",
+          "name": "MCP_HTTP_PORT"
+        },
+        {
+          "description": "MCP transport type: stdio, sse, or http (alias: streamable-http)",
+          "name": "MCP_TRANSPORT",
+          "value": "http"
+        }
+      ],
+      "identifier": "glpi-mcp-server",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:{MCP_HTTP_PORT}/mcp"
+      },
+      "version": "0.3.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "b0abbafc78",
+    "published_at": "2026-12-10T16:27:30.484926Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.mhajder/glpi-mcp",
+    "server_version": "0.3.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-10T16:27:30.484926Z"
+  },
+  "title": "GLPI MCP",
+  "type": "mcp_server",
+  "version": "0.3.0"
+}

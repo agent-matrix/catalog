@@ -1,0 +1,104 @@
+{
+  "description": "Unofficial read-only MCP server for several QuickBooks Online company files in one AI session.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:01+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-dkaleganov-qbo-multicompany-mcp.stdio.c0bb23fac1",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/dkaleganov/qbo-multicompany-mcp",
+    "homepage": "https://github.com/dkaleganov/qbo-multicompany-mcp",
+    "repository": "https://github.com/dkaleganov/qbo-multicompany-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "qbo-multicompany-mcp==0.1.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.dkaleganov/qbo-multicompany-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Client ID of your own Intuit app, here or in the --env-file file. A value set here, even a blank one, overrides --env-file.",
+          "name": "QBO_CLIENT_ID"
+        },
+        {
+          "description": "Client Secret of your own Intuit app, here or in the --env-file file. A value set here, even a blank one, overrides --env-file.",
+          "isSecret": true,
+          "name": "QBO_CLIENT_SECRET"
+        },
+        {
+          "description": "sandbox or production; sandbox when unset. A value set here, even a blank one, overrides --env-file.",
+          "name": "QBO_ENV"
+        },
+        {
+          "description": "Where the token store key lives: keychain (the default, macOS only) or env (QBO_TOKEN_KEY). A value set here, even a blank one, overrides --env-file.",
+          "name": "QBO_TOKEN_KEY_SOURCE"
+        },
+        {
+          "description": "The store key when QBO_TOKEN_KEY_SOURCE=env: 32 bytes as 44 characters of base64 or 64 of hex. A value set here, even a blank one, overrides --env-file.",
+          "isSecret": true,
+          "name": "QBO_TOKEN_KEY"
+        },
+        {
+          "description": "Token store directory. Defaults to $XDG_STATE_HOME/qbo-multicompany-mcp, else ~/.local/state/qbo-multicompany-mcp. A git working copy or a cloud-sync folder is refused. A value set here, even a blank one, overrides --env-file.",
+          "name": "QBO_TOKEN_STORE"
+        },
+        {
+          "description": "Set to 1 to register get_attachment, which fetches nothing until QBO_ATTACHMENT_HOSTS pins a host. Off by default. A value set here, even a blank one, overrides --env-file.",
+          "name": "QBO_ALLOW_DOCUMENTS"
+        },
+        {
+          "description": "Comma-separated storage hosts attachment downloads may contact. Empty refuses every download. A value set here, even a blank one, overrides --env-file.",
+          "name": "QBO_ATTACHMENT_HOSTS"
+        }
+      ],
+      "identifier": "qbo-multicompany-mcp",
+      "packageArguments": [
+        {
+          "description": "Path to your private entities.yaml: one entry per company, with its key, display_name, realm_id and environment. Connect each company first with qbo-multicompany-mcp-auth (see the README).",
+          "format": "filepath",
+          "isRequired": true,
+          "name": "--entities",
+          "type": "named"
+        },
+        {
+          "description": "Optional private dotenv file, read only when this flag is passed. A variable already set in the environment wins over the file.",
+          "format": "filepath",
+          "name": "--env-file",
+          "type": "named"
+        }
+      ],
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.2"
+    }
+  ],
+  "provenance": {
+    "identity_key": "c0bb23fac1",
+    "published_at": "2026-11-21T20:57:21.964787Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.dkaleganov/qbo-multicompany-mcp",
+    "server_version": "0.1.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-21T20:57:21.964787Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "0.1.2"
+}

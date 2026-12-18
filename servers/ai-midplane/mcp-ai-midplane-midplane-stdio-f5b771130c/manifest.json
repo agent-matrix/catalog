@@ -1,0 +1,79 @@
+{
+  "description": "A gateway between AI agents and Postgres: table access, masking at the source, approvals and audit.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:18:06+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.ai-midplane-midplane.stdio.f5b771130c",
+  "lifecycle": {
+    "status": "deprecated"
+  },
+  "links": {
+    "documentation": "https://github.com/midplaneai/midplane",
+    "homepage": "https://github.com/midplaneai/midplane",
+    "repository": "https://github.com/midplaneai/midplane"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "midplane@0.26.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "ai.midplane/midplane",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "A token from `midplane token`, verified at start and on every call. It stays in this entry, so give it a --ttl (seconds) as long as the entry should work: the default is an hour.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "MIDPLANE_TOKEN"
+        }
+      ],
+      "identifier": "midplane",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "local",
+          "valueHint": "command"
+        },
+        {
+          "description": "Absolute path to midplane.yaml in local mode: each database's DSN and policy, and the key tokens are verified with (https://midplane.ai/docs/gateway/local-mode). Add the environment variables it names, such as a DSN or the mask salt, to this server's environment.",
+          "format": "filepath",
+          "isRequired": true,
+          "name": "--config",
+          "type": "named"
+        },
+        {
+          "type": "positional",
+          "value": "--stdio",
+          "valueHint": "transport"
+        }
+      ],
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.26.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "f5b771130c",
+    "published_at": "2026-10-29T14:20:51.922949Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "ai.midplane/midplane",
+    "server_version": "0.26.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-14T07:21:58.512895Z"
+  },
+  "title": "Midplane",
+  "type": "mcp_server",
+  "version": "0.26.1"
+}

@@ -1,0 +1,75 @@
+{
+  "description": "Shared Markdown vault for AI assistants: scoped reads, writes only as human-approved proposals.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:00+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-diegochiavarelli-code-memory-gate.stdio.dc9fcbdd12",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/diegochiavarelli-code/memory-gate",
+    "homepage": "https://github.com/diegochiavarelli-code/memory-gate",
+    "repository": "https://github.com/diegochiavarelli-code/memory-gate"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "memory-gate==0.1.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.diegochiavarelli-code/memory-gate",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Postgres connection string of the assistant consumer's login role. The database must already hold the Memory Gate schema and the consumer: see docs/operations.md.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "MG_CONSUMER_ASSISTANT_DSN"
+        }
+      ],
+      "identifier": "memory-gate",
+      "packageArguments": [
+        {
+          "description": "Serve one consumer over standard input and output.",
+          "type": "positional",
+          "value": "--stdio"
+        },
+        {
+          "description": "The consumer to serve. This configuration uses a consumer named assistant, created beforehand with memory-gate-admin.",
+          "isRequired": true,
+          "name": "--consumer",
+          "type": "named",
+          "value": "assistant"
+        }
+      ],
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "dc9fcbdd12",
+    "published_at": "2026-12-14T21:45:22.538055Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.diegochiavarelli-code/memory-gate",
+    "server_version": "0.1.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-14T21:45:22.538055Z"
+  },
+  "title": "Memory Gate",
+  "type": "mcp_server",
+  "version": "0.1.1"
+}

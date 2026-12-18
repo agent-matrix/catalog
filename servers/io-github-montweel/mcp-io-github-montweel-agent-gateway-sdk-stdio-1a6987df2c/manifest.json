@@ -1,0 +1,110 @@
+{
+  "description": "Fail-closed MCP firewall proxy: allow/block/approve tool calls, phone approvals, hash-chained audit",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:00+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-montweel-agent-gateway-sdk.stdio.1a6987df2c",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/montweel/agent-gateway-sdk",
+    "homepage": "https://github.com/montweel/agent-gateway-sdk",
+    "repository": "https://github.com/montweel/agent-gateway-sdk"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "type": "positional",
+            "value": "-i"
+          },
+          {
+            "type": "positional",
+            "value": "--rm"
+          },
+          {
+            "description": "Persistent volume for rules, settings and the audit log.",
+            "name": "-v",
+            "type": "named",
+            "value": "mont-data:/data"
+          },
+          "ghcr.io/montweel/agent-gateway:2.2.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.montweel/agent-gateway-sdk",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Optional agk_ agent key or mws_ workspace key identifying this MCP client.",
+          "isSecret": true,
+          "name": "MONT_AGENT_KEY"
+        }
+      ],
+      "identifier": "ghcr.io/montweel/agent-gateway:2.2.1",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp-stdio"
+        },
+        {
+          "name": "--data-dir",
+          "type": "named",
+          "value": "/data"
+        },
+        {
+          "type": "positional",
+          "value": "--"
+        },
+        {
+          "description": "The wrapped MCP server command, run inside the container (e.g. npx -y @modelcontextprotocol/server-fetch).",
+          "isRepeated": true,
+          "isRequired": true,
+          "type": "positional",
+          "valueHint": "upstream_mcp_command"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "type": "positional",
+          "value": "-i"
+        },
+        {
+          "type": "positional",
+          "value": "--rm"
+        },
+        {
+          "description": "Persistent volume for rules, settings and the audit log.",
+          "name": "-v",
+          "type": "named",
+          "value": "mont-data:/data"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "1a6987df2c",
+    "published_at": "2026-12-04T15:55:58.502544Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.montweel/agent-gateway-sdk",
+    "server_version": "2.2.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-04T15:55:58.502544Z"
+  },
+  "title": "Mont Agent Gateway",
+  "type": "mcp_server",
+  "version": "2.2.1"
+}

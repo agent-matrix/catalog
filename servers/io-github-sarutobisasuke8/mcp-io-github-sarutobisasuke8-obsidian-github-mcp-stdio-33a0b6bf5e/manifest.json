@@ -1,0 +1,110 @@
+{
+  "description": "A permissioned MCP gateway for agent proposals to a Git-backed Obsidian vault.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:55+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-SarutobiSasuke8-obsidian-github-mcp.stdio.33a0b6bf5e",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/SarutobiSasuke8/obsidian-github-mcp",
+    "homepage": "https://github.com/SarutobiSasuke8/obsidian-github-mcp",
+    "repository": "https://github.com/SarutobiSasuke8/obsidian-github-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@sarutobi-sasuke/obsidian-github-mcp@0.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.SarutobiSasuke8/obsidian-github-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "3210",
+          "description": "Loopback HTTP listening port.",
+          "name": "VAULT_MCP_PORT"
+        },
+        {
+          "description": "Owner of the operator-authorised vault repository.",
+          "isRequired": true,
+          "name": "VAULT_MCP_GITHUB_OWNER"
+        },
+        {
+          "description": "Operator-authorised vault repository name.",
+          "isRequired": true,
+          "name": "VAULT_MCP_GITHUB_REPO"
+        },
+        {
+          "description": "Absolute path to the operator-provisioned policy YAML.",
+          "isRequired": true,
+          "name": "VAULT_MCP_POLICY_FILE"
+        },
+        {
+          "description": "Absolute path to the operator-provisioned client-token YAML.",
+          "isRequired": true,
+          "name": "VAULT_MCP_TOKEN_FILE"
+        },
+        {
+          "description": "Required for the token-based quickstart. Alternatively configure all three GitHub App variables documented in README.",
+          "isSecret": true,
+          "name": "GITHUB_TOKEN"
+        },
+        {
+          "description": "GitHub App alternative: set all three App variables instead of GITHUB_TOKEN.",
+          "name": "GITHUB_APP_ID"
+        },
+        {
+          "description": "GitHub App installation ID, required with GITHUB_APP_ID.",
+          "name": "GITHUB_APP_INSTALLATION_ID"
+        },
+        {
+          "description": "Absolute path to the operator-provisioned App private key; required with GITHUB_APP_ID.",
+          "isSecret": true,
+          "name": "GITHUB_APP_PRIVATE_KEY_FILE"
+        }
+      ],
+      "identifier": "@sarutobi-sasuke/obsidian-github-mcp",
+      "registryType": "npm",
+      "transport": {
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer {client_token}",
+            "variables": {
+              "client_token": {
+                "description": "Existing operator-provisioned MCP client token, not the GitHub token.",
+                "isRequired": true,
+                "isSecret": true
+              }
+            }
+          }
+        ],
+        "type": "streamable-http",
+        "url": "http://127.0.0.1:{VAULT_MCP_PORT}/mcp"
+      },
+      "version": "0.1.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "33a0b6bf5e",
+    "published_at": "2026-10-24T17:26:42.418598Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.SarutobiSasuke8/obsidian-github-mcp",
+    "server_version": "0.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-24T17:26:42.418598Z"
+  },
+  "title": "Obsidian GitHub MCP",
+  "type": "mcp_server",
+  "version": "0.1.0"
+}

@@ -1,0 +1,151 @@
+{
+  "description": "Monitor and run restic backups in Backrest: plans, snapshots, operations, logs. Read-only by default",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:19+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-DasRed-backrest-mcp.stdio.65398a947d",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/DasRed/backrest-mcp",
+    "homepage": "https://github.com/DasRed/backrest-mcp",
+    "repository": "https://github.com/DasRed/backrest-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "default": "3000:3000",
+            "description": "Port mapping host:container. The URL below assumes host port 3000.",
+            "isRequired": true,
+            "name": "-p",
+            "type": "named"
+          },
+          "ghcr.io/dasred/backrest-mcp:1.2.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.DasRed/backrest-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "URL of Backrest as reachable from the container",
+          "isRequired": true,
+          "name": "BACKREST_MCP_BACKREST_URL",
+          "placeholder": "http://backrest:9898"
+        },
+        {
+          "description": "Backrest user for HTTP basic auth, leave empty if authentication is disabled in Backrest",
+          "name": "BACKREST_MCP_BACKREST_USERNAME"
+        },
+        {
+          "description": "Password of that user, required together with the username",
+          "isSecret": true,
+          "name": "BACKREST_MCP_BACKREST_PASSWORD"
+        },
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "default": "true",
+          "description": "Only expose the read-only tools",
+          "format": "boolean",
+          "name": "BACKREST_MCP_READ_ONLY"
+        },
+        {
+          "description": "Comma separated tool names to keep, * as wildcard",
+          "name": "BACKREST_MCP_TOOLS_ALLOW",
+          "placeholder": "get_*,list_*"
+        },
+        {
+          "description": "Comma separated tool names to remove, * as wildcard",
+          "name": "BACKREST_MCP_TOOLS_DENY",
+          "placeholder": "run_command,remove_repo"
+        },
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "default": "true",
+          "description": "Replace repository passwords and hook tokens with ******** in returned configs",
+          "format": "boolean",
+          "name": "BACKREST_MCP_MASK_SECRETS"
+        },
+        {
+          "description": "If set, the MCP endpoint requires Authorization: Bearer <token>",
+          "isSecret": true,
+          "name": "BACKREST_MCP_AUTH_TOKEN"
+        },
+        {
+          "description": "Public URL of Backrest for download links, defaults to BACKREST_MCP_BACKREST_URL",
+          "name": "BACKREST_MCP_BACKREST_PUBLIC_URL"
+        },
+        {
+          "default": "60000",
+          "description": "Request timeout against Backrest in milliseconds",
+          "format": "number",
+          "name": "BACKREST_MCP_BACKREST_TIMEOUT"
+        },
+        {
+          "choices": [
+            "fatal",
+            "error",
+            "warn",
+            "info",
+            "debug",
+            "trace",
+            "silent"
+          ],
+          "default": "info",
+          "description": "Log level",
+          "name": "BACKREST_MCP_SERVER_LOG_LEVEL"
+        }
+      ],
+      "identifier": "ghcr.io/dasred/backrest-mcp:1.2.0",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "default": "3000:3000",
+          "description": "Port mapping host:container. The URL below assumes host port 3000.",
+          "isRequired": true,
+          "name": "-p",
+          "type": "named"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "headers": [
+          {
+            "description": "\"Bearer <token>\", only needed when BACKREST_MCP_AUTH_TOKEN is set",
+            "isSecret": true,
+            "name": "Authorization"
+          }
+        ],
+        "type": "streamable-http",
+        "url": "http://localhost:3000/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "65398a947d",
+    "published_at": "2026-11-23T13:49:21.228554Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.DasRed/backrest-mcp",
+    "server_version": "1.2.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-23T13:49:21.228554Z"
+  },
+  "title": "Backrest",
+  "type": "mcp_server",
+  "version": "1.2.0"
+}

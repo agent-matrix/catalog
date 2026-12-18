@@ -1,0 +1,116 @@
+{
+  "description": "Clean transcripts from any yt-dlp site for LLM agents; optional summaries.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:13+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-air-catfish-beesum-min.stdio.5b5d7c551b",
+  "lifecycle": {
+    "reason": "Missing required package metadata (runtimeHint not provided and registryType='nuget' not in the inference table)",
+    "status": "disabled"
+  },
+  "links": {
+    "documentation": "https://github.com/air-catfish/beesum-min",
+    "homepage": "https://github.com/air-catfish/beesum-min",
+    "repository": "https://github.com/air-catfish/beesum-min"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.air-catfish/beesum-min",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "transcript-only",
+          "description": "LLM provider for the summarize tools: transcript-only (default, only get_transcript is offered), ollama, openai-compatible, anthropic or gemini.",
+          "format": "string",
+          "name": "BEESUM_PROVIDER"
+        },
+        {
+          "default": "en",
+          "description": "Comma-separated subtitle languages to download, for example ru,en.",
+          "format": "string",
+          "name": "BEESUM_SUB_LANGS"
+        },
+        {
+          "description": "Set to 1 to allow loopback, private and local-network URLs. Blocked by default because tool arguments are model-controlled.",
+          "format": "string",
+          "name": "BEESUM_ALLOW_PRIVATE_URLS"
+        },
+        {
+          "description": "Proxy URL passed to yt-dlp, for example socks5://127.0.0.1:1080. May contain credentials.",
+          "format": "string",
+          "isSecret": true,
+          "name": "BEESUM_PROXY"
+        },
+        {
+          "default": "http://localhost:11434",
+          "description": "Base URL of the local Ollama server.",
+          "format": "string",
+          "name": "BEESUM_OLLAMA_URL"
+        },
+        {
+          "default": "llama3.2",
+          "description": "Ollama model name used when BEESUM_PROVIDER is ollama.",
+          "format": "string",
+          "name": "BEESUM_OLLAMA_MODEL"
+        },
+        {
+          "default": "8192",
+          "description": "Ollama context window in tokens. Raise it if long transcripts are cut off.",
+          "format": "number",
+          "name": "BEESUM_OLLAMA_NUM_CTX"
+        },
+        {
+          "default": "1024",
+          "description": "Maximum output tokens for the cloud providers.",
+          "format": "number",
+          "name": "BEESUM_MAX_TOKENS"
+        },
+        {
+          "description": "API key that enables the OpenAI-compatible provider.",
+          "format": "string",
+          "isSecret": true,
+          "name": "OPENAI_API_KEY"
+        },
+        {
+          "description": "API key that enables the Anthropic provider.",
+          "format": "string",
+          "isSecret": true,
+          "name": "ANTHROPIC_API_KEY"
+        },
+        {
+          "description": "API key that enables the Gemini provider.",
+          "format": "string",
+          "isSecret": true,
+          "name": "GEMINI_API_KEY"
+        }
+      ],
+      "identifier": "beesum-mcp",
+      "registryType": "nuget",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.4.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "5b5d7c551b",
+    "published_at": "2026-12-04T14:31:41.734833Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.air-catfish/beesum-min",
+    "server_version": "0.4.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-04T14:31:41.734833Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "0.4.0"
+}

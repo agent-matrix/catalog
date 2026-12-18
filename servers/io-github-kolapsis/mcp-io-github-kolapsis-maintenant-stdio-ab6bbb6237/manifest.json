@@ -1,0 +1,102 @@
+{
+  "description": "Docker monitoring for AI agents: logs, history, alerts. Can ack alerts; never touches containers.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:36+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-kOlapsis-maintenant.stdio.ab6bbb6237",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/kOlapsis/maintenant",
+    "homepage": "https://github.com/kOlapsis/maintenant",
+    "repository": "https://github.com/kOlapsis/maintenant"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Docker volume holding the maintenant database of the running instance, mounted at /data.",
+            "isRequired": true,
+            "name": "--volume",
+            "type": "named",
+            "value": "{data_volume}:/data",
+            "variables": {
+              "data_volume": {
+                "default": "maintenant-data",
+                "description": "Name of the volume your maintenant container mounts at /data.",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "description": "Docker socket, read-only, needed by the tools that read containers and logs.",
+            "isRequired": true,
+            "name": "--volume",
+            "type": "named",
+            "value": "/var/run/docker.sock:/var/run/docker.sock:ro"
+          },
+          "ghcr.io/kolapsis/maintenant:1.14.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.kOlapsis/maintenant",
+  "packages": [
+    {
+      "identifier": "ghcr.io/kolapsis/maintenant:1.14.0",
+      "packageArguments": [
+        {
+          "isRequired": true,
+          "type": "positional",
+          "value": "--mcp-stdio"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Docker volume holding the maintenant database of the running instance, mounted at /data.",
+          "isRequired": true,
+          "name": "--volume",
+          "type": "named",
+          "value": "{data_volume}:/data",
+          "variables": {
+            "data_volume": {
+              "default": "maintenant-data",
+              "description": "Name of the volume your maintenant container mounts at /data.",
+              "isRequired": true
+            }
+          }
+        },
+        {
+          "description": "Docker socket, read-only, needed by the tools that read containers and logs.",
+          "isRequired": true,
+          "name": "--volume",
+          "type": "named",
+          "value": "/var/run/docker.sock:/var/run/docker.sock:ro"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "ab6bbb6237",
+    "published_at": "2026-12-16T14:56:17.975207Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.kOlapsis/maintenant",
+    "server_version": "1.14.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-16T14:56:17.975207Z"
+  },
+  "title": "maintenant",
+  "type": "mcp_server",
+  "version": "1.14.0"
+}

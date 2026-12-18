@@ -1,0 +1,101 @@
+{
+  "description": "Pay per call in NGT on Base: call any NGT x402 paywalled API with a capped budget. Signed locally.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:28+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Har50-ngtchain.stdio.5beb387e45",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/Har50/New-network",
+    "homepage": "https://github.com/Har50/New-network",
+    "repository": "https://github.com/Har50/New-network"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@ngtchain/mcp@1.7.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Har50/ngtchain",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Wallet key that signs NGT payments. Use a dedicated wallet.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "NGT_AGENT_PRIVATE_KEY"
+        },
+        {
+          "description": "Most one call may pay, in NGT. Default 0.01.",
+          "format": "string",
+          "name": "NGT_MAX_PRICE"
+        },
+        {
+          "description": "Most pay_and_fetch may spend per server session, in NGT. Default 0.1.",
+          "format": "string",
+          "name": "NGT_SESSION_BUDGET"
+        },
+        {
+          "description": "Most one call may pay, in USDC on Base. Default 0, which keeps USDC off.",
+          "format": "string",
+          "name": "NGT_USDC_MAX_PRICE"
+        },
+        {
+          "description": "Most pay_and_fetch may spend per server session, in USDC, separate from the NGT budget. Default 0, which keeps USDC off.",
+          "format": "string",
+          "name": "NGT_USDC_SESSION_BUDGET"
+        },
+        {
+          "description": "Token to pay when a seller takes both NGT and USDC: NGT or USDC. Default NGT.",
+          "format": "string",
+          "name": "NGT_PREFERRED_CURRENCY"
+        },
+        {
+          "description": "Most one fund_agent_wallet request may ask the user's browser wallet to send, in NGT. Default 10.",
+          "format": "string",
+          "name": "NGT_MAX_FUNDING"
+        },
+        {
+          "description": "Headers sent to one host only, as JSON, e.g. {\"api.example.com\":{\"x-api-key\":\"...\"}}. The model never sees them.",
+          "format": "string",
+          "isSecret": true,
+          "name": "NGT_HOST_HEADERS"
+        },
+        {
+          "description": "Folder for the local activity log and the pause flag. Default ~/.ngtchain.",
+          "format": "string",
+          "name": "NGT_HOME"
+        }
+      ],
+      "identifier": "@ngtchain/mcp",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.7.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "5beb387e45",
+    "published_at": "2026-11-12T13:16:31.235514Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Har50/ngtchain",
+    "server_version": "1.7.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-12T13:16:31.235514Z"
+  },
+  "title": "NextGen Token",
+  "type": "mcp_server",
+  "version": "1.7.0"
+}

@@ -1,0 +1,110 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/eranyonai/conning:0.6.2"
+      }
+    }
+  ],
+  "description": "Run commands on your remote test machines over SSH without the agent ever seeing a secret.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:22+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/EranYonai/Conning",
+  "id": "tool.io-github-eranyonai-conning.0586c21b53",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/EranYonai/Conning",
+    "homepage": "https://github.com/EranYonai/Conning",
+    "repository": "https://github.com/EranYonai/Conning"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Run commands on your remote test machines over SSH without the agent ever seeing a secret.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.EranYonai/conning",
+      "request_type": "POST",
+      "url": "https://github.com/EranYonai/Conning"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "name": "--network",
+            "type": "named",
+            "value": "host"
+          },
+          {
+            "name": "--volume",
+            "type": "named",
+            "value": "{conning_home}:/conning",
+            "variables": {
+              "conning_home": {
+                "description": "Absolute path of Conning's config folder on your machine (usually ~/.config/conning, expanded)",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "name": "--volume",
+            "type": "named",
+            "value": "{ssh_auth_sock}:/ssh-agent",
+            "variables": {
+              "ssh_auth_sock": {
+                "description": "Your ssh-agent socket ($SSH_AUTH_SOCK; /run/host-services/ssh-auth.sock on Docker Desktop for Mac)",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "name": "--env",
+            "type": "named",
+            "value": "SSH_AUTH_SOCK=/ssh-agent"
+          },
+          "ghcr.io/eranyonai/conning:0.6.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.EranYonai/conning",
+  "provenance": {
+    "identity_key": "79997e5c40",
+    "promoted_from": "mcp.io-github-EranYonai-conning.stdio.79997e5c40",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.EranYonai/conning",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-EranYonai-conning.stdio.79997e5c40",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/EranYonai/Conning",
+  "summary": "Run commands on your remote test machines over SSH without the agent ever seeing a secret.",
+  "tags": [
+    "commands",
+    "conning",
+    "machines",
+    "over",
+    "remote",
+    "test",
+    "without"
+  ],
+  "title": "Conning",
+  "type": "tool",
+  "version": "0.6.2"
+}

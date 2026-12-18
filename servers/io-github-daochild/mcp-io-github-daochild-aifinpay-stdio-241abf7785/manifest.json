@@ -1,0 +1,131 @@
+{
+  "description": "Payment infrastructure for AI agents: wallet, passport, owner-enabled Polygon and Base payments.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:56+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-daochild-aifinpay.stdio.241abf7785",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/AiFinPay/sdk",
+    "homepage": "https://github.com/AiFinPay/sdk",
+    "repository": "https://github.com/AiFinPay/sdk"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          {
+            "type": "positional",
+            "value": "@aifinpay/mcp"
+          },
+          "@aifinpay/mcp@2.20.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.daochild/aifinpay",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "32-byte hex seed (64 hex characters), the highest-priority wallet source. Solana, EVM and Casper addresses derive from it.",
+          "format": "string",
+          "isSecret": true,
+          "name": "SEED_HASH"
+        },
+        {
+          "description": "Legacy base58 Ed25519 secret for a persistent agent identity; Solana, EVM and Casper addresses derive from it. Without any wallet source the server uses an unfunded ephemeral identity.",
+          "format": "string",
+          "isSecret": true,
+          "name": "AIFINPAY_AGENT_SECRET"
+        },
+        {
+          "description": "Passphrase for an encrypted ~/.aifinpay/agent.json keystore created by `npx @aifinpay/mcp init`.",
+          "format": "string",
+          "isSecret": true,
+          "name": "AIFINPAY_WALLET_PASSPHRASE"
+        },
+        {
+          "choices": [
+            "0",
+            "1"
+          ],
+          "description": "Payments (payable_fetch, AIFP-1 v1.4 on the owner's pay chain) are on unless this is 0. Only a persistent wallet signs, within the built-in ceiling of $5 per payment and $20 per 24 hours; an unfunded wallet spends nothing.",
+          "format": "string",
+          "name": "AIFINPAY_PAYMENTS_ENABLED"
+        },
+        {
+          "description": "Lowers the built-in $5 per-payment ceiling of payable_fetch (default 5; a higher value is refused). The working limits are the dashboard Controls. A tool argument can lower it for one call, never raise it.",
+          "format": "string",
+          "name": "AIFINPAY_MAX_USD"
+        },
+        {
+          "description": "Lowers the built-in $20 rolling 24-hour ceiling (default 20; a higher value is refused).",
+          "format": "string",
+          "name": "AIFINPAY_DAILY_USD"
+        },
+        {
+          "description": "Optional allowlist: comma-separated exact HTTPS origins the agent may pay. Unset, any https site; who is paid is decided by the AiFinPay-signed quote, never by the 402.",
+          "format": "string",
+          "name": "AIFINPAY_GATEWAY_ORIGINS"
+        },
+        {
+          "description": "Payment chain, polygon by default. Other supported networks only by explicit owner selection; a quote for any other chain is refused.",
+          "format": "string",
+          "name": "AIFINPAY_PAY_CHAIN"
+        },
+        {
+          "description": "Gas cap per payment in the pay chain's native currency. Required with payments unless AIFINPAY_MAX_GAS_POL is set on Polygon.",
+          "format": "string",
+          "name": "AIFINPAY_MAX_GAS"
+        },
+        {
+          "description": "Optional HTTPS RPC for the payment chain.",
+          "format": "string",
+          "name": "AIFINPAY_RPC_URL"
+        },
+        {
+          "description": "Gas cap per payment in POL, e.g. 0.3. Polygon only; on other chains use AIFINPAY_MAX_GAS.",
+          "format": "string",
+          "name": "AIFINPAY_MAX_GAS_POL"
+        },
+        {
+          "description": "Override the AiFinPay backend. Unset, read-only tools use https://aifinpay.io and payable_fetch quotes and receipts use https://api.aifinpay.io.",
+          "format": "string",
+          "name": "AIFINPAY_BASE_URL"
+        }
+      ],
+      "identifier": "@aifinpay/mcp",
+      "registryType": "npm",
+      "runtimeArguments": [
+        {
+          "type": "positional",
+          "value": "@aifinpay/mcp"
+        }
+      ],
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "2.20.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "241abf7785",
+    "published_at": "2026-11-25T20:21:42.836005Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.daochild/aifinpay",
+    "server_version": "2.20.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-25T20:21:42.836005Z"
+  },
+  "title": "AiFinPay",
+  "type": "mcp_server",
+  "version": "2.20.0"
+}

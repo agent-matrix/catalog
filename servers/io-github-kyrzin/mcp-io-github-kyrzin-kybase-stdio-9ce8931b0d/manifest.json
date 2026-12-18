@@ -1,0 +1,100 @@
+{
+  "description": "Self-hosted Markdown memory for AI agents: notes you can read and edit, with hybrid search.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:35+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Kyrzin-kybase.stdio.9ce8931b0d",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/Kyrzin/kybase",
+    "homepage": "https://github.com/Kyrzin/kybase",
+    "repository": "https://github.com/Kyrzin/kybase"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "kybase-mcp@0.2.4"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Kyrzin/kybase",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Where the embedded database and instance secret live. Defaults to ~/.kybase",
+          "format": "string",
+          "name": "KYBASE_DATA_DIR"
+        },
+        {
+          "choices": [
+            "ollama",
+            "google",
+            "openai"
+          ],
+          "default": "ollama",
+          "description": "Embedding provider for semantic search",
+          "format": "string",
+          "name": "EMBEDDING_PROVIDER"
+        },
+        {
+          "description": "Ollama endpoint for local embeddings. Without any provider, full-text search still works",
+          "format": "string",
+          "name": "OLLAMA_URL",
+          "placeholder": "http://localhost:11434"
+        },
+        {
+          "default": "embeddinggemma",
+          "description": "Ollama embedding model",
+          "format": "string",
+          "name": "OLLAMA_MODEL"
+        },
+        {
+          "description": "Google API key, when EMBEDDING_PROVIDER=google. Sends note text to Google",
+          "format": "string",
+          "isSecret": true,
+          "name": "GOOGLE_API_KEY"
+        },
+        {
+          "description": "OpenAI API key, when EMBEDDING_PROVIDER=openai. Sends note text to OpenAI",
+          "format": "string",
+          "isSecret": true,
+          "name": "OPENAI_API_KEY"
+        },
+        {
+          "description": "Use an existing Kybase Postgres instead of the embedded one (migrations are left to the app)",
+          "format": "string",
+          "isSecret": true,
+          "name": "DATABASE_URL"
+        }
+      ],
+      "identifier": "kybase-mcp",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.2.4"
+    }
+  ],
+  "provenance": {
+    "identity_key": "9ce8931b0d",
+    "published_at": "2026-10-29T19:47:33.9454Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Kyrzin/kybase",
+    "server_version": "0.2.4",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-29T19:47:33.9454Z"
+  },
+  "title": "Kybase",
+  "type": "mcp_server",
+  "version": "0.2.4"
+}

@@ -1,0 +1,99 @@
+{
+  "description": "Read-only MySQL access, with the database and server switchable mid-conversation.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:00+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-shibbirweb-mcp-mysql-read-only.stdio.d45c970977",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/shibbirweb/mcp-mysql-read-only",
+    "homepage": "https://github.com/shibbirweb/mcp-mysql-read-only",
+    "repository": "https://github.com/shibbirweb/mcp-mysql-read-only"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "docker.io/shibbirweb/mcp-mysql-read-only:1.1.4"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.shibbirweb/mcp-mysql-read-only",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Hostname of the MySQL server. Use host.docker.internal to reach the host",
+          "format": "string",
+          "name": "MYSQL_HOST"
+        },
+        {
+          "description": "Port of the MySQL server. Defaults to 3306",
+          "format": "number",
+          "name": "MYSQL_PORT"
+        },
+        {
+          "description": "MySQL user. Prefer an account holding only SELECT grants",
+          "format": "string",
+          "name": "MYSQL_USER"
+        },
+        {
+          "description": "Password for MYSQL_USER. Empty when the account has none",
+          "format": "string",
+          "isSecret": true,
+          "name": "MYSQL_PASSWORD"
+        },
+        {
+          "description": "Database to open at startup. Can be changed later without restarting",
+          "format": "string",
+          "name": "MYSQL_DATABASE"
+        },
+        {
+          "description": "JSON object of named connections to switch between, keyed by profile name",
+          "format": "string",
+          "isSecret": true,
+          "name": "MYSQL_PROFILES"
+        },
+        {
+          "description": "Which MYSQL_PROFILES entry to start on",
+          "format": "string",
+          "name": "MYSQL_DEFAULT_PROFILE"
+        },
+        {
+          "description": "Connection timeout in milliseconds. Defaults to 10000",
+          "format": "number",
+          "name": "MYSQL_CONNECT_TIMEOUT_MS"
+        },
+        {
+          "description": "Server-side query timeout in milliseconds. Defaults to 30000",
+          "format": "number",
+          "name": "MYSQL_QUERY_TIMEOUT_MS"
+        }
+      ],
+      "identifier": "docker.io/shibbirweb/mcp-mysql-read-only:1.1.4",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "d45c970977",
+    "published_at": "2026-09-22T08:09:13.651131Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.shibbirweb/mcp-mysql-read-only",
+    "server_version": "1.1.4",
+    "source": "mcp-registry",
+    "updated_at": "2026-09-22T08:09:13.651131Z"
+  },
+  "title": "MySQL (read-only, switchable)",
+  "type": "mcp_server",
+  "version": "1.1.4"
+}

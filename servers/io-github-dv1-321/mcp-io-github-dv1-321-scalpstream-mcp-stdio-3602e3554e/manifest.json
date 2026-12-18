@@ -1,0 +1,70 @@
+{
+  "description": "Pay-per-call recalls, border waits, fuel, air quality, wash-sale checks via x402; your engine too.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:19+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-DV1-321-scalpstream-mcp.stdio.3602e3554e",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/DV1-321/scalpstream-mcp",
+    "homepage": "https://github.com/DV1-321/scalpstream-mcp",
+    "repository": "https://github.com/DV1-321/scalpstream-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/dv1-321/scalpstream-mcp:v0.1.14"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.DV1-321/scalpstream-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Base-mainnet private key holding a little USDC, used to pay per call. Leave unset to run in preview-only mode, where every paid tool returns the free preview and the exact price instead. Gas is sponsored by the facilitator, so the wallet needs USDC and no ETH. Use a throwaway key.",
+          "isSecret": true,
+          "name": "EVM_BASE_PRIVATE_KEY"
+        },
+        {
+          "description": "Refuse any single call quoted above this many dollars. Defaults to 0.10; 0 turns spending off. Checked before anything is signed, so a refusal costs nothing.",
+          "name": "SCALPMCP_MAX_PRICE_USD"
+        },
+        {
+          "description": "Refuse once this process has spent this many dollars in total. Defaults to 2.00; 0 turns spending off.",
+          "name": "SCALPMCP_BUDGET_USD"
+        },
+        {
+          "description": "For ScalpStream managed-trading subscribers only: the status token from the enrolment page (st-...), read by my_engine_status. It reads that one engine's status and can do nothing else. Leave unset otherwise.",
+          "isSecret": true,
+          "name": "SCALPSTREAM_STATUS_TOKEN"
+        }
+      ],
+      "identifier": "ghcr.io/dv1-321/scalpstream-mcp:v0.1.14",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "3602e3554e",
+    "published_at": "2026-11-12T23:53:18.052728Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.DV1-321/scalpstream-mcp",
+    "server_version": "0.1.14",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-12T23:53:18.052728Z"
+  },
+  "title": "ScalpStream Data",
+  "type": "mcp_server",
+  "version": "0.1.14"
+}

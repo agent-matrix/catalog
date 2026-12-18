@@ -1,0 +1,110 @@
+{
+  "description": "Connect WhatsApp to Claude and any MCP client: search, read, send. Runs on your machine.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:09+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-tao-clstr-whatsapp-mcp.stdio.6fcc4aed47",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/tao-clstr/whatsapp-mcp",
+    "homepage": "https://github.com/tao-clstr/whatsapp-mcp",
+    "repository": "https://github.com/tao-clstr/whatsapp-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "wamcp-server@0.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.tao-clstr/whatsapp-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Where the WhatsApp session, the message database and the owner token are stored. Default: ~/.wamcp",
+          "format": "filepath",
+          "name": "WAMCP_DATA_DIR"
+        },
+        {
+          "description": "Set to 1 to disable every tool that sends or marks messages as read.",
+          "format": "boolean",
+          "name": "WAMCP_READ_ONLY"
+        },
+        {
+          "description": "Folder that send_file and send_voice_message may read from. Unset: sending from a path is disabled.",
+          "format": "filepath",
+          "name": "WAMCP_SEND_DIR"
+        },
+        {
+          "default": "10",
+          "description": "Send limit per minute across all sending tools. Default: 10",
+          "format": "number",
+          "name": "WAMCP_MAX_SENDS_PER_MINUTE"
+        },
+        {
+          "description": "Where downloaded media is written. Default: <data dir>/media",
+          "format": "filepath",
+          "name": "WAMCP_MEDIA_DIR"
+        },
+        {
+          "description": "HTTP mode only (serve --http): public https URL of your tunnel, used as the OAuth issuer.",
+          "format": "string",
+          "name": "WAMCP_PUBLIC_URL"
+        },
+        {
+          "description": "HTTP mode only: owner token that approves OAuth sign-ins. Default: generated in <data dir>/owner-token.",
+          "format": "string",
+          "isSecret": true,
+          "name": "WAMCP_OWNER_TOKEN"
+        },
+        {
+          "default": "127.0.0.1",
+          "description": "HTTP mode only: bind address. Default: 127.0.0.1",
+          "format": "string",
+          "name": "WAMCP_HOST"
+        },
+        {
+          "default": "3939",
+          "description": "HTTP mode only: port. Default: 3939",
+          "format": "number",
+          "name": "WAMCP_PORT"
+        }
+      ],
+      "identifier": "wamcp-server",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "serve"
+        }
+      ],
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "6fcc4aed47",
+    "published_at": "2026-12-17T13:11:37.127633Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.tao-clstr/whatsapp-mcp",
+    "server_version": "0.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-17T13:11:37.127633Z"
+  },
+  "title": "wamcp",
+  "type": "mcp_server",
+  "version": "0.1.0"
+}

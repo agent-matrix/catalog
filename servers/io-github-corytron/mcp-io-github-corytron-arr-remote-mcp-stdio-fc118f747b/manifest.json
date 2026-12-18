@@ -1,0 +1,107 @@
+{
+  "description": "Remote MCP for Sonarr: TV library, health, queue, stuck-import triage, add series, searches.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:43+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-corytron-arr-remote-mcp.stdio.fc118f747b",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/corytron/arr-remote-mcp",
+    "homepage": "https://github.com/corytron/arr-remote-mcp",
+    "repository": "https://github.com/corytron/arr-remote-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/corytron/arr-remote-mcp:v2.0-beta.7"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.corytron/arr-remote-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Public https origin of this server; the MCP URL is this plus /mcp",
+          "isRequired": true,
+          "name": "ARR_MCP_PUBLIC_URL"
+        },
+        {
+          "description": "Sonarr's URL as this container reaches it, http://<host>:8989 (plus any URL base). At least one app is needed",
+          "name": "ARR_MCP_SONARR_URL"
+        },
+        {
+          "description": "Sonarr API key (Settings > General); required with ARR_MCP_SONARR_URL",
+          "isSecret": true,
+          "name": "ARR_MCP_SONARR_API_KEY"
+        },
+        {
+          "description": "Optional: Radarr's URL as this container reaches it, http://<host>:7878 (plus any URL base)",
+          "name": "ARR_MCP_RADARR_URL"
+        },
+        {
+          "description": "Radarr API key (Settings > General); required with ARR_MCP_RADARR_URL",
+          "isSecret": true,
+          "name": "ARR_MCP_RADARR_API_KEY"
+        },
+        {
+          "description": "Optional: Bazarr's URL as this container reaches it, http://<host>:6767 (plus any URL base)",
+          "name": "ARR_MCP_BAZARR_URL"
+        },
+        {
+          "description": "Bazarr API key (Settings > General); required with ARR_MCP_BAZARR_URL",
+          "isSecret": true,
+          "name": "ARR_MCP_BAZARR_API_KEY"
+        },
+        {
+          "description": "Optional: Prowlarr's URL as this container reaches it, http://<host>:9696",
+          "name": "ARR_MCP_PROWLARR_URL"
+        },
+        {
+          "description": "Prowlarr API key (Settings > General > Security); required with ARR_MCP_PROWLARR_URL",
+          "isSecret": true,
+          "name": "ARR_MCP_PROWLARR_API_KEY"
+        },
+        {
+          "description": "Optional: Profilarr 2.x's URL as this container reaches it, http://<host>:6868",
+          "name": "ARR_MCP_PROFILARR_URL"
+        },
+        {
+          "description": "Profilarr API key (Settings > Security), scoped: read on System, Databases and Jobs, write on Databases for the pull; required with ARR_MCP_PROFILARR_URL",
+          "isSecret": true,
+          "name": "ARR_MCP_PROFILARR_API_KEY"
+        },
+        {
+          "description": "true turns on delete_series (off by default)",
+          "name": "ARR_MCP_ENABLE_DELETE"
+        }
+      ],
+      "identifier": "ghcr.io/corytron/arr-remote-mcp:v2.0-beta.7",
+      "registryType": "oci",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:8080/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "fc118f747b",
+    "published_at": "2026-12-18T08:15:21.865749Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.corytron/arr-remote-mcp",
+    "server_version": "2.0-beta.7",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-18T08:15:21.865749Z"
+  },
+  "title": "Arr Remote MCP",
+  "type": "mcp_server",
+  "version": "2.0-beta.7"
+}

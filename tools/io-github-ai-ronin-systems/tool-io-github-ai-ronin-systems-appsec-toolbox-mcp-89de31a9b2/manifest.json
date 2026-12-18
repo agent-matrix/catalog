@@ -1,0 +1,140 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/ai-ronin-systems/appsec-toolbox-mcp:0.3.0"
+      }
+    }
+  ],
+  "description": "Passive AppSec scanners as eight parameterless MCP tools; the audited repository is data.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:13+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/ai-ronin-systems/appsec-toolbox-mcp",
+  "id": "tool.io-github-ai-ronin-systems-appsec-toolbox-mcp.89de31a9b2",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/ai-ronin-systems/appsec-toolbox-mcp",
+    "homepage": "https://github.com/ai-ronin-systems/appsec-toolbox-mcp",
+    "repository": "https://github.com/ai-ronin-systems/appsec-toolbox-mcp"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Passive AppSec scanners as eight parameterless MCP tools; the audited repository is data.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.ai-ronin-systems/appsec-toolbox-mcp",
+      "request_type": "POST",
+      "url": "https://github.com/ai-ronin-systems/appsec-toolbox-mcp"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Read-only root filesystem",
+            "name": "--read-only",
+            "type": "named"
+          },
+          {
+            "description": "Drop all Linux capabilities",
+            "name": "--cap-drop",
+            "type": "named",
+            "value": "ALL"
+          },
+          {
+            "description": "No privilege escalation",
+            "name": "--security-opt",
+            "type": "named",
+            "value": "no-new-privileges:true"
+          },
+          {
+            "description": "Scanner caches; counts toward --memory",
+            "name": "--tmpfs",
+            "type": "named",
+            "value": "/tmp:rw,nosuid,nodev,size=3g"
+          },
+          {
+            "description": "Memory cap, including the /tmp tmpfs",
+            "name": "--memory",
+            "type": "named",
+            "value": "6g"
+          },
+          {
+            "description": "Process cap",
+            "name": "--pids-limit",
+            "type": "named",
+            "value": "512"
+          },
+          {
+            "description": "The repository to audit, mounted read-only",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={target_dir},dst=/runner/target,readonly",
+            "variables": {
+              "target_dir": {
+                "description": "Absolute host path of the repository to audit",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "description": "Where reports, the run manifest, and the audit log are written",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={output_dir},dst=/runner/output",
+            "variables": {
+              "output_dir": {
+                "description": "Absolute host path for the evidence; must be writable by the container user",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/ai-ronin-systems/appsec-toolbox-mcp:0.3.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.ai-ronin-systems/appsec-toolbox-mcp",
+  "provenance": {
+    "identity_key": "1d09ea3d83",
+    "promoted_from": "mcp.io-github-ai-ronin-systems-appsec-toolbox-mcp.stdio.1d09ea3d83",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.ai-ronin-systems/appsec-toolbox-mcp",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-ai-ronin-systems-appsec-toolbox-mcp.stdio.1d09ea3d83",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/ai-ronin-systems/appsec-toolbox-mcp",
+  "summary": "Passive AppSec scanners as eight parameterless MCP tools; the audited repository is data.",
+  "tags": [
+    "appsec",
+    "audited",
+    "eight",
+    "parameterless",
+    "passive",
+    "scanners",
+    "toolbox",
+    "tools"
+  ],
+  "title": "AppSec Toolbox MCP",
+  "type": "tool",
+  "version": "0.3.0"
+}

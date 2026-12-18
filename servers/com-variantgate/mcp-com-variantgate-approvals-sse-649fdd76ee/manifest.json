@@ -1,0 +1,53 @@
+{
+  "description": "Human approval for AI agents: ask before a risky action, act only once a person approves.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:19:30+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.com-variantgate-approvals.sse.649fdd76ee",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {},
+  "mcp_registration": {
+    "server": {
+      "transport": "SSE",
+      "url": "https://api.variantgate.com/mcp"
+    }
+  },
+  "name": "com.variantgate/approvals",
+  "provenance": {
+    "identity_key": "649fdd76ee",
+    "published_at": "2026-12-04T07:34:17.280366Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "com.variantgate/approvals",
+    "server_version": "2026.12.4",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-04T07:34:17.280366Z"
+  },
+  "remotes": [
+    {
+      "headers": [
+        {
+          "description": "A VariantGate agent key as a bearer token. Make one free at https://variantgate.com/login (no email needed). A key can ask for approval but never approve anything.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "Authorization",
+          "value": "Bearer {agent_key}",
+          "variables": {
+            "agent_key": {
+              "description": "Your VariantGate agent key (starts with gl_)",
+              "isRequired": true,
+              "isSecret": true
+            }
+          }
+        }
+      ],
+      "type": "streamable-http",
+      "url": "https://api.variantgate.com/mcp"
+    }
+  ],
+  "title": "VariantGate",
+  "type": "mcp_server",
+  "version": "2026.12.4"
+}

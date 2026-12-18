@@ -1,0 +1,109 @@
+{
+  "description": "Shared memory, work claims and handoffs so parallel AI coding sessions stop colliding.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:41+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Neoo-Blue-commons-memory.stdio.a49b884708",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/Neoo-Blue/commons-memory",
+    "homepage": "https://github.com/Neoo-Blue/commons-memory",
+    "repository": "https://github.com/Neoo-Blue/commons-memory"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Keep stdin open for the stdio transport",
+            "name": "-i",
+            "type": "named"
+          },
+          {
+            "description": "Named volume so memory survives between runs",
+            "name": "-v",
+            "type": "named",
+            "value": "commons-data:/data"
+          },
+          {
+            "description": "A single local client over stdio needs no agent key",
+            "name": "-e",
+            "type": "named",
+            "value": "COMMONS_REQUIRE_KEYS=0"
+          },
+          "ghcr.io/neoo-blue/commons-memory:0.33.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Neoo-Blue/commons-memory",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "agent",
+          "description": "Name this client goes by in Commons",
+          "name": "COMMONS_AGENT"
+        },
+        {
+          "default": "lite",
+          "description": "Tool listing: lite, core or all",
+          "name": "COMMONS_TOOLS"
+        }
+      ],
+      "identifier": "ghcr.io/neoo-blue/commons-memory:0.33.2",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "serve"
+        },
+        {
+          "name": "--transport",
+          "type": "named",
+          "value": "stdio"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Keep stdin open for the stdio transport",
+          "name": "-i",
+          "type": "named"
+        },
+        {
+          "description": "Named volume so memory survives between runs",
+          "name": "-v",
+          "type": "named",
+          "value": "commons-data:/data"
+        },
+        {
+          "description": "A single local client over stdio needs no agent key",
+          "name": "-e",
+          "type": "named",
+          "value": "COMMONS_REQUIRE_KEYS=0"
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "a49b884708",
+    "published_at": "2026-10-17T00:00:28.47802Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Neoo-Blue/commons-memory",
+    "server_version": "0.33.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-17T00:00:28.47802Z"
+  },
+  "title": "Commons",
+  "type": "mcp_server",
+  "version": "0.33.2"
+}

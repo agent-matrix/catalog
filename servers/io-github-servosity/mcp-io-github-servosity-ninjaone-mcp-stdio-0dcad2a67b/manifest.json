@@ -1,0 +1,110 @@
+{
+  "description": "Every NinjaOne report, plus a local store that answers fleet-wide questions no single API call can",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:57+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Servosity-ninjaone-mcp.stdio.0dcad2a67b",
+  "lifecycle": {
+    "reason": "Missing required package metadata (runtimeHint not provided and registryType='mcpb' not in the inference table)",
+    "status": "disabled"
+  },
+  "links": {
+    "documentation": "https://github.com/servosity/msp-skills",
+    "homepage": "https://github.com/servosity/msp-skills",
+    "repository": "https://github.com/servosity/msp-skills"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Servosity/ninjaone-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "https://app.ninjarmm.com",
+          "description": "Base URL for the NinjaOne API. Leave the prefilled default unless your account uses a different regional or self-hosted host.",
+          "name": "NINJAONE_BASE_URL"
+        },
+        {
+          "description": "Set the NINJAONE_CLIENT_ID credential for the NinjaOne MCP server.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "NINJAONE_CLIENT_ID"
+        },
+        {
+          "description": "Set the NINJAONE_CLIENT_SECRET credential for the NinjaOne MCP server.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "NINJAONE_CLIENT_SECRET"
+        },
+        {
+          "description": "Set the NINJAONE_OAUTH_SCOPE credential for the NinjaOne MCP server.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "NINJAONE_OAUTH_SCOPE"
+        },
+        {
+          "default": "https://app.ninjarmm.com/ws/oauth/token",
+          "description": "Token endpoint the client-credentials exchange posts to. Leave the prefilled default unless your tenant uses a different token endpoint.",
+          "name": "NINJAONE_TOKEN_URL"
+        },
+        {
+          "description": "Set to 1 to keep credentials off disk. The token cache becomes a no-op, so the connector mints a fresh token each run instead of writing one to config.toml. Leave blank for the default cached behaviour.",
+          "name": "NINJAONE_NO_CONFIG_WRITE"
+        },
+        {
+          "description": "Optional: binds the MCP server to an existing tenant-gated Printing Press client profile. Leave unset for a single-tenant install.",
+          "isSecret": true,
+          "name": "PRINTING_PRESS_CLIENT_PROFILE"
+        },
+        {
+          "description": "Optional. Set to exactly 1 to expose only read-only tools and refuse any state-changing execute call.",
+          "name": "NINJAONE_MCP_READ_ONLY"
+        },
+        {
+          "description": "Optional. Set to 1 to keep no local copy of API responses: reads go to the API and the response cache is off.",
+          "name": "NINJAONE_NO_LOCAL_DATA"
+        },
+        {
+          "description": "Optional. Leave unset: no NinjaOne MCP tool in this release takes a file, so this setting has no effect.",
+          "name": "NINJAONE_MCP_UPLOAD_ROOT"
+        },
+        {
+          "description": "Overrides the User-Agent the CLI sends on NinjaOne requests.",
+          "name": "NINJAONE_USER_AGENT"
+        },
+        {
+          "description": "Required only when running the MCP server with --transport http. Not needed for the default local stdio transport.",
+          "isSecret": true,
+          "name": "NINJAONE_MCP_HTTP_TOKEN"
+        }
+      ],
+      "fileSha256": "4d8019f7055857937a91cb5709d4036ba10b2ee0d29195e704391135f42d49ff",
+      "identifier": "https://github.com/Servosity/msp-skills/releases/download/ninjaone-v0.1.24/ninjaone-mcp.mcpb",
+      "registryType": "mcpb",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.24"
+    }
+  ],
+  "provenance": {
+    "identity_key": "0dcad2a67b",
+    "published_at": "2026-11-11T12:40:43.043276Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Servosity/ninjaone-mcp",
+    "server_version": "0.1.24",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-11T12:40:43.043276Z"
+  },
+  "title": "NinjaOne MCP",
+  "type": "mcp_server",
+  "version": "0.1.24"
+}

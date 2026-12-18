@@ -1,0 +1,65 @@
+{
+  "description": "Read-only MCP server for on-premises SQL Server: one plain SELECT, startup login check, audit log.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:14+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-oguzhanpisgin-mssql-readonly-mcp.stdio.eb8253b8b7",
+  "lifecycle": {
+    "reason": "Missing required package metadata (runtimeHint not provided and registryType='mcpb' not in the inference table)",
+    "status": "disabled"
+  },
+  "links": {
+    "documentation": "https://github.com/oguzhanpisgin/mssql-readonly-mcp",
+    "homepage": "https://github.com/oguzhanpisgin/mssql-readonly-mcp",
+    "repository": "https://github.com/oguzhanpisgin/mssql-readonly-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.oguzhanpisgin/mssql-readonly-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "SQL Server connection string. Use a login that passes check-login (see the README, \"Create and check the read-only login\"). The server adds ApplicationIntent=ReadOnly and Application Name=mssql-readonly-mcp.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "MSSQL_CONNECTION_STRING"
+        },
+        {
+          "description": "Path of the audit file, created with its folder if missing. One server process writes a file at a time; on Windows a second process on the same path writes a sibling file (docs/audit-log.md).",
+          "format": "filepath",
+          "isRequired": true,
+          "name": "MSSQL_MCP_AUDIT_LOG"
+        }
+      ],
+      "fileSha256": "b33fc29e1c02c292dd6c82393f405516e39cfd69c76c75a12cf1493cf61607ef",
+      "identifier": "https://github.com/oguzhanpisgin/mssql-readonly-mcp/releases/download/v0.1.0/mssql-readonly-mcp-0.1.0-win-x64.mcpb",
+      "registryType": "mcpb",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "eb8253b8b7",
+    "published_at": "2026-11-13T15:11:20.728222Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.oguzhanpisgin/mssql-readonly-mcp",
+    "server_version": "0.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-13T15:11:20.728222Z"
+  },
+  "title": "mssql-readonly-mcp",
+  "type": "mcp_server",
+  "version": "0.1.0"
+}

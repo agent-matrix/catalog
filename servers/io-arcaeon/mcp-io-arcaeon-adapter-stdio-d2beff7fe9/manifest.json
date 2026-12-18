@@ -1,0 +1,77 @@
+{
+  "description": "MCP stdio proxy that logs the tool-call seam to the ledger without the agent's cooperation",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:19:53+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-arcaeon-adapter.stdio.d2beff7fe9",
+  "lifecycle": {
+    "status": "deprecated"
+  },
+  "links": {
+    "documentation": "https://github.com/dan8433-user/ledger",
+    "homepage": "https://github.com/dan8433-user/ledger",
+    "repository": "https://github.com/dan8433-user/ledger"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "arcaeon-adapter==0.2.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.arcaeon/adapter",
+  "packages": [
+    {
+      "identifier": "arcaeon-adapter",
+      "packageArguments": [
+        {
+          "default": "seam.log.jsonl",
+          "description": "Seam ledger file (required). Keep it separate from any ledger the wrapped server writes: one file, one writer.",
+          "format": "filepath",
+          "isRequired": true,
+          "name": "--ledger",
+          "type": "named"
+        },
+        {
+          "description": "Ends the adapter's own options; everything after it is the wrapped server's command.",
+          "isRequired": true,
+          "type": "positional",
+          "value": "--",
+          "valueHint": "separator"
+        },
+        {
+          "description": "The MCP server command to wrap, followed by its arguments, e.g. python -m arcaeon_ledger.mcp_server --log agent.log.jsonl",
+          "format": "string",
+          "isRepeated": true,
+          "isRequired": true,
+          "type": "positional",
+          "valueHint": "wrapped_server_command"
+        }
+      ],
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.2.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "d2beff7fe9",
+    "published_at": "2026-09-23T12:00:13.637769Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.arcaeon/adapter",
+    "server_version": "0.2.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-09-25T05:24:14.185731Z"
+  },
+  "title": "Arcaeon Adapter",
+  "type": "mcp_server",
+  "version": "0.2.0"
+}

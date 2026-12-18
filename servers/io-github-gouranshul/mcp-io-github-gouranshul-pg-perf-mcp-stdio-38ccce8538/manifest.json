@@ -1,0 +1,106 @@
+{
+  "description": "Read-only PostgreSQL performance diagnostics: slow queries, EXPLAIN, index advice, locks, functions",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:16+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-gouranshul-pg-perf-mcp.stdio.38ccce8538",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/gouranshul/pg-perf-mcp",
+    "homepage": "https://github.com/gouranshul/pg-perf-mcp",
+    "repository": "https://github.com/gouranshul/pg-perf-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Publish the MCP endpoint on localhost only",
+            "name": "-p",
+            "type": "named",
+            "value": "127.0.0.1:8080:8080"
+          },
+          "ghcr.io/gouranshul/pg-perf-mcp:0.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.gouranshul/pg-perf-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "JDBC URL of the database to diagnose. From inside the container, use host.docker.internal for a database on your machine, e.g. jdbc:postgresql://host.docker.internal:5432/mydb",
+          "isRequired": true,
+          "name": "PGPERF_DB_URL"
+        },
+        {
+          "default": "mcp_readonly",
+          "description": "A read-only role with pg_read_all_stats and pg_monitor (see docker/init.sql)",
+          "isRequired": true,
+          "name": "PGPERF_DB_USER"
+        },
+        {
+          "description": "Password of that role",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "PGPERF_DB_PASSWORD"
+        },
+        {
+          "description": "Bearer token clients must send, at least 16 characters (32+ random recommended)",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "MCP_API_KEY"
+        }
+      ],
+      "identifier": "ghcr.io/gouranshul/pg-perf-mcp:0.1.0",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Publish the MCP endpoint on localhost only",
+          "name": "-p",
+          "type": "named",
+          "value": "127.0.0.1:8080:8080"
+        }
+      ],
+      "transport": {
+        "headers": [
+          {
+            "description": "The same API key as MCP_API_KEY, sent as a bearer token",
+            "isRequired": true,
+            "isSecret": true,
+            "name": "Authorization",
+            "value": "Bearer {api_key}",
+            "variables": {
+              "api_key": {
+                "description": "The value you set for MCP_API_KEY",
+                "isRequired": true,
+                "isSecret": true
+              }
+            }
+          }
+        ],
+        "type": "streamable-http",
+        "url": "http://localhost:8080/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "38ccce8538",
+    "published_at": "2026-10-10T13:42:12.172523Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.gouranshul/pg-perf-mcp",
+    "server_version": "0.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-10T13:42:12.172523Z"
+  },
+  "title": "PostgreSQL Performance (read-only)",
+  "type": "mcp_server",
+  "version": "0.1.0"
+}

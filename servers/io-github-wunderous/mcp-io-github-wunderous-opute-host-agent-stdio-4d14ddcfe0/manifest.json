@@ -1,0 +1,88 @@
+{
+  "description": "Run your Linux host from an AI assistant: Incus VMs, K3s, databases, tunnels. Read-only by default.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:29+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-wunderous-opute-host-agent.stdio.4d14ddcfe0",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/wunderous/opute-host-agent",
+    "homepage": "https://github.com/wunderous/opute-host-agent",
+    "repository": "https://github.com/wunderous/opute-host-agent"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@opute/host-agent@0.7.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.wunderous/opute-host-agent",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "This agent's identity, any opaque id such as local-<random hex>",
+          "isRequired": true,
+          "name": "OPUTE_REMOTE_AGENT_ID"
+        },
+        {
+          "description": "Bearer token clients send to the agent; generate one with openssl rand -hex 32",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "MCP_AUTH_TOKEN"
+        }
+      ],
+      "identifier": "@opute/host-agent",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "start"
+        }
+      ],
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "headers": [
+          {
+            "isRequired": true,
+            "isSecret": true,
+            "name": "Authorization",
+            "value": "Bearer {MCP_AUTH_TOKEN}",
+            "variables": {
+              "MCP_AUTH_TOKEN": {
+                "description": "The MCP_AUTH_TOKEN the agent was started with",
+                "isRequired": true,
+                "isSecret": true
+              }
+            }
+          }
+        ],
+        "type": "streamable-http",
+        "url": "http://127.0.0.1:3014/mcp"
+      },
+      "version": "0.7.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "4d14ddcfe0",
+    "published_at": "2026-12-03T06:51:51.948218Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.wunderous/opute-host-agent",
+    "server_version": "0.7.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-03T06:51:51.948218Z"
+  },
+  "title": "Opute Host Agent",
+  "type": "mcp_server",
+  "version": "0.7.0"
+}

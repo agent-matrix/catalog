@@ -1,0 +1,96 @@
+{
+  "description": "Deterministic Kubernetes incident investigation: evidence-scored root causes linked to Git changes.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:26+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-GlediLami-kubetective.stdio.6ceec636e2",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/GlediLami/kubetective",
+    "homepage": "https://github.com/GlediLami/kubetective",
+    "repository": "https://github.com/GlediLami/kubetective"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Mount the kubeconfig read-only into the container",
+            "name": "-v",
+            "type": "named",
+            "value": "{kubeconfig}:/kube/config:ro",
+            "variables": {
+              "kubeconfig": {
+                "default": "~/.kube/config",
+                "description": "Path to your kubeconfig file",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "name": "-e",
+            "type": "named",
+            "value": "KUBECONFIG=/kube/config"
+          },
+          "ghcr.io/gledilami/kubetective:1.0.3"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.GlediLami/kubetective",
+  "packages": [
+    {
+      "identifier": "ghcr.io/gledilami/kubetective:1.0.3",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Mount the kubeconfig read-only into the container",
+          "name": "-v",
+          "type": "named",
+          "value": "{kubeconfig}:/kube/config:ro",
+          "variables": {
+            "kubeconfig": {
+              "default": "~/.kube/config",
+              "description": "Path to your kubeconfig file",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        },
+        {
+          "name": "-e",
+          "type": "named",
+          "value": "KUBECONFIG=/kube/config"
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "6ceec636e2",
+    "published_at": "2026-12-11T17:58:42.886404Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.GlediLami/kubetective",
+    "server_version": "1.0.3",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-11T17:58:42.886404Z"
+  },
+  "title": "KubeTective",
+  "type": "mcp_server",
+  "version": "1.0.3"
+}

@@ -1,0 +1,87 @@
+{
+  "description": "Lint exported n8n workflow JSON: failure patterns, leaked secrets, Creator Hub readiness",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:19+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-haechiwood-n8n-preflight.stdio.d727d0443a",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/haechiwood/mcp-n8n-preflight",
+    "homepage": "https://github.com/haechiwood/mcp-n8n-preflight",
+    "repository": "https://github.com/haechiwood/mcp-n8n-preflight"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Folder with your exported n8n workflow .json files, mounted read-only at /work",
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{workflows_dir}:/work:ro",
+            "variables": {
+              "workflows_dir": {
+                "description": "Absolute path to the folder with your exported workflow files",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/haechiwood/mcp-n8n-preflight:0.1.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.haechiwood/n8n-preflight",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Set to true to enable write_sanitized_copy (preview first, confirm to write)",
+          "format": "string",
+          "name": "N8N_PREFLIGHT_ENABLE_WRITE"
+        }
+      ],
+      "identifier": "ghcr.io/haechiwood/mcp-n8n-preflight:0.1.1",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Folder with your exported n8n workflow .json files, mounted read-only at /work",
+          "isRequired": true,
+          "name": "-v",
+          "type": "named",
+          "value": "{workflows_dir}:/work:ro",
+          "variables": {
+            "workflows_dir": {
+              "description": "Absolute path to the folder with your exported workflow files",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "d727d0443a",
+    "published_at": "2026-11-25T13:26:42.720485Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.haechiwood/n8n-preflight",
+    "server_version": "0.1.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-25T13:26:42.720485Z"
+  },
+  "title": "n8n Preflight",
+  "type": "mcp_server",
+  "version": "0.1.1"
+}

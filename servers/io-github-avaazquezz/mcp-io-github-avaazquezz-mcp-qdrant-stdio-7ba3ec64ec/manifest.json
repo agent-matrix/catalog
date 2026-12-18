@@ -1,0 +1,91 @@
+{
+  "description": "The full Qdrant API as 58 MCP tools: plain-text semantic/BM25/hybrid search and a search advisor.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:22+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-avaazquezz-mcp-qdrant.stdio.7ba3ec64ec",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/avaazquezz/Qdrant-MCP",
+    "homepage": "https://github.com/avaazquezz/Qdrant-MCP",
+    "repository": "https://github.com/avaazquezz/Qdrant-MCP"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "mcp-qdrant==2.11.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.avaazquezz/mcp-qdrant",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Qdrant server URL, e.g. http://localhost:6333 (mutually exclusive with QDRANT_LOCAL_PATH)",
+          "name": "QDRANT_URL"
+        },
+        {
+          "description": "Qdrant API key, if your instance requires one",
+          "isSecret": true,
+          "name": "QDRANT_API_KEY"
+        },
+        {
+          "description": "Path to an embedded Qdrant instance, instead of a URL",
+          "name": "QDRANT_LOCAL_PATH"
+        },
+        {
+          "default": "core",
+          "description": "Comma-separated toolsets to enable: core, search, payload, admin, snapshots, observability",
+          "name": "QDRANT_MCP_TOOLSETS"
+        },
+        {
+          "default": "false",
+          "description": "Remove every tool not marked read-only from the registry",
+          "name": "QDRANT_MCP_READ_ONLY"
+        },
+        {
+          "default": "1000",
+          "description": "Largest number of points one tool call may ask for (minimum 30); bigger requests are refused, not cut",
+          "name": "QDRANT_MCP_MAX_LIMIT"
+        },
+        {
+          "description": "Comma-separated http(s) origins qdrant_snapshot_recover may restore from, besides file:// and QDRANT_URL's own origin",
+          "name": "QDRANT_MCP_SNAPSHOT_ALLOWED_ORIGINS"
+        },
+        {
+          "description": "Where text-embedding models are cached (semantic search needs the mcp-qdrant[embeddings] extra)",
+          "name": "FASTEMBED_CACHE_PATH"
+        }
+      ],
+      "identifier": "mcp-qdrant",
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "2.11.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "7ba3ec64ec",
+    "published_at": "2026-11-04T20:52:01.271272Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.avaazquezz/mcp-qdrant",
+    "server_version": "2.11.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-04T20:52:01.271272Z"
+  },
+  "title": "Qdrant MCP",
+  "type": "mcp_server",
+  "version": "2.11.0"
+}

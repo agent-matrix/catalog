@@ -1,0 +1,84 @@
+{
+  "description": "Read-only Nigerian electricity meter validation + DisCo list via VTpass. A Wycord product.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:29+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-wycord-nigeria-electricity.stdio.27d188e48c",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/wycord/nigeria-mcp",
+    "homepage": "https://github.com/wycord/nigeria-mcp",
+    "repository": "https://github.com/wycord/nigeria-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@wycord/nigeria-mcp-electricity@0.4.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.wycord/nigeria-electricity",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "choices": [
+            "vtpass",
+            "mock"
+          ],
+          "description": "Data source. Leave unset: live VTpass is used when all three VTPASS_* keys are set, otherwise built-in sample data labelled MOCK DATA. Set \"mock\" to force labelled sample data.",
+          "format": "string",
+          "name": "ELECTRICITY_PROVIDER"
+        },
+        {
+          "description": "VTpass API key \u2014 with all three VTPASS_* keys set, live VTpass is used by default.",
+          "format": "string",
+          "isSecret": true,
+          "name": "VTPASS_API_KEY"
+        },
+        {
+          "description": "VTpass public key (PK_...) \u2014 with all three VTPASS_* keys set, live VTpass is used by default.",
+          "format": "string",
+          "name": "VTPASS_PUBLIC_KEY"
+        },
+        {
+          "description": "VTpass secret key (SK_...) \u2014 with all three VTPASS_* keys set, live VTpass is used by default.",
+          "format": "string",
+          "isSecret": true,
+          "name": "VTPASS_SECRET_KEY"
+        },
+        {
+          "description": "Set to https://vtpass.com/api for production. Default is the VTpass sandbox, which returns test data.",
+          "format": "string",
+          "name": "VTPASS_BASE_URL"
+        }
+      ],
+      "identifier": "@wycord/nigeria-mcp-electricity",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.4.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "27d188e48c",
+    "published_at": "2026-10-21T00:56:40.347678Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.wycord/nigeria-electricity",
+    "server_version": "0.4.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-21T00:56:40.347678Z"
+  },
+  "title": "Nigeria Electricity Meter MCP by Wycord",
+  "type": "mcp_server",
+  "version": "0.4.0"
+}

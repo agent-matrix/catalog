@@ -1,0 +1,131 @@
+{
+  "description": "Persistent memory layer for AI coding agents: save, recall, update via Gemini plus LanceDB",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:11+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-nikships-gemdex.stdio.bf502a9b49",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/nikships/gemdex",
+    "homepage": "https://github.com/nikships/gemdex",
+    "repository": "https://github.com/nikships/gemdex"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          {
+            "type": "positional",
+            "value": "-y",
+            "valueHint": "auto-confirm install"
+          },
+          {
+            "type": "positional",
+            "value": "gemdex-mcp@1.0.47",
+            "valueHint": "package spec"
+          },
+          "gemdex-mcp@1.0.47"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.nikships/gemdex",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Google AI Studio key for local mode, or the exact value 'local' for on-device MLX text embeddings. Not needed in remote mode.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "GEMINI_API_KEY"
+        },
+        {
+          "choices": [
+            "local",
+            "remote"
+          ],
+          "default": "local",
+          "description": "Memory backend: embedded local LanceDB or a self-hosted Gemdex Server",
+          "format": "string",
+          "name": "GEMDEX_MODE"
+        },
+        {
+          "default": "~/.gemdex/lance",
+          "description": "Directory for the embedded LanceDB store",
+          "format": "filepath",
+          "name": "LANCEDB_PATH"
+        },
+        {
+          "choices": [
+            "gemini-embedding-2",
+            "gemini-embedding-001"
+          ],
+          "default": "gemini-embedding-2",
+          "description": "Gemini text embedding model",
+          "format": "string",
+          "name": "EMBEDDING_MODEL"
+        },
+        {
+          "description": "Gemdex Server root URL (required in remote mode)",
+          "format": "string",
+          "name": "GEMDEX_REMOTE_URL"
+        },
+        {
+          "description": "Gemdex Server bearer token (required in remote mode)",
+          "format": "string",
+          "isSecret": true,
+          "name": "GEMDEX_REMOTE_TOKEN"
+        },
+        {
+          "description": "Human-readable name for the remote server",
+          "format": "string",
+          "name": "GEMDEX_REMOTE_NAME"
+        },
+        {
+          "default": "false",
+          "description": "Re-rank recall results by recorded worked/failed/stale outcomes",
+          "format": "boolean",
+          "name": "GEMDEX_TRUST_RANKING"
+        }
+      ],
+      "identifier": "gemdex-mcp",
+      "registryType": "npm",
+      "runtimeArguments": [
+        {
+          "type": "positional",
+          "value": "-y",
+          "valueHint": "auto-confirm install"
+        },
+        {
+          "type": "positional",
+          "value": "gemdex-mcp@1.0.47",
+          "valueHint": "package spec"
+        }
+      ],
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.0.47"
+    }
+  ],
+  "provenance": {
+    "identity_key": "bf502a9b49",
+    "published_at": "2026-09-23T10:26:06.975218Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.nikships/gemdex",
+    "server_version": "1.0.47",
+    "source": "mcp-registry",
+    "updated_at": "2026-09-23T10:26:06.975218Z"
+  },
+  "title": "Gemdex",
+  "type": "mcp_server",
+  "version": "1.0.47"
+}

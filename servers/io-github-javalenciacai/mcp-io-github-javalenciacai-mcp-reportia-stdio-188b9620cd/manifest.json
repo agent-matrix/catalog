@@ -1,0 +1,102 @@
+{
+  "description": "MCP server for Reportia: accounting, SIIGO, income statement with provenance; read-only profile.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:31+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-javalenciacai-mcp-reportia.stdio.188b9620cd",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/javalenciacai/mcp-reportia.git",
+    "homepage": "https://github.com/javalenciacai/mcp-reportia.git",
+    "repository": "https://github.com/javalenciacai/mcp-reportia.git"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@james.valencia/mcp-reportia@0.5.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.javalenciacai/mcp-reportia",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Base URL of the Reportia API (without trailing slash). Example: https://reportia.example.com",
+          "isRequired": true,
+          "name": "REPORTIA_BASE_URL"
+        },
+        {
+          "description": "Bearer token for M2M authentication. Mutually exclusive with REPORTIA_COOKIE; either can be paired with REPORTIA_EMAIL+REPORTIA_PASSWORD (session login) for cookie fallback.",
+          "isSecret": true,
+          "name": "REPORTIA_TOKEN"
+        },
+        {
+          "description": "Pre-issued Reportia session cookie (e.g. connect.sid=s%3A...). For upstream callers that already hold the resolved user's session and want the child to authenticate as that user without re-login. Mutually exclusive with REPORTIA_TOKEN. Skips /api/auth/login and /api/auth/logout.",
+          "isSecret": true,
+          "name": "REPORTIA_COOKIE"
+        },
+        {
+          "description": "Email for cookie-session authentication.",
+          "name": "REPORTIA_EMAIL"
+        },
+        {
+          "description": "Password for cookie-session authentication.",
+          "isSecret": true,
+          "name": "REPORTIA_PASSWORD"
+        },
+        {
+          "description": "Default companyId used when a tool accepts it as optional.",
+          "name": "REPORTIA_COMPANY_ID"
+        },
+        {
+          "description": "HTTP request timeout in milliseconds (default 30000).",
+          "name": "REPORTIA_TIMEOUT_MS"
+        },
+        {
+          "description": "Directory for downloaded Excel/PDF exports (default: <system temp dir>/mcp-reportia).",
+          "name": "REPORTIA_DOWNLOAD_DIR"
+        },
+        {
+          "description": "Custom User-Agent header (default: mcp-reportia/<installed package version>).",
+          "name": "REPORTIA_USER_AGENT"
+        },
+        {
+          "description": "Maximum bytes for a single binary download (default 104857600 = 100MB).",
+          "name": "REPORTIA_MAX_DOWNLOAD_BYTES"
+        },
+        {
+          "description": "Optional read-only profile (38 tools). Empty or unset = off; invalid values stop startup.",
+          "name": "REPORTIA_READ_ONLY"
+        }
+      ],
+      "identifier": "@james.valencia/mcp-reportia",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.5.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "188b9620cd",
+    "published_at": "2026-12-14T20:17:03.103584Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.javalenciacai/mcp-reportia",
+    "server_version": "0.5.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-14T20:17:03.103584Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "0.5.1"
+}

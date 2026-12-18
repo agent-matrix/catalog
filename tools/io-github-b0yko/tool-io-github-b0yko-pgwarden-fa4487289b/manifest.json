@@ -1,0 +1,96 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/b0yko/pgwarden:0.1.1"
+      }
+    }
+  ],
+  "description": "Give AI assistants access to Postgres with per-user permissions and human approval for writes.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:10+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/B0yko/pgwarden",
+  "id": "tool.io-github-b0yko-pgwarden.fa4487289b",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/B0yko/pgwarden",
+    "homepage": "https://github.com/B0yko/pgwarden",
+    "repository": "https://github.com/B0yko/pgwarden"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Give AI assistants access to Postgres with per-user permissions and human approval for writes.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.B0yko/pgwarden",
+      "request_type": "POST",
+      "url": "https://github.com/B0yko/pgwarden"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Publish the gateway's port; MCP clients connect to /mcp on it.",
+            "name": "-p",
+            "type": "named",
+            "value": "8080:8080"
+          },
+          {
+            "description": "The directory holding pgwarden.yaml and secrets/ from docs/own-database.md (readable by uid 10001).",
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{config_dir}:/etc/pgwarden:ro",
+            "variables": {
+              "config_dir": {
+                "description": "Host directory with pgwarden.yaml and the secrets/ directory created by `pgwarden keys generate`.",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/b0yko/pgwarden:0.1.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.B0yko/pgwarden",
+  "provenance": {
+    "identity_key": "288db45227",
+    "promoted_from": "mcp.io-github-B0yko-pgwarden.stdio.288db45227",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.B0yko/pgwarden",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-B0yko-pgwarden.stdio.288db45227",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/B0yko/pgwarden",
+  "summary": "Give AI assistants access to Postgres with per-user permissions and human approval for writes.",
+  "tags": [
+    "access",
+    "assistants",
+    "give",
+    "permissions",
+    "pgwarden",
+    "postgres",
+    "user"
+  ],
+  "title": "pgwarden",
+  "type": "tool",
+  "version": "0.1.1"
+}

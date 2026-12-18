@@ -1,0 +1,92 @@
+{
+  "description": "Token-optimized HTTP client for LLMs: fetches any URL as clean markdown. CLI and MCP server.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:38+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-MikkoParkkola-nab.stdio.743e1ef59d",
+  "lifecycle": {
+    "reason": "Missing required package metadata (runtimeHint not provided and registryType='cargo' not in the inference table)",
+    "status": "disabled"
+  },
+  "links": {
+    "documentation": "https://github.com/MikkoParkkola/nab",
+    "homepage": "https://github.com/MikkoParkkola/nab",
+    "repository": "https://github.com/MikkoParkkola/nab"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.MikkoParkkola/nab",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Set to allow fetching private/internal IP addresses (corporate dashboards). Never unblocks loopback, link-local/cloud-metadata, or other always-denied ranges. Off by default.",
+          "name": "NAB_SSRF_ALLOW_PRIVATE"
+        },
+        {
+          "description": "Comma-separated list of private IP/CIDR ranges to exempt from the SSRF guard (e.g. 10.252.0.0/16,192.168.1.5). Narrower, preferred alternative to NAB_SSRF_ALLOW_PRIVATE. Empty by default.",
+          "name": "NAB_SSRF_ALLOWLIST"
+        },
+        {
+          "description": "Set to a truthy value to require fetched pages advertising a WebMCP manifest to match NAB_WEBMCP_OPT_IN before ingestion is allowed (defense against prompt injection via fetched content). Off by default.",
+          "name": "NAB_WEBMCP_STRICT"
+        },
+        {
+          "description": "Comma-separated allowlist consulted when NAB_WEBMCP_STRICT is enabled. Empty by default.",
+          "name": "NAB_WEBMCP_OPT_IN"
+        },
+        {
+          "description": "Overrides the directory used to persist session/cookie state (default: ~/.nab).",
+          "name": "NAB_STATE_DIR"
+        },
+        {
+          "description": "Controls whether cookie extraction may prompt macOS Keychain for authorization. Set to 'never' in automated/headless callers so a background fetch cannot open a GUI dialog.",
+          "name": "NAB_KEYCHAIN_INTERACTION"
+        },
+        {
+          "description": "Path to the 1Password CLI binary used for credential retrieval during the login tool (default: op).",
+          "name": "NAB_OP_BIN"
+        },
+        {
+          "description": "Path to the mcp-cli binary used for MCP-based credential retrieval (default: mcp-cli).",
+          "name": "NAB_MCP_CLI_BIN"
+        },
+        {
+          "description": "Set to anything other than 0 or false to skip the daily heartbeat. NO_TELEMETRY and DO_NOT_TRACK do the same.",
+          "name": "NAB_NO_TELEMETRY"
+        },
+        {
+          "description": "Replace the daily heartbeat URL. An empty value leaves the default.",
+          "name": "NAB_TELEMETRY_ENDPOINT"
+        }
+      ],
+      "identifier": "nab",
+      "registryBaseUrl": "https://crates.io",
+      "registryType": "cargo",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.13.3"
+    }
+  ],
+  "provenance": {
+    "identity_key": "743e1ef59d",
+    "published_at": "2026-11-22T01:29:42.099523Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.MikkoParkkola/nab",
+    "server_version": "0.13.3",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-22T01:29:42.099523Z"
+  },
+  "title": "nab",
+  "type": "mcp_server",
+  "version": "0.13.3"
+}

@@ -1,0 +1,80 @@
+{
+  "description": "Self-hosted Signal Messenger MCP server: 71 tools, OAuth 2.1, per-chat privacy & draft approvals",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:01+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-ToTt0G-signal-agent-mcp.stdio.e8e489d29d",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/ToTt0G/signal-agent-mcp",
+    "homepage": "https://github.com/ToTt0G/signal-agent-mcp",
+    "repository": "https://github.com/ToTt0G/signal-agent-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/tott0g/signal-agent-mcp:1.0.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.ToTt0G/signal-agent-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Password for the Web Admin UI and OAuth 2.1 sign-in screen.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "ADMIN_PASSWORD"
+        },
+        {
+          "description": "Public HTTPS base URL for OAuth 2.1 discovery and signed attachment download links.",
+          "name": "PUBLIC_URL"
+        },
+        {
+          "description": "Optional static Bearer token for CLI and IDE MCP clients (Claude Code, Cursor, Codex, T3 Code).",
+          "isSecret": true,
+          "name": "LOCAL_MCP_API_KEY"
+        },
+        {
+          "description": "Set to true to restrict all MCP clients strictly to read-only tools.",
+          "name": "MCP_READONLY"
+        },
+        {
+          "description": "Default tool catalog profile: full (69 tools) or core (26 essential tools).",
+          "name": "MCP_TOOL_PROFILE"
+        },
+        {
+          "description": "Internal base URL of the signal-cli HTTP/JSON-RPC daemon.",
+          "name": "SIGNAL_CLI_URL"
+        }
+      ],
+      "identifier": "ghcr.io/tott0g/signal-agent-mcp:1.0.1",
+      "registryType": "oci",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:8090/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "e8e489d29d",
+    "published_at": "2026-12-07T18:07:12.052234Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.ToTt0G/signal-agent-mcp",
+    "server_version": "1.0.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-07T18:07:12.052234Z"
+  },
+  "title": "Signal Agent Hub (signal-agent-mcp)",
+  "type": "mcp_server",
+  "version": "1.0.1"
+}

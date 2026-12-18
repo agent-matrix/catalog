@@ -1,0 +1,74 @@
+{
+  "description": "Governed read-only warehouse access for agents: SQL guard, row policies, PII pseudonyms, audit log.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:09+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-tantn89-warehouse-mcp.stdio.882015dc02",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/tantn89/warehouse-mcp",
+    "homepage": "https://github.com/tantn89/warehouse-mcp",
+    "repository": "https://github.com/tantn89/warehouse-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "warehouse-mcp==0.2.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.tantn89/warehouse-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Postgres connection string of a read-only role (Postgres configs only).",
+          "isSecret": true,
+          "name": "WAREHOUSE_MCP_POSTGRES_DSN"
+        },
+        {
+          "description": "Fixed salt for stable pseudonyms across restarts (16-128 letters or digits).",
+          "isSecret": true,
+          "name": "WAREHOUSE_MCP_PII_SALT"
+        },
+        {
+          "description": "Path of the JSONL audit log; stderr when unset.",
+          "name": "WAREHOUSE_MCP_AUDIT_LOG"
+        }
+      ],
+      "identifier": "warehouse-mcp",
+      "packageArguments": [
+        {
+          "description": "Serve the bundled Wikipedia demo (no setup). Use --config <file> for your own warehouse instead.",
+          "name": "--demo",
+          "type": "named"
+        }
+      ],
+      "registryType": "pypi",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.2.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "882015dc02",
+    "published_at": "2026-11-24T16:50:11.765744Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.tantn89/warehouse-mcp",
+    "server_version": "0.2.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-24T16:50:11.765744Z"
+  },
+  "title": "Warehouse MCP",
+  "type": "mcp_server",
+  "version": "0.2.0"
+}

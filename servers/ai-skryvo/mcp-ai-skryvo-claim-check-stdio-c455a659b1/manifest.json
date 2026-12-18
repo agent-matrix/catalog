@@ -1,0 +1,98 @@
+{
+  "description": "Checks the factual claims in a text against sources and quotes the passage behind each verdict",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:18:10+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.ai-skryvo-claim-check.stdio.c455a659b1",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/Skryvo/claim-check",
+    "homepage": "https://github.com/Skryvo/claim-check",
+    "repository": "https://github.com/Skryvo/claim-check"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@skryvo/claim-check@0.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "ai.skryvo/claim-check",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "A chat completions endpoint, such as https://openrouter.ai/api/v1 or http://localhost:11434/v1",
+          "isRequired": true,
+          "name": "CLAIM_CHECK_BASE_URL"
+        },
+        {
+          "description": "The model id at that endpoint",
+          "isRequired": true,
+          "name": "CLAIM_CHECK_MODEL"
+        },
+        {
+          "description": "The endpoint's key, if it needs one",
+          "isSecret": true,
+          "name": "CLAIM_CHECK_API_KEY"
+        },
+        {
+          "description": "Extra request fields as a JSON object",
+          "name": "CLAIM_CHECK_MODEL_OPTIONS"
+        },
+        {
+          "default": "cited",
+          "description": "cited (default), brave, serper or tavily",
+          "name": "CLAIM_CHECK_SEARCH"
+        },
+        {
+          "description": "Key for search brave",
+          "isSecret": true,
+          "name": "BRAVE_SEARCH_API_KEY"
+        },
+        {
+          "description": "Key for search serper",
+          "isSecret": true,
+          "name": "SERPER_API_KEY"
+        },
+        {
+          "description": "Key for search tavily",
+          "isSecret": true,
+          "name": "TAVILY_API_KEY"
+        }
+      ],
+      "identifier": "@skryvo/claim-check",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "c455a659b1",
+    "published_at": "2026-11-23T12:11:24.302071Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "ai.skryvo/claim-check",
+    "server_version": "0.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-23T12:11:24.302071Z"
+  },
+  "title": "claim-check",
+  "type": "mcp_server",
+  "version": "0.1.0"
+}

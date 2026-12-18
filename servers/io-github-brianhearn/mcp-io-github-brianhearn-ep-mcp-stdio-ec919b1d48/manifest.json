@@ -1,0 +1,83 @@
+{
+  "description": "Serve ExpertPack knowledge packs over MCP with hybrid search, graph traversal and provenance.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:28+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-brianhearn-ep-mcp.stdio.ec919b1d48",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/brianhearn/ep-mcp",
+    "homepage": "https://github.com/brianhearn/ep-mcp",
+    "repository": "https://github.com/brianhearn/ep-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "ep-mcp==0.7.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.brianhearn/ep-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Gemini API key for embeddings (or set AZURE_OPENAI_API_KEY when using Azure OpenAI)",
+          "isSecret": true,
+          "name": "GEMINI_API_KEY"
+        },
+        {
+          "description": "Azure OpenAI key, if the config uses the Azure embedding provider",
+          "isSecret": true,
+          "name": "AZURE_OPENAI_API_KEY"
+        }
+      ],
+      "identifier": "ep-mcp",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "serve"
+        },
+        {
+          "description": "Path to an ep-mcp config YAML listing your ExpertPacks",
+          "format": "filepath",
+          "isRequired": true,
+          "name": "--config",
+          "type": "named"
+        },
+        {
+          "name": "--transport",
+          "type": "named",
+          "value": "stdio"
+        }
+      ],
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.7.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "ec919b1d48",
+    "published_at": "2026-10-20T17:10:49.535454Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.brianhearn/ep-mcp",
+    "server_version": "0.7.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-20T17:10:49.535454Z"
+  },
+  "title": "ExpertPack MCP",
+  "type": "mcp_server",
+  "version": "0.7.0"
+}

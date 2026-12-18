@@ -1,0 +1,90 @@
+{
+  "description": "Compose and render video from one JSON template. Deterministic, runs locally, no generative model.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:19:41+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.dev-leclap-video.stdio.9cda75c4db",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/heristop/leclap",
+    "homepage": "https://github.com/heristop/leclap",
+    "repository": "https://github.com/heristop/leclap"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@leclap/mcp@0.8.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "dev.leclap/video",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Directory rendered videos are written to. Defaults to ~/.leclap/renders.",
+          "format": "filepath",
+          "name": "LECLAP_MCP_OUTPUT_DIR"
+        },
+        {
+          "description": "Allowlisted directory the server may read source media from. Defaults to ~/.leclap/media.",
+          "format": "filepath",
+          "name": "LECLAP_MCP_MEDIA_DIR"
+        },
+        {
+          "description": "Optional read-only directory a template's global.fonts files may be read from, before the media dir. Fonts are never fetched.",
+          "format": "filepath",
+          "name": "LECLAP_MCP_FONTS_DIR"
+        },
+        {
+          "description": "Separate queue and worker setup/render deadlines in milliseconds, not an end-to-end budget. Defaults to 600000.",
+          "format": "number",
+          "name": "LECLAP_MCP_RENDER_TIMEOUT_MS"
+        },
+        {
+          "description": "Enable extract_brand, which fetches a website over HTTPS (public hosts only, size and time caps) to read its brand. Off by default.",
+          "format": "boolean",
+          "name": "LECLAP_MCP_ALLOW_NETWORK"
+        },
+        {
+          "description": "JSONL log of get_motion_catalog queries that matched nothing, relative to and always under the output dir. Defaults to catalog-gaps.jsonl.",
+          "format": "filepath",
+          "name": "LECLAP_MCP_CATALOG_GAP_LOG"
+        },
+        {
+          "description": "Trust templates' raw FFmpeg filters instead of the file-free allow-list. For trusted local templates only. Off by default.",
+          "format": "boolean",
+          "name": "LECLAP_MCP_ALLOW_RAW_FILTERS"
+        }
+      ],
+      "identifier": "@leclap/mcp",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.8.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "9cda75c4db",
+    "published_at": "2026-12-03T00:20:58.243034Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "dev.leclap/video",
+    "server_version": "0.8.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-03T00:20:58.243034Z"
+  },
+  "title": "LeClap",
+  "type": "mcp_server",
+  "version": "0.8.0"
+}

@@ -1,0 +1,104 @@
+{
+  "description": "Self-hosted Obsidian-compatible markdown vault with a web UI and a 63-tool MCP server for AI agents",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:56+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-daniele-chiappa-gosidian.stdio.f184a34fd1",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/daniele-chiappa/gosidian",
+    "homepage": "https://github.com/daniele-chiappa/gosidian",
+    "repository": "https://github.com/daniele-chiappa/gosidian"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Web UI and MCP on port 8080",
+            "isRequired": true,
+            "name": "-p",
+            "type": "named",
+            "value": "8080:8080"
+          },
+          {
+            "description": "Host folder holding the markdown vault (plain .md files, Obsidian-compatible)",
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "./vault:/vault"
+          },
+          "ghcr.io/daniele-chiappa/gosidian:v2.91.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.daniele-chiappa/gosidian",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "/vault",
+          "description": "Vault path inside the container",
+          "name": "GOSIDIAN_VAULT"
+        }
+      ],
+      "identifier": "ghcr.io/daniele-chiappa/gosidian:v2.91.0",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Web UI and MCP on port 8080",
+          "isRequired": true,
+          "name": "-p",
+          "type": "named",
+          "value": "8080:8080"
+        },
+        {
+          "description": "Host folder holding the markdown vault (plain .md files, Obsidian-compatible)",
+          "isRequired": true,
+          "name": "-v",
+          "type": "named",
+          "value": "./vault:/vault"
+        }
+      ],
+      "transport": {
+        "headers": [
+          {
+            "description": "Bearer token created in the web UI at /admin/tokens after the first start",
+            "isRequired": true,
+            "isSecret": true,
+            "name": "Authorization",
+            "value": "Bearer {token}",
+            "variables": {
+              "token": {
+                "description": "gosidian MCP token (gosidian_...)",
+                "isRequired": true,
+                "isSecret": true
+              }
+            }
+          }
+        ],
+        "type": "streamable-http",
+        "url": "http://localhost:8080/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "f184a34fd1",
+    "published_at": "2026-10-16T06:36:53.27773Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.daniele-chiappa/gosidian",
+    "server_version": "2.91.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-16T06:36:53.27773Z"
+  },
+  "title": "gosidian",
+  "type": "mcp_server",
+  "version": "2.91.0"
+}

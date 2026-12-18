@@ -1,0 +1,89 @@
+{
+  "description": "Local-first native Rust long-term memory engine for AI agents (BM25 + local vectors).",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:22+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-augmentation-ai-augmem.stdio.5a59961fe2",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/augmentation-ai/augmem",
+    "homepage": "https://github.com/augmentation-ai/augmem",
+    "repository": "https://github.com/augmentation-ai/augmem"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Mount a persistent Docker named volume at /data so the store survives container stops and --rm runs.",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=volume,src={volume_name},dst=/data",
+            "variables": {
+              "volume_name": {
+                "default": "augmem-data",
+                "description": "Docker named volume name for persistent /data storage.",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/augmentation-ai/augmem:0.4.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.augmentation-ai/augmem",
+  "packages": [
+    {
+      "identifier": "ghcr.io/augmentation-ai/augmem:0.4.0",
+      "packageArguments": [
+        {
+          "description": "Path to the local single-file augmem store inside the mounted volume.",
+          "name": "--store",
+          "type": "named",
+          "value": "/data/memory.store"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Mount a persistent Docker named volume at /data so the store survives container stops and --rm runs.",
+          "isRequired": true,
+          "name": "--mount",
+          "type": "named",
+          "value": "type=volume,src={volume_name},dst=/data",
+          "variables": {
+            "volume_name": {
+              "default": "augmem-data",
+              "description": "Docker named volume name for persistent /data storage.",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "5a59961fe2",
+    "published_at": "2026-12-14T04:28:17.590191Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.augmentation-ai/augmem",
+    "server_version": "0.4.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-14T04:28:17.590191Z"
+  },
+  "title": "augmem",
+  "type": "mcp_server",
+  "version": "0.4.0"
+}

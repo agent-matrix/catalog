@@ -1,0 +1,96 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/pournasserian/mcp-my-site:0.3.0"
+      }
+    }
+  ],
+  "description": "Search and fetch tools for one website, served from an index you build with the mcpmysite crawler.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:41+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/pournasserian/mcp-my-site",
+  "id": "tool.io-github-pournasserian-mcp-my-site.67654832e5",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/pournasserian/mcp-my-site",
+    "homepage": "https://github.com/pournasserian/mcp-my-site",
+    "repository": "https://github.com/pournasserian/mcp-my-site"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Search and fetch tools for one website, served from an index you build with the mcpmysite crawler.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.pournasserian/mcp-my-site",
+      "request_type": "POST",
+      "url": "https://github.com/pournasserian/mcp-my-site"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Publish the server's port 8080 on the host.",
+            "name": "-p",
+            "type": "named",
+            "value": "8080:8080"
+          },
+          {
+            "description": "Mount the index folder built by `mcpmysite build` into the container.",
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{index_dir}:/index:ro",
+            "variables": {
+              "index_dir": {
+                "description": "Absolute path of the index folder on the host.",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/pournasserian/mcp-my-site:0.3.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.pournasserian/mcp-my-site",
+  "provenance": {
+    "identity_key": "62e00a203b",
+    "promoted_from": "mcp.io-github-pournasserian-mcp-my-site.stdio.62e00a203b",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.pournasserian/mcp-my-site",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-pournasserian-mcp-my-site.stdio.62e00a203b",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/pournasserian/mcp-my-site",
+  "summary": "Search and fetch tools for one website, served from an index you build with the mcpmysite crawler.",
+  "tags": [
+    "fetch",
+    "index",
+    "search",
+    "served",
+    "site",
+    "tools",
+    "website"
+  ],
+  "title": "mcp-my-site",
+  "type": "tool",
+  "version": "0.3.0"
+}

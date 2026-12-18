@@ -1,0 +1,82 @@
+{
+  "description": "MCP server for Island Browser's Admin Actions, Audit, Compromised Credential, and Device APIs.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:05+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-WYRE-AI-island-mcp.stdio.82dda4d4d9",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/WYRE-AI/island-mcp",
+    "homepage": "https://github.com/WYRE-AI/island-mcp",
+    "repository": "https://github.com/WYRE-AI/island-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/wyre-ai/island-mcp:v1.0.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.WYRE-AI/island-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Island API key (custom Api-Key header, generated in the Island Management Console). It only ever holds a live API key.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "ISLAND_API_KEY"
+        },
+        {
+          "description": "Optional override of the Island Management API base URL. Defaults to https://management.island.io/api.",
+          "format": "string",
+          "name": "ISLAND_BASE_URL"
+        },
+        {
+          "default": "stdio",
+          "description": "Transport mode for the server. Set to 'stdio' for local CLI use; the image defaults to 'http' for gateway hosting.",
+          "format": "string",
+          "name": "MCP_TRANSPORT"
+        },
+        {
+          "default": "env",
+          "description": "Credential source: 'env' reads vars locally, 'gateway' expects header injection from the WYRE MCP Gateway.",
+          "format": "string",
+          "name": "AUTH_MODE"
+        },
+        {
+          "default": "info",
+          "description": "Log verbosity: debug, info, warn, error",
+          "format": "string",
+          "name": "LOG_LEVEL"
+        }
+      ],
+      "identifier": "ghcr.io/wyre-ai/island-mcp:v1.0.1",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "82dda4d4d9",
+    "published_at": "2026-09-20T19:43:16.382781Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.WYRE-AI/island-mcp",
+    "server_version": "1.0.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-09-20T19:43:16.382781Z"
+  },
+  "title": "Island Browser",
+  "type": "mcp_server",
+  "version": "1.0.1"
+}

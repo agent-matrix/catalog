@@ -1,0 +1,106 @@
+{
+  "description": "Inspect, edit, upgrade and simulate EnergyPlus building energy models (IDF files).",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:35+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-LBNL-ETA-energyplus-mcp.stdio.d67daa4bea",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/LBNL-ETA/EnergyPlus-MCP",
+    "homepage": "https://github.com/LBNL-ETA/EnergyPlus-MCP",
+    "repository": "https://github.com/LBNL-ETA/EnergyPlus-MCP"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Folder with your EnergyPlus models and weather files; refer to them as /data/... in requests.",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={models_dir},dst=/data",
+            "variables": {
+              "models_dir": {
+                "description": "Host folder with your models",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "description": "Optional folder that keeps edited models, simulation runs and reports after the container exits.",
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={work_dir},dst=/workspace/energyplus-mcp-server/work",
+            "variables": {
+              "work_dir": {
+                "description": "Host folder for derived models, runs and reports",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/lbnl-eta/energyplus-mcp:0.3.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.LBNL-ETA/energyplus-mcp",
+  "packages": [
+    {
+      "identifier": "ghcr.io/lbnl-eta/energyplus-mcp:0.3.0",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Folder with your EnergyPlus models and weather files; refer to them as /data/... in requests.",
+          "isRequired": true,
+          "name": "--mount",
+          "type": "named",
+          "value": "type=bind,src={models_dir},dst=/data",
+          "variables": {
+            "models_dir": {
+              "description": "Host folder with your models",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        },
+        {
+          "description": "Optional folder that keeps edited models, simulation runs and reports after the container exits.",
+          "name": "--mount",
+          "type": "named",
+          "value": "type=bind,src={work_dir},dst=/workspace/energyplus-mcp-server/work",
+          "variables": {
+            "work_dir": {
+              "description": "Host folder for derived models, runs and reports",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "d67daa4bea",
+    "published_at": "2026-12-08T00:33:57.217973Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.LBNL-ETA/energyplus-mcp",
+    "server_version": "0.3.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-08T00:33:57.217973Z"
+  },
+  "title": "EnergyPlus",
+  "type": "mcp_server",
+  "version": "0.3.0"
+}

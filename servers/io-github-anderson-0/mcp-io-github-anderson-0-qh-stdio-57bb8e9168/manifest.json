@@ -1,0 +1,93 @@
+{
+  "description": "Query PostgreSQL, MySQL, MariaDB, SQLite and MongoDB with two tools and few tokens.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:16+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-anderson-0-qh.stdio.57bb8e9168",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/anderson-0/qh",
+    "homepage": "https://github.com/anderson-0/qh",
+    "repository": "https://github.com/anderson-0/qh"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/anderson-0/qh:1.0.3"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.anderson-0/qh",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Connection string of the database to query, e.g. postgres://reader:password@db.example.com:5432/shop",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "QH_DSN"
+        },
+        {
+          "choices": [
+            "postgres",
+            "mysql",
+            "mariadb",
+            "sqlite",
+            "mongodb"
+          ],
+          "description": "Database engine, needed only when QH_DSN does not start with a known scheme (postgres://, postgresql://, mysql://, mariadb://, mongodb://, mongodb+srv://, sqlite://) or end in .db, .sqlite or .sqlite3",
+          "name": "QH_ENGINE"
+        },
+        {
+          "description": "Name the agent sees for the connection (default db)",
+          "name": "QH_NAME"
+        },
+        {
+          "description": "One line telling the agent what the database holds",
+          "name": "QH_DESCRIPTION"
+        },
+        {
+          "choices": [
+            "ro",
+            "rw"
+          ],
+          "default": "ro",
+          "description": "ro (default) for read-only, or rw to allow writes",
+          "name": "QH_MODE"
+        }
+      ],
+      "identifier": "ghcr.io/anderson-0/qh:1.0.3",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "57bb8e9168",
+    "published_at": "2026-10-15T16:19:54.266335Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.anderson-0/qh",
+    "server_version": "1.0.3",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-15T16:19:54.266335Z"
+  },
+  "title": "qh",
+  "type": "mcp_server",
+  "version": "1.0.3"
+}

@@ -1,0 +1,80 @@
+{
+  "description": "Spending analysis and safe writes for Actual Budget: every delete previews and asks first.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:21+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-henfrydls-actual-budget-mcp.stdio.a3c235b895",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/henfrydls/actual-budget-mcp.git",
+    "homepage": "https://github.com/henfrydls/actual-budget-mcp.git",
+    "repository": "https://github.com/henfrydls/actual-budget-mcp.git"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/henfrydls/actual-budget-mcp:0.10.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.henfrydls/actual-budget-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "URL of your Actual Budget server. Inside the container localhost is the container, so use host.docker.internal",
+          "isRequired": true,
+          "name": "ACTUAL_SERVER_URL"
+        },
+        {
+          "description": "Password for your Actual Budget server. Not needed if you set ACTUAL_SESSION_TOKEN",
+          "isSecret": true,
+          "name": "ACTUAL_PASSWORD"
+        },
+        {
+          "description": "Session token for servers behind OIDC, which have no password. Use instead of ACTUAL_PASSWORD; if both are set, the token wins",
+          "isSecret": true,
+          "name": "ACTUAL_SESSION_TOKEN"
+        },
+        {
+          "description": "Your budget's Sync ID, found under Settings > Show advanced settings",
+          "isRequired": true,
+          "name": "ACTUAL_BUDGET_ID"
+        },
+        {
+          "description": "Set to 1 to hide every write tool from the model, exposing only reads and analysis",
+          "name": "ACTUAL_READ_ONLY"
+        },
+        {
+          "description": "How long to wait for your server to start replying, in milliseconds. Defaults to 60000; raise it if a GoCardless bank sync is being cut off",
+          "name": "ACTUAL_HTTP_TIMEOUT_MS"
+        }
+      ],
+      "identifier": "ghcr.io/henfrydls/actual-budget-mcp:0.10.2",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "a3c235b895",
+    "published_at": "2026-10-08T23:52:53.115212Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.henfrydls/actual-budget-mcp",
+    "server_version": "0.10.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-08T23:52:53.115212Z"
+  },
+  "title": "Actual Budget",
+  "type": "mcp_server",
+  "version": "0.10.2"
+}

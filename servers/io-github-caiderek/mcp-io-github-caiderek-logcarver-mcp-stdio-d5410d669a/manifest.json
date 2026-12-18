@@ -1,0 +1,66 @@
+{
+  "description": "Read-only MCP server that finds deleted SQL Server rows from the transaction log (fn_dblog).",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:32+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-caiderek-logcarver-mcp.stdio.d5410d669a",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/caiderek/LogCarver.Mcp",
+    "homepage": "https://github.com/caiderek/LogCarver.Mcp",
+    "repository": "https://github.com/caiderek/LogCarver.Mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "dnx",
+          "LogCarver.Mcp==0.1.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.caiderek/logcarver-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "SQL Server connection string. The login must be sysadmin (fn_dblog requires it). Example: Server=localhost;Database=MyDb;Integrated Security=true;TrustServerCertificate=true",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "LOGCARVER_MCP_CONNECTION_STRING"
+        },
+        {
+          "description": "Optional. Extra databases the tool may read besides the one in the connection string, separated by commas or semicolons.",
+          "format": "string",
+          "name": "LOGCARVER_MCP_ALLOWED_DATABASES"
+        }
+      ],
+      "identifier": "LogCarver.Mcp",
+      "registryType": "nuget",
+      "runtimeHint": "dnx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "d5410d669a",
+    "published_at": "2026-10-12T02:37:33.138765Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.caiderek/logcarver-mcp",
+    "server_version": "0.1.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-12T02:37:33.138765Z"
+  },
+  "title": "LogCarver",
+  "type": "mcp_server",
+  "version": "0.1.1"
+}

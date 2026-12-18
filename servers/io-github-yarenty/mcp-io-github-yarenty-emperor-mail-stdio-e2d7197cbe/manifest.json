@@ -1,0 +1,138 @@
+{
+  "description": "Email over IMAP and SMTP: search, read messages and attachments, draft, and send when allowed",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:31+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-yarenty-emperor-mail.stdio.e2d7197cbe",
+  "lifecycle": {
+    "reason": "Missing required package metadata (runtimeHint not provided and registryType='cargo' not in the inference table)",
+    "status": "disabled"
+  },
+  "links": {
+    "documentation": "https://github.com/yarenty/emperor-mail",
+    "homepage": "https://github.com/yarenty/emperor-mail",
+    "repository": "https://github.com/yarenty/emperor-mail"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.yarenty/emperor-mail",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Login name for IMAP and SMTP",
+          "isRequired": true,
+          "name": "MAIL_USER",
+          "placeholder": "you@example.com"
+        },
+        {
+          "description": "Password or app password (set this or MAIL_OAUTH_TOKEN)",
+          "isSecret": true,
+          "name": "MAIL_PASSWORD"
+        },
+        {
+          "description": "OAuth 2.0 access token for XOAUTH2, instead of a password (Gmail, Microsoft 365)",
+          "isSecret": true,
+          "name": "MAIL_OAUTH_TOKEN"
+        },
+        {
+          "description": "From address when the login name is not an address (default: the login name)",
+          "name": "MAIL_FROM"
+        },
+        {
+          "description": "IMAP server host name",
+          "isRequired": true,
+          "name": "IMAP_HOST",
+          "placeholder": "imap.example.com"
+        },
+        {
+          "description": "IMAP port (default 993, or 143 with starttls)",
+          "format": "number",
+          "name": "IMAP_PORT"
+        },
+        {
+          "choices": [
+            "tls",
+            "starttls",
+            "plain"
+          ],
+          "description": "IMAP connection security; plain only for a loopback host (default tls, starttls on port 143)",
+          "name": "IMAP_SECURITY"
+        },
+        {
+          "description": "SMTP server host name, needed only for send",
+          "name": "SMTP_HOST",
+          "placeholder": "smtp.example.com"
+        },
+        {
+          "description": "SMTP port (default 465, or 587 with starttls)",
+          "format": "number",
+          "name": "SMTP_PORT"
+        },
+        {
+          "choices": [
+            "tls",
+            "starttls",
+            "plain"
+          ],
+          "description": "SMTP connection security; plain only for a loopback host (default tls, starttls on ports 587 and 25)",
+          "name": "SMTP_SECURITY"
+        }
+      ],
+      "identifier": "emperor-mail",
+      "packageArguments": [
+        {
+          "description": "Run the MCP server",
+          "isRequired": true,
+          "type": "positional",
+          "value": "serve",
+          "valueHint": "serve"
+        },
+        {
+          "description": "Speak MCP over stdin/stdout with one mailbox from the environment",
+          "isRequired": true,
+          "name": "--stdio",
+          "type": "named"
+        },
+        {
+          "description": "Turn the send tool on; without it send refuses and points to draft",
+          "format": "boolean",
+          "name": "--allow-send",
+          "type": "named"
+        },
+        {
+          "description": "Recipients send may write to: an address (ann@example.org) or a domain (@example.org); repeatable",
+          "isRepeated": true,
+          "name": "--send-allow",
+          "placeholder": "@example.org",
+          "type": "named"
+        }
+      ],
+      "registryType": "cargo",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "e2d7197cbe",
+    "published_at": "2026-11-01T20:58:33.620411Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.yarenty/emperor-mail",
+    "server_version": "0.1.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-01T20:58:33.620411Z"
+  },
+  "title": "emperor-mail",
+  "type": "mcp_server",
+  "version": "0.1.1"
+}

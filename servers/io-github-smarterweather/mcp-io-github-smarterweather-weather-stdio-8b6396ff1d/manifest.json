@@ -1,0 +1,65 @@
+{
+  "description": "Smarter Weather MCP: forecasts, alerts, outlooks, observations, AQI, grids, and map imagery.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:03+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-smarterweather-weather.stdio.8b6396ff1d",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/smarterweather/developer",
+    "homepage": "https://github.com/smarterweather/developer",
+    "repository": "https://github.com/smarterweather/developer"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@smarterweather/mcp-weather@0.1.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.smarterweather/weather",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Smarter Weather API key (sw_live_* or sw_test_*) with the 'mcp' scope. When set (and not an unexpanded ${\u2026} placeholder), the bridge forwards Authorization via SMARTERWEATHER_AUTH_HEADER in the child env \u2014 never on argv. When unset, falls through to SMARTERWEATHER_ENV_FILE then cwd/.env; with no key, discovery tools stay free and other tool calls return x402 payment requirements. Mint with `npx -y @smarterweather/mcp-onboarding@latest login` or trial.",
+          "format": "string",
+          "isSecret": true,
+          "name": "SMARTERWEATHER_API_KEY"
+        },
+        {
+          "default": "https://mcp.smarterweather.com",
+          "description": "Override the target MCP endpoint. Useful for development or staging against a non-production sw-mcp deployment. Precedence: positional argument > SMARTERWEATHER_MCP_URL > package default (https://mcp.smarterweather.com).",
+          "format": "string",
+          "name": "SMARTERWEATHER_MCP_URL"
+        }
+      ],
+      "identifier": "@smarterweather/mcp-weather",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "8b6396ff1d",
+    "published_at": "2026-10-20T22:51:13.762755Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.smarterweather/weather",
+    "server_version": "0.1.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-20T22:51:13.762755Z"
+  },
+  "title": "Smarter Weather",
+  "type": "mcp_server",
+  "version": "0.1.1"
+}

@@ -1,0 +1,61 @@
+{
+  "description": "A database for AI agents with built-in scam checks. Hybrid search and data isolation over MCP.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:25:31+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.net-foxnose-knowledge.sse.0f85bfbbbf",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {},
+  "mcp_registration": {
+    "server": {
+      "transport": "SSE",
+      "url": "https://mcp.foxnose.net/_mcp"
+    }
+  },
+  "name": "net.foxnose/knowledge",
+  "provenance": {
+    "identity_key": "0f85bfbbbf",
+    "published_at": "2026-12-10T09:01:51.099203Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "net.foxnose/knowledge",
+    "server_version": "2.2.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-10T09:01:51.099203Z"
+  },
+  "remotes": [
+    {
+      "headers": [
+        {
+          "description": "FoxNose API key pair, created per environment in the dashboard under Flux API > Access, or through the Management API. Scopes follow the key: a collection the key cannot read over REST is not reachable over MCP either. The key also selects the environment, which is why no host or prefix appears in the URL. Hosted connectors that offer a single token field and always send Authorization: Bearer <token> cannot use this scheme at all; they need a bearer token instead - an opaque fxk_ credential bound to an existing key, issued through the Management API.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "Authorization",
+          "value": "Simple {public_key}:{private_key}",
+          "variables": {
+            "private_key": {
+              "description": "Private part of the FoxNose API key pair",
+              "isRequired": true,
+              "isSecret": true
+            },
+            "public_key": {
+              "description": "Public part of the FoxNose API key pair",
+              "isRequired": true
+            }
+          }
+        },
+        {
+          "description": "Which Flux API to expose - the delivery endpoint serving the collections connected to it. Only needed when the key can read more than one; with a single readable API it is selected automatically. Sending the wrong value returns 403, and omitting it where it is required returns 400 listing the key's own options.",
+          "name": "x-foxnose-prefix"
+        }
+      ],
+      "type": "streamable-http",
+      "url": "https://mcp.foxnose.net/_mcp"
+    }
+  ],
+  "title": "FoxNose",
+  "type": "mcp_server",
+  "version": "2.2.0"
+}

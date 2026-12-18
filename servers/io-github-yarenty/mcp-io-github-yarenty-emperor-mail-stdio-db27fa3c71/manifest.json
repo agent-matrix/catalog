@@ -1,0 +1,174 @@
+{
+  "description": "Email over IMAP and SMTP: search and read messages and attachments; draft and send when switched on",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:31+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-yarenty-emperor-mail.stdio.db27fa3c71",
+  "lifecycle": {
+    "reason": "Missing required package metadata (runtimeHint not provided and registryType='cargo' not in the inference table)",
+    "status": "disabled"
+  },
+  "links": {
+    "documentation": "https://github.com/yarenty/emperor-mail",
+    "homepage": "https://github.com/yarenty/emperor-mail",
+    "repository": "https://github.com/yarenty/emperor-mail"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.yarenty/emperor-mail",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Login name for IMAP and SMTP",
+          "isRequired": true,
+          "name": "MAIL_USER",
+          "placeholder": "you@example.com"
+        },
+        {
+          "description": "Password or app password (set this or MAIL_OAUTH_TOKEN)",
+          "isSecret": true,
+          "name": "MAIL_PASSWORD"
+        },
+        {
+          "description": "OAuth 2.0 access token for XOAUTH2, instead of a password (Gmail, Microsoft 365)",
+          "isSecret": true,
+          "name": "MAIL_OAUTH_TOKEN"
+        },
+        {
+          "description": "From address when the login name is not an address (default: the login name)",
+          "name": "MAIL_FROM"
+        },
+        {
+          "description": "IMAP server host name",
+          "isRequired": true,
+          "name": "IMAP_HOST",
+          "placeholder": "imap.example.com"
+        },
+        {
+          "description": "IMAP port (default 993, or 143 with starttls)",
+          "format": "number",
+          "name": "IMAP_PORT"
+        },
+        {
+          "choices": [
+            "tls",
+            "starttls",
+            "plain"
+          ],
+          "description": "IMAP connection security; plain only for a loopback host (default tls, starttls on port 143)",
+          "name": "IMAP_SECURITY"
+        },
+        {
+          "description": "SMTP server host name, needed only for send",
+          "name": "SMTP_HOST",
+          "placeholder": "smtp.example.com"
+        },
+        {
+          "description": "SMTP port (default 465, or 587 with starttls)",
+          "format": "number",
+          "name": "SMTP_PORT"
+        },
+        {
+          "choices": [
+            "tls",
+            "starttls",
+            "plain"
+          ],
+          "description": "SMTP connection security; plain only for a loopback host (default tls, starttls on ports 587 and 25)",
+          "name": "SMTP_SECURITY"
+        },
+        {
+          "default": "false",
+          "description": "true offers the draft tool; unset, empty, false, 0, no or off keep the server read-only",
+          "format": "boolean",
+          "name": "MAIL_WRITABLE"
+        },
+        {
+          "default": "false",
+          "description": "true offers the send tool and draft; unset, empty, false, 0, no or off keep send out of the tool list",
+          "format": "boolean",
+          "name": "MAIL_ALLOW_SEND"
+        },
+        {
+          "description": "Comma-separated recipients send may write to: addresses (ann@example.org) or domains (@example.org). With sending on and none set, every recipient is refused",
+          "name": "MAIL_SEND_ALLOW",
+          "placeholder": "@example.org"
+        },
+        {
+          "description": "Comma-separated From addresses send and draft may use: addresses or domains (@example.org). Unset: any",
+          "name": "MAIL_FROM_ALLOW",
+          "placeholder": "@example.org"
+        }
+      ],
+      "identifier": "emperor-mail",
+      "packageArguments": [
+        {
+          "description": "Run the MCP server",
+          "isRequired": true,
+          "type": "positional",
+          "value": "serve",
+          "valueHint": "serve"
+        },
+        {
+          "description": "Speak MCP over stdin/stdout with one mailbox from the environment",
+          "isRequired": true,
+          "type": "positional",
+          "value": "--stdio",
+          "valueHint": "--stdio"
+        },
+        {
+          "description": "Offer the draft tool (same as MAIL_WRITABLE=true); without it the server is read-only",
+          "type": "positional",
+          "value": "--writable",
+          "valueHint": "--writable"
+        },
+        {
+          "description": "Offer the send tool, and draft with it (same as MAIL_ALLOW_SEND=true); without it send is not offered",
+          "type": "positional",
+          "value": "--allow-send",
+          "valueHint": "--allow-send"
+        },
+        {
+          "description": "Recipients send may write to: an address (ann@example.org) or a domain (@example.org); repeatable or comma-separated (same as MAIL_SEND_ALLOW)",
+          "isRepeated": true,
+          "name": "--send-allow",
+          "placeholder": "@example.org",
+          "type": "named"
+        },
+        {
+          "description": "From addresses send and draft may use: an address or a domain (@example.org); repeatable or comma-separated (same as MAIL_FROM_ALLOW). Unset: any",
+          "isRepeated": true,
+          "name": "--from-allow",
+          "placeholder": "@example.org",
+          "type": "named"
+        }
+      ],
+      "registryType": "cargo",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.3"
+    }
+  ],
+  "provenance": {
+    "identity_key": "db27fa3c71",
+    "published_at": "2026-11-02T13:01:20.623174Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.yarenty/emperor-mail",
+    "server_version": "0.1.3",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-02T13:01:20.623174Z"
+  },
+  "title": "emperor-mail",
+  "type": "mcp_server",
+  "version": "0.1.3"
+}

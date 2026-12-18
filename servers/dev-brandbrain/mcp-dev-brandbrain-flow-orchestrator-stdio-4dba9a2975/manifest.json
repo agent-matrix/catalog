@@ -1,0 +1,74 @@
+{
+  "description": "Compose BrandBrain asset flows, run mock/live generation, and fetch outputs",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:19:36+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.dev-brandbrain-flow-orchestrator.stdio.4dba9a2975",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/skunkworq/brandbrain",
+    "homepage": "https://github.com/skunkworq/brandbrain",
+    "repository": "https://github.com/skunkworq/brandbrain"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "brandbrain-flow-orchestrator-mcp@0.2.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "dev.brandbrain/flow-orchestrator",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Override the BrandBrain API endpoint (defaults to https://api.brandbrain.dev). Only needed for self-hosted/dev deployments.",
+          "format": "string",
+          "name": "BRANDBRAIN_API_URL"
+        },
+        {
+          "description": "Override the BrandBrain web app URL used for browser auth flows (defaults to https://brandbrain.dev).",
+          "format": "string",
+          "name": "BRANDBRAIN_APP_URL"
+        },
+        {
+          "description": "Optional static bearer token for non-interactive environments. Browser OAuth via login_brandbrain is preferred.",
+          "format": "string",
+          "isSecret": true,
+          "name": "BRANDBRAIN_FLOW_MCP_BEARER_TOKEN"
+        },
+        {
+          "description": "Per-run provider spend ceiling in USD micros (1000000 = $1.00). Live runs are refused while unset; mock runs work without it.",
+          "format": "string",
+          "name": "BRANDBRAIN_MAX_PROVIDER_SPEND_USD_MICROS"
+        }
+      ],
+      "identifier": "brandbrain-flow-orchestrator-mcp",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.2.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "4dba9a2975",
+    "published_at": "2026-09-25T04:08:42.609665Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "dev.brandbrain/flow-orchestrator",
+    "server_version": "0.2.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-09-25T04:08:42.609665Z"
+  },
+  "title": "BrandBrain Flow Orchestrator",
+  "type": "mcp_server",
+  "version": "0.2.0"
+}

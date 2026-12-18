@@ -1,0 +1,122 @@
+{
+  "description": "Untappd MCP \u2014 search beers/breweries/venues, read check-ins & wishlists, post check-ins",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:37+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-chrischall-untappd-mcp.stdio.1e9f148faf",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/chrischall/untappd-mcp",
+    "homepage": "https://github.com/chrischall/untappd-mcp",
+    "repository": "https://github.com/chrischall/untappd-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "untappd-mcp@2.8.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.chrischall/untappd-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "An Untappd access token you already hold. Supply it and no password is needed (username/password become optional).",
+          "format": "string",
+          "isSecret": true,
+          "name": "UNTAPPD_ACCESS_TOKEN"
+        },
+        {
+          "description": "Your Untappd username or login email. Required unless UNTAPPD_ACCESS_TOKEN is set.",
+          "format": "string",
+          "name": "UNTAPPD_USERNAME"
+        },
+        {
+          "description": "Your Untappd account password (used only for xauth login). Required unless UNTAPPD_ACCESS_TOKEN is set.",
+          "format": "string",
+          "isSecret": true,
+          "name": "UNTAPPD_PASSWORD"
+        },
+        {
+          "description": "Untappd mobile app client id (obtained by intercepting the app; see README). Needed to log in with username/password and for every write; a pre-seeded access token can read without it.",
+          "format": "string",
+          "isSecret": true,
+          "name": "UNTAPPD_CLIENT_ID"
+        },
+        {
+          "description": "Untappd mobile app client secret. Needed to log in with username/password and for every write; a pre-seeded access token can read without it.",
+          "format": "string",
+          "isSecret": true,
+          "name": "UNTAPPD_CLIENT_SECRET"
+        },
+        {
+          "description": "Stable device UUID the token is keyed to (a default is provided).",
+          "format": "string",
+          "name": "UNTAPPD_DEVICE_ID"
+        },
+        {
+          "description": "API version param (default 4.0.0).",
+          "format": "string",
+          "name": "UNTAPPD_UTV"
+        },
+        {
+          "description": "Override the User-Agent (default mimics the app).",
+          "format": "string",
+          "name": "UNTAPPD_USER_AGENT"
+        },
+        {
+          "description": "IANA timezone (e.g. America/New_York) that check-ins are stamped with when the call doesn't pass timezone. Set it when the server runs somewhere other than the drinker's zone (e.g. a hosted connector, usually UTC). Defaults to the server process's zone.",
+          "format": "string",
+          "name": "UNTAPPD_TIMEZONE"
+        },
+        {
+          "description": "Hourly Untappd API call limit the syncs' stop-before-429 guard enforces (default 100, Untappd's documented per-token limit). Only change it if Untappd gives your token a different limit.",
+          "format": "string",
+          "name": "UNTAPPD_RATE_LIMIT_PER_HOUR"
+        },
+        {
+          "description": "The directory untappd_checkin's photo_path must be inside (several allowed, separated by :). Defaults to ~/Downloads/untappd-mcp \u2014 put a photo there to attach it. Any other file is refused, so a prompt-injected shout or comment can't publish an arbitrary image from your disk.",
+          "format": "string",
+          "name": "UNTAPPD_PHOTO_DIR"
+        },
+        {
+          "description": "Path to the local check-in cache SQLite file (default ~/.untappd-mcp/checkins.db; created owner-only \u2014 dir 0700, file 0600). Local/stdio only.",
+          "format": "string",
+          "name": "UNTAPPD_CACHE_DB"
+        },
+        {
+          "description": "Directory for the cache instead of ~/.untappd-mcp (the file is checkins.db inside it). UNTAPPD_CACHE_DB wins if both are set. Local/stdio only.",
+          "format": "string",
+          "name": "UNTAPPD_CACHE_DIR"
+        }
+      ],
+      "identifier": "untappd-mcp",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "2.8.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "1e9f148faf",
+    "published_at": "2026-12-09T05:10:21.679985Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.chrischall/untappd-mcp",
+    "server_version": "2.8.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-09T05:10:21.679985Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "2.8.0"
+}

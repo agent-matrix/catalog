@@ -1,0 +1,104 @@
+{
+  "description": "Credit Karma transactions for Claude \u2014 spending by category, merchant, and account summary",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:35+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-chrischall-creditkarma-mcp.stdio.3ba00619ee",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/chrischall/creditkarma-mcp",
+    "homepage": "https://github.com/chrischall/creditkarma-mcp",
+    "repository": "https://github.com/chrischall/creditkarma-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "creditkarma-mcp@3.3.4"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.chrischall/creditkarma-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Optional. The full Cookie header from a signed-in creditkarma.com request. Leave unset to use the browser fallback \u2014 install ContextMint Bridge (https://github.com/nullnet-app/contextmint-bridge/releases), sign into creditkarma.com, and the MCP reads cookies automatically. Otherwise copy the header from DevTools \u2192 Network \u2192 any creditkarma.com request \u2192 Request Headers.",
+          "format": "string",
+          "isSecret": true,
+          "name": "CK_COOKIES"
+        },
+        {
+          "description": "Set to 1 to skip the ContextMint Bridge browser-extension fallback (missing creds become a hard error \u2014 useful in headless CI).",
+          "format": "string",
+          "name": "CK_DISABLE_FETCHPROXY"
+        },
+        {
+          "description": "Set to 1 to trace auth to stderr: credential source, cookie names, token issue/expiry times, and the token-refresh exchange. Never logs token or cookie values.",
+          "format": "string",
+          "name": "CK_DEBUG"
+        },
+        {
+          "description": "Path to SQLite database file (default ~/.creditkarma-mcp/transactions.db).",
+          "format": "string",
+          "name": "CK_DB_PATH"
+        },
+        {
+          "description": "Saved-session file that ck_set_session and token refreshes write (default ~/.creditkarma-mcp/session).",
+          "format": "string",
+          "name": "CK_SESSION_PATH"
+        },
+        {
+          "description": "Credit report used for card and loan balances: transunion or equifax (default transunion).",
+          "format": "string",
+          "name": "CK_CREDIT_BUREAU"
+        },
+        {
+          "description": "Pages one ck_sync_transactions call may fetch before pausing. Unset (or unparseable) = unbounded, which is what a local stdio server wants. Set it on a hosted deployment, where the call has to answer inside the client's request timeout.",
+          "format": "string",
+          "name": "CK_SYNC_MAX_PAGES"
+        },
+        {
+          "description": "Localhost port of the fetchproxy concentrator the ContextMint Bridge extension connects to (default 37149). Every MCP on one machine shares it, so move it for all of them or not at all.",
+          "format": "string",
+          "name": "FETCHPROXY_WS_PORT"
+        },
+        {
+          "description": "Bind interface for the fetchproxy concentrator, a literal IP only (default 127.0.0.1). Keep on loopback; it exists for hosted deployments that run each MCP in its own network namespace.",
+          "format": "string",
+          "name": "FETCHPROXY_WS_HOST"
+        },
+        {
+          "description": "Absolute path where the fetchproxy long-term identity keypair is stored (default ~/.fetchproxy/identity/).",
+          "format": "string",
+          "name": "FETCHPROXY_IDENTITY_DIR"
+        }
+      ],
+      "identifier": "creditkarma-mcp",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "3.3.4"
+    }
+  ],
+  "provenance": {
+    "identity_key": "3ba00619ee",
+    "published_at": "2026-10-16T10:09:45.681119Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.chrischall/creditkarma-mcp",
+    "server_version": "3.3.4",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-16T10:09:45.681119Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "3.3.4"
+}

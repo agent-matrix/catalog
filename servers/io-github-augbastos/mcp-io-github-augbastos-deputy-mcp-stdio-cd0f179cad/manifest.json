@@ -1,0 +1,98 @@
+{
+  "description": "Deputy workforce data for AI agents: rosters, timesheets and shifts; read-only by default",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:22+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-augbastos-deputy-mcp.stdio.cd0f179cad",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/augbastos/deputy-mcp",
+    "homepage": "https://github.com/augbastos/deputy-mcp",
+    "repository": "https://github.com/augbastos/deputy-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "deputy-mcp==0.4.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.augbastos/deputy-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "API token mode (all tools): a Deputy API token, created with an admin access level. Pair with DEPUTY_BASE_URL. Configure exactly one of the three authentication modes: API token, OAuth, or iCal feed.",
+          "format": "string",
+          "isSecret": true,
+          "name": "DEPUTY_API_TOKEN"
+        },
+        {
+          "description": "API token mode: your Deputy install origin, e.g. https://your-company.eu.deputy.com.",
+          "format": "string",
+          "name": "DEPUTY_BASE_URL"
+        },
+        {
+          "description": "OAuth mode (all tools, no admin needed): client id of a personal app registered at https://once.deputy.com/my/oauth_clients with redirect URI http://localhost:8823/callback. Run 'deputy-mcp login' once.",
+          "format": "string",
+          "name": "DEPUTY_OAUTH_CLIENT_ID"
+        },
+        {
+          "description": "OAuth mode: client secret of the same app.",
+          "format": "string",
+          "isSecret": true,
+          "name": "DEPUTY_OAUTH_CLIENT_SECRET"
+        },
+        {
+          "description": "iCal feed mode (your own roster only, read-only): your personal Deputy calendar link. It contains a private token.",
+          "format": "string",
+          "isSecret": true,
+          "name": "DEPUTY_CALENDAR_URL"
+        },
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "default": "false",
+          "description": "Set to true to register the write tools (API token and OAuth modes). Read-only by default.",
+          "format": "string",
+          "name": "DEPUTY_ALLOW_WRITES"
+        },
+        {
+          "description": "OAuth mode: file path for a plaintext token store, only where no OS keychain is available. Default: the OS keychain.",
+          "format": "filepath",
+          "name": "DEPUTY_TOKEN_STORE"
+        }
+      ],
+      "identifier": "deputy-mcp",
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.4.2"
+    }
+  ],
+  "provenance": {
+    "identity_key": "cd0f179cad",
+    "published_at": "2026-10-21T20:21:12.201394Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.augbastos/deputy-mcp",
+    "server_version": "0.4.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-21T20:21:12.201394Z"
+  },
+  "title": "Deputy MCP",
+  "type": "mcp_server",
+  "version": "0.4.2"
+}

@@ -1,0 +1,90 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/ilodezis/gramcp:0.1.0"
+      }
+    }
+  ],
+  "description": "Telegram MCP server that signs in as you and treats every message it reads as hostile",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:27+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/ilodezis/gramcp",
+  "id": "tool.io-github-ilodezis-gramcp.e39249a8e8",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/ilodezis/gramcp",
+    "homepage": "https://github.com/ilodezis/gramcp",
+    "repository": "https://github.com/ilodezis/gramcp"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Telegram MCP server that signs in as you and treats every message it reads as hostile",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.ilodezis/gramcp",
+      "request_type": "POST",
+      "url": "https://github.com/ilodezis/gramcp"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Volume holding the Telegram session, state.db, and outbox. Sign in once with `docker run --rm -it -v gramcp-data:/data -e TELEGRAM_API_ID -e TELEGRAM_API_HASH ghcr.io/ilodezis/gramcp login`.",
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{volume}:/data",
+            "variables": {
+              "volume": {
+                "default": "gramcp-data",
+                "description": "Docker volume name or absolute host path",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/ilodezis/gramcp:0.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.ilodezis/gramcp",
+  "provenance": {
+    "identity_key": "01fe4883b7",
+    "promoted_from": "mcp.io-github-ilodezis-gramcp.stdio.01fe4883b7",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.ilodezis/gramcp",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-ilodezis-gramcp.stdio.01fe4883b7",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/ilodezis/gramcp",
+  "summary": "Telegram MCP server that signs in as you and treats every message it reads as hostile",
+  "tags": [
+    "every",
+    "gramcp",
+    "message",
+    "reads",
+    "signs",
+    "telegram",
+    "treats"
+  ],
+  "title": "gramcp",
+  "type": "tool",
+  "version": "0.1.0"
+}

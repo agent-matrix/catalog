@@ -1,0 +1,75 @@
+{
+  "description": "Web search, crawling and ranking evaluation on your own YaCy peer: no API key, no central service.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:17+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-pad01g-yacy-search.stdio.7cffdfdbd8",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/pad01g/yacy_search_server",
+    "homepage": "https://github.com/pad01g/yacy_search_server",
+    "repository": "https://github.com/pad01g/yacy_search_server"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/pad01g/yacy-search-mcp:0.2.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.pad01g/yacy-search",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Base URL of your YaCy peer as seen from the MCP server container, e.g. http://yacy:8090 on a shared Docker network (docker run --network ...), or http://host.docker.internal:8090",
+          "isRequired": true,
+          "name": "YACY_URL"
+        },
+        {
+          "default": "admin",
+          "description": "YaCy administrator account, needed for crawling and settings",
+          "name": "YACY_ADMIN_USER"
+        },
+        {
+          "description": "YaCy administrator password; without it crawl, settings and the index counts of index_status are not available",
+          "isSecret": true,
+          "name": "YACY_ADMIN_PASSWORD"
+        },
+        {
+          "description": "1 lets crawl reach loopback and private addresses (intranets); off by default",
+          "name": "YACY_CRAWL_ALLOW_PRIVATE"
+        },
+        {
+          "description": "1 lets set_ranking_setting change the trust filter settings (acceptUnverified, excludeTags); off by default",
+          "name": "YACY_ALLOW_TRUST_SETTINGS"
+        }
+      ],
+      "identifier": "ghcr.io/pad01g/yacy-search-mcp:0.2.1",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "7cffdfdbd8",
+    "published_at": "2026-09-30T13:50:11.6839Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.pad01g/yacy-search",
+    "server_version": "0.2.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-09-30T13:50:11.6839Z"
+  },
+  "title": "YaCy peer-to-peer search",
+  "type": "mcp_server",
+  "version": "0.2.1"
+}

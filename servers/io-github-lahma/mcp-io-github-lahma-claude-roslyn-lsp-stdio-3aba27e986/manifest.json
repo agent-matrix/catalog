@@ -1,0 +1,146 @@
+{
+  "description": "C# semantic rename, code actions, fix-all, formatting and diagnostics via Microsoft's Roslyn server",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:41+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-lahma-claude-roslyn-lsp.stdio.3aba27e986",
+  "lifecycle": {
+    "reason": "Missing required package metadata (runtimeHint not provided and registryType='nuget' not in the inference table)",
+    "status": "disabled"
+  },
+  "links": {
+    "documentation": "https://github.com/lahma/claude-roslyn-lsp",
+    "homepage": "https://github.com/lahma/claude-roslyn-lsp",
+    "repository": "https://github.com/lahma/claude-roslyn-lsp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.lahma/claude-roslyn-lsp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Path to the .slnx, .sln or .csproj to load. Optional: the adapter discovers one from the working directory, honouring .vscode/settings.json's dotnet.defaultSolution. Set it in a monorepo, where discovery picks a solution that is often not the one being worked in. A path that does not exist is a startup failure rather than a fall back to discovery.",
+          "name": "CLAUDE_ROSLYN_LSP_SOLUTION"
+        },
+        {
+          "description": "Directory holding an already-installed Microsoft.CodeAnalysis.LanguageServer.dll, used instead of downloading one. Optional; set it to run air-gapped or against a locally built server. Its version is not checked. Alias: CLAUDE_ROSLYN_LSP_SERVER_PATH.",
+          "name": "CLAUDE_ROSLYN_LSP_ROSLYN_PATH"
+        },
+        {
+          "description": "Overrides the pinned roslyn-language-server version the adapter downloads from nuget.org. Optional; the pin is the only version this release is tested against, an override has no hash to verify against, and doctor reports it as unverified. Alias: CLAUDE_ROSLYN_LSP_SERVER_VERSION.",
+          "name": "CLAUDE_ROSLYN_LSP_ROSLYN_VERSION"
+        },
+        {
+          "description": "Extra arguments for the Roslyn child process, split on whitespace with no quoting. Development only: it exists so the smoke test can point the launcher at this binary's own scripted backend.",
+          "name": "CLAUDE_ROSLYN_LSP_ROSLYN_ARGS"
+        },
+        {
+          "description": "Where downloaded Roslyn servers are extracted. Optional; defaults to a directory under the adapter's home. Moves the payloads only - logs and staged downloads stay under the home.",
+          "name": "CLAUDE_ROSLYN_LSP_CACHE_DIR"
+        },
+        {
+          "description": "The adapter's per-user state directory: downloads, logs and lock files. Optional; unset, it falls back to CLAUDE_PLUGIN_DATA and then to the platform cache location (%LOCALAPPDATA%, ~/Library/Caches, $XDG_CACHE_HOME or ~/.cache). Around 140 MB extracted per Roslyn version per platform, so it belongs on a disk with room and outside a roaming profile.",
+          "name": "CLAUDE_ROSLYN_LSP_HOME"
+        },
+        {
+          "description": "Set to 1 to refuse to download a Roslyn server. A missing cache entry becomes an immediate, explained failure instead of a 70 MB fetch. Accepts 1/true/yes/on and 0/false/no/off; default 0.",
+          "name": "CLAUDE_ROSLYN_LSP_OFFLINE"
+        },
+        {
+          "description": "How the adapter talks to the Roslyn child process: pipe (default) or stdio. The named pipe is preferred because Roslyn writes a startup banner to its own stdout, which under stdio shares a stream with the protocol.",
+          "name": "CLAUDE_ROSLYN_LSP_TRANSPORT"
+        },
+        {
+          "description": "How long a call waits for the workspace to finish loading before it is answered anyway, 1-3600, default 120. Tools report status \"loading\" rather than hanging while they wait.",
+          "name": "CLAUDE_ROSLYN_LSP_READY_TIMEOUT_SECONDS"
+        },
+        {
+          "description": "The pull-to-push diagnostics bridge, on by default. Applies to the lsp verb only: an MCP client asks for diagnostics with getDiagnostics instead. Accepts 1/true/yes/on and 0/false/no/off.",
+          "name": "CLAUDE_ROSLYN_LSP_DIAGNOSTICS"
+        },
+        {
+          "description": "The severity floor applied before diagnostics are pushed to an LSP client: error, warning (default), information or hint. The MCP getDiagnostics tool takes its own minSeverity argument instead.",
+          "name": "CLAUDE_ROSLYN_LSP_DIAGNOSTIC_MIN_SEVERITY"
+        },
+        {
+          "description": "Opt-in workspace-wide diagnostics for files that are not open, for the lsp verb. Off unless set, because it needs a full-solution compiler scope, which is what makes a large solution slow.",
+          "name": "CLAUDE_ROSLYN_LSP_WORKSPACE_DIAGNOSTICS"
+        },
+        {
+          "description": "The file-watch bridge, on by default. Without it a file created by a shell command or by git never joins its project and every later answer is silently stale. Accepts 1/true/yes/on and 0/false/no/off.",
+          "name": "CLAUDE_ROSLYN_LSP_FILE_WATCHER"
+        },
+        {
+          "description": "Whether the lsp and mcp servers share one Roslyn per solution, on by default. Off makes each of them launch a Roslyn of its own, which loads the solution twice and pays for it twice in memory. getWorkspaceStatus reports engine: owned or attached, so which of the two happened is never a guess.",
+          "name": "CLAUDE_ROSLYN_LSP_SHARE"
+        },
+        {
+          "description": "Which garbage collector the Roslyn child runs with: workstation (the default) or server. Workstation peaks at about 577 MB on a 239-project solution where server peaks at about 2 GB, and costs about 8 seconds of load time. An explicit DOTNET_gcServer in the environment wins over this.",
+          "name": "CLAUDE_ROSLYN_LSP_GC"
+        },
+        {
+          "description": "The DOTNET_GCConserveMemory level, 0-9, the Roslyn child runs with: it caps how far the child's heap may grow past its live data, so less free space stays committed after a compacting collection. Default 7; 0 sets nothing. An explicit DOTNET_GCConserveMemory in the environment wins over this.",
+          "name": "CLAUDE_ROSLYN_LSP_GC_CONSERVE"
+        },
+        {
+          "description": "How long the session has to be idle before a Roslyn child that has grown past its threshold is stopped to give its memory back; the next call relaunches it and waits for the reload. Default 20; 0 switches the recycle off.",
+          "name": "CLAUDE_ROSLYN_LSP_IDLE_RECYCLE_MINUTES"
+        },
+        {
+          "description": "How far past its post-load baseline the Roslyn child has to have grown before an idle recycle is worth a reload: the threshold is the larger of baseline times this factor and baseline plus 512 MB. A decimal, 1.2-20, default 2.",
+          "name": "CLAUDE_ROSLYN_LSP_RECYCLE_GROWTH_FACTOR"
+        },
+        {
+          "description": "Stop the Roslyn child after this many idle minutes whatever its size; the next call relaunches it. Default 0, which is off, because every relaunch costs a full solution load.",
+          "name": "CLAUDE_ROSLYN_LSP_IDLE_SHUTDOWN_MINUTES"
+        },
+        {
+          "description": "Trace, Debug, Information, Warning, Error, Critical or None (default Information). Logs go to stderr only - stdout is the JSON-RPC channel.",
+          "name": "CLAUDE_ROSLYN_LSP_LOG_LEVEL"
+        },
+        {
+          "description": "The level handed to the Roslyn child process, default Warning. Its Information level is about twenty lines of narration per start, all of it on this adapter's stderr.",
+          "name": "CLAUDE_ROSLYN_LSP_ROSLYN_LOG_LEVEL"
+        },
+        {
+          "description": "A JSON object merged into the answers the adapter gives Roslyn's workspace/configuration requests, for the sections the defaults get wrong for your repository. A syntax error is a logged warning, never a startup failure.",
+          "name": "CLAUDE_ROSLYN_LSP_OPTIONS"
+        }
+      ],
+      "identifier": "claude-roslyn-lsp",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "registryBaseUrl": "https://api.nuget.org/v3/index.json",
+      "registryType": "nuget",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.9.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "3aba27e986",
+    "published_at": "2026-11-19T08:32:39.99584Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.lahma/claude-roslyn-lsp",
+    "server_version": "0.9.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-19T08:32:39.99584Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "0.9.0"
+}

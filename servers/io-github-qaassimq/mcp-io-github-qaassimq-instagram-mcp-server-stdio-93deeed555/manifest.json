@@ -1,0 +1,92 @@
+{
+  "description": "Instagram via Meta's official Graph API: publishing, comments, DMs, insights and discovery.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:43+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-qaassimq-instagram-mcp-server.stdio.93deeed555",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/qaassimq/instagram-mcp-server",
+    "homepage": "https://github.com/qaassimq/instagram-mcp-server",
+    "repository": "https://github.com/qaassimq/instagram-mcp-server"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@qaassim/instagram-mcp-server@1.0.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.qaassimq/instagram-mcp-server",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Long-lived Instagram access token: an IGAA... token on instagram_login, or a long-lived Page or User token with the instagram_* scopes on facebook_login.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "IG_ACCESS_TOKEN"
+        },
+        {
+          "choices": [
+            "instagram_login",
+            "facebook_login"
+          ],
+          "default": "instagram_login",
+          "description": "Which Meta API path to use. instagram_login needs no Facebook Page (37 tools). facebook_login needs a linked Page and adds hashtag search, business discovery, Page listing and media deletion (42 tools).",
+          "format": "string",
+          "name": "IG_AUTH_MODE"
+        },
+        {
+          "description": "Instagram professional account ID. Optional on instagram_login; required on facebook_login (find it with instagram_list_pages).",
+          "format": "string",
+          "name": "IG_USER_ID"
+        },
+        {
+          "default": "v26.0",
+          "description": "Graph API version to pin.",
+          "format": "string",
+          "name": "IG_API_VERSION"
+        },
+        {
+          "description": "Meta app ID. Needed only for instagram_get_token_info and instagram_refresh_token on facebook_login.",
+          "format": "string",
+          "name": "IG_APP_ID"
+        },
+        {
+          "description": "Meta app secret. Needed only for instagram_get_token_info and instagram_refresh_token on facebook_login.",
+          "format": "string",
+          "isSecret": true,
+          "name": "IG_APP_SECRET"
+        }
+      ],
+      "identifier": "@qaassim/instagram-mcp-server",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.0.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "93deeed555",
+    "published_at": "2026-11-11T03:58:26.920636Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.qaassimq/instagram-mcp-server",
+    "server_version": "1.0.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-11T03:58:26.920636Z"
+  },
+  "title": "Instagram MCP Server",
+  "type": "mcp_server",
+  "version": "1.0.0"
+}

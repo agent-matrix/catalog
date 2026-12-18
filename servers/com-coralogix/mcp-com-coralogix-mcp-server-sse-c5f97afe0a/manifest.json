@@ -1,0 +1,80 @@
+{
+  "description": "Query logs, metrics, traces, dashboards and alerts on the Coralogix platform.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:18:42+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.com-coralogix-mcp-server.sse.c5f97afe0a",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/coralogix/mcp-server",
+    "homepage": "https://github.com/coralogix/mcp-server",
+    "repository": "https://github.com/coralogix/mcp-server"
+  },
+  "mcp_registration": {
+    "server": {
+      "transport": "SSE",
+      "url": "https://api.{region}.coralogix.com/mgmt/api/v1/mcp"
+    }
+  },
+  "name": "com.coralogix/mcp-server",
+  "provenance": {
+    "identity_key": "c5f97afe0a",
+    "published_at": "2026-11-03T11:57:08.027264Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "com.coralogix/mcp-server",
+    "server_version": "2.0.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-03T11:57:08.027264Z"
+  },
+  "remotes": [
+    {
+      "headers": [
+        {
+          "description": "Bearer <personal API key>. Omit this header to use OAuth 2.1, which is the recommended flow and requires no manual configuration.",
+          "isSecret": true,
+          "name": "Authorization"
+        },
+        {
+          "choices": [
+            "true"
+          ],
+          "description": "Set to 'true' to expose the Olly AI agent tools, which consume Olly quota. Omitted by default.",
+          "name": "x-allow-costly-use"
+        },
+        {
+          "choices": [
+            "v1",
+            "v2"
+          ],
+          "default": "v2",
+          "description": "Pins the tool surface. Defaults to v2. Use v1 only for legacy integrations.",
+          "name": "mcp-version"
+        }
+      ],
+      "type": "streamable-http",
+      "url": "https://api.{region}.coralogix.com/mgmt/api/v1/mcp",
+      "variables": {
+        "region": {
+          "choices": [
+            "eu1",
+            "eu2",
+            "us1",
+            "us2",
+            "us3",
+            "ap1",
+            "ap2",
+            "ap3"
+          ],
+          "description": "Your Coralogix region. Find it in the URL of your Coralogix UI, or see docs/regions.md.",
+          "isRequired": true
+        }
+      }
+    }
+  ],
+  "title": "Coralogix",
+  "type": "mcp_server",
+  "version": "2.0.0"
+}

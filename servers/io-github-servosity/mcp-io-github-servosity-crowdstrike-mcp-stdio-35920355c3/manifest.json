@@ -1,0 +1,103 @@
+{
+  "description": "Every CrowdStrike Falcon MSP operation, plus a Flight-Control-aware local store that answers",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:56+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Servosity-crowdstrike-mcp.stdio.35920355c3",
+  "lifecycle": {
+    "reason": "Missing required package metadata (runtimeHint not provided and registryType='mcpb' not in the inference table)",
+    "status": "disabled"
+  },
+  "links": {
+    "documentation": "https://github.com/servosity/msp-skills",
+    "homepage": "https://github.com/servosity/msp-skills",
+    "repository": "https://github.com/servosity/msp-skills"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Servosity/crowdstrike-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "https://api.crowdstrike.com",
+          "description": "Base URL for the CrowdStrike Falcon API. Leave the prefilled default unless your account uses a different regional or self-hosted host.",
+          "name": "CROWDSTRIKE_BASE_URL"
+        },
+        {
+          "description": "Optional OAuth2 scope for the token request. Leave blank: CrowdStrike grants scopes to the API client in the Falcon console.",
+          "name": "CROWDSTRIKE_OAUTH_SCOPE"
+        },
+        {
+          "description": "Optional. Leave blank: the client ID and secret are posted to /oauth2/token on the cloud named by the base URL. Set it only for a non-standard token endpoint.",
+          "name": "CROWDSTRIKE_TOKEN_URL"
+        },
+        {
+          "description": "Set the FALCON_CLIENT_ID credential for the CrowdStrike MCP server.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "FALCON_CLIENT_ID"
+        },
+        {
+          "description": "Set the FALCON_CLIENT_SECRET credential for the CrowdStrike MCP server.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "FALCON_CLIENT_SECRET"
+        },
+        {
+          "description": "Set to 1 to keep credentials off disk. The token cache becomes a no-op, so the connector mints a fresh token each run instead of writing one to credentials.toml. Leave blank for the default cached behaviour.",
+          "name": "CROWDSTRIKE_NO_CONFIG_WRITE"
+        },
+        {
+          "default": "1",
+          "description": "Set to 1 to refuse every write from the MCP server (read tools only).",
+          "name": "CROWDSTRIKE_MCP_READ_ONLY"
+        },
+        {
+          "description": "Set to 1 to keep no local copy of API responses (reads go to the API; the response cache is off).",
+          "name": "CROWDSTRIKE_NO_LOCAL_DATA"
+        },
+        {
+          "description": "Overrides the User-Agent the CLI sends on CrowdStrike requests.",
+          "name": "CROWDSTRIKE_USER_AGENT"
+        },
+        {
+          "description": "Required only when running the MCP server with --transport http (at least 32 characters). Not needed for the default local stdio transport.",
+          "isSecret": true,
+          "name": "CROWDSTRIKE_MCP_HTTP_TOKEN"
+        },
+        {
+          "description": "Binds this MCP server to one tenant-gated client profile. Leave blank to use the default client profile.",
+          "name": "PRINTING_PRESS_CLIENT_PROFILE"
+        }
+      ],
+      "fileSha256": "e4e25ee1a2d4d2dcd1a6cb0b791fb4bc756add35dd737bbd07e51ed8a80534c5",
+      "identifier": "https://github.com/Servosity/msp-skills/releases/download/crowdstrike-v0.1.15/crowdstrike-mcp.mcpb",
+      "registryType": "mcpb",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.15"
+    }
+  ],
+  "provenance": {
+    "identity_key": "35920355c3",
+    "published_at": "2026-11-12T04:45:52.360869Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Servosity/crowdstrike-mcp",
+    "server_version": "0.1.15",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-12T04:45:52.360869Z"
+  },
+  "title": "CrowdStrike MCP",
+  "type": "mcp_server",
+  "version": "0.1.15"
+}

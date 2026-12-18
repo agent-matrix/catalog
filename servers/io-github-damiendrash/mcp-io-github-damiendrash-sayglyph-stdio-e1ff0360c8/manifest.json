@@ -1,0 +1,71 @@
+{
+  "description": "Local dictation tools: clean up text, transcribe audio files, dictionary, snippets. No network.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:19+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-DamienDrash-sayglyph.stdio.e1ff0360c8",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/DamienDrash/sayglyph",
+    "homepage": "https://github.com/DamienDrash/sayglyph",
+    "repository": "https://github.com/DamienDrash/sayglyph"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Keep models, dictionary, snippets and history in a Docker volume",
+            "name": "-v",
+            "type": "named",
+            "value": "sayglyph-data:/data"
+          },
+          "ghcr.io/damiendrash/sayglyph:1.0.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.DamienDrash/sayglyph",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Key of the encrypted database, 64 hex characters (the image's default is a public demo key)",
+          "isSecret": true,
+          "name": "SAYGLYPH_DB_KEY"
+        }
+      ],
+      "identifier": "ghcr.io/damiendrash/sayglyph:1.0.0",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Keep models, dictionary, snippets and history in a Docker volume",
+          "name": "-v",
+          "type": "named",
+          "value": "sayglyph-data:/data"
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "e1ff0360c8",
+    "published_at": "2026-12-03T11:18:12.725459Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.DamienDrash/sayglyph",
+    "server_version": "1.0.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-03T11:18:12.725459Z"
+  },
+  "title": "Sayglyph",
+  "type": "mcp_server",
+  "version": "1.0.0"
+}

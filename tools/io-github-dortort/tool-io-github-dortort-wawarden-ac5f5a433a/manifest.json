@@ -1,0 +1,102 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/dortort/wawarden:v1.4.1@sha256:a9beadf84676a3900fd93098afac9cc042640eecc19b673982c0d63d3a4635af"
+      }
+    }
+  ],
+  "description": "Self-hosted WhatsApp gateway with per-client, per-chat scoped reading, search, and sending",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:02+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/dortort/wawarden",
+  "id": "tool.io-github-dortort-wawarden.ac5f5a433a",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/dortort/wawarden",
+    "homepage": "https://github.com/dortort/wawarden",
+    "repository": "https://github.com/dortort/wawarden"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Self-hosted WhatsApp gateway with per-client, per-chat scoped reading, search, and sending",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.dortort/wawarden",
+      "request_type": "POST",
+      "url": "https://github.com/dortort/wawarden"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Mount the container root filesystem read-only; WaWarden writes only under /data",
+            "type": "positional",
+            "value": "--read-only"
+          },
+          {
+            "description": "Publish the client MCP and REST listener on host loopback only",
+            "isRequired": true,
+            "name": "--publish",
+            "type": "named",
+            "value": "127.0.0.1:8080:8080"
+          },
+          {
+            "description": "Mount a named Docker volume on /data (inherits 65532:65532 mode 0700)",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=volume,src={data_volume},dst=/data",
+            "variables": {
+              "data_volume": {
+                "default": "wawarden-data",
+                "description": "Docker volume name for persistent archive, session store, and keys",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/dortort/wawarden:v1.4.1@sha256:a9beadf84676a3900fd93098afac9cc042640eecc19b673982c0d63d3a4635af"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.dortort/wawarden",
+  "provenance": {
+    "identity_key": "d1dc73826f",
+    "promoted_from": "mcp.io-github-dortort-wawarden.stdio.d1dc73826f",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.dortort/wawarden",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-dortort-wawarden.stdio.d1dc73826f",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/dortort/wawarden",
+  "summary": "Self-hosted WhatsApp gateway with per-client, per-chat scoped reading, search, and sending",
+  "tags": [
+    "chat",
+    "client",
+    "gateway",
+    "hosted",
+    "self",
+    "wawarden",
+    "whatsapp"
+  ],
+  "title": "WaWarden",
+  "type": "tool",
+  "version": "1.4.1"
+}

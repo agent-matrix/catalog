@@ -1,0 +1,136 @@
+{
+  "description": "Ask an assistant about your brick collection through your own Brick Work install.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:03+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Ulef1005-brick-work.stdio.8c25457ddb",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/Ulef1005/brick-work",
+    "homepage": "https://github.com/Ulef1005/brick-work",
+    "repository": "https://github.com/Ulef1005/brick-work"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Run the brickwork command instead of the web server",
+            "isRequired": true,
+            "name": "--entrypoint",
+            "type": "named",
+            "value": "brickwork"
+          },
+          {
+            "description": "Let the container reach the Brick Work that runs on this computer",
+            "isRequired": true,
+            "name": "--add-host",
+            "type": "named",
+            "value": "host.docker.internal:host-gateway"
+          },
+          {
+            "description": "File with an API token, read only",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={token_file},dst=/run/mcp-token,readonly",
+            "variables": {
+              "token_file": {
+                "description": "Path of a file that holds an API token. Create one in Tools & Admin, API tokens, or with brickwork token create.",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/ulef1005/brick-work:1.2.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Ulef1005/brick-work",
+  "packages": [
+    {
+      "identifier": "ghcr.io/ulef1005/brick-work:1.2.1",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp",
+          "valueHint": "command"
+        },
+        {
+          "description": "API address of your running Brick Work, ending in /api/v2",
+          "isRequired": true,
+          "name": "--api-url",
+          "type": "named",
+          "value": "{api_url}",
+          "variables": {
+            "api_url": {
+              "default": "http://host.docker.internal:3333/api/v2",
+              "description": "API address of your running Brick Work",
+              "isRequired": true
+            }
+          }
+        },
+        {
+          "isRequired": true,
+          "name": "--token-file",
+          "type": "named",
+          "value": "/run/mcp-token"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Run the brickwork command instead of the web server",
+          "isRequired": true,
+          "name": "--entrypoint",
+          "type": "named",
+          "value": "brickwork"
+        },
+        {
+          "description": "Let the container reach the Brick Work that runs on this computer",
+          "isRequired": true,
+          "name": "--add-host",
+          "type": "named",
+          "value": "host.docker.internal:host-gateway"
+        },
+        {
+          "description": "File with an API token, read only",
+          "isRequired": true,
+          "name": "--mount",
+          "type": "named",
+          "value": "type=bind,src={token_file},dst=/run/mcp-token,readonly",
+          "variables": {
+            "token_file": {
+              "description": "Path of a file that holds an API token. Create one in Tools & Admin, API tokens, or with brickwork token create.",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "8c25457ddb",
+    "published_at": "2026-12-02T19:29:15.237665Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Ulef1005/brick-work",
+    "server_version": "1.2.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-02T19:29:15.237665Z"
+  },
+  "title": "Brick Work",
+  "type": "mcp_server",
+  "version": "1.2.1"
+}

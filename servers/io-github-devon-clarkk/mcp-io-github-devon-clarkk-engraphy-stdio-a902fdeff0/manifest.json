@@ -1,0 +1,78 @@
+{
+  "description": "Self-hosted MCP memory server: a typed knowledge graph on Postgres 16 and pgvector.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:00+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-devon-clarkk-engraphy.stdio.a902fdeff0",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/devon-clarkk/engraphy",
+    "homepage": "https://github.com/devon-clarkk/engraphy",
+    "repository": "https://github.com/devon-clarkk/engraphy"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/devon-clarkk/engraphy:0.3.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.devon-clarkk/engraphy",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "libpq connection string for a Postgres 16 database with the pgvector extension, reached as the non-superuser `engraphy_app` role. Required: the server refuses to start without it, and refuses to start if the schema is behind (run `engraphy-admin migrate` first).",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "ENGRAPHY_DATABASE_URL"
+        },
+        {
+          "default": "127.0.0.1",
+          "description": "Interface the server binds. Containers reach their own loopback only, so a published container sets 0.0.0.0 and puts the boundary at the port publication and the reverse proxy.",
+          "name": "ENGRAPHY_BIND_HOST"
+        },
+        {
+          "default": "8000",
+          "description": "Port the server binds inside the container, matching the port in the transport URL.",
+          "format": "number",
+          "name": "ENGRAPHY_BIND_PORT"
+        }
+      ],
+      "identifier": "ghcr.io/devon-clarkk/engraphy:0.3.0",
+      "registryType": "oci",
+      "transport": {
+        "headers": [
+          {
+            "description": "Bearer <token>, where the token is issued by `engraphy-admin token create` against the space the client is entitled to. Every request to /mcp/ carries it; an unauthenticated call is refused with HTTP 401.",
+            "isRequired": true,
+            "isSecret": true,
+            "name": "Authorization"
+          }
+        ],
+        "type": "streamable-http",
+        "url": "http://localhost:8000/mcp/"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "a902fdeff0",
+    "published_at": "2026-09-18T02:11:03.057604Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.devon-clarkk/engraphy",
+    "server_version": "0.3.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-09-18T02:11:03.057604Z"
+  },
+  "title": "Engraphy",
+  "type": "mcp_server",
+  "version": "0.3.0"
+}

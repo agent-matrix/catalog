@@ -1,0 +1,111 @@
+{
+  "description": "Operate one Evolution API (WhatsApp) instance: chats, history, sending, groups, settings.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:01+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-singleflo-evolution-api-mcp.stdio.23082bfcf1",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/singleflo/evolution-api-mcp",
+    "homepage": "https://github.com/singleflo/evolution-api-mcp",
+    "repository": "https://github.com/singleflo/evolution-api-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "evolution-api-mcp==1.1.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.singleflo/evolution-api-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "URL of your Evolution API server (e.g. https://evolution.example.com). Evolution API 2.x is required.",
+          "format": "string",
+          "isRequired": true,
+          "name": "EVOLUTION_API_URL"
+        },
+        {
+          "description": "The token of this one instance (Evolution Manager: open the instance and copy its token). The server's global AUTHENTICATION_API_KEY is refused. The instance name and integration are discovered from the token.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "EVOLUTION_INSTANCE_TOKEN"
+        },
+        {
+          "description": "Toolsets to enable: a comma list of instance, messaging, chats, contacts, groups, labels, profile, status, catalog, templates, settings, events, integrations, or the presets `core` and `all`. Default: `core` (messaging, chats, contacts). The --toolsets option overrides it.",
+          "format": "string",
+          "name": "EVOLUTION_MCP_TOOLSETS"
+        },
+        {
+          "description": "Tools that change data the agent may call. `*` (default) allows every tool not denied; `none` makes the server read-only; or a comma list of tool names. Reads are never gated by this list.",
+          "format": "string",
+          "name": "EVOLUTION_MCP_ALLOW"
+        },
+        {
+          "description": "Tool names the agent may never call. A value set here REPLACES the default list, which is post_status, remove_group_participants, set_webhook, set_event_channel, set_proxy, set_chatwoot_config.",
+          "format": "string",
+          "name": "EVOLUTION_MCP_DENY"
+        },
+        {
+          "description": "Tools that cannot be undone (logout_instance, delete_message_for_everyone, leave_group, delete_template, delete_chatbot, delete_openai_credential) run only when this is `yes` (also `true` or `1`). Default: no.",
+          "format": "string",
+          "name": "EVOLUTION_MCP_ALLOW_IRREVERSIBLE"
+        },
+        {
+          "description": "Milliseconds of 'typing...' Evolution shows before each message is sent when a call gives no delay. Integer from 0 to 20000. Default: 1200.",
+          "format": "number",
+          "name": "EVOLUTION_MCP_DEFAULT_DELAY_MS"
+        },
+        {
+          "description": "Maximum number of tools that change data per minute on this server; 0 turns the limit off. Integer, 0 or more. Default: 30.",
+          "format": "number",
+          "name": "EVOLUTION_MCP_MAX_WRITES_PER_MINUTE"
+        },
+        {
+          "description": "Folders send_local_files may read: absolute paths of existing directories separated by the operating system's path separator (':' on macOS and Linux, ';' on Windows). Default: Desktop, Documents, Downloads, Pictures, Movies and Music in the home folder (those that exist) plus the download folder.",
+          "format": "string",
+          "name": "EVOLUTION_MCP_FILE_ROOTS"
+        },
+        {
+          "description": "Absolute folder where download_message_media saves received files and export_chat its exports/ folders. Default: ~/Downloads/evolution-api-mcp.",
+          "format": "string",
+          "name": "EVOLUTION_MCP_DOWNLOAD_DIR"
+        },
+        {
+          "description": "IANA time zone for the times tools show and for times given without a zone, e.g. Europe/Rome. Default: the computer's zone (TZ, then /etc/localtime), else UTC.",
+          "format": "string",
+          "name": "EVOLUTION_MCP_TIMEZONE"
+        }
+      ],
+      "identifier": "evolution-api-mcp",
+      "registryType": "pypi",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.1.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "23082bfcf1",
+    "published_at": "2026-12-03T18:53:30.685914Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.singleflo/evolution-api-mcp",
+    "server_version": "1.1.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-03T18:53:30.685914Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "1.1.1"
+}

@@ -1,0 +1,62 @@
+{
+  "description": "Self-hosted analytics you can talk to: ask your events, logs and website traffic from chat.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:19:22+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.com-statsraven-statsraven.stdio.34d224898c",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {},
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/umutgokbayrak/statsraven:0.4.4"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "com.statsraven/statsraven",
+  "packages": [
+    {
+      "identifier": "ghcr.io/umutgokbayrak/statsraven:0.4.4",
+      "registryType": "oci",
+      "transport": {
+        "headers": [
+          {
+            "description": "A token from Settings, Claude and MCP. Leave it out to sign in with OAuth instead.",
+            "isSecret": true,
+            "name": "Authorization",
+            "value": "Bearer {token}",
+            "variables": {
+              "token": {
+                "description": "StatsRaven admin token, starting with sr_",
+                "isRequired": true,
+                "isSecret": true
+              }
+            }
+          }
+        ],
+        "type": "streamable-http",
+        "url": "http://localhost:7600/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "34d224898c",
+    "published_at": "2026-12-04T22:22:41.725332Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "com.statsraven/statsraven",
+    "server_version": "0.4.4",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-04T22:22:41.725332Z"
+  },
+  "title": "StatsRaven",
+  "type": "mcp_server",
+  "version": "0.4.4"
+}

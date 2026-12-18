@@ -1,0 +1,94 @@
+{
+  "description": "CLI and MCP server for Gradient MSP Synthesize: usage push, billing drift, alert tracing.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:57+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Servosity-gradient-mcp.stdio.c321e2231e",
+  "lifecycle": {
+    "reason": "Missing required package metadata (runtimeHint not provided and registryType='mcpb' not in the inference table)",
+    "status": "disabled"
+  },
+  "links": {
+    "documentation": "https://github.com/servosity/msp-skills",
+    "homepage": "https://github.com/servosity/msp-skills",
+    "repository": "https://github.com/servosity/msp-skills"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Servosity/gradient-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "https://app.usegradient.com/api",
+          "description": "Base URL for the Gradient MSP API. Leave the prefilled default unless your account uses a different regional or self-hosted host.",
+          "name": "GRADIENT_BASE_URL"
+        },
+        {
+          "description": "Synthesize partner API key, issued with the vendor key. Fill in this and the vendor key, or GRADIENT_TOKEN alone.",
+          "isSecret": true,
+          "name": "GRADIENT_PARTNER_API_KEY"
+        },
+        {
+          "description": "The GRADIENT-TOKEN header value, base64(\"<vendorApiKey>:<partnerApiKey>\"). Leave empty when you fill in the vendor and partner API keys; when set, it is used instead of them.",
+          "isSecret": true,
+          "name": "GRADIENT_TOKEN"
+        },
+        {
+          "description": "Synthesize vendor API key (Integrations -> Custom -> Generate API Tokens). Fill in this and the partner key, or GRADIENT_TOKEN alone.",
+          "isSecret": true,
+          "name": "GRADIENT_VENDOR_API_KEY"
+        },
+        {
+          "description": "Optional. Set to exactly 1 to expose only read-only tools and refuse any state-changing execute call. Leave blank to keep every tool available.",
+          "name": "GRADIENT_MCP_READ_ONLY"
+        },
+        {
+          "description": "Optional. Set to 1 to keep no local copy of API responses: reads go to the API and nothing is written to the local store. Leave blank to keep the local store.",
+          "name": "GRADIENT_NO_LOCAL_DATA"
+        },
+        {
+          "description": "Overrides the User-Agent the CLI sends on Gradient MSP requests. Leave blank to use the CLI's own built-in User-Agent.",
+          "name": "GRADIENT_USER_AGENT"
+        },
+        {
+          "description": "Only for tenant-gated multi-client deployments: binds the MCP server to an existing Printing Press client profile. Leave blank for a single-tenant install.",
+          "isSecret": true,
+          "name": "PRINTING_PRESS_CLIENT_PROFILE"
+        },
+        {
+          "description": "Required only when running the MCP server with --transport http (a remote/hosted deployment). Callers must send a matching Authorization: Bearer header. Not needed for the default local stdio transport that Claude Desktop uses.",
+          "isSecret": true,
+          "name": "GRADIENT_MCP_HTTP_TOKEN"
+        }
+      ],
+      "fileSha256": "5152835c41c57d118a874333ebfd546ab070ce68c6f329b96203e7a551b95240",
+      "identifier": "https://github.com/Servosity/msp-skills/releases/download/gradient-v0.1.11/gradient-mcp.mcpb",
+      "registryType": "mcpb",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.11"
+    }
+  ],
+  "provenance": {
+    "identity_key": "c321e2231e",
+    "published_at": "2026-11-10T18:32:02.445349Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Servosity/gradient-mcp",
+    "server_version": "0.1.11",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-10T18:32:02.445349Z"
+  },
+  "title": "Gradient MSP MCP",
+  "type": "mcp_server",
+  "version": "0.1.11"
+}

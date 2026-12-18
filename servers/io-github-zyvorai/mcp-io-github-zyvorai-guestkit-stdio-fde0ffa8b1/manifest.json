@@ -1,0 +1,106 @@
+{
+  "description": "Read-only evidence and boot-readiness tools for one VM disk image, offline.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:36+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-zyvorai-guestkit.stdio.fde0ffa8b1",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/zyvorai/zyvor-guestkit",
+    "homepage": "https://github.com/zyvorai/zyvor-guestkit",
+    "repository": "https://github.com/zyvorai/zyvor-guestkit"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Bind-mount the directory holding the disk image read-only, as host_dir:container_dir:ro.",
+            "format": "string",
+            "isRequired": true,
+            "name": "--volume",
+            "type": "named",
+            "value": "{vm_dir}:/vms:ro",
+            "variables": {
+              "vm_dir": {
+                "description": "Absolute host directory containing the VM disk image.",
+                "format": "string",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/zyvorai/guestkit-mcp:1.2.11"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.zyvorai/guestkit",
+  "packages": [
+    {
+      "identifier": "ghcr.io/zyvorai/guestkit-mcp:1.2.11",
+      "packageArguments": [
+        {
+          "description": "In-container path of the disk image to serve (qcow2, raw, vmdk, ...), under /vms.",
+          "format": "string",
+          "isRequired": true,
+          "type": "positional",
+          "value": "/vms/{image_file}",
+          "valueHint": "image_path",
+          "variables": {
+            "image_file": {
+              "description": "File name of the disk image inside the mounted directory.",
+              "format": "string",
+              "isRequired": true
+            }
+          }
+        },
+        {
+          "default": "kvm",
+          "description": "Boot-readiness target hypervisor: kvm, proxmox, hyperv or cloud.",
+          "format": "string",
+          "name": "--target",
+          "type": "named"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Bind-mount the directory holding the disk image read-only, as host_dir:container_dir:ro.",
+          "format": "string",
+          "isRequired": true,
+          "name": "--volume",
+          "type": "named",
+          "value": "{vm_dir}:/vms:ro",
+          "variables": {
+            "vm_dir": {
+              "description": "Absolute host directory containing the VM disk image.",
+              "format": "string",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "fde0ffa8b1",
+    "published_at": "2026-11-12T07:30:30.058333Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.zyvorai/guestkit",
+    "server_version": "1.2.11",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-12T07:30:30.058333Z"
+  },
+  "title": "GuestKit",
+  "type": "mcp_server",
+  "version": "1.2.11"
+}

@@ -1,0 +1,116 @@
+{
+  "description": "Make Hermes and other agents speak on your Android phone. Own S3 bucket, receipts, opt-in alarm",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:10+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-AutomaticAI-io-earshot-relay.stdio.b5dafcd97a",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/AutomaticAI-io/earshot-relay",
+    "homepage": "https://github.com/AutomaticAI-io/earshot-relay",
+    "repository": "https://github.com/AutomaticAI-io/earshot-relay"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Where this container reaches your running relay (the stdio server only forwards to it). From Docker Desktop use http://host.docker.internal:8080; on Linux add --network host and use http://127.0.0.1:8080.",
+            "isRequired": true,
+            "name": "-e",
+            "type": "named",
+            "value": "EARSHOT_API_URL={relay_url}",
+            "variables": {
+              "relay_url": {
+                "default": "http://host.docker.internal:8080",
+                "description": "Base URL of your own earshot-relay, as seen from inside the container.",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "description": "The relay's EARSHOT_RELAY_TOKEN.",
+            "isRequired": true,
+            "name": "-e",
+            "type": "named",
+            "value": "EARSHOT_API_TOKEN={api_token}",
+            "variables": {
+              "api_token": {
+                "description": "Bearer token of your relay (its EARSHOT_RELAY_TOKEN). Sends and receipts are authorised by it.",
+                "isRequired": true,
+                "isSecret": true
+              }
+            }
+          },
+          "ghcr.io/automaticai-io/earshot-relay:1.1.3"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.AutomaticAI-io/earshot-relay",
+  "packages": [
+    {
+      "identifier": "ghcr.io/automaticai-io/earshot-relay:1.1.3",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp",
+          "valueHint": "mcp"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Where this container reaches your running relay (the stdio server only forwards to it). From Docker Desktop use http://host.docker.internal:8080; on Linux add --network host and use http://127.0.0.1:8080.",
+          "isRequired": true,
+          "name": "-e",
+          "type": "named",
+          "value": "EARSHOT_API_URL={relay_url}",
+          "variables": {
+            "relay_url": {
+              "default": "http://host.docker.internal:8080",
+              "description": "Base URL of your own earshot-relay, as seen from inside the container.",
+              "isRequired": true
+            }
+          }
+        },
+        {
+          "description": "The relay's EARSHOT_RELAY_TOKEN.",
+          "isRequired": true,
+          "name": "-e",
+          "type": "named",
+          "value": "EARSHOT_API_TOKEN={api_token}",
+          "variables": {
+            "api_token": {
+              "description": "Bearer token of your relay (its EARSHOT_RELAY_TOKEN). Sends and receipts are authorised by it.",
+              "isRequired": true,
+              "isSecret": true
+            }
+          }
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "b5dafcd97a",
+    "published_at": "2026-11-27T22:22:48.36581Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.AutomaticAI-io/earshot-relay",
+    "server_version": "1.1.3",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-27T22:22:48.36581Z"
+  },
+  "title": "Earshot Relay",
+  "type": "mcp_server",
+  "version": "1.1.3"
+}

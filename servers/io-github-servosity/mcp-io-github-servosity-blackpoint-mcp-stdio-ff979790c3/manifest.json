@@ -1,0 +1,86 @@
+{
+  "description": "Blackpoint Cyber CompassOne: tenants, detections, assets, vulnerabilities and a cross-tenant view.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:56+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Servosity-blackpoint-mcp.stdio.ff979790c3",
+  "lifecycle": {
+    "reason": "Missing required package metadata (runtimeHint not provided and registryType='mcpb' not in the inference table)",
+    "status": "disabled"
+  },
+  "links": {
+    "documentation": "https://github.com/servosity/msp-skills",
+    "homepage": "https://github.com/servosity/msp-skills",
+    "repository": "https://github.com/servosity/msp-skills"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Servosity/blackpoint-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Optional: binds the MCP server to an existing tenant-gated Printing Press client profile. Leave unset for a single-tenant install.",
+          "isSecret": true,
+          "name": "PRINTING_PRESS_CLIENT_PROFILE"
+        },
+        {
+          "description": "CompassOne API token (Bearer). Create one in the CompassOne portal.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "BLACKPOINT_API_TOKEN"
+        },
+        {
+          "default": "https://api.blackpointcyber.com/v1",
+          "description": "Base URL for the CompassOne API. Leave the prefilled default unless Blackpoint gave your account a different host.",
+          "name": "BLACKPOINT_BASE_URL"
+        },
+        {
+          "default": "1",
+          "description": "Optional. Set to exactly 1 to expose only read-only tools and refuse any non-GET execute call. Preset to 1; clear it only when you want the agent to run the tools this switch hides.",
+          "name": "BLACKPOINT_MCP_READ_ONLY"
+        },
+        {
+          "description": "Optional. Set to 1 to keep no local copy of API responses: reads go to the API, the response cache is off, and sync refuses to run. Leave blank to keep the local store.",
+          "name": "BLACKPOINT_NO_LOCAL_DATA"
+        },
+        {
+          "description": "Overrides the User-Agent the CLI sends on Blackpoint Cyber requests.",
+          "name": "BLACKPOINT_USER_AGENT"
+        },
+        {
+          "description": "Required only when running the MCP server with --transport http. Not needed for the default local stdio transport.",
+          "isSecret": true,
+          "name": "BLACKPOINT_MCP_HTTP_TOKEN"
+        }
+      ],
+      "fileSha256": "b98bae0a4e4643843aa8498d2826ef390df4a02f3ad9721c08acbe15ed8ecc54",
+      "identifier": "https://github.com/Servosity/msp-skills/releases/download/blackpoint-v0.1.1/blackpoint-mcp.mcpb",
+      "registryType": "mcpb",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "ff979790c3",
+    "published_at": "2026-11-05T13:55:10.334904Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Servosity/blackpoint-mcp",
+    "server_version": "0.1.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-05T13:55:10.334904Z"
+  },
+  "title": "Blackpoint Cyber CompassOne MCP",
+  "type": "mcp_server",
+  "version": "0.1.1"
+}

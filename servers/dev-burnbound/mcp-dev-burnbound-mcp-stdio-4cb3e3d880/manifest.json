@@ -1,0 +1,117 @@
+{
+  "description": "Let your AI agent pay x402 APIs within daily caps, allowed hosts and human approval.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:19:36+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.dev-burnbound-mcp.stdio.4cb3e3d880",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {},
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@burnbound/mcp@0.7.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "dev.burnbound/mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Agent key (bb_agent_\u2026) created in the Burnbound dashboard. Sent only to the Burnbound API.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "BURNBOUND_KEY",
+          "placeholder": "bb_agent_\u2026"
+        },
+        {
+          "default": "https://app.burnbound.dev",
+          "description": "Burnbound API base URL. https:// only (http:// only for loopback). Set it for a self-hosted or local API.",
+          "format": "string",
+          "name": "BURNBOUND_API"
+        },
+        {
+          "description": "Only with an org key instead of an agent key: the agent the tools act for. Ignored with an agent key.",
+          "format": "string",
+          "name": "BURNBOUND_AGENT_ID"
+        },
+        {
+          "default": "default",
+          "description": "Local wallet profile for client-side signing (created with `npx -y @burnbound/mcp wallet init`). 1\u201332 of a-z, 0-9, _ and -.",
+          "format": "string",
+          "name": "BURNBOUND_WALLET_PROFILE"
+        },
+        {
+          "default": "~/.burnbound",
+          "description": "Directory for the local wallet file when the OS keychain is not used.",
+          "format": "filepath",
+          "name": "BURNBOUND_HOME"
+        },
+        {
+          "default": "1048576",
+          "description": "fetch_paid response body cap in bytes (maximum 10485760). Longer bodies are truncated.",
+          "format": "number",
+          "name": "BURNBOUND_MAX_RESPONSE_BYTES"
+        },
+        {
+          "default": "30000",
+          "description": "fetch_paid deadline for the whole exchange with the URL, between 1000 and 120000 ms.",
+          "format": "number",
+          "name": "BURNBOUND_FETCH_TIMEOUT_MS"
+        },
+        {
+          "description": "Origin of the Burnbound panel, for the approval link a held payment returns (and opens in clients with URL-mode elicitation). Default: the API origin when it is https. https:// only.",
+          "format": "string",
+          "name": "BURNBOUND_APP_URL"
+        },
+        {
+          "default": "40000",
+          "description": "How long fetch_paid waits for the human's decision once the approval page is opened from the chat, between 0 and 50000 ms. 0 returns pending_approval at once.",
+          "format": "number",
+          "name": "BURNBOUND_APPROVAL_WAIT_MS"
+        },
+        {
+          "default": "https://mainnet.base.org",
+          "description": "diagnose_payment: Base RPC used to read the paying wallet's USDC balance. https:// only. Only the wallet address is sent to it.",
+          "format": "string",
+          "name": "BURNBOUND_BASE_RPC_URL"
+        },
+        {
+          "default": "https://sepolia.base.org",
+          "description": "diagnose_payment: Base Sepolia RPC used to read the paying wallet's USDC balance. https:// only.",
+          "format": "string",
+          "name": "BURNBOUND_BASE_SEPOLIA_RPC_URL"
+        }
+      ],
+      "identifier": "@burnbound/mcp",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.7.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "4cb3e3d880",
+    "published_at": "2026-10-09T19:34:58.88251Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "dev.burnbound/mcp",
+    "server_version": "0.7.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-09T19:34:58.88251Z"
+  },
+  "title": "Burnbound",
+  "type": "mcp_server",
+  "version": "0.7.0"
+}

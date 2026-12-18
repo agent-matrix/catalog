@@ -1,0 +1,216 @@
+{
+  "description": "LogicMonitor REST API v3 in 273 tools: alerts, devices, metrics, dashboards, logs and Edwin AI.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:52+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-ryanmat-logicmonitor.stdio.e0dab4ce92",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/ryanmat/mcp-server-logicmonitor",
+    "homepage": "https://github.com/ryanmat/mcp-server-logicmonitor",
+    "repository": "https://github.com/ryanmat/mcp-server-logicmonitor"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "lm-mcp==5.0.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.ryanmat/logicmonitor",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Portal hostname, such as company.logicmonitor.com; required unless LM_MULTI_PORTAL is true",
+          "isRequired": true,
+          "name": "LM_PORTAL"
+        },
+        {
+          "description": "LogicMonitor API Bearer token; LM_ACCESS_ID with LM_ACCESS_KEY can stand in for it",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "LM_BEARER_TOKEN"
+        },
+        {
+          "description": "LMv1 API access ID; with LM_ACCESS_KEY it stands in for LM_BEARER_TOKEN",
+          "name": "LM_ACCESS_ID"
+        },
+        {
+          "description": "LMv1 API access key, the secret of the LM_ACCESS_ID token",
+          "isSecret": true,
+          "name": "LM_ACCESS_KEY"
+        },
+        {
+          "default": "30",
+          "description": "API request timeout in seconds, 5 to 300",
+          "format": "number",
+          "name": "LM_TIMEOUT"
+        },
+        {
+          "default": "false",
+          "description": "List and allow the tools that change the portal (create, update, delete, acknowledge, run)",
+          "format": "boolean",
+          "name": "LM_ENABLE_WRITE_OPERATIONS"
+        },
+        {
+          "default": "3",
+          "description": "Resends of a rate-limited request, or of a 5xx on an idempotent method, 0 to 10",
+          "format": "number",
+          "name": "LM_MAX_RETRIES"
+        },
+        {
+          "default": "120",
+          "description": "Longest wait in seconds a server's Retry-After header can impose between retries",
+          "format": "number",
+          "name": "LM_RETRY_AFTER_CAP_SECONDS"
+        },
+        {
+          "default": "false",
+          "description": "Serve several portals from one server, chosen at runtime (stdio only)",
+          "format": "boolean",
+          "name": "LM_MULTI_PORTAL"
+        },
+        {
+          "description": "Age-encrypted portal vault (multi-portal mode)",
+          "format": "filepath",
+          "name": "LM_VAULT_FILE"
+        },
+        {
+          "description": "Age identity file that decrypts LM_VAULT_FILE",
+          "format": "filepath",
+          "name": "LM_AGE_KEY"
+        },
+        {
+          "description": "Plaintext JSON portal map for testing multi-portal mode; LM_VAULT_FILE wins when both are set",
+          "format": "filepath",
+          "name": "LM_PORTALS_FILE"
+        },
+        {
+          "choices": [
+            "stdio",
+            "http"
+          ],
+          "default": "stdio",
+          "description": "stdio, or http for the Streamable HTTP endpoint at /mcp",
+          "name": "LM_TRANSPORT"
+        },
+        {
+          "default": "0.0.0.0",
+          "description": "HTTP bind address; a non-loopback bind needs LM_HTTP_AUTH_TOKEN or LM_HTTP_ALLOW_UNAUTHENTICATED",
+          "name": "LM_HTTP_HOST"
+        },
+        {
+          "default": "8080",
+          "description": "HTTP port",
+          "format": "number",
+          "name": "LM_HTTP_PORT"
+        },
+        {
+          "description": "Bearer token every HTTP request must carry, except to the health endpoints and /; 16 characters or more",
+          "isSecret": true,
+          "name": "LM_HTTP_AUTH_TOKEN"
+        },
+        {
+          "default": "false",
+          "description": "Accept a non-loopback HTTP bind with no LM_HTTP_AUTH_TOKEN, for a listener another layer protects",
+          "format": "boolean",
+          "name": "LM_HTTP_ALLOW_UNAUTHENTICATED"
+        },
+        {
+          "description": "Comma-separated Host names the HTTP server accepts besides the loopback names and LM_HTTP_HOST",
+          "name": "LM_HTTP_ALLOWED_HOSTS"
+        },
+        {
+          "description": "TLS certificate for the HTTP transport",
+          "format": "filepath",
+          "name": "LM_HTTP_SSL_CERTFILE"
+        },
+        {
+          "description": "TLS private key for the HTTP transport",
+          "format": "filepath",
+          "name": "LM_HTTP_SSL_KEYFILE"
+        },
+        {
+          "description": "Password of an encrypted LM_HTTP_SSL_KEYFILE",
+          "isSecret": true,
+          "name": "LM_HTTP_SSL_KEYFILE_PASSWORD"
+        },
+        {
+          "default": "50",
+          "description": "Tool calls kept in the session history, 0 to 1000",
+          "format": "number",
+          "name": "LM_SESSION_HISTORY_SIZE"
+        },
+        {
+          "description": "Comma-separated tool names or glob patterns to enable (e.g., get_*,create_device)",
+          "name": "LM_ENABLED_TOOLS"
+        },
+        {
+          "description": "Comma-separated tool names or glob patterns to disable (e.g., delete_*)",
+          "name": "LM_DISABLED_TOOLS"
+        },
+        {
+          "description": "Comma-separated categories to list (read, write, delete, export, import, session, workflow); narrows the tool filters, never widens them",
+          "name": "LM_MCP_CATEGORIES"
+        },
+        {
+          "default": "false",
+          "description": "Add a LogicMonitor API call to the HTTP /health check for callers that pass the bearer check",
+          "format": "boolean",
+          "name": "LM_HEALTH_CHECK_CONNECTIVITY"
+        },
+        {
+          "choices": [
+            "debug",
+            "info",
+            "warning",
+            "error"
+          ],
+          "default": "warning",
+          "description": "Server log level",
+          "name": "LM_LOG_LEVEL"
+        },
+        {
+          "description": "Edwin AI API credential client id; with EDWIN_CLIENT_TOKEN it turns on the eight Edwin tools",
+          "name": "EDWIN_CLIENT_ID"
+        },
+        {
+          "description": "Secret of that Edwin AI credential",
+          "isSecret": true,
+          "name": "EDWIN_CLIENT_TOKEN"
+        },
+        {
+          "description": "Edwin AI base URL, https only (default: https://<portal name>.dexda.ai; required in multi-portal mode)",
+          "name": "EDWIN_HOST"
+        }
+      ],
+      "identifier": "lm-mcp",
+      "registryType": "pypi",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "5.0.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "e0dab4ce92",
+    "published_at": "2026-11-14T05:49:44.65927Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.ryanmat/logicmonitor",
+    "server_version": "5.0.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-14T05:49:44.65927Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "5.0.1"
+}

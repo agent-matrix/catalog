@@ -1,0 +1,92 @@
+{
+  "description": "Turn an OpenAPI API into an MCP server that gives AI assistants only the operations you choose.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:19:57+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-AIProductLabs-instant-mcp.stdio.bf2dbf0fd0",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/AIProductLabs/instant-mcp",
+    "homepage": "https://github.com/AIProductLabs/instant-mcp",
+    "repository": "https://github.com/AIProductLabs/instant-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "instant-mcp@0.9.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.AIProductLabs/instant-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "The bearer token or API key for the API. It is sent only when the OpenAPI description declares a bearer token or an API key in a header.",
+          "isSecret": true,
+          "name": "INSTANT_MCP_TOKEN"
+        }
+      ],
+      "identifier": "instant-mcp",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "serve"
+        },
+        {
+          "description": "The API to serve: its base URL, the URL of its OpenAPI description, or the path of a local OpenAPI file. Only read operations (GET, HEAD, OPTIONS) are exposed.",
+          "isRequired": true,
+          "name": "--api",
+          "placeholder": "https://api.example.com",
+          "type": "named"
+        },
+        {
+          "description": "Expose exactly these operationIds, separated by commas. Give this or --tag when the API has more than 20 read operations.",
+          "name": "--operations",
+          "placeholder": "listPets,getPet",
+          "type": "named"
+        },
+        {
+          "description": "Expose the read operations that have this tag in the OpenAPI description.",
+          "isRepeated": true,
+          "name": "--tag",
+          "placeholder": "pets",
+          "type": "named"
+        },
+        {
+          "description": "Where the API is served. Give this when the OpenAPI description is a local file or names no server.",
+          "name": "--base-url",
+          "placeholder": "https://api.example.com/v1",
+          "type": "named"
+        }
+      ],
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.9.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "bf2dbf0fd0",
+    "published_at": "2026-12-13T20:22:05.609064Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.AIProductLabs/instant-mcp",
+    "server_version": "0.9.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-13T20:22:05.609064Z"
+  },
+  "title": "Instant MCP",
+  "type": "mcp_server",
+  "version": "0.9.0"
+}

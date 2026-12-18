@@ -1,0 +1,107 @@
+{
+  "description": "GitLab MCP server for MCP 2026-07-28: projects, MRs, files, reviews, pipelines, CI/CD, issues",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:24+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-vish288-mcp-gitlab.stdio.6f66dd0855",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/vish288/mcp-gitlab",
+    "homepage": "https://github.com/vish288/mcp-gitlab",
+    "repository": "https://github.com/vish288/mcp-gitlab"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "mcp-gitlab==0.20.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.vish288/mcp-gitlab",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "GitLab personal access token (token mode). Optional after `mcp-gitlab auth login`; also accepts GITLAB_PAT, GITLAB_PERSONAL_ACCESS_TOKEN, GITLAB_API_TOKEN",
+          "format": "string",
+          "isSecret": true,
+          "name": "GITLAB_TOKEN"
+        },
+        {
+          "description": "GitLab instance URL (e.g. https://gitlab.com)",
+          "format": "string",
+          "isRequired": true,
+          "name": "GITLAB_URL"
+        },
+        {
+          "description": "Restrict to read-only operations (true/false)",
+          "format": "string",
+          "name": "GITLAB_READ_ONLY"
+        },
+        {
+          "description": "Same as GITLAB_READ_ONLY; shared name across the mcp-* servers. Either being truthy locks the server read-only and nothing can turn it off at runtime",
+          "format": "string",
+          "name": "MCP_READ_ONLY"
+        },
+        {
+          "description": "Authentication mode: token (default) or oauth (OAuth 2.1 proxy; streamable-http only)",
+          "format": "string",
+          "name": "GITLAB_AUTH"
+        },
+        {
+          "description": "Application ID of the GitLab OAuth app (oauth mode, or local sign-in on a self-managed instance)",
+          "format": "string",
+          "name": "GITLAB_OAUTH_CLIENT_ID"
+        },
+        {
+          "description": "Secret of the GitLab OAuth app (oauth mode)",
+          "format": "string",
+          "isSecret": true,
+          "name": "GITLAB_OAUTH_CLIENT_SECRET"
+        },
+        {
+          "description": "Public URL of this server, no trailing slash (oauth mode); redirect URI is <base>/auth/callback",
+          "format": "string",
+          "name": "GITLAB_OAUTH_BASE_URL"
+        },
+        {
+          "description": "Space-separated GitLab scopes required on every request (oauth mode; default api)",
+          "format": "string",
+          "name": "GITLAB_OAUTH_SCOPES"
+        },
+        {
+          "description": "FastMCP JWT signing key, >=32 random chars (oauth mode; defaults to one derived from the client secret)",
+          "format": "string",
+          "isSecret": true,
+          "name": "GITLAB_OAUTH_JWT_KEY"
+        }
+      ],
+      "identifier": "mcp-gitlab",
+      "registryType": "pypi",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.20.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "6f66dd0855",
+    "published_at": "2026-10-13T18:21:15.01686Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.vish288/mcp-gitlab",
+    "server_version": "0.20.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-13T18:21:15.01686Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "0.20.0"
+}

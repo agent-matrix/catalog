@@ -1,0 +1,194 @@
+{
+  "description": "OurFamilyWizard co-parenting for Claude \u2014 messages, calendar, expenses, and journal",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:36+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-chrischall-ofw-mcp.stdio.f444da9f1b",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/chrischall/ofw-mcp",
+    "homepage": "https://github.com/chrischall/ofw-mcp",
+    "repository": "https://github.com/chrischall/ofw-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "ofw-mcp@2.26.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.chrischall/ofw-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Your OurFamilyWizard login email address. Optional \u2014 if omitted, the server falls back to the fetchproxy browser extension (requires being signed in to ourfamilywizard.com).",
+          "format": "string",
+          "name": "OFW_USERNAME"
+        },
+        {
+          "description": "Your OurFamilyWizard password. Optional \u2014 see OFW_USERNAME.",
+          "format": "string",
+          "isSecret": true,
+          "name": "OFW_PASSWORD"
+        },
+        {
+          "description": "Write-tool gate: \"none\" registers no write tools; \"drafts\" registers draft-level writes only (save/delete drafts, upload attachments); \"all\" registers everything (default). Unrecognized values fail closed to \"none\".",
+          "format": "string",
+          "name": "OFW_WRITE_MODE"
+        },
+        {
+          "description": "Set to \"true\" to register calendar write tools (create/update/delete event) in \"drafts\" write mode. Events have no draft stage but are reversible. Never overrides \"none\".",
+          "format": "string",
+          "name": "OFW_CALENDAR_WRITES"
+        },
+        {
+          "description": "Default \"true\". Set \"false\" to forbid any tool from marking a message read on OurFamilyWizard - reading a body for the first time stamps a co-parent-visible \"First Viewed\" time that cannot be undone. A ceiling: no per-call argument can raise it.",
+          "format": "string",
+          "name": "OFW_ALLOW_MARK_READ"
+        },
+        {
+          "description": "Default \"false\". Set \"true\" to show an unread message's subject, sender and sent time and ask for confirmation before opening it marks it read. Sync fetchUnreadBodies asks too; allowMarkRead probes are disabled.",
+          "format": "string",
+          "name": "OFW_CONFIRM_MARK_READ"
+        },
+        {
+          "description": "Default \"false\". Whether ofw_sync_messages fetches unread inbox bodies by default (each fetch stamps a First Viewed time). Capped by OFW_ALLOW_MARK_READ.",
+          "format": "string",
+          "name": "OFW_FETCH_UNREAD_BODIES"
+        },
+        {
+          "description": "Allow list of days message content may be read, e.g. \"mon,thu\" (weekdays, YYYY-MM-DD, or YYYY-MM-DD..YYYY-MM-DD, in DISPLAY_TZ). Other days: subjects only, nothing marked read. Unset = every day.",
+          "format": "string",
+          "name": "OFW_READ_DAYS"
+        },
+        {
+          "description": "Deny list of days message content may NOT be read (same format as OFW_READ_DAYS; wins over it). Unset = none.",
+          "format": "string",
+          "name": "OFW_NO_READ_DAYS"
+        },
+        {
+          "description": "Set to false to disable the on-disk session cache and re-authenticate on every process start. Defaults to enabled.",
+          "format": "string",
+          "name": "OFW_SESSION_CACHE"
+        },
+        {
+          "description": "Absolute path for the session cache file. Defaults to $MCP_DATA_DIR/.ofw-mcp/session.json.",
+          "format": "string",
+          "name": "OFW_SESSION_FILE"
+        },
+        {
+          "description": "Set true to register only healthcheck plus expense tools. All profile/dashboard, message, calendar, and journal tools are structurally absent.",
+          "format": "string",
+          "name": "OFW_EXPENSE_ONLY"
+        },
+        {
+          "description": "Set true for strict reimbursement upload mode: only healthcheck, ofw_upload_expense_pdf, ofw_create_expense, and ofw_update_expense register. Excludes ofw_mark_expense_reimbursed. Implies OFW_EXPENSE_ONLY.",
+          "format": "string",
+          "name": "OFW_EXPENSE_UPLOAD_ONLY"
+        },
+        {
+          "description": "Set \"true\" to return attachments as MCP content blocks by default (images render directly; other files come back as embedded resources) instead of writing to disk. Callers can still override per call via the tool's `inline` argument.",
+          "format": "string",
+          "name": "OFW_INLINE_ATTACHMENTS"
+        },
+        {
+          "description": "Where ofw_download_attachment writes (default ~/Downloads/ofw-mcp). Every disk write is confined to it: a saveTo outside it (after resolving symlinks) is refused, and an existing file is replaced only with force:true.",
+          "format": "string",
+          "name": "OFW_ATTACHMENTS_DIR"
+        },
+        {
+          "description": "The only directory ofw_upload_attachment may read from (default: OFW_ATTACHMENTS_DIR). Paths outside it after resolving symlinks, hidden files/dirs, and files over 25 MiB are refused.",
+          "format": "string",
+          "name": "OFW_UPLOAD_DIR"
+        },
+        {
+          "description": "Explicit cache-key label; overrides OFW_USERNAME for fetchproxy-only multi-account setups. If you have multiple OFW accounts and want them to use separate caches, set it to a label per profile.",
+          "format": "string",
+          "name": "OFW_CACHE_IDENTITY"
+        },
+        {
+          "description": "Overrides the message cache directory (default ~/.cache/ofw-mcp).",
+          "format": "string",
+          "name": "OFW_CACHE_DIR"
+        },
+        {
+          "description": "Skip the fetchproxy fallback, so missing credentials become a hard error (useful in headless CI).",
+          "format": "string",
+          "name": "OFW_DISABLE_FETCHPROXY"
+        },
+        {
+          "description": "When a cached read comes back EMPTY from a non-fresh cache, the read tools sync the backing folders and answer from the refreshed cache instead of refusing with UNVERIFIED_EMPTY (default off, i.e. refuse). Per-call autoRefresh overrides it. A refresh that does not make the read verifiable still refuses.",
+          "format": "string",
+          "name": "OFW_AUTO_REFRESH"
+        },
+        {
+          "description": "How long a verified-against-OFW folder stays labelled `fresh` in read tools' `freshness` block (default 300). Unusable values fall back to the default \u2014 a typo must never widen the window in which stale data reads as current.",
+          "format": "string",
+          "name": "OFW_FRESHNESS_TTL_SECONDS"
+        },
+        {
+          "description": "Per-call OFW-request budget for ofw_sync_messages: a positive integer caps how many OFW requests one sync call may make before pausing; the next call resumes where it left off. Unset means unbounded (local installs walk fully in one call).",
+          "format": "string",
+          "name": "OFW_SYNC_MAX_REQUESTS"
+        },
+        {
+          "description": "Per-request timeout for OFW API calls, in milliseconds (default 30000). Each retry gets its own fresh window.",
+          "format": "string",
+          "name": "OFW_REQUEST_TIMEOUT_MS"
+        },
+        {
+          "description": "Log every OFW request/response to stderr (Authorization redacted). Diagnostic only.",
+          "format": "string",
+          "name": "OFW_DEBUG_LOG"
+        },
+        {
+          "description": "IANA zone (e.g. America/New_York, the default) for every `<field>Display` value, and the zone a NAIVE source timestamp is assumed to be wall-clock in. OFW's API reports naive local times in the account's own zone, so this must match it. Unrecognized values fall back to the default.",
+          "format": "string",
+          "name": "DISPLAY_TZ"
+        },
+        {
+          "description": "Localhost port of the fetchproxy concentrator the ContextMint Bridge extension connects to (default 37149). Every MCP on one machine shares it, so move it for all of them or not at all.",
+          "format": "string",
+          "name": "FETCHPROXY_WS_PORT"
+        },
+        {
+          "description": "Bind interface for the fetchproxy concentrator, a literal IP only (default 127.0.0.1). Keep on loopback; it exists for hosted deployments that run each MCP in its own network namespace.",
+          "format": "string",
+          "name": "FETCHPROXY_WS_HOST"
+        },
+        {
+          "description": "Absolute path where the fetchproxy long-term identity keypair is stored (default ~/.fetchproxy/identity/).",
+          "format": "string",
+          "name": "FETCHPROXY_IDENTITY_DIR"
+        }
+      ],
+      "identifier": "ofw-mcp",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "2.26.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "f444da9f1b",
+    "published_at": "2026-11-04T16:38:39.530082Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.chrischall/ofw-mcp",
+    "server_version": "2.26.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-04T16:38:39.530082Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "2.26.0"
+}

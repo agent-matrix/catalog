@@ -1,0 +1,124 @@
+{
+  "description": "Unofficial MCP server for the UniFi Site Manager and Network cloud APIs, with a write-confirm guard.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:56+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-mguttmann-the-real-unifi-mcp.stdio.4640397ede",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/mguttmann/the-real-unifi-mcp",
+    "homepage": "https://github.com/mguttmann/the-real-unifi-mcp",
+    "repository": "https://github.com/mguttmann/the-real-unifi-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "the-real-unifi-mcp@0.4.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.mguttmann/the-real-unifi-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "UniFi Site Manager API key with Network scope (unifi.ui.com, Settings > API). It controls your whole network: treat it like an admin password.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "UNIFI_API_KEY"
+        },
+        {
+          "default": "true",
+          "description": "Write confirmation: destructive tools return a preview and run only when called again with confirm \"YES\". Only false, 0, no or off turn it off.",
+          "format": "boolean",
+          "name": "UNIFI_CONFIRM_WRITES"
+        },
+        {
+          "default": "https://api.ui.com",
+          "description": "API base URL; this host receives the API key. https origin only (http only for loopback test stubs). Keep the default.",
+          "format": "string",
+          "name": "UNIFI_API_BASE"
+        },
+        {
+          "default": "30000",
+          "description": "Per-request timeout in milliseconds, covering response headers and body.",
+          "format": "number",
+          "name": "UNIFI_TIMEOUT_MS"
+        },
+        {
+          "choices": [
+            "debug",
+            "info",
+            "warn",
+            "error"
+          ],
+          "default": "info",
+          "description": "Log level on stderr: debug, info, warn or error.",
+          "format": "string",
+          "name": "UNIFI_LOG_LEVEL"
+        },
+        {
+          "description": "Pins the UniFi console instead of discovering it (needed when the account has several consoles).",
+          "format": "string",
+          "name": "UNIFI_CONSOLE_ID"
+        },
+        {
+          "description": "Pins the Network site instead of discovering it.",
+          "format": "string",
+          "name": "UNIFI_NETWORK_SITE_ID"
+        },
+        {
+          "description": "Pins the Site Manager site instead of discovering it.",
+          "format": "string",
+          "name": "UNIFI_SITE_MANAGER_SITE_ID"
+        },
+        {
+          "default": "false",
+          "description": "Read-only mode: every write tool returns an error and sends no request; reads still work. Off by default.",
+          "format": "boolean",
+          "name": "UNIFI_READ_ONLY"
+        },
+        {
+          "default": "false",
+          "description": "Masks passwords, WiFi passphrases, pre-shared keys and other secret fields in every tool result with (redacted); write tools refuse a body that contains that placeholder. Off by default.",
+          "format": "boolean",
+          "name": "UNIFI_REDACT_SECRETS"
+        },
+        {
+          "default": "100000",
+          "description": "Cuts tool results longer than this many bytes and marks them as truncated. Unset or empty: 100000. 0, off or none: no cap.",
+          "format": "string",
+          "name": "UNIFI_MAX_RESULT_BYTES"
+        }
+      ],
+      "identifier": "the-real-unifi-mcp",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.4.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "4640397ede",
+    "published_at": "2026-10-27T18:55:19.633202Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.mguttmann/the-real-unifi-mcp",
+    "server_version": "0.4.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-27T18:55:19.633202Z"
+  },
+  "title": "UniFi Site Manager and Network (unofficial)",
+  "type": "mcp_server",
+  "version": "0.4.0"
+}

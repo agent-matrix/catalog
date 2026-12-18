@@ -1,0 +1,83 @@
+{
+  "description": "Model-agnostic MCP control plane for HAI: bounded missions, owner-gated actions, drift checks.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:03+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-smlfg-hai-mcp.stdio.7c95a1d1fd",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/smlfg/hai-mcp",
+    "homepage": "https://github.com/smlfg/hai-mcp",
+    "repository": "https://github.com/smlfg/hai-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "hai-mcp==0.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.smlfg/hai-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Directory for the global HAI state (missions, leases, proofs). Default: ~/.hai",
+          "name": "HAI_HOME"
+        },
+        {
+          "description": "Directory for the owner out-of-band channel (one-time nonces). Deliberately outside HAI_HOME. Default: ~/.hai-owner",
+          "name": "HAI_OWNER_HOME"
+        },
+        {
+          "default": "stdio",
+          "description": "Transport selection: 'stdio' (default) or 'streamable-http'.",
+          "name": "HAI_TRANSPORT"
+        },
+        {
+          "default": "127.0.0.1",
+          "description": "Host for streamable-http transport. Refused unless loopback or HAI_HTTP_TOKEN is set.",
+          "name": "HAI_HTTP_HOST"
+        },
+        {
+          "default": "8765",
+          "description": "Port for streamable-http transport.",
+          "name": "HAI_HTTP_PORT"
+        },
+        {
+          "description": "Bearer token required to accept non-loopback streamable-http connections. Loopback binds without a token.",
+          "isSecret": true,
+          "name": "HAI_HTTP_TOKEN"
+        }
+      ],
+      "identifier": "hai-mcp",
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "7c95a1d1fd",
+    "published_at": "2026-10-13T11:05:46.919051Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.smlfg/hai-mcp",
+    "server_version": "0.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-13T11:05:46.919051Z"
+  },
+  "title": "HAI-MCP",
+  "type": "mcp_server",
+  "version": "0.1.0"
+}

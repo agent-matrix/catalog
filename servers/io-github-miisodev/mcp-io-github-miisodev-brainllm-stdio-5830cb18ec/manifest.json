@@ -1,0 +1,109 @@
+{
+  "description": "Self-hosted memory for LLMs in TriliumNext, structured by the server and editable by you.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:57+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-miisodev-brainllm.stdio.5830cb18ec",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/miisodev/BrainLLM",
+    "homepage": "https://github.com/miisodev/BrainLLM",
+    "repository": "https://github.com/miisodev/BrainLLM"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "brainllm@13.0.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.miisodev/brainllm",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Base URL of the TriliumNext instance, e.g. http://localhost:8080",
+          "format": "string",
+          "isRequired": true,
+          "name": "TRILIUM_BASE_URL"
+        },
+        {
+          "description": "ETAPI token. Required unless TRILIUM_PASSWORD is set. Create one in Trilium under Options \u2192 ETAPI.",
+          "format": "string",
+          "isSecret": true,
+          "name": "TRILIUM_ETAPI_TOKEN"
+        },
+        {
+          "description": "Alternative to TRILIUM_ETAPI_TOKEN \u2014 BrainLLM mints a token on first start and caches it beside brainllm.json.",
+          "format": "string",
+          "isSecret": true,
+          "name": "TRILIUM_PASSWORD"
+        },
+        {
+          "default": "core",
+          "description": "core (default) exposes the 45 brain-aware tools; full additionally exposes the 33 raw ETAPI tools.",
+          "format": "string",
+          "name": "BRAINLLM_MODE"
+        },
+        {
+          "description": "IANA timezone used to stamp dated notes, e.g. Africa/Johannesburg. Defaults to the host timezone.",
+          "format": "string",
+          "name": "BRAINLLM_TZ"
+        },
+        {
+          "description": "Enables the OAuth 2.1 / CIMD endpoints required by claude.ai and other hosted Claude surfaces. This is the password entered on the consent screen when authorizing a client.",
+          "format": "string",
+          "isSecret": true,
+          "name": "BRAINLLM_OWNER_PASSWORD"
+        },
+        {
+          "description": "Optional 32+ character deployment secret for signing OAuth tokens; rotate it to invalidate old tokens.",
+          "format": "string",
+          "isSecret": true,
+          "name": "BRAINLLM_OAUTH_SECRET"
+        },
+        {
+          "description": "Override for the public origin when a proxy rewrites Host. Must exactly match the URL entered in the client.",
+          "format": "string",
+          "name": "BRAINLLM_PUBLIC_URL"
+        },
+        {
+          "description": "Explicit trusted-network-only escape hatch for HTTP mode. Never enable on a public interface.",
+          "format": "boolean",
+          "name": "BRAINLLM_ALLOW_UNAUTHENTICATED_HTTP"
+        },
+        {
+          "description": "Trust forwarded host/protocol headers for OAuth discovery only when a trusted reverse proxy sets them.",
+          "format": "boolean",
+          "name": "BRAINLLM_TRUST_PROXY"
+        }
+      ],
+      "identifier": "brainllm",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "13.0.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "5830cb18ec",
+    "published_at": "2026-10-16T07:31:03.252007Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.miisodev/brainllm",
+    "server_version": "13.0.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-16T07:31:03.252007Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "13.0.0"
+}

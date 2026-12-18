@@ -1,0 +1,74 @@
+{
+  "description": "Set up Ordainer customers, plans and test keys and read usage and decisions from your AI agent.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:18:07+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.ai-ordainer-mcp.stdio.a3b44f52d4",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {},
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "ordainer-mcp@0.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "ai.ordainer/mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Admin key (ord_admin_...) from Console > Admin keys. Its scopes decide what the agent can do; usage:read alone is watch-only. The organization always comes from this key.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "ORDAINER_ADMIN_KEY"
+        },
+        {
+          "default": "https://api.ordainer.dev",
+          "description": "Ordainer API base URL. Unset means https://api.ordainer.dev. Must be https://, or http:// for localhost only; an invalid value is a configuration error and no request is made.",
+          "name": "ORDAINER_BASE_URL"
+        },
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "default": "false",
+          "description": "Set to true to hide every write tool.",
+          "name": "ORDAINER_MCP_READ_ONLY"
+        },
+        {
+          "description": "Console URL used only for the link in key results. Unset means it is derived from the API URL, keeping the scheme and port and dropping the path: an api.<name> host becomes console.<name> (default https://console.ordainer.dev/console). If set it must be https:// (http:// only for localhost, 127.0.0.1 or [::1]) with no credentials, query or fragment; anything else is a config error.",
+          "name": "ORDAINER_CONSOLE_URL"
+        }
+      ],
+      "identifier": "ordainer-mcp",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "a3b44f52d4",
+    "published_at": "2026-11-24T22:41:27.494922Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "ai.ordainer/mcp",
+    "server_version": "0.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-24T22:41:27.494922Z"
+  },
+  "title": "Ordainer",
+  "type": "mcp_server",
+  "version": "0.1.0"
+}

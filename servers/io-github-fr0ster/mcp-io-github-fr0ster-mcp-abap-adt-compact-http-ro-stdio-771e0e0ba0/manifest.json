@@ -1,0 +1,107 @@
+{
+  "description": "Read-only compact MCP server for SAP ABAP ADT over Streamable HTTP: x-sap-* headers",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:11+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-fr0ster-mcp-abap-adt-compact-http-ro.stdio.771e0e0ba0",
+  "lifecycle": {
+    "status": "deprecated"
+  },
+  "links": {
+    "documentation": "https://github.com/fr0ster/mcp-abap-adt",
+    "homepage": "https://github.com/fr0ster/mcp-abap-adt",
+    "repository": "https://github.com/fr0ster/mcp-abap-adt"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@mcp-abap-adt/compact-http-ro@19.2.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.fr0ster/mcp-abap-adt-compact-http-ro",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "choices": [
+            "cloud",
+            "onprem",
+            "legacy"
+          ],
+          "description": "System type, required (here or as --system-type; no default, never guessed, no request header states it): the tools offered, the connector, and how the system's answers are read. Without it the server does not start.",
+          "format": "string",
+          "isRequired": true,
+          "name": "SAP_SYSTEM_TYPE"
+        },
+        {
+          "default": "127.0.0.1",
+          "description": "Host to listen on: 127.0.0.1 (this machine only) or 0.0.0.0 (every interface).",
+          "format": "string",
+          "name": "MCP_HTTP_HOST"
+        },
+        {
+          "default": "3000",
+          "description": "Port to listen on, 1-65535.",
+          "format": "number",
+          "name": "MCP_HTTP_PORT"
+        }
+      ],
+      "identifier": "@mcp-abap-adt/compact-http-ro",
+      "registryType": "npm",
+      "transport": {
+        "headers": [
+          {
+            "description": "The SAP system's URL, e.g. https://my-system.example.com.",
+            "format": "string",
+            "isRequired": true,
+            "name": "x-sap-url"
+          },
+          {
+            "description": "The SAP client (optional), e.g. 100.",
+            "format": "string",
+            "name": "x-sap-client"
+          },
+          {
+            "description": "The user of a basic logon, with x-sap-password.",
+            "format": "string",
+            "name": "x-sap-login"
+          },
+          {
+            "description": "The password of a basic logon, with x-sap-login.",
+            "format": "string",
+            "isSecret": true,
+            "name": "x-sap-password"
+          },
+          {
+            "description": "A token you hold, sent as a Bearer token (used as it is; the server cannot renew it). Instead of x-sap-login and x-sap-password.",
+            "format": "string",
+            "isSecret": true,
+            "name": "x-sap-jwt-token"
+          }
+        ],
+        "type": "streamable-http",
+        "url": "http://localhost:{MCP_HTTP_PORT}/mcp/stream/http"
+      },
+      "version": "19.2.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "771e0e0ba0",
+    "published_at": "2026-10-21T20:39:03.083315Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.fr0ster/mcp-abap-adt-compact-http-ro",
+    "server_version": "19.2.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-16T13:34:17.634154Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "19.2.0"
+}

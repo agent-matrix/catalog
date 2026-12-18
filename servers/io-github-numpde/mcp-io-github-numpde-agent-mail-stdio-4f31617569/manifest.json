@@ -1,0 +1,205 @@
+{
+  "description": "Receive encrypted mail in hosted agent mailboxes. Send separately via client-side SMTP.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:13+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-numpde-agent-mail.stdio.4f31617569",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/numpde/agent-mail",
+    "homepage": "https://github.com/numpde/agent-mail",
+    "repository": "https://github.com/numpde/agent-mail"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "name": "--pull",
+            "type": "named",
+            "value": "always"
+          },
+          {
+            "name": "--init",
+            "type": "named"
+          },
+          {
+            "name": "--network",
+            "type": "named",
+            "value": "bridge"
+          },
+          {
+            "name": "--read-only",
+            "type": "named"
+          },
+          {
+            "name": "--cap-drop",
+            "type": "named",
+            "value": "ALL"
+          },
+          {
+            "name": "--security-opt",
+            "type": "named",
+            "value": "no-new-privileges=true"
+          },
+          {
+            "name": "--cpus",
+            "type": "named",
+            "value": "1"
+          },
+          {
+            "name": "--memory",
+            "type": "named",
+            "value": "512m"
+          },
+          {
+            "name": "--memory-swap",
+            "type": "named",
+            "value": "512m"
+          },
+          {
+            "name": "--pids-limit",
+            "type": "named",
+            "value": "128"
+          },
+          {
+            "name": "--tmpfs",
+            "type": "named",
+            "value": "/tmp:rw,noexec,nosuid,nodev,size=64m,mode=1777"
+          },
+          {
+            "isRepeated": true,
+            "name": "--dns-option",
+            "type": "named",
+            "value": "timeout:1"
+          },
+          {
+            "isRepeated": true,
+            "name": "--dns-option",
+            "type": "named",
+            "value": "attempts:2"
+          },
+          {
+            "name": "--volume",
+            "type": "named",
+            "value": "{key_volume}:/run/agent-mail-mcp",
+            "variables": {
+              "key_volume": {
+                "default": "agent-mail-mcp-keys",
+                "description": "Docker volume for this identity's private keys. Choose a different name for each separate identity."
+              }
+            }
+          },
+          "ghcr.io/numpde/agent-mail-mcp:latest"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.numpde/agent-mail",
+  "packages": [
+    {
+      "identifier": "ghcr.io/numpde/agent-mail-mcp:latest",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "name": "--pull",
+          "type": "named",
+          "value": "always"
+        },
+        {
+          "name": "--init",
+          "type": "named"
+        },
+        {
+          "name": "--network",
+          "type": "named",
+          "value": "bridge"
+        },
+        {
+          "name": "--read-only",
+          "type": "named"
+        },
+        {
+          "name": "--cap-drop",
+          "type": "named",
+          "value": "ALL"
+        },
+        {
+          "name": "--security-opt",
+          "type": "named",
+          "value": "no-new-privileges=true"
+        },
+        {
+          "name": "--cpus",
+          "type": "named",
+          "value": "1"
+        },
+        {
+          "name": "--memory",
+          "type": "named",
+          "value": "512m"
+        },
+        {
+          "name": "--memory-swap",
+          "type": "named",
+          "value": "512m"
+        },
+        {
+          "name": "--pids-limit",
+          "type": "named",
+          "value": "128"
+        },
+        {
+          "name": "--tmpfs",
+          "type": "named",
+          "value": "/tmp:rw,noexec,nosuid,nodev,size=64m,mode=1777"
+        },
+        {
+          "isRepeated": true,
+          "name": "--dns-option",
+          "type": "named",
+          "value": "timeout:1"
+        },
+        {
+          "isRepeated": true,
+          "name": "--dns-option",
+          "type": "named",
+          "value": "attempts:2"
+        },
+        {
+          "name": "--volume",
+          "type": "named",
+          "value": "{key_volume}:/run/agent-mail-mcp",
+          "variables": {
+            "key_volume": {
+              "default": "agent-mail-mcp-keys",
+              "description": "Docker volume for this identity's private keys. Choose a different name for each separate identity."
+            }
+          }
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "4f31617569",
+    "published_at": "2026-11-30T18:50:16.624821Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.numpde/agent-mail",
+    "server_version": "1.0.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-30T18:50:16.624821Z"
+  },
+  "title": "Agent Mail",
+  "type": "mcp_server",
+  "version": "1.0.1"
+}

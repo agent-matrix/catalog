@@ -1,0 +1,97 @@
+{
+  "description": "Read-only Oura Ring sleep, readiness, activity, stress and heart rate data (OAuth2)",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:16+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-osjayaprakash-oura-ring-python-mcp.stdio.b802fc2735",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/osjayaprakash/oura-ring-python-mcp",
+    "homepage": "https://github.com/osjayaprakash/oura-ring-python-mcp",
+    "repository": "https://github.com/osjayaprakash/oura-ring-python-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Mount the folder that holds tokens.json, so the server can read your sign-in and save refreshed tokens",
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{token_dir}:/tokens",
+            "variables": {
+              "token_dir": {
+                "description": "Folder where `oura-ring-python-mcp auth` saved tokens.json on this machine (usually ~/.config/oura-ring-mcp)",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/osjayaprakash/oura-ring-python-mcp:0.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.osjayaprakash/oura-ring-python-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Client ID of your Oura API application",
+          "isRequired": true,
+          "name": "OURA_CLIENT_ID"
+        },
+        {
+          "description": "Client secret of your Oura API application",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "OURA_CLIENT_SECRET"
+        },
+        {
+          "description": "Your IANA time zone (e.g. Europe/London), so \"today\" is your day; defaults to the machine's",
+          "name": "OURA_TIMEZONE"
+        }
+      ],
+      "identifier": "ghcr.io/osjayaprakash/oura-ring-python-mcp:0.1.0",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Mount the folder that holds tokens.json, so the server can read your sign-in and save refreshed tokens",
+          "isRequired": true,
+          "name": "-v",
+          "type": "named",
+          "value": "{token_dir}:/tokens",
+          "variables": {
+            "token_dir": {
+              "description": "Folder where `oura-ring-python-mcp auth` saved tokens.json on this machine (usually ~/.config/oura-ring-mcp)",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "b802fc2735",
+    "published_at": "2026-09-27T03:56:29.330722Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.osjayaprakash/oura-ring-python-mcp",
+    "server_version": "0.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-09-27T03:56:29.330722Z"
+  },
+  "title": "Oura Ring",
+  "type": "mcp_server",
+  "version": "0.1.0"
+}

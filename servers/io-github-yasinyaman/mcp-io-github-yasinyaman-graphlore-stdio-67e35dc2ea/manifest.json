@@ -1,0 +1,94 @@
+{
+  "description": "Navigate a codebase through a code graph it builds itself: semantic locate, impact, source spans.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:31+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-yasinyaman-graphlore.stdio.67e35dc2ea",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/yasinyaman/graphlore",
+    "homepage": "https://github.com/yasinyaman/graphlore",
+    "repository": "https://github.com/yasinyaman/graphlore"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          {
+            "description": "Installs graphlore's native engine (prebuilt wheels); graphlore_build builds the graph with it.",
+            "name": "--with",
+            "type": "named",
+            "value": "graphlore-engine"
+          },
+          "graphlore==0.7.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.yasinyaman/graphlore",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Absolute path of the project to explore. The server reads graphify-out/graph.json inside it.",
+          "format": "filepath",
+          "isRequired": true,
+          "name": "GRAPHLORE_PROJECT_DIR"
+        },
+        {
+          "choices": [
+            "lean",
+            "full",
+            "locate"
+          ],
+          "default": "lean",
+          "description": "Tool surface: lean (12 core exploration tools), full (all 34) or locate (5, a locate-first surface).",
+          "name": "GRAPHLORE_TOOLSET"
+        },
+        {
+          "choices": [
+            "0",
+            "1"
+          ],
+          "default": "0",
+          "description": "Set to 1 to refuse every path graphlore knows reaches the network.",
+          "name": "GRAPHLORE_OFFLINE"
+        }
+      ],
+      "identifier": "graphlore",
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "runtimeArguments": [
+        {
+          "description": "Installs graphlore's native engine (prebuilt wheels); graphlore_build builds the graph with it.",
+          "name": "--with",
+          "type": "named",
+          "value": "graphlore-engine"
+        }
+      ],
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.7.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "67e35dc2ea",
+    "published_at": "2026-11-23T15:04:12.260569Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.yasinyaman/graphlore",
+    "server_version": "0.7.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-23T15:04:12.260569Z"
+  },
+  "title": "graphlore",
+  "type": "mcp_server",
+  "version": "0.7.0"
+}

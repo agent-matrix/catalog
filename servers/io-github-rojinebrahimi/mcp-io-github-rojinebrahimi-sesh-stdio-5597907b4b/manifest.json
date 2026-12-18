@@ -1,0 +1,100 @@
+{
+  "description": "Read-only MCP access to Claude Code, Codex, OpenCode, omp, pi, Kimi and ZCode sessions.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:50+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-rojinebrahimi-sesh.stdio.5597907b4b",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/rojinebrahimi/sesh",
+    "homepage": "https://github.com/rojinebrahimi/sesh",
+    "repository": "https://github.com/rojinebrahimi/sesh"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Mount your Claude Code data directory (read-only)",
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={claude_dir},dst=/data/claude,readonly",
+            "variables": {
+              "claude_dir": {
+                "description": "Host path, e.g. /Users/you/.claude",
+                "format": "filepath"
+              }
+            }
+          },
+          {
+            "description": "Mount your Codex data directory (read-only)",
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={codex_dir},dst=/data/codex,readonly",
+            "variables": {
+              "codex_dir": {
+                "description": "Host path, e.g. /Users/you/.codex",
+                "format": "filepath"
+              }
+            }
+          },
+          "ghcr.io/rojinebrahimi/sesh:0.2.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.rojinebrahimi/sesh",
+  "packages": [
+    {
+      "identifier": "ghcr.io/rojinebrahimi/sesh:0.2.0",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Mount your Claude Code data directory (read-only)",
+          "name": "--mount",
+          "type": "named",
+          "value": "type=bind,src={claude_dir},dst=/data/claude,readonly",
+          "variables": {
+            "claude_dir": {
+              "description": "Host path, e.g. /Users/you/.claude",
+              "format": "filepath"
+            }
+          }
+        },
+        {
+          "description": "Mount your Codex data directory (read-only)",
+          "name": "--mount",
+          "type": "named",
+          "value": "type=bind,src={codex_dir},dst=/data/codex,readonly",
+          "variables": {
+            "codex_dir": {
+              "description": "Host path, e.g. /Users/you/.codex",
+              "format": "filepath"
+            }
+          }
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "5597907b4b",
+    "published_at": "2026-11-21T07:14:08.527333Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.rojinebrahimi/sesh",
+    "server_version": "0.2.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-21T07:14:08.527333Z"
+  },
+  "title": "sesh",
+  "type": "mcp_server",
+  "version": "0.2.0"
+}

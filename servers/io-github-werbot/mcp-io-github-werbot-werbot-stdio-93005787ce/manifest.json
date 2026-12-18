@@ -1,0 +1,97 @@
+{
+  "description": "Authorized SSH for AI agents: policy per command, approvals, transcript",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:27+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-werbot-werbot.stdio.93005787ce",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/werbot/werbot",
+    "homepage": "https://github.com/werbot/werbot",
+    "repository": "https://github.com/werbot/werbot"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={werbot_home},dst=/var/lib/werbot/.werbot",
+            "variables": {
+              "werbot_home": {
+                "description": "Local werbot profile directory (from werbot login)",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/werbot/werbot:v0.2.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.werbot/werbot",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "name": "WERBOT_HOME",
+          "value": "/var/lib/werbot/.werbot"
+        },
+        {
+          "description": "Werbot server URL",
+          "isRequired": true,
+          "name": "WERBOT_SERVER"
+        }
+      ],
+      "identifier": "ghcr.io/werbot/werbot:v0.2.0",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp",
+          "valueHint": "command"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "isRequired": true,
+          "name": "--mount",
+          "type": "named",
+          "value": "type=bind,src={werbot_home},dst=/var/lib/werbot/.werbot",
+          "variables": {
+            "werbot_home": {
+              "description": "Local werbot profile directory (from werbot login)",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "93005787ce",
+    "published_at": "2026-11-25T21:01:17.46613Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.werbot/werbot",
+    "server_version": "0.2.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-25T21:01:17.46613Z"
+  },
+  "title": "Werbot",
+  "type": "mcp_server",
+  "version": "0.2.0"
+}

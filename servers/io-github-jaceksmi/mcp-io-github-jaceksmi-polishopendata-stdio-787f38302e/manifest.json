@@ -1,0 +1,74 @@
+{
+  "description": "Polish registers: KRS, VAT, parcels, prices, GUS statistics, legal acts, REGON/CEIDG.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:31+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-JacekSmi-PolishOpenData.stdio.787f38302e",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/JacekSmi/PolishOpenData",
+    "homepage": "https://github.com/JacekSmi/PolishOpenData",
+    "repository": "https://github.com/JacekSmi/PolishOpenData"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "dnx",
+          "PolishOpenData.Mcp==1.9.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.JacekSmi/PolishOpenData",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Folder for the prepared VAT whitelist flat-file indexes used by check_vat_bank_account_offline (a local disk, not a network share). Default: PolishOpenData/BialaListaOffline under the user's local application data folder.",
+          "name": "POLISHOPENDATA_OFFLINE_DIR"
+        },
+        {
+          "description": "Optional. Your own free GUS BIR key (regon_bir@stat.gov.pl); enables the lookup_regon tool. Stays on your machine.",
+          "isSecret": true,
+          "name": "POLISHOPENDATA_REGON_KEY"
+        },
+        {
+          "description": "Optional. Your own free CEIDG API token (a personal JWT from biznes.gov.pl, e-service 00_9999_00); enables the lookup_ceidg tool. Stays on your machine.",
+          "isSecret": true,
+          "name": "POLISHOPENDATA_CEIDG_TOKEN"
+        },
+        {
+          "description": "Optional. Your own free GUS BDL API key (from the BDL registration); raises the rate limits of find_statistical_unit, search_statistics and get_statistics, which work without it.",
+          "isSecret": true,
+          "name": "POLISHOPENDATA_BDL_CLIENT_ID"
+        }
+      ],
+      "identifier": "PolishOpenData.Mcp",
+      "registryBaseUrl": "https://api.nuget.org/v3/index.json",
+      "registryType": "nuget",
+      "runtimeHint": "dnx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.9.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "787f38302e",
+    "published_at": "2026-11-14T11:00:54.786133Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.JacekSmi/PolishOpenData",
+    "server_version": "1.9.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-14T11:00:54.786133Z"
+  },
+  "title": "Polish Open Data (unofficial)",
+  "type": "mcp_server",
+  "version": "1.9.0"
+}

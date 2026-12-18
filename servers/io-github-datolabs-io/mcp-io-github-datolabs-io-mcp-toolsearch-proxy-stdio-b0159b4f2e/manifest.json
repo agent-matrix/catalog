@@ -1,0 +1,72 @@
+{
+  "description": "Lets a model search and call a large MCP tool catalog through six tools instead of loading it",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:56+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-datolabs-io-mcp-toolsearch-proxy.stdio.b0159b4f2e",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/datolabs-io/mcp-toolsearch-proxy",
+    "homepage": "https://github.com/datolabs-io/mcp-toolsearch-proxy",
+    "repository": "https://github.com/datolabs-io/mcp-toolsearch-proxy"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/datolabs-io/mcp-toolsearch-proxy:0.10.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.datolabs-io/mcp-toolsearch-proxy",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "stdio: MCP on standard input and output. Upstream requests then carry no token, so this suits only an upstream that needs no authentication",
+          "isRequired": true,
+          "name": "MCP_TRANSPORT",
+          "value": "stdio"
+        },
+        {
+          "description": "Streamable HTTP URL of an MCP server that needs no authentication",
+          "isRequired": true,
+          "name": "TOOLSEARCH_UPSTREAM"
+        },
+        {
+          "choices": [
+            "builtin",
+            "none"
+          ],
+          "default": "none",
+          "description": "builtin for semantic search, which needs the model in a volume at /model (see docs/deploy.md); none for lexical search only",
+          "name": "TOOLSEARCH_EMBEDDER"
+        }
+      ],
+      "identifier": "ghcr.io/datolabs-io/mcp-toolsearch-proxy:0.10.0",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "b0159b4f2e",
+    "published_at": "2026-11-13T12:23:10.666156Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.datolabs-io/mcp-toolsearch-proxy",
+    "server_version": "0.10.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-13T12:23:10.666156Z"
+  },
+  "title": "Tool Search Proxy",
+  "type": "mcp_server",
+  "version": "0.10.0"
+}

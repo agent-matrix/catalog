@@ -1,0 +1,98 @@
+{
+  "description": "Read-only health and screen time history from the Postgres of a self-hosted Life Dashboard Stack",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:16+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-owen282000-life-dashboard.stdio.ef1a82e5cc",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/owen282000/life-dashboard-stack",
+    "homepage": "https://github.com/owen282000/life-dashboard-stack",
+    "repository": "https://github.com/owen282000/life-dashboard-stack"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "default": "life-dashboard_default",
+            "description": "The Docker network of a running Life Dashboard Stack, <project>_default, where the project is COMPOSE_PROJECT_NAME in its .env, else the folder of its docker-compose.yml. install.sh names it life-dashboard. The server reads that stack's Postgres and has no data of its own.",
+            "isRequired": true,
+            "name": "--network",
+            "type": "named"
+          },
+          "ghcr.io/owen282000/life-dashboard-mcp:1.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.owen282000/life-dashboard",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Serves MCP on stdio. Over Streamable HTTP, with a bearer token, the stack runs it itself: see docs/mcp.md.",
+          "name": "MCP_TRANSPORT",
+          "value": "stdio"
+        },
+        {
+          "default": "db",
+          "description": "The stack's Postgres: db on the stack's Docker network.",
+          "isRequired": true,
+          "name": "PGHOST"
+        },
+        {
+          "default": "lifedash",
+          "description": "The stack's database.",
+          "isRequired": true,
+          "name": "PGDATABASE"
+        },
+        {
+          "default": "dash_ro",
+          "description": "dash_ro, the stack's user that can only read the dash views.",
+          "isRequired": true,
+          "name": "PGUSER"
+        },
+        {
+          "description": "The password of dash_ro: DASH_DB_PASSWORD in the stack's .env.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "PGPASSWORD"
+        }
+      ],
+      "identifier": "ghcr.io/owen282000/life-dashboard-mcp:1.1.0",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "default": "life-dashboard_default",
+          "description": "The Docker network of a running Life Dashboard Stack, <project>_default, where the project is COMPOSE_PROJECT_NAME in its .env, else the folder of its docker-compose.yml. install.sh names it life-dashboard. The server reads that stack's Postgres and has no data of its own.",
+          "isRequired": true,
+          "name": "--network",
+          "type": "named"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "ef1a82e5cc",
+    "published_at": "2026-10-17T00:22:25.923059Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.owen282000/life-dashboard",
+    "server_version": "1.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-17T00:22:25.923059Z"
+  },
+  "title": "Life Dashboard",
+  "type": "mcp_server",
+  "version": "1.1.0"
+}

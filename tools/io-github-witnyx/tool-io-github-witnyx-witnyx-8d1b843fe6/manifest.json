@@ -1,0 +1,96 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/witnyx/witnyx:0.6.1@sha256:22370f658f8b2aa483cd3db32d9ea9de6b1e4c35c8e100b4393ec09049694422"
+      }
+    }
+  ],
+  "description": "EU Cyber Resilience Act release check: exploited vulnerabilities, end of life, SBOM quality",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:28+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/witnyx/witnyx",
+  "id": "tool.io-github-witnyx-witnyx.8d1b843fe6",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/witnyx/witnyx",
+    "homepage": "https://github.com/witnyx/witnyx",
+    "repository": "https://github.com/witnyx/witnyx"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "EU Cyber Resilience Act release check: exploited vulnerabilities, end of life, SBOM quality",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.witnyx/witnyx",
+      "request_type": "POST",
+      "url": "https://github.com/witnyx/witnyx"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Mounts the repository at /work, the only folder the tools read and write.",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={repo_dir},dst=/work",
+            "variables": {
+              "repo_dir": {
+                "description": "The absolute path of the repository to check.",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "description": "Your user and group IDs, as id -u and id -g print them. On Linux, the server needs them to write .witnyx.yml.",
+            "name": "--user",
+            "placeholder": "1000:1000",
+            "type": "named"
+          },
+          "ghcr.io/witnyx/witnyx:0.6.1@sha256:22370f658f8b2aa483cd3db32d9ea9de6b1e4c35c8e100b4393ec09049694422"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.witnyx/witnyx",
+  "provenance": {
+    "identity_key": "d2ff44afa9",
+    "promoted_from": "mcp.io-github-witnyx-witnyx.stdio.d2ff44afa9",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.witnyx/witnyx",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-witnyx-witnyx.stdio.d2ff44afa9",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/witnyx/witnyx",
+  "summary": "EU Cyber Resilience Act release check: exploited vulnerabilities, end of life, SBOM quality",
+  "tags": [
+    "check",
+    "cyber",
+    "exploited",
+    "release",
+    "resilience",
+    "vulnerabilities",
+    "witnyx"
+  ],
+  "title": "Witnyx",
+  "type": "tool",
+  "version": "0.6.1"
+}

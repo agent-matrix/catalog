@@ -1,0 +1,68 @@
+{
+  "description": "A NeevCloud sandbox as native tools: run commands, edit files, manage processes, snapshots.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:19:08+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.com-neevcloud-sandbox.sse.6810881e0c",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {},
+  "mcp_registration": {
+    "server": {
+      "transport": "SSE",
+      "url": "https://mcp.sandboxes.{region}.ai.neevcloud.com/mcp"
+    }
+  },
+  "name": "com.neevcloud/sandbox",
+  "provenance": {
+    "identity_key": "6810881e0c",
+    "published_at": "2026-10-13T08:21:42.957439Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "com.neevcloud/sandbox",
+    "server_version": "1.0.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-13T08:21:42.957439Z"
+  },
+  "remotes": [
+    {
+      "headers": [
+        {
+          "description": "Bearer token: a NeevCloud project API key (sk-nc-...) with Resource Type Sandboxes",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "Authorization",
+          "value": "Bearer {api_key}",
+          "variables": {
+            "api_key": {
+              "description": "Project API key",
+              "isRequired": true,
+              "isSecret": true
+            }
+          }
+        },
+        {
+          "default": "default",
+          "description": "Sandbox this connection works in: lowercase letters, digits and hyphens, at most 63 characters. Defaults to 'default'",
+          "name": "x-sandbox-name"
+        }
+      ],
+      "type": "streamable-http",
+      "url": "https://mcp.sandboxes.{region}.ai.neevcloud.com/mcp",
+      "variables": {
+        "region": {
+          "choices": [
+            "as-south-1"
+          ],
+          "default": "as-south-1",
+          "description": "Region the sandbox runs in",
+          "isRequired": true
+        }
+      }
+    }
+  ],
+  "title": "NeevCloud Sandbox",
+  "type": "mcp_server",
+  "version": "1.0.0"
+}

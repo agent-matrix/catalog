@@ -1,0 +1,105 @@
+{
+  "description": "Checks a project's dependencies for known vulnerabilities and malware (OSV, CISA KEV); writes SBOMs.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:57+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-ShieldaAI-security-watch.stdio.e669611338",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/ShieldaAI/security-watch",
+    "homepage": "https://github.com/ShieldaAI/security-watch",
+    "repository": "https://github.com/ShieldaAI/security-watch"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "type": "positional",
+            "value": "-i"
+          },
+          {
+            "type": "positional",
+            "value": "--rm"
+          },
+          {
+            "description": "Mounts the project read-only. check_dependency_change needs git, which the image does not have; write_sbom needs a writable mount.",
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={project},dst=/project,readonly",
+            "variables": {
+              "project": {
+                "description": "Absolute path of the project to check.",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/shieldaai/security-watch:1.6.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.ShieldaAI/security-watch",
+  "packages": [
+    {
+      "identifier": "ghcr.io/shieldaai/security-watch:1.6.0",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        },
+        {
+          "type": "positional",
+          "value": "/project"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "type": "positional",
+          "value": "-i"
+        },
+        {
+          "type": "positional",
+          "value": "--rm"
+        },
+        {
+          "description": "Mounts the project read-only. check_dependency_change needs git, which the image does not have; write_sbom needs a writable mount.",
+          "name": "--mount",
+          "type": "named",
+          "value": "type=bind,src={project},dst=/project,readonly",
+          "variables": {
+            "project": {
+              "description": "Absolute path of the project to check.",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "e669611338",
+    "published_at": "2026-11-30T16:17:44.725615Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.ShieldaAI/security-watch",
+    "server_version": "1.6.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-30T16:17:44.725615Z"
+  },
+  "title": "Security Watch",
+  "type": "mcp_server",
+  "version": "1.6.0"
+}

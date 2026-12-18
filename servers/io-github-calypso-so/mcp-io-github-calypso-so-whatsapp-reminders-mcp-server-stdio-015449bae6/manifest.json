@@ -1,0 +1,88 @@
+{
+  "description": "Free WhatsApp reminders from ChatGPT, Claude or Cursor. Say it once, get it on time, with Snooze.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:32+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-calypso-so-whatsapp-reminders-mcp-server.stdio.015449bae6",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/calypso-so/whatsapp-reminders-mcp",
+    "homepage": "https://github.com/calypso-so/whatsapp-reminders-mcp",
+    "repository": "https://github.com/calypso-so/whatsapp-reminders-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@calypsohq/whatsapp-reminders-mcp-server@0.2.3"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.calypso-so/whatsapp-reminders-mcp-server",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "8080",
+          "description": "The port the local server listens on.",
+          "format": "number",
+          "name": "PORT"
+        },
+        {
+          "description": "Optional Calypso API base URL. Defaults to https://api.calypso.so/v1.",
+          "format": "string",
+          "name": "CALYPSO_API_BASE_URL"
+        },
+        {
+          "default": "120",
+          "description": "How many requests one caller may make each minute.",
+          "format": "number",
+          "name": "REMINDERS_REQUESTS_PER_MINUTE"
+        }
+      ],
+      "identifier": "@calypsohq/whatsapp-reminders-mcp-server",
+      "registryType": "npm",
+      "transport": {
+        "headers": [
+          {
+            "description": "A Calypso API key that can read and write reminders, sent as a bearer token. Sign-in with Calypso happens on the hosted endpoint only.",
+            "isRequired": true,
+            "isSecret": true,
+            "name": "Authorization",
+            "value": "Bearer {calypso_api_key}",
+            "variables": {
+              "calypso_api_key": {
+                "description": "Your Calypso API key. It decides whose reminders Remind Me on WhatsApp sets.",
+                "format": "string",
+                "isRequired": true,
+                "isSecret": true
+              }
+            }
+          }
+        ],
+        "type": "streamable-http",
+        "url": "http://localhost:{PORT}/reminders/mcp"
+      },
+      "version": "0.2.3"
+    }
+  ],
+  "provenance": {
+    "identity_key": "015449bae6",
+    "published_at": "2026-12-09T19:22:15.352748Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.calypso-so/whatsapp-reminders-mcp-server",
+    "server_version": "0.2.3",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-09T19:22:15.352748Z"
+  },
+  "title": "Remind Me on WhatsApp: WhatsApp Reminders for ChatGPT, Claude and Cursor",
+  "type": "mcp_server",
+  "version": "0.2.3"
+}

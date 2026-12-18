@@ -1,0 +1,69 @@
+{
+  "description": "Solana RPC and DAS reads, swap quotes, unsigned swap and DCA transactions, tokens, account usage.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:25:39+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.sh-carbium-mcp.stdio.57a471c9a5",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/carbium-sh/carbium-js",
+    "homepage": "https://github.com/carbium-sh/carbium-js",
+    "repository": "https://github.com/carbium-sh/carbium-js"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/carbium-sh/carbium-mcp:0.1.3"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "sh.carbium/mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Service key for services.carbium.sh (RPC, DAS, quote, swap, prices). Optional: five tools work without it, quotes and the public RPC methods at 30 calls a minute per IP address.",
+          "format": "string",
+          "isSecret": true,
+          "name": "CARBIUM_KEY"
+        },
+        {
+          "description": "Account API key for carbium.sh (usage, service keys, webhooks). Optional. Read-only unless CARBIUM_MCP_ALLOW_WRITES=1 and the key has full access.",
+          "format": "string",
+          "isSecret": true,
+          "name": "CARBIUM_ACCOUNT_KEY"
+        },
+        {
+          "description": "Set to 1 to list carbium_account_write (webhook pause, resume and test; key caps, limits, scope, allowlist; a free module plan). Off by default; a read-only account key is still refused.",
+          "format": "string",
+          "name": "CARBIUM_MCP_ALLOW_WRITES"
+        }
+      ],
+      "identifier": "ghcr.io/carbium-sh/carbium-mcp:0.1.3",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "57a471c9a5",
+    "published_at": "2026-12-02T08:13:59.414385Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "sh.carbium/mcp",
+    "server_version": "0.1.3",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-02T08:13:59.414385Z"
+  },
+  "title": "Carbium",
+  "type": "mcp_server",
+  "version": "0.1.3"
+}

@@ -1,0 +1,94 @@
+{
+  "description": "Vet link sources before you submit, verify listings, and audit your backlinks for link spam.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:35+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-zhuyansen-backlink-guard.stdio.ebddfd9f34",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/zhuyansen/backlink-guard",
+    "homepage": "https://github.com/zhuyansen/backlink-guard",
+    "repository": "https://github.com/zhuyansen/backlink-guard"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          {
+            "description": "backlink-guard itself has no dependencies; the server needs the MCP SDK.",
+            "name": "--with",
+            "type": "named",
+            "value": "mcp"
+          },
+          "backlink-guard==0.12.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.zhuyansen/backlink-guard",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Optional, the first choice for the paid checks: spam scores, search history, backlinks, competitors' links, AI Overviews.",
+          "isSecret": true,
+          "name": "GLASSER_API_KEY"
+        },
+        {
+          "description": "Optional. The same checks without a Glasser key; the only source of questions, asked and --deep's Ahrefs and Semrush numbers.",
+          "isSecret": true,
+          "name": "AISA_API_KEY"
+        },
+        {
+          "description": "Optional. A site's rating, a year of visits and whether Google still lists it.",
+          "isSecret": true,
+          "name": "GOANYAPI_API_KEY"
+        },
+        {
+          "description": "Optional. Absolute path to the directory that holds the log, the cache and the networks seen before.",
+          "name": "BACKLINK_GUARD_STATE"
+        }
+      ],
+      "identifier": "backlink-guard",
+      "packageArguments": [
+        {
+          "description": "Start the MCP server on stdio.",
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "registryType": "pypi",
+      "runtimeArguments": [
+        {
+          "description": "backlink-guard itself has no dependencies; the server needs the MCP SDK.",
+          "name": "--with",
+          "type": "named",
+          "value": "mcp"
+        }
+      ],
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.12.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "ebddfd9f34",
+    "published_at": "2026-11-22T03:00:40.433472Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.zhuyansen/backlink-guard",
+    "server_version": "0.12.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-22T03:00:40.433472Z"
+  },
+  "title": "backlink-guard",
+  "type": "mcp_server",
+  "version": "0.12.1"
+}

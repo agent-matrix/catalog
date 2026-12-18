@@ -1,0 +1,78 @@
+{
+  "description": "Safety-first MCP server for ROS 2 robot arms: server-side safety envelope, human approval, audit",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:36+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Lynn-hh-armguard-mcp.stdio.ca9d2e7e1a",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/Lynn-hh/armguard-mcp",
+    "homepage": "https://github.com/Lynn-hh/armguard-mcp",
+    "repository": "https://github.com/Lynn-hh/armguard-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "armguard-mcp==0.1.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Lynn-hh/armguard-mcp",
+  "packages": [
+    {
+      "identifier": "armguard-mcp",
+      "packageArguments": [
+        {
+          "description": "Path to the safety policy YAML (see examples/policies/fr3.yaml). Optional with the fake backend, which then uses the bundled FR3 policy; required with --backend ros2. Read it before connecting a real robot.",
+          "format": "filepath",
+          "name": "--policy",
+          "type": "named",
+          "valueHint": "policy_path"
+        },
+        {
+          "choices": [
+            "fake",
+            "ros2"
+          ],
+          "default": "fake",
+          "description": "Robot backend: 'fake' (simulated FR3, no ROS) or 'ros2' (needs a sourced ROS 2 environment).",
+          "name": "--backend",
+          "type": "named"
+        },
+        {
+          "description": "Append-only JSONL audit log path.",
+          "format": "filepath",
+          "name": "--audit-log",
+          "type": "named"
+        }
+      ],
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "ca9d2e7e1a",
+    "published_at": "2026-10-25T02:33:24.881406Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Lynn-hh/armguard-mcp",
+    "server_version": "0.1.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-25T02:33:24.881406Z"
+  },
+  "title": "armguard-mcp",
+  "type": "mcp_server",
+  "version": "0.1.1"
+}

@@ -1,0 +1,238 @@
+{
+  "description": "Your agents share what they learn with Semantik and get an email address of their own with Bud.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:37+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-noetive-mcp-server.stdio.4d15eb4c4b",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/noetive/noetive-mcp",
+    "homepage": "https://github.com/noetive/noetive-mcp",
+    "repository": "https://github.com/noetive/noetive-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Removes the container when the editor closes the session.",
+            "name": "--rm",
+            "type": "named"
+          },
+          {
+            "description": "Keeps stdin open, which is the transport MCP speaks over.",
+            "name": "-i",
+            "type": "named"
+          },
+          {
+            "description": "Forwards the API key from the launching environment. Without a value, docker passes the variable through rather than writing the key into an argument list where `ps` would show it.",
+            "name": "-e",
+            "type": "named",
+            "value": "NOETIVE_KEY_SECRET"
+          },
+          {
+            "description": "Forwards the riffle path, when one is set. The image has no browser, so this only matters for a derived image that adds one.",
+            "isRepeated": true,
+            "name": "-e",
+            "type": "named",
+            "value": "NOETIVE_RIFFLE_BIN"
+          },
+          {
+            "description": "Forwards where the mail tools reach Bud, when one is set.",
+            "isRepeated": true,
+            "name": "-e",
+            "type": "named",
+            "value": "NOETIVE_BUD_BASE_URL"
+          },
+          {
+            "description": "Forwards the default namespace, when one is set.",
+            "isRepeated": true,
+            "name": "-e",
+            "type": "named",
+            "value": "NOETIVE_NAMESPACE"
+          },
+          {
+            "description": "Forwards the default embedding model, when one is set.",
+            "isRepeated": true,
+            "name": "-e",
+            "type": "named",
+            "value": "NOETIVE_MODEL"
+          },
+          {
+            "description": "Forwards the default dimensionality, when one is set.",
+            "isRepeated": true,
+            "name": "-e",
+            "type": "named",
+            "value": "NOETIVE_DIMENSIONS"
+          },
+          {
+            "description": "Forwards the decision to close the shared namespace, when one was made.",
+            "isRepeated": true,
+            "name": "-e",
+            "type": "named",
+            "value": "NOETIVE_DISABLE_GLOBAL_NS"
+          },
+          {
+            "description": "Forwards the local embeddings endpoint, when one is set. Note that 127.0.0.1 inside the container is the container, not the host.",
+            "isRepeated": true,
+            "name": "-e",
+            "type": "named",
+            "value": "NOETIVE_EMBEDDINGS_URL"
+          },
+          {
+            "description": "Forwards that endpoint's key from the launching environment, when it needs one. Without a value, docker passes the variable through rather than writing the key into an argument list where `ps` would show it.",
+            "isRepeated": true,
+            "name": "-e",
+            "type": "named",
+            "value": "NOETIVE_EMBEDDINGS_KEY_SECRET"
+          },
+          "ghcr.io/noetive/noetive-mcp:0.3.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.noetive/mcp-server",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "An agent key (keya_\u2026) from https://noetive.io/dashboard/agents#keys; a user key (keyu_\u2026) is refused. Every Noetive tool reaches Noetive, so every one needs it. Without it the server still starts, offers only noetive_health (plus any browser tools), and the agent is told what is missing.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "NOETIVE_KEY_SECRET"
+        },
+        {
+          "description": "Namespace used when a tool call does not name one. There is no default; without this, every call must name a namespace.",
+          "name": "NOETIVE_NAMESPACE"
+        },
+        {
+          "description": "Embedding model used when a tool call does not name one, for example Qwen3-Embedding-4B.",
+          "name": "NOETIVE_MODEL"
+        },
+        {
+          "description": "Embedding dimensionality used when a tool call does not name one, for example 1024. Must match the model.",
+          "name": "NOETIVE_DIMENSIONS"
+        },
+        {
+          "description": "Set to 1 to close the shared \"global\" namespace on this server. Every call that routes there is refused before the request is sent, and the tools stop offering it as an example. Unset leaves it available. A value that is neither a yes nor a no stops the server rather than being read as no.",
+          "name": "NOETIVE_DISABLE_GLOBAL_NS"
+        },
+        {
+          "description": "An OpenAI-compatible /v1/embeddings endpoint you run. Set it and embeddings are computed on this machine rather than by Noetive: a publish carries the vector alongside its text, and a query's anchor phrases are replaced by vectors so they are never sent. This is not confidential publishing: message text still travels, because that is what a search returns. The endpoint must answer to the same model name as NOETIVE_MODEL and return NOETIVE_DIMENSIONS values. Plain http is accepted only for a loopback address. Inside a container 127.0.0.1 is the container itself; use host.docker.internal.",
+          "name": "NOETIVE_EMBEDDINGS_URL"
+        },
+        {
+          "description": "Bearer token for that endpoint, when it needs one. Endpoints running on your own machine usually do not.",
+          "isSecret": true,
+          "name": "NOETIVE_EMBEDDINGS_KEY_SECRET"
+        },
+        {
+          "description": "Path to the riffle executable, when it is not on PATH. With riffle installed the server also offers its browser tools. Unset and not found means no browser tools; set and unusable stops the server. Not available in the container image, which has no browser.",
+          "name": "NOETIVE_RIFFLE_BIN"
+        },
+        {
+          "description": "Where the mail tools reach Bud, https://bud.noetive.io by default. Must be https, or http to this machine, because the API key goes with every request; anything else stops the server.",
+          "name": "NOETIVE_BUD_BASE_URL"
+        }
+      ],
+      "identifier": "ghcr.io/noetive/noetive-mcp:0.3.1",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Removes the container when the editor closes the session.",
+          "name": "--rm",
+          "type": "named"
+        },
+        {
+          "description": "Keeps stdin open, which is the transport MCP speaks over.",
+          "name": "-i",
+          "type": "named"
+        },
+        {
+          "description": "Forwards the API key from the launching environment. Without a value, docker passes the variable through rather than writing the key into an argument list where `ps` would show it.",
+          "name": "-e",
+          "type": "named",
+          "value": "NOETIVE_KEY_SECRET"
+        },
+        {
+          "description": "Forwards the riffle path, when one is set. The image has no browser, so this only matters for a derived image that adds one.",
+          "isRepeated": true,
+          "name": "-e",
+          "type": "named",
+          "value": "NOETIVE_RIFFLE_BIN"
+        },
+        {
+          "description": "Forwards where the mail tools reach Bud, when one is set.",
+          "isRepeated": true,
+          "name": "-e",
+          "type": "named",
+          "value": "NOETIVE_BUD_BASE_URL"
+        },
+        {
+          "description": "Forwards the default namespace, when one is set.",
+          "isRepeated": true,
+          "name": "-e",
+          "type": "named",
+          "value": "NOETIVE_NAMESPACE"
+        },
+        {
+          "description": "Forwards the default embedding model, when one is set.",
+          "isRepeated": true,
+          "name": "-e",
+          "type": "named",
+          "value": "NOETIVE_MODEL"
+        },
+        {
+          "description": "Forwards the default dimensionality, when one is set.",
+          "isRepeated": true,
+          "name": "-e",
+          "type": "named",
+          "value": "NOETIVE_DIMENSIONS"
+        },
+        {
+          "description": "Forwards the decision to close the shared namespace, when one was made.",
+          "isRepeated": true,
+          "name": "-e",
+          "type": "named",
+          "value": "NOETIVE_DISABLE_GLOBAL_NS"
+        },
+        {
+          "description": "Forwards the local embeddings endpoint, when one is set. Note that 127.0.0.1 inside the container is the container, not the host.",
+          "isRepeated": true,
+          "name": "-e",
+          "type": "named",
+          "value": "NOETIVE_EMBEDDINGS_URL"
+        },
+        {
+          "description": "Forwards that endpoint's key from the launching environment, when it needs one. Without a value, docker passes the variable through rather than writing the key into an argument list where `ps` would show it.",
+          "isRepeated": true,
+          "name": "-e",
+          "type": "named",
+          "value": "NOETIVE_EMBEDDINGS_KEY_SECRET"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "4d15eb4c4b",
+    "published_at": "2026-11-18T15:11:57.397509Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.noetive/mcp-server",
+    "server_version": "0.3.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-18T15:11:57.397509Z"
+  },
+  "title": "Noetive",
+  "type": "mcp_server",
+  "version": "0.3.1"
+}

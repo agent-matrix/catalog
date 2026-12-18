@@ -1,0 +1,82 @@
+{
+  "description": "MCP server for AI agent read/write access to Obsidian vaults via EVC Team Relay.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:06+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-entire-vc-evc-team-relay-mcp.stdio.fb390929c5",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/entire-vc/evc-team-relay-mcp",
+    "homepage": "https://github.com/entire-vc/evc-team-relay-mcp",
+    "repository": "https://github.com/entire-vc/evc-team-relay-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "evc-team-relay-mcp==1.0.10"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.entire-vc/evc-team-relay-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "URL of the Team Relay control plane (e.g. https://cp.yourdomain.com)",
+          "format": "string",
+          "isRequired": true,
+          "name": "RELAY_CP_URL"
+        },
+        {
+          "description": "Agent key for single-share access (mutually exclusive with RELAY_AGENT_KEYS). Overrides RELAY_EMAIL/RELAY_PASSWORD.",
+          "format": "string",
+          "isSecret": true,
+          "name": "RELAY_AGENT_KEY"
+        },
+        {
+          "description": "Comma-separated share_id:key pairs for multi-share access (e.g. mesh:key1,spark:key2). Takes priority over RELAY_AGENT_KEY for matched shares.",
+          "format": "string",
+          "isSecret": true,
+          "name": "RELAY_AGENT_KEYS"
+        },
+        {
+          "description": "Email for password auth (fallback when no agent key is configured)",
+          "format": "string",
+          "name": "RELAY_EMAIL"
+        },
+        {
+          "description": "Password for auth (fallback when no agent key is configured)",
+          "format": "string",
+          "isSecret": true,
+          "name": "RELAY_PASSWORD"
+        }
+      ],
+      "identifier": "evc-team-relay-mcp",
+      "registryType": "pypi",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.0.10"
+    }
+  ],
+  "provenance": {
+    "identity_key": "fb390929c5",
+    "published_at": "2026-11-01T00:45:04.976549Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.entire-vc/evc-team-relay-mcp",
+    "server_version": "1.0.10",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-01T00:45:04.976549Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "1.0.10"
+}

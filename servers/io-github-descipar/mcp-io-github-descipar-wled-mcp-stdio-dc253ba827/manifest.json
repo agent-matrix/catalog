@@ -1,0 +1,103 @@
+{
+  "description": "Unofficial MCP server for WLED LED controllers; not affiliated with the WLED project",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:58+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-descipar-wled-mcp.stdio.dc253ba827",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/descipar/wled-mcp",
+    "homepage": "https://github.com/descipar/wled-mcp",
+    "repository": "https://github.com/descipar/wled-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          {
+            "type": "positional",
+            "value": "--isolated"
+          },
+          {
+            "name": "--python",
+            "type": "named",
+            "value": "3.13"
+          },
+          "wled-mcp==0.5.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.descipar/wled-mcp",
+  "packages": [
+    {
+      "identifier": "wled-mcp",
+      "packageArguments": [
+        {
+          "name": "--transport",
+          "type": "named",
+          "value": "stdio"
+        },
+        {
+          "name": "--config",
+          "type": "named",
+          "value": "{config_path}",
+          "variables": {
+            "config_path": {
+              "description": "Absolute path of the device inventory (TOML file) that lists your own WLED controllers",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        },
+        {
+          "name": "--data-dir",
+          "type": "named",
+          "value": "{data_dir}",
+          "variables": {
+            "data_dir": {
+              "description": "Absolute path of an existing, writable directory for the server's snapshots and stored data",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "registryType": "pypi",
+      "runtimeArguments": [
+        {
+          "type": "positional",
+          "value": "--isolated"
+        },
+        {
+          "name": "--python",
+          "type": "named",
+          "value": "3.13"
+        }
+      ],
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.5.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "dc253ba827",
+    "published_at": "2026-12-01T08:27:20.243472Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.descipar/wled-mcp",
+    "server_version": "0.5.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-01T08:27:20.243472Z"
+  },
+  "title": "WLED MCP (unofficial)",
+  "type": "mcp_server",
+  "version": "0.5.1"
+}

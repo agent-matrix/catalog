@@ -1,0 +1,75 @@
+{
+  "description": "MCP server for RouteVerdict \u2014 x402 endpoint trust checks ($0.05 USDC on Base)",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:52+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-QuincyGB-route-verdict-mcp.stdio.ce46c9e542",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/QuincyGB/route-verdict-mcp",
+    "homepage": "https://github.com/QuincyGB/route-verdict-mcp",
+    "repository": "https://github.com/QuincyGB/route-verdict-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "route-verdict-mcp==0.1.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.QuincyGB/route-verdict-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "EVM private key (0x...) of a wallet holding USDC on Base. Used locally to sign the x402 EIP-3009 authorization. For paid calls.",
+          "format": "string",
+          "isSecret": true,
+          "name": "AGENT_PRIVATE_KEY"
+        },
+        {
+          "description": "Path to a file containing that key (alternative to AGENT_PRIVATE_KEY).",
+          "format": "filepath",
+          "name": "AGENT_KEY_FILE"
+        },
+        {
+          "description": "Service base URL override (default: production).",
+          "format": "string",
+          "name": "ROUTE_VERDICT_URL"
+        },
+        {
+          "default": "50000",
+          "description": "Spend guard per call in USDC micro-units (default 50000 = $0.05, the known price). The client refuses to sign anything priced above it.",
+          "format": "number",
+          "name": "ROUTE_VERDICT_MAX_AMOUNT_UNITS"
+        }
+      ],
+      "identifier": "route-verdict-mcp",
+      "registryType": "pypi",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.2"
+    }
+  ],
+  "provenance": {
+    "identity_key": "ce46c9e542",
+    "published_at": "2026-10-25T21:26:22.771624Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.QuincyGB/route-verdict-mcp",
+    "server_version": "0.1.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-25T21:26:22.771624Z"
+  },
+  "title": "RouteVerdict",
+  "type": "mcp_server",
+  "version": "0.1.2"
+}

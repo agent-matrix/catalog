@@ -1,0 +1,91 @@
+{
+  "description": "IMAP/SMTP email for iCloud, Gmail, Proton Bridge and more: search, read, follow threads, send.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:03+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-smankoo-owlpost.stdio.8e210de6f4",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/smankoo/owlpost",
+    "homepage": "https://github.com/smankoo/owlpost",
+    "repository": "https://github.com/smankoo/owlpost"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Mount the directory containing accounts.toml read-only at /config.",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={config_dir},dst=/config,readonly",
+            "variables": {
+              "config_dir": {
+                "description": "Host directory that contains your owlpost accounts.toml.",
+                "format": "filepath",
+                "isRequired": true,
+                "placeholder": "/home/you/.config/owlpost"
+              }
+            }
+          },
+          "ghcr.io/smankoo/owlpost:0.2.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.smankoo/owlpost",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "/config/accounts.toml",
+          "description": "Path to the config file inside the container.",
+          "format": "filepath",
+          "name": "OWLPOST_CONFIG"
+        }
+      ],
+      "identifier": "ghcr.io/smankoo/owlpost:0.2.1",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Mount the directory containing accounts.toml read-only at /config.",
+          "isRequired": true,
+          "name": "--mount",
+          "type": "named",
+          "value": "type=bind,src={config_dir},dst=/config,readonly",
+          "variables": {
+            "config_dir": {
+              "description": "Host directory that contains your owlpost accounts.toml.",
+              "format": "filepath",
+              "isRequired": true,
+              "placeholder": "/home/you/.config/owlpost"
+            }
+          }
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "8e210de6f4",
+    "published_at": "2026-11-02T02:18:10.759508Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.smankoo/owlpost",
+    "server_version": "0.2.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-02T02:18:10.759508Z"
+  },
+  "title": "owlpost",
+  "type": "mcp_server",
+  "version": "0.2.1"
+}

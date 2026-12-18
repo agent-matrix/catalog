@@ -1,0 +1,109 @@
+{
+  "description": "MCP server for discovering and controlling TP-Link Tapo smart home devices via AI Agents",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:57+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-mihai-dinculescu-tapo-mcp.stdio.bc61b92690",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/mihai-dinculescu/tapo",
+    "homepage": "https://github.com/mihai-dinculescu/tapo",
+    "repository": "https://github.com/mihai-dinculescu/tapo"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/mihai-dinculescu/tapo-mcp:0.6.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.mihai-dinculescu/tapo-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "TP-Link Tapo account email",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "TAPO_MCP_USERNAME"
+        },
+        {
+          "description": "TP-Link Tapo account password",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "TAPO_MCP_PASSWORD"
+        },
+        {
+          "description": "Optional camera account username; required for taking camera snapshots",
+          "isSecret": true,
+          "name": "TAPO_MCP_CAMERA_USERNAME"
+        },
+        {
+          "description": "Optional camera account password; required for taking camera snapshots",
+          "isSecret": true,
+          "name": "TAPO_MCP_CAMERA_PASSWORD"
+        },
+        {
+          "description": "Network target for device discovery (e.g. 192.168.1.255)",
+          "isRequired": true,
+          "name": "TAPO_MCP_DISCOVERY_TARGET"
+        },
+        {
+          "description": "Optional Bearer token for API authentication",
+          "isSecret": true,
+          "name": "TAPO_MCP_API_KEY"
+        },
+        {
+          "description": "Optional comma-separated Host header allowlist; replaces the loopback-only default",
+          "name": "TAPO_MCP_ALLOWED_HOSTS"
+        },
+        {
+          "description": "Optional base URL clients reach the server at; enables short-lived snapshot links",
+          "name": "TAPO_MCP_PUBLIC_URL"
+        },
+        {
+          "default": "5",
+          "description": "Device discovery timeout in seconds; must be between 1 and 60",
+          "format": "number",
+          "name": "TAPO_MCP_DISCOVERY_TIMEOUT"
+        },
+        {
+          "default": "600",
+          "description": "Seconds between background device discoveries that refresh the device list; must be at least TAPO_MCP_DISCOVERY_TIMEOUT and at most 86400 (one day); tool calls wait while a discovery runs, so a short interval delays them more often",
+          "format": "number",
+          "name": "TAPO_MCP_DISCOVERY_INTERVAL"
+        },
+        {
+          "description": "Optional OpenTelemetry collector endpoint for tracing",
+          "name": "OTEL_EXPORTER_OTLP_ENDPOINT"
+        }
+      ],
+      "identifier": "ghcr.io/mihai-dinculescu/tapo-mcp:0.6.1",
+      "registryType": "oci",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:3000/"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "bc61b92690",
+    "published_at": "2026-10-29T21:28:30.490386Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.mihai-dinculescu/tapo-mcp",
+    "server_version": "0.6.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-29T21:28:30.490386Z"
+  },
+  "title": "Tapo MCP",
+  "type": "mcp_server",
+  "version": "0.6.1"
+}

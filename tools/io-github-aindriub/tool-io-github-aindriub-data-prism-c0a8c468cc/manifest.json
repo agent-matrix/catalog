@@ -1,0 +1,110 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/aindriub/data-prism-server:0.4.1"
+      }
+    }
+  ],
+  "description": "Fail-closed privacy layer that pseudonymises enterprise API data for LLM agents and MCP clients.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:06+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/AindriuB/data-prism",
+  "id": "tool.io-github-aindriub-data-prism.c0a8c468cc",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/AindriuB/data-prism",
+    "homepage": "https://github.com/AindriuB/data-prism",
+    "repository": "https://github.com/AindriuB/data-prism"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Fail-closed privacy layer that pseudonymises enterprise API data for LLM agents and MCP clients.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.AindriuB/data-prism",
+      "request_type": "POST",
+      "url": "https://github.com/AindriuB/data-prism"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Bind-mount at least one reviewed DataSourceAdapter/IdentityResolver jar into the loader path (LOADER_PATH=/app/adapters) for every dataprism.sources entry; absent this, DataPrismContractValidator refuses startup with MISSING_SOURCE_ADAPTER.",
+            "isRepeated": true,
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{adapter_jar_host_path}:/app/adapters/{adapter_jar_name}",
+            "variables": {
+              "adapter_jar_host_path": {
+                "description": "Absolute host path to a reviewed DataSourceAdapter/IdentityResolver jar you built and reviewed yourself",
+                "format": "filepath",
+                "isRequired": true
+              },
+              "adapter_jar_name": {
+                "description": "File name to expose for that jar inside /app/adapters",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "description": "Bind-mount a deployment configuration YAML satisfying every required dataprism.* key in docs/configuration.md to the path Spring Boot auto-loads on startup; equivalent to, and combinable with, the DATAPRISM_* environment variables below. Absent both, DataPrismProperties.validate() refuses startup.",
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{config_host_path}:/app/config/application.yaml",
+            "variables": {
+              "config_host_path": {
+                "description": "Absolute host path to your dataprism.* application.yaml",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/aindriub/data-prism-server:0.4.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.AindriuB/data-prism",
+  "provenance": {
+    "identity_key": "485796e469",
+    "promoted_from": "mcp.io-github-AindriuB-data-prism.stdio.485796e469",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.AindriuB/data-prism",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-AindriuB-data-prism.stdio.485796e469",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/AindriuB/data-prism",
+  "summary": "Fail-closed privacy layer that pseudonymises enterprise API data for LLM agents and MCP clients.",
+  "tags": [
+    "closed",
+    "data",
+    "enterprise",
+    "fail",
+    "layer",
+    "prism",
+    "privacy",
+    "pseudonymises"
+  ],
+  "title": "Data Prism",
+  "type": "tool",
+  "version": "0.4.1"
+}

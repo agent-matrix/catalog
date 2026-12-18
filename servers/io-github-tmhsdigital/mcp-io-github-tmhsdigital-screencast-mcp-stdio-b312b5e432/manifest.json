@@ -1,0 +1,119 @@
+{
+  "description": "Let AI agents record the Windows screen, watch it as frames, and edit it with ffmpeg",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:00+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-TMHSDigital-screencast-mcp.stdio.b312b5e432",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/TMHSDigital/screencast-mcp",
+    "homepage": "https://github.com/TMHSDigital/screencast-mcp",
+    "repository": "https://github.com/TMHSDigital/screencast-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@tmhs/screencast-mcp@0.62.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.TMHSDigital/screencast-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Where recordings, frames, screenshots, and edits are written (default <homedir>/.screencast-mcp)",
+          "name": "SCREENCAST_HOME"
+        },
+        {
+          "description": "Semicolon-separated folders tools may read from and write to besides SCREENCAST_HOME; when set (or when the client sends roots), files elsewhere are refused. Also allows overwriting files in these folders",
+          "name": "SCREENCAST_ALLOWED_DIRS"
+        },
+        {
+          "description": "Path to ffmpeg if it is not on PATH (ffmpeg and ffprobe are required)",
+          "name": "FFMPEG_PATH"
+        },
+        {
+          "description": "Path to ffprobe if it is not on PATH",
+          "name": "FFPROBE_PATH"
+        },
+        {
+          "description": "whisper.cpp model file (ggml-*.bin) used by transcribe when a call passes no model",
+          "format": "filepath",
+          "name": "SCREENCAST_WHISPER_MODEL"
+        },
+        {
+          "default": "3600",
+          "description": "Default recording cap in seconds when a call sets no maxDurationSec (default 3600; 0 disables it)",
+          "format": "number",
+          "name": "SCREENCAST_MAX_RECORDING_SEC"
+        },
+        {
+          "description": "Override the edit job timeout in milliseconds (default scales with the media length)",
+          "format": "number",
+          "name": "SCREENCAST_JOB_TIMEOUT_MS"
+        },
+        {
+          "description": "At startup and daily, delete screenshots, frames, leftover raw event logs, and index_recording indexes older than this many days (never recordings or edits; off by default)",
+          "format": "number",
+          "name": "SCREENCAST_RETENTION_DAYS"
+        },
+        {
+          "description": "At startup and daily, delete files in edits/ older than this many days, keeping any whose .edit.json or markers were touched since (never recordings; off by default)",
+          "format": "number",
+          "name": "SCREENCAST_EDITS_RETENTION_DAYS"
+        },
+        {
+          "description": "Limit in milliseconds for the PowerShell helpers that list monitors and windows and run OCR (default 20000; OCR 60000)",
+          "format": "number",
+          "name": "SCREENCAST_PS_TIMEOUT_MS"
+        },
+        {
+          "description": "Confirm each live capture through MCP elicitation: auto (default) asks when the client supports it, 1/always also refuses captures in clients that cannot ask, 0/off never asks",
+          "format": "string",
+          "name": "SCREENCAST_CONFIRM_CAPTURE"
+        },
+        {
+          "description": "Comma-separated toolsets to load: capture, watch, edit, produce, audio (doctor and get_media_info are always on; default all)",
+          "name": "SCREENCAST_TOOLSETS"
+        },
+        {
+          "description": "OCR recognizer language for every OCR tool, such as de-DE or ja (must be installed; doctor lists them); default: the Windows profile languages",
+          "format": "string",
+          "name": "SCREENCAST_OCR_LANGUAGE"
+        },
+        {
+          "description": "1 traces each edit job on stderr (start, a heartbeat every 30 s, and the end) to diagnose a stuck edit; default off",
+          "format": "string",
+          "name": "SCREENCAST_DEBUG_JOBS"
+        }
+      ],
+      "identifier": "@tmhs/screencast-mcp",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.62.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "b312b5e432",
+    "published_at": "2026-12-08T02:56:01.71617Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.TMHSDigital/screencast-mcp",
+    "server_version": "0.62.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-08T02:56:01.71617Z"
+  },
+  "title": "Screencast MCP",
+  "type": "mcp_server",
+  "version": "0.62.0"
+}

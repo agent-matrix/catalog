@@ -1,0 +1,88 @@
+{
+  "description": "Find, read and manage cards on your Planka v2 boards: search, move, comment, edit, checklists.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:01+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-sierikov-planka-mcp.stdio.5ca27a83d3",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/sierikov/planka-mcp",
+    "homepage": "https://github.com/sierikov/planka-mcp",
+    "repository": "https://github.com/sierikov/planka-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "name": "-p",
+            "type": "named",
+            "value": "127.0.0.1:8080:8080"
+          },
+          "ghcr.io/sierikov/planka-mcp:0.2.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.sierikov/planka-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Base URL of your Planka v2 instance, e.g. https://planka.example.com. Do not set PLANKA_API_KEY: each client sends its own key.",
+          "isRequired": true,
+          "name": "PLANKA_URL",
+          "placeholder": "https://planka.example.com"
+        }
+      ],
+      "identifier": "ghcr.io/sierikov/planka-mcp:0.2.0",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "name": "-p",
+          "type": "named",
+          "value": "127.0.0.1:8080:8080"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "headers": [
+          {
+            "description": "Your personal Planka API key as a bearer token. A Planka admin creates it for your user.",
+            "isRequired": true,
+            "isSecret": true,
+            "name": "Authorization",
+            "value": "Bearer {planka_api_key}",
+            "variables": {
+              "planka_api_key": {
+                "description": "Your Planka API key",
+                "isRequired": true,
+                "isSecret": true
+              }
+            }
+          }
+        ],
+        "type": "streamable-http",
+        "url": "http://localhost:8080/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "5ca27a83d3",
+    "published_at": "2026-11-24T00:03:07.472138Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.sierikov/planka-mcp",
+    "server_version": "0.2.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-24T00:03:07.472138Z"
+  },
+  "title": "MCP server for Planka (unofficial)",
+  "type": "mcp_server",
+  "version": "0.2.0"
+}

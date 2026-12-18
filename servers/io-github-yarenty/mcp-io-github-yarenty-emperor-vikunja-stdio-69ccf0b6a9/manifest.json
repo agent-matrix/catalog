@@ -1,0 +1,88 @@
+{
+  "description": "Vikunja tasks for MCP clients: list and read tasks and projects; with --writable, change them.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:31+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-yarenty-emperor-vikunja.stdio.69ccf0b6a9",
+  "lifecycle": {
+    "reason": "Missing required package metadata (runtimeHint not provided and registryType='cargo' not in the inference table)",
+    "status": "disabled"
+  },
+  "links": {
+    "documentation": "https://github.com/yarenty/emperor-vikunja",
+    "homepage": "https://github.com/yarenty/emperor-vikunja",
+    "repository": "https://github.com/yarenty/emperor-vikunja"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.yarenty/emperor-vikunja",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Address of your Vikunja, e.g. https://vikunja.example.com",
+          "format": "string",
+          "isRequired": true,
+          "name": "VIKUNJA_URL"
+        },
+        {
+          "description": "Vikunja API token (Settings > API Tokens)",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "VIKUNJA_TOKEN"
+        },
+        {
+          "description": "Set to true to also serve the write tools (same as --writable); unset, empty or false keeps the server read-only.",
+          "format": "boolean",
+          "name": "VIKUNJA_WRITABLE"
+        }
+      ],
+      "identifier": "emperor-vikunja",
+      "packageArguments": [
+        {
+          "description": "Run the MCP server.",
+          "isRequired": true,
+          "type": "positional",
+          "value": "serve"
+        },
+        {
+          "description": "Speak MCP over stdin and stdout.",
+          "isRequired": true,
+          "type": "positional",
+          "value": "--stdio"
+        },
+        {
+          "description": "Also serve create_task, update_task and comment. Without it the server is read-only (list_tasks, get_task, list_projects).",
+          "type": "positional",
+          "value": "--writable"
+        }
+      ],
+      "registryType": "cargo",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.2.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "69ccf0b6a9",
+    "published_at": "2026-11-02T13:01:21.232408Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.yarenty/emperor-vikunja",
+    "server_version": "0.2.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-02T13:01:21.232408Z"
+  },
+  "title": "Vikunja tasks",
+  "type": "mcp_server",
+  "version": "0.2.0"
+}

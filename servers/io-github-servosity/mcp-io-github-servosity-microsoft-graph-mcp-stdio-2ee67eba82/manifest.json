@@ -1,0 +1,97 @@
+{
+  "description": "The maintained single-binary successor to the retiring mgc  -  every MSP-relevant Microsoft Graph",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:57+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Servosity-microsoft-graph-mcp.stdio.2ee67eba82",
+  "lifecycle": {
+    "reason": "Missing required package metadata (runtimeHint not provided and registryType='mcpb' not in the inference table)",
+    "status": "disabled"
+  },
+  "links": {
+    "documentation": "https://github.com/servosity/msp-skills",
+    "homepage": "https://github.com/servosity/msp-skills",
+    "repository": "https://github.com/servosity/msp-skills"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Servosity/microsoft-graph-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "https://graph.microsoft.com/v1.0",
+          "description": "Base URL for the Microsoft Graph API. Leave the prefilled default unless your account uses a different regional or self-hosted host.",
+          "name": "MICROSOFT_GRAPH_BASE_URL"
+        },
+        {
+          "description": "Set the MICROSOFT_GRAPH_TOKEN credential for the Microsoft Graph MCP server.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "MICROSOFT_GRAPH_TOKEN"
+        },
+        {
+          "description": "Optional. Your own Microsoft 365 tenant ID (Entra admin center > Overview > Tenant ID). The transcripts commands need it: they read meeting transcripts in this tenant only and refuse a token for any other tenant. Leave blank if you do not use transcripts.",
+          "name": "MICROSOFT_GRAPH_HOME_TENANT"
+        },
+        {
+          "description": "Optional. Set to exactly 1 to let the transcripts commands use an app-only token in your own tenant. Do this only after a Teams application access policy limits the app to named users (New-CsApplicationAccessPolicy, then Grant-CsApplicationAccessPolicy). Leave blank to accept a signed-in user's token only.",
+          "name": "MICROSOFT_GRAPH_TRANSCRIPTS_APP_ONLY"
+        },
+        {
+          "description": "Optional. Set to exactly 1 to hide the transcripts tools from the MCP server and refuse them. Leave blank to keep the read-only transcripts tools.",
+          "name": "MICROSOFT_GRAPH_MCP_NO_TRANSCRIPTS"
+        },
+        {
+          "description": "Optional. Set to exactly 1 to expose only read-only tools and refuse any state-changing execute call. Leave blank to keep every tool available.",
+          "name": "MICROSOFT_GRAPH_MCP_READ_ONLY"
+        },
+        {
+          "description": "Optional. Set to 1 to keep no local copy of API responses: nothing new is written to the local store. Leave blank to keep the local store.",
+          "name": "MICROSOFT_GRAPH_NO_LOCAL_DATA"
+        },
+        {
+          "description": "Overrides the User-Agent the CLI sends on Microsoft Graph requests. Leave blank to use the CLI's own built-in User-Agent.",
+          "name": "MICROSOFT_GRAPH_USER_AGENT"
+        },
+        {
+          "description": "Only for tenant-gated multi-client deployments: binds the MCP server to an existing Printing Press client profile. Leave blank for a single-tenant install.",
+          "isSecret": true,
+          "name": "PRINTING_PRESS_CLIENT_PROFILE"
+        },
+        {
+          "description": "Required only when running the MCP server with --transport http (a remote/hosted deployment). Callers must send a matching Authorization: Bearer header. Not needed for the default local stdio transport that Claude Desktop uses.",
+          "isSecret": true,
+          "name": "MICROSOFT_GRAPH_MCP_HTTP_TOKEN"
+        }
+      ],
+      "fileSha256": "83fddfcf3336aeb2fa991af49714b5625587d5f723727e216996d4b9fd649150",
+      "identifier": "https://github.com/Servosity/msp-skills/releases/download/microsoft-graph-v0.2.9/microsoft-graph-mcp.mcpb",
+      "registryType": "mcpb",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.2.9"
+    }
+  ],
+  "provenance": {
+    "identity_key": "2ee67eba82",
+    "published_at": "2026-11-09T21:51:23.775391Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Servosity/microsoft-graph-mcp",
+    "server_version": "0.2.9",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-09T21:51:23.775391Z"
+  },
+  "title": "Microsoft Graph MCP",
+  "type": "mcp_server",
+  "version": "0.2.9"
+}

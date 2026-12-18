@@ -1,0 +1,95 @@
+{
+  "description": "Read and control a myIO smart home controller: heating, lighting, blinds and energy.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:58+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-SmarthomeNinja-myio-mcp.stdio.de570d6b33",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/SmarthomeNinja/myio-mcp",
+    "homepage": "https://github.com/SmarthomeNinja/myio-mcp",
+    "repository": "https://github.com/SmarthomeNinja/myio-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "myio-mcp@1.6.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.SmarthomeNinja/myio-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "URL of the myIO controller, e.g. http://192.168.1.178",
+          "format": "string",
+          "isRequired": true,
+          "name": "MYIO_BASE_URL"
+        },
+        {
+          "description": "myIO user name; its permission level limits what the tools can do",
+          "format": "string",
+          "isRequired": true,
+          "name": "MYIO_USERNAME"
+        },
+        {
+          "description": "Password of the myIO user",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "MYIO_PASSWORD"
+        },
+        {
+          "choices": [
+            "state",
+            "config",
+            "admin"
+          ],
+          "default": "config",
+          "description": "Write level: state (switch only), config (also settings) or admin",
+          "format": "string",
+          "name": "MYIO_WRITE"
+        },
+        {
+          "description": "Tool groups to load, e.g. house,automation (default: all)",
+          "format": "string",
+          "name": "MYIO_TOOLSETS"
+        },
+        {
+          "description": "Several controllers: JSON array of {name, url, username, password}; overrides the three above",
+          "format": "string",
+          "isSecret": true,
+          "name": "MYIO_SERVERS"
+        }
+      ],
+      "identifier": "myio-mcp",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.6.2"
+    }
+  ],
+  "provenance": {
+    "identity_key": "de570d6b33",
+    "published_at": "2026-11-15T09:37:00.060213Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.SmarthomeNinja/myio-mcp",
+    "server_version": "1.6.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-15T09:37:00.060213Z"
+  },
+  "title": "myIO",
+  "type": "mcp_server",
+  "version": "1.6.2"
+}

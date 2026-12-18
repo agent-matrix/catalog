@@ -1,0 +1,103 @@
+{
+  "description": "Tenant-scoped memory and agent-run tools over the authenticated Synapse Memory API.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:19:56+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-721189-synapse-memory.stdio.a54c7e09a4",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/721189/Synapse-Memory",
+    "homepage": "https://github.com/721189/Synapse-Memory",
+    "repository": "https://github.com/721189/Synapse-Memory"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          {
+            "description": "Use Python 3.11 or newer for the MCP SDK.",
+            "name": "--python",
+            "type": "named",
+            "value": "3.11"
+          },
+          {
+            "description": "Install the published SDK with its optional MCP dependency.",
+            "name": "--from",
+            "type": "named",
+            "value": "synapse-memory-engine[mcp]==1.5.1"
+          },
+          "synapse-memory-engine==1.5.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.721189/synapse-memory",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "http://127.0.0.1:8008",
+          "description": "Base URL of the Synapse Memory API. Non-loopback URLs must use HTTPS.",
+          "name": "SYNAPSE_BASE_URL"
+        },
+        {
+          "description": "Synapse API key with only the memories and/or agent-runs scopes required by the tools.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "SYNAPSE_API_KEY"
+        },
+        {
+          "default": "default",
+          "description": "Tenant bound to the supplied API key.",
+          "name": "SYNAPSE_TENANT_ID"
+        },
+        {
+          "default": "15",
+          "description": "HTTP request timeout in seconds (1\u2013120).",
+          "format": "number",
+          "name": "SYNAPSE_HTTP_TIMEOUT"
+        }
+      ],
+      "identifier": "synapse-memory-engine",
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "runtimeArguments": [
+        {
+          "description": "Use Python 3.11 or newer for the MCP SDK.",
+          "name": "--python",
+          "type": "named",
+          "value": "3.11"
+        },
+        {
+          "description": "Install the published SDK with its optional MCP dependency.",
+          "name": "--from",
+          "type": "named",
+          "value": "synapse-memory-engine[mcp]==1.5.1"
+        }
+      ],
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.5.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "a54c7e09a4",
+    "published_at": "2026-12-01T12:49:37.774001Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.721189/synapse-memory",
+    "server_version": "1.5.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-01T12:49:37.774001Z"
+  },
+  "title": "Synapse Memory",
+  "type": "mcp_server",
+  "version": "1.5.1"
+}

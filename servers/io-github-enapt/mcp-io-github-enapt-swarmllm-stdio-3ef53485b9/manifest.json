@@ -1,0 +1,118 @@
+{
+  "description": "Open LLMs on your computer and a peer-to-peer swarm: chat, compare models, fan out prompts",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:05+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-enapt-swarmllm.stdio.3ef53485b9",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/enapt/SwarmLLM",
+    "homepage": "https://github.com/enapt/SwarmLLM",
+    "repository": "https://github.com/enapt/SwarmLLM"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "The HTTP API, the dashboard and the MCP endpoint",
+            "name": "-p",
+            "type": "named",
+            "value": "8800:8800"
+          },
+          {
+            "description": "Peer-to-peer connections (TCP)",
+            "name": "-p",
+            "type": "named",
+            "value": "8810:8810"
+          },
+          {
+            "description": "Peer-to-peer connections (QUIC)",
+            "name": "-p",
+            "type": "named",
+            "value": "8800:8800/udp"
+          },
+          {
+            "description": "Models, settings and the node's identity, kept between runs",
+            "name": "-v",
+            "type": "named",
+            "value": "swarmllm-data:/data"
+          },
+          "ghcr.io/enapt/swarmllm:0.3.347-alpha"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.enapt/swarmllm",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "A long random string: the node takes it as its API key, and the MCP client sends it",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "SWARMLLM_API_KEY"
+        }
+      ],
+      "identifier": "ghcr.io/enapt/swarmllm:0.3.347-alpha",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "The HTTP API, the dashboard and the MCP endpoint",
+          "name": "-p",
+          "type": "named",
+          "value": "8800:8800"
+        },
+        {
+          "description": "Peer-to-peer connections (TCP)",
+          "name": "-p",
+          "type": "named",
+          "value": "8810:8810"
+        },
+        {
+          "description": "Peer-to-peer connections (QUIC)",
+          "name": "-p",
+          "type": "named",
+          "value": "8800:8800/udp"
+        },
+        {
+          "description": "Models, settings and the node's identity, kept between runs",
+          "name": "-v",
+          "type": "named",
+          "value": "swarmllm-data:/data"
+        }
+      ],
+      "transport": {
+        "headers": [
+          {
+            "description": "The node's API key, the same value as SWARMLLM_API_KEY",
+            "isRequired": true,
+            "isSecret": true,
+            "name": "Authorization",
+            "value": "Bearer {SWARMLLM_API_KEY}"
+          }
+        ],
+        "type": "streamable-http",
+        "url": "http://localhost:8800/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "3ef53485b9",
+    "published_at": "2026-12-16T03:49:42.801392Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.enapt/swarmllm",
+    "server_version": "0.3.347-alpha",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-16T03:49:42.801392Z"
+  },
+  "title": "SwarmLLM",
+  "type": "mcp_server",
+  "version": "0.3.347-alpha"
+}

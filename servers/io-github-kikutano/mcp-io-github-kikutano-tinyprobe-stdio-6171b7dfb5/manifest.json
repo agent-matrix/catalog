@@ -1,0 +1,99 @@
+{
+  "description": "API testing in YAML: inspect, call and run endpoints and workflows, with the guide to write them.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:38+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-kikutano-tinyprobe.stdio.6171b7dfb5",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/kikutano/tinyprobe",
+    "homepage": "https://github.com/kikutano/tinyprobe",
+    "repository": "https://github.com/kikutano/tinyprobe"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "The project folder with the tinyprobe files, mounted as the working directory /work",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={project_dir},dst=/work",
+            "variables": {
+              "project_dir": {
+                "description": "Absolute path of the project folder on this machine",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "default": "host",
+            "description": "host lets the tools reach an API running on this machine at localhost (Linux; on macOS and Windows use host.docker.internal as the host instead)",
+            "name": "--network",
+            "type": "named"
+          },
+          "ghcr.io/kikutano/tinyprobe:0.22.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.kikutano/tinyprobe",
+  "packages": [
+    {
+      "identifier": "ghcr.io/kikutano/tinyprobe:0.22.0",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "The project folder with the tinyprobe files, mounted as the working directory /work",
+          "isRequired": true,
+          "name": "--mount",
+          "type": "named",
+          "value": "type=bind,src={project_dir},dst=/work",
+          "variables": {
+            "project_dir": {
+              "description": "Absolute path of the project folder on this machine",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        },
+        {
+          "default": "host",
+          "description": "host lets the tools reach an API running on this machine at localhost (Linux; on macOS and Windows use host.docker.internal as the host instead)",
+          "name": "--network",
+          "type": "named"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "6171b7dfb5",
+    "published_at": "2026-11-04T18:15:00.082559Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.kikutano/tinyprobe",
+    "server_version": "0.22.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-04T18:15:00.082559Z"
+  },
+  "title": "tinyprobe",
+  "type": "mcp_server",
+  "version": "0.22.0"
+}

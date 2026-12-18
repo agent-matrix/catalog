@@ -1,0 +1,83 @@
+{
+  "description": "Sign and verify W3C Verifiable Credentials so AI agents can cryptographically authorize actions.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:25+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-vouch-protocol-vouch-mcp-signer.stdio.3572ce52ee",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/vouch-protocol/vouch",
+    "homepage": "https://github.com/vouch-protocol/vouch",
+    "repository": "https://github.com/vouch-protocol/vouch"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "vouch-mcp-signer==4.0.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.vouch-protocol/vouch-mcp-signer",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Where the agent's signing key is: a key file, keyring:<did>, or the key itself. Held only in this server process. Unset, the identity saved by `vouch init` is used.",
+          "isSecret": true,
+          "name": "VOUCH_KEY"
+        },
+        {
+          "description": "The agent's DID, e.g. did:web:agent.example.com (needed when several identities are saved).",
+          "name": "VOUCH_DID"
+        },
+        {
+          "description": "Transport to serve: 'stdio' (default), 'http' (Streamable HTTP), or 'sse'.",
+          "name": "VOUCH_MCP_TRANSPORT"
+        },
+        {
+          "description": "Bind host when VOUCH_MCP_TRANSPORT=http (default 127.0.0.1).",
+          "name": "VOUCH_MCP_HOST"
+        },
+        {
+          "description": "Bind port when VOUCH_MCP_TRANSPORT=http (default 8080).",
+          "name": "VOUCH_MCP_PORT"
+        }
+      ],
+      "identifier": "vouch-mcp-signer",
+      "packageArguments": [
+        {
+          "description": "The policy file (vouch-policy.json): the rules for this server's DID and who it trusts.",
+          "format": "filepath",
+          "isRequired": true,
+          "name": "--policy",
+          "type": "named"
+        }
+      ],
+      "registryType": "pypi",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "4.0.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "3572ce52ee",
+    "published_at": "2026-12-04T02:03:15.691267Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.vouch-protocol/vouch-mcp-signer",
+    "server_version": "4.0.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-04T02:03:15.691267Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "4.0.0"
+}

@@ -1,0 +1,94 @@
+{
+  "description": "Read-only MCP server for the Zabbix JSON-RPC API: hosts, problems, events, triggers, maintenance.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:05+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-WYRE-AI-zabbix-mcp.stdio.3e1a62e6f6",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/WYRE-AI/zabbix-mcp",
+    "homepage": "https://github.com/WYRE-AI/zabbix-mcp",
+    "repository": "https://github.com/WYRE-AI/zabbix-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/wyre-ai/zabbix-mcp:v1.0.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.WYRE-AI/zabbix-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Zabbix frontend URL that serves /api_jsonrpc.php, e.g. https://zabbix.<your-domain>/zabbix (https only).",
+          "format": "string",
+          "isRequired": true,
+          "name": "ZABBIX_BASE_URL"
+        },
+        {
+          "description": "Zabbix API token (Users > API tokens) for a dedicated read-only user restricted to the customer's host groups. Never a Super admin token.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "ZABBIX_API_TOKEN"
+        },
+        {
+          "description": "Set to 1 to also list item.get, history.get and hostinterface.get (raw metric values and interface details). Off by default.",
+          "format": "string",
+          "name": "ZABBIX_ENABLE_SENSITIVE_TOOLS"
+        },
+        {
+          "default": "read",
+          "description": "Comma-separated tool tiers. Every tool is read-only, so the only valid value is read (the default). The X-Conduit-Tool-Tiers request header can only narrow this set.",
+          "format": "string",
+          "name": "ZABBIX_TOOL_TIERS"
+        },
+        {
+          "default": "stdio",
+          "description": "Set to 'stdio' for local CLI use; the image defaults to 'http' for gateway hosting.",
+          "format": "string",
+          "name": "MCP_TRANSPORT"
+        },
+        {
+          "default": "env",
+          "description": "Credential source: 'env' reads ZABBIX_BASE_URL and ZABBIX_API_TOKEN locally; 'gateway' expects the X-Zabbix-Base-Url and X-Zabbix-Api-Token headers from the WYRE MCP Gateway and never reads env.",
+          "format": "string",
+          "name": "AUTH_MODE"
+        },
+        {
+          "default": "info",
+          "description": "Log verbosity: debug, info, warn, error",
+          "format": "string",
+          "name": "LOG_LEVEL"
+        }
+      ],
+      "identifier": "ghcr.io/wyre-ai/zabbix-mcp:v1.0.2",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "3e1a62e6f6",
+    "published_at": "2026-12-18T00:14:35.08388Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.WYRE-AI/zabbix-mcp",
+    "server_version": "1.0.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-18T00:14:35.08388Z"
+  },
+  "title": "Zabbix",
+  "type": "mcp_server",
+  "version": "1.0.2"
+}

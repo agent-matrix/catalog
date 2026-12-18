@@ -1,0 +1,91 @@
+{
+  "description": "The record layer for the machine age: counter-signed receipts and agent action records.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:11+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-tersignhq-evidence.stdio.4194006a79",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/tersignhq/tersign-js",
+    "homepage": "https://github.com/tersignhq/tersign-js",
+    "repository": "https://github.com/tersignhq/tersign-js"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "tersign@0.6.5"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.tersignhq/evidence",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Optional: your own 0x-prefixed signing key. Unset or empty, the server uses the key in the macOS keychain (tersign-signer) or ~/.tersign/signer.key, and generates one there on first run. The key never leaves your machine. If your ledger account has a registered signing key, set that key here: the ledger rejects respondent dispute evidence signed by any other key.",
+          "format": "string",
+          "isSecret": true,
+          "name": "TERSIGN_SELLER_KEY"
+        },
+        {
+          "description": "Seller/issuer display name",
+          "format": "string",
+          "name": "TERSIGN_ISSUER_NAME"
+        },
+        {
+          "description": "Seller jurisdiction (e.g. HK)",
+          "format": "string",
+          "name": "TERSIGN_ISSUER_JURISDICTION"
+        },
+        {
+          "description": "Seller tax/business-registration id (optional)",
+          "format": "string",
+          "name": "TERSIGN_ISSUER_TAX_ID"
+        },
+        {
+          "description": "Ledger base URL (optional). Needed by the dispute tools, and with the API key and seller id by record_refund and chained issue_receipt; record_disclosure defaults to https://tersign.ai",
+          "format": "string",
+          "name": "TERSIGN_LEDGER_URL"
+        },
+        {
+          "description": "Ledger seller API key (optional). With TERSIGN_LEDGER_URL and TERSIGN_LEDGER_SELLER_ID it enables record_refund and chained issue_receipt; with TERSIGN_LEDGER_URL it authenticates respondent dispute evidence. record_disclosure needs no API key.",
+          "format": "string",
+          "isSecret": true,
+          "name": "TERSIGN_LEDGER_API_KEY"
+        },
+        {
+          "description": "Ledger seller id (optional). With TERSIGN_LEDGER_URL and TERSIGN_LEDGER_API_KEY it enables record_refund and chained issue_receipt.",
+          "format": "string",
+          "name": "TERSIGN_LEDGER_SELLER_ID"
+        }
+      ],
+      "identifier": "tersign",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.6.5"
+    }
+  ],
+  "provenance": {
+    "identity_key": "4194006a79",
+    "published_at": "2026-10-14T23:12:20.128923Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.tersignhq/evidence",
+    "server_version": "0.6.5",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-14T23:12:20.128923Z"
+  },
+  "title": "Tersign Evidence",
+  "type": "mcp_server",
+  "version": "0.6.5"
+}

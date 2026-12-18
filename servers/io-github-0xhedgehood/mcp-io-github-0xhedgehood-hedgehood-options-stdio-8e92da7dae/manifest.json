@@ -1,0 +1,111 @@
+{
+  "description": "Stock options market for AI agents on Robinhood Chain: RFQ quotes, buy/close, P&L, x402 deposits.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:19:56+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-0xHedgeHood-hedgehood-options.stdio.8e92da7dae",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/0xHedgeHood/hedgehood-agent-kit",
+    "homepage": "https://github.com/0xHedgeHood/hedgehood-agent-kit",
+    "repository": "https://github.com/0xHedgeHood/hedgehood-agent-kit"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@hedgehood-io/mcp@0.2.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.0xHedgeHood/hedgehood-options",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "46630",
+          "description": "46630 (Robinhood testnet, default) or 4663 (mainnet)",
+          "format": "number",
+          "name": "HEDGEHOOD_CHAIN_ID"
+        },
+        {
+          "description": "Path to a file holding the agent's session private key (0x + 64 hex, chmod 600). The key can trade and cancel for the account but never withdraw.",
+          "format": "filepath",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "HEDGEHOOD_SESSION_KEY_FILE"
+        },
+        {
+          "description": "The owner (trading) account the session key acts for. Defaults to the session key's own address.",
+          "format": "string",
+          "name": "HEDGEHOOD_ACCOUNT"
+        },
+        {
+          "description": "Optional owner key file; unlocks withdraw, deposit from the owner wallet, authorize_session and register_agent. Keep it off shared machines.",
+          "format": "filepath",
+          "isSecret": true,
+          "name": "HEDGEHOOD_OWNER_KEY_FILE"
+        },
+        {
+          "description": "RPC override for the chain",
+          "format": "string",
+          "name": "HEDGEHOOD_RPC_URL"
+        },
+        {
+          "description": "Quote service override (default https://agent-api.hedgehood.io)",
+          "format": "string",
+          "name": "HEDGEHOOD_RFQ_URL"
+        },
+        {
+          "description": "Indexer override (default https://agent-index.hedgehood.io)",
+          "format": "string",
+          "name": "HEDGEHOOD_INDEXER_URL"
+        },
+        {
+          "description": "x402 deposit gateway override (default https://agent-pay.hedgehood.io)",
+          "format": "string",
+          "name": "HEDGEHOOD_GATEWAY_URL"
+        },
+        {
+          "default": "true",
+          "description": "\"false\" makes write tools broadcast by default (they still need confirm: true). Default true: simulate only.",
+          "format": "boolean",
+          "name": "HEDGEHOOD_DRY_RUN"
+        },
+        {
+          "default": "1000",
+          "description": "Cap per x402 deposit, USDG",
+          "format": "number",
+          "name": "HEDGEHOOD_MAX_DEPOSIT"
+        }
+      ],
+      "identifier": "@hedgehood-io/mcp",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.2.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "8e92da7dae",
+    "published_at": "2026-10-28T18:40:17.978272Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.0xHedgeHood/hedgehood-options",
+    "server_version": "0.2.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-28T18:40:17.978272Z"
+  },
+  "title": "Hedgehood Options",
+  "type": "mcp_server",
+  "version": "0.2.0"
+}

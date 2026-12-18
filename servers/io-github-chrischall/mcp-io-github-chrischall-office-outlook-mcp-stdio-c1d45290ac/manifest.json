@@ -1,0 +1,135 @@
+{
+  "description": "Outlook / Microsoft 365 for Claude \u2014 triage mail, reply, answer invites and book meetings, confirmed",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:36+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-chrischall-office-outlook-mcp.stdio.c1d45290ac",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/chrischall/office-outlook-mcp",
+    "homepage": "https://github.com/chrischall/office-outlook-mcp",
+    "repository": "https://github.com/chrischall/office-outlook-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@chrischall/office-outlook-mcp@0.9.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.chrischall/office-outlook-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Pre-obtained Outlook bearer token. Overrides the browser bridge. Power users / CI only; tokens last about 25 hours.",
+          "format": "string",
+          "isSecret": true,
+          "name": "OUTLOOK_ACCESS_TOKEN"
+        },
+        {
+          "description": "Set to '1' to disable browser capture, requiring OUTLOOK_ACCESS_TOKEN.",
+          "format": "string",
+          "name": "OUTLOOK_DISABLE_FETCHPROXY"
+        },
+        {
+          "description": "Override the Outlook REST base URL. Defaults to https://outlook.office.com/api/v2.0.",
+          "format": "string",
+          "name": "OUTLOOK_API_BASE"
+        },
+        {
+          "description": "fetchproxy concentrator port used for token capture. Defaults to 37149, the fleet-wide shared port.",
+          "format": "string",
+          "name": "OUTLOOK_WS_PORT"
+        },
+        {
+          "description": "Which Outlook Web host your signed-in tab is on: outlook.cloud.microsoft (default) or outlook.office.com for a tenant still on the legacy app. Only this one host is declared to the browser bridge.",
+          "format": "string",
+          "name": "OUTLOOK_WEB_HOST"
+        },
+        {
+          "description": "Seconds to wait for the Outlook tab to make a request we can read a token from. Defaults to 30.",
+          "format": "string",
+          "name": "OUTLOOK_CAPTURE_TIMEOUT"
+        },
+        {
+          "description": "Set to 'false' to stop caching the captured token between runs. Defaults to true.",
+          "format": "string",
+          "name": "OUTLOOK_TOKEN_CACHE"
+        },
+        {
+          "description": "Path to the cached token file. Defaults to ~/.office-outlook-mcp/token.json.",
+          "format": "string",
+          "name": "OUTLOOK_TOKEN_FILE"
+        },
+        {
+          "description": "Absolute directory where outlook_export_messages and outlook_export_events write their files. Defaults to ~/Downloads/office-outlook-mcp. When set, a per-call dest must be inside it.",
+          "format": "string",
+          "name": "OUTLOOK_OUTPUT_DIR"
+        },
+        {
+          "description": "Bind interface for the fetchproxy concentrator, a literal IP only (default 127.0.0.1). Keep on loopback; it exists for hosted deployments that run each MCP in its own network namespace.",
+          "format": "string",
+          "name": "FETCHPROXY_WS_HOST"
+        },
+        {
+          "description": "Absolute path where the fetchproxy long-term identity keypair is stored (default ~/.fetchproxy/identity/).",
+          "format": "string",
+          "name": "FETCHPROXY_IDENTITY_DIR"
+        },
+        {
+          "description": "What outlook_send_message, outlook_reply, outlook_respond_to_invite and the other write tools do on a client that cannot show a confirmation prompt (claude.ai, Claude Desktop): \"ask-user\" (default: the first call returns a preview and a confirmToken, and the model must get your approval in chat before using it), \"auto\" (the model may use the token after reviewing the preview itself) or \"refuse\". An unrecognised value is treated as refuse.",
+          "format": "string",
+          "name": "MCP_CONFIRM_MODE"
+        },
+        {
+          "description": "\"off\" never shows a confirmation prompt, so every client gets the MCP_CONFIRM_MODE flow. Set it for a client that says it can show prompts but never does. Defaults to on.",
+          "format": "string",
+          "name": "MCP_CONFIRM_ELICITATION"
+        },
+        {
+          "description": "How long a confirmToken stays valid, in seconds. Defaults to 600.",
+          "format": "string",
+          "name": "MCP_CONFIRM_TTL_SECONDS"
+        },
+        {
+          "description": "Signing key for confirmTokens. Random per process by default; set it only if tokens must survive a server restart.",
+          "format": "string",
+          "isSecret": true,
+          "name": "MCP_CONFIRM_SECRET"
+        },
+        {
+          "description": "Path to the MSAL token cache written by `opencode-m365 login`, read by outlook_ask_copilot. Defaults to ~/.config/opencode-copilot/msal-cache.json.",
+          "format": "string",
+          "name": "OUTLOOK_COPILOT_MSAL_CACHE"
+        }
+      ],
+      "identifier": "@chrischall/office-outlook-mcp",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.9.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "c1d45290ac",
+    "published_at": "2026-11-09T17:50:32.999866Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.chrischall/office-outlook-mcp",
+    "server_version": "0.9.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-09T17:50:32.999866Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "0.9.0"
+}

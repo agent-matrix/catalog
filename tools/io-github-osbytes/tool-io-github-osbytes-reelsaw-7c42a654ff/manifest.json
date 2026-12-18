@@ -1,0 +1,117 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/osbytes/reelsaw:0.47.1"
+      }
+    }
+  ],
+  "description": "Drive a self-hosted Reelsaw: turn long videos into vertical clips, edit, re-render and export them.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:16+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/osbytes/reelsaw",
+  "id": "tool.io-github-osbytes-reelsaw.7c42a654ff",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/osbytes/reelsaw",
+    "homepage": "https://github.com/osbytes/reelsaw",
+    "repository": "https://github.com/osbytes/reelsaw"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Drive a self-hosted Reelsaw: turn long videos into vertical clips, edit, re-render and export them.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.osbytes/reelsaw",
+      "request_type": "POST",
+      "url": "https://github.com/osbytes/reelsaw"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Keep stdin open: stdio is the protocol channel",
+            "type": "positional",
+            "value": "-i",
+            "valueHint": "-i"
+          },
+          {
+            "description": "Remove the bridge container when the client exits",
+            "type": "positional",
+            "value": "--rm",
+            "valueHint": "--rm"
+          },
+          {
+            "description": "The Reelsaw instance to drive (its public URL; the bridge calls /api/mcp on it)",
+            "isRequired": true,
+            "name": "-e",
+            "type": "named",
+            "value": "REELSAW_URL={url}",
+            "variables": {
+              "url": {
+                "description": "Base URL of your Reelsaw, e.g. https://reelsaw.example.com",
+                "format": "string",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "description": "An API key from Settings \u2192 API keys and MCP on that instance",
+            "isRequired": true,
+            "name": "-e",
+            "type": "named",
+            "value": "REELSAW_API_KEY={key}",
+            "variables": {
+              "key": {
+                "description": "API key (rs_\u2026)",
+                "format": "string",
+                "isRequired": true,
+                "isSecret": true
+              }
+            }
+          },
+          "ghcr.io/osbytes/reelsaw:0.47.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.osbytes/reelsaw",
+  "provenance": {
+    "identity_key": "4ce3f56247",
+    "promoted_from": "mcp.io-github-osbytes-reelsaw.stdio.4ce3f56247",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.osbytes/reelsaw",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-osbytes-reelsaw.stdio.4ce3f56247",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/osbytes/reelsaw",
+  "summary": "Drive a self-hosted Reelsaw: turn long videos into vertical clips, edit, re-render and export them.",
+  "tags": [
+    "drive",
+    "hosted",
+    "long",
+    "reelsaw",
+    "self",
+    "turn",
+    "videos"
+  ],
+  "title": "Reelsaw",
+  "type": "tool",
+  "version": "0.47.1"
+}

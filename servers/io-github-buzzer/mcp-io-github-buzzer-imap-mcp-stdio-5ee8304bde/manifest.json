@@ -1,0 +1,115 @@
+{
+  "description": "Read and search IMAP mailboxes and create drafts. Sending and deleting are not possible.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:31+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-buzzer-imap-mcp.stdio.5ee8304bde",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/buzzer/imap-mcp",
+    "homepage": "https://github.com/buzzer/imap-mcp",
+    "repository": "https://github.com/buzzer/imap-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/buzzer/imap-mcp:0.2.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.buzzer/imap-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "IMAP server host name (IMAPS), e.g. imap.example.com",
+          "format": "string",
+          "isRequired": true,
+          "name": "IMAP_HOST"
+        },
+        {
+          "description": "IMAP login, usually the mail address",
+          "format": "string",
+          "isRequired": true,
+          "name": "MAIL_USER"
+        },
+        {
+          "description": "IMAP password; an app-specific password where the provider requires one",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "MAIL_PASSWORD"
+        },
+        {
+          "default": "993",
+          "description": "IMAPS port",
+          "format": "number",
+          "name": "IMAP_PORT"
+        },
+        {
+          "description": "Own sender address, if it differs from the login",
+          "format": "string",
+          "name": "MAIL_ADDRESS"
+        },
+        {
+          "description": "Display name used as sender of drafts",
+          "format": "string",
+          "name": "MAIL_FROM_NAME"
+        },
+        {
+          "description": "Additional allowed sender addresses, comma-separated; *@example.com allows a whole domain",
+          "format": "string",
+          "name": "MAIL_ALIASES"
+        },
+        {
+          "description": "Drafts folder, if it is not detected automatically",
+          "format": "string",
+          "name": "DRAFTS_FOLDER"
+        },
+        {
+          "default": "false",
+          "description": "read_message marks every message it returns as read",
+          "format": "boolean",
+          "name": "MARK_READ_ON_READ"
+        },
+        {
+          "default": "false",
+          "description": "Store new drafts as unread, so they stand out in the mailbox",
+          "format": "boolean",
+          "name": "DRAFT_UNREAD"
+        },
+        {
+          "default": "false",
+          "description": "Add the sender address as Bcc to every draft",
+          "format": "boolean",
+          "name": "BCC_SELF"
+        }
+      ],
+      "identifier": "ghcr.io/buzzer/imap-mcp:0.2.1",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "5ee8304bde",
+    "published_at": "2026-11-13T11:06:59.897389Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.buzzer/imap-mcp",
+    "server_version": "0.2.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-13T11:06:59.897389Z"
+  },
+  "title": "IMAP Mail",
+  "type": "mcp_server",
+  "version": "0.2.1"
+}

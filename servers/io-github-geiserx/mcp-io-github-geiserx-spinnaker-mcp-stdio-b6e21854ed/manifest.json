@@ -1,0 +1,108 @@
+{
+  "description": "MCP server exposing Spinnaker CD platform via Gate API for pipeline and deployment management",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:26+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-GeiserX-spinnaker-mcp.stdio.b6e21854ed",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/GeiserX/spinnaker-mcp",
+    "homepage": "https://github.com/GeiserX/spinnaker-mcp",
+    "repository": "https://github.com/GeiserX/spinnaker-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "drumsergio/spinnaker-mcp:v0.4.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.GeiserX/spinnaker-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Spinnaker Gate API URL (e.g. https://spin-gate.example.com)",
+          "format": "string",
+          "isRequired": true,
+          "name": "GATE_URL"
+        },
+        {
+          "description": "Bearer token for Gate",
+          "format": "string",
+          "isSecret": true,
+          "name": "GATE_TOKEN"
+        },
+        {
+          "description": "Basic auth username (alternative to a token)",
+          "format": "string",
+          "name": "GATE_USER"
+        },
+        {
+          "description": "Basic auth password",
+          "format": "string",
+          "isSecret": true,
+          "name": "GATE_PASS"
+        },
+        {
+          "description": "SESSION cookie of a Gate behind SSO (OAuth2, SAML); or run 'spinnaker-mcp login' once",
+          "format": "string",
+          "isSecret": true,
+          "name": "GATE_COOKIE"
+        },
+        {
+          "description": "File holding that SESSION cookie (default: the file 'spinnaker-mcp login' writes)",
+          "format": "filepath",
+          "name": "GATE_COOKIE_FILE"
+        },
+        {
+          "description": "x509 client certificate (PEM); needs GATE_KEY_FILE",
+          "format": "filepath",
+          "name": "GATE_CERT_FILE"
+        },
+        {
+          "description": "x509 client key (PEM); needs GATE_CERT_FILE",
+          "format": "filepath",
+          "name": "GATE_KEY_FILE"
+        },
+        {
+          "default": "false",
+          "description": "Skip TLS certificate verification of Gate (testing only)",
+          "format": "boolean",
+          "name": "GATE_INSECURE"
+        },
+        {
+          "default": "readonly",
+          "description": "Tool groups to register. Default readonly; 'all' also registers the tools that trigger, cancel, edit, delete and judge pipelines",
+          "format": "string",
+          "name": "TOOLSETS"
+        }
+      ],
+      "identifier": "drumsergio/spinnaker-mcp:v0.4.1",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "b6e21854ed",
+    "published_at": "2026-10-28T21:40:25.057231Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.GeiserX/spinnaker-mcp",
+    "server_version": "0.4.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-28T21:40:25.057231Z"
+  },
+  "title": "Spinnaker",
+  "type": "mcp_server",
+  "version": "0.4.1"
+}

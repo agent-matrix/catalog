@@ -1,0 +1,92 @@
+{
+  "description": "Unofficial MCP server for the Action1 RMM API: fleet queries, scripts, updates, guarded changes.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:56+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-mguttmann-action1-mcp.stdio.5d62ef4736",
+  "lifecycle": {
+    "reason": "Missing required package metadata (runtimeHint not provided and registryType='mcpb' not in the inference table)",
+    "status": "disabled"
+  },
+  "links": {
+    "documentation": "https://github.com/mguttmann/action1-mcp",
+    "homepage": "https://github.com/mguttmann/action1-mcp",
+    "repository": "https://github.com/mguttmann/action1-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.mguttmann/action1-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "choices": [
+            "https://app.eu.action1.com/api/3.0",
+            "https://app.action1.com/api/3.0",
+            "https://app.na-2.action1.com/api/3.0",
+            "https://app.uk.action1.com/api/3.0",
+            "https://app.au.action1.com/api/3.0"
+          ],
+          "default": "https://app.eu.action1.com/api/3.0",
+          "description": "Action1 API base URL of your region: https://app.eu.action1.com/api/3.0 (Europe), https://app.action1.com/api/3.0 (North America), https://app.na-2.action1.com/api/3.0 (North America 2), https://app.uk.action1.com/api/3.0 (United Kingdom) or https://app.au.action1.com/api/3.0 (Australia).",
+          "format": "string",
+          "isRequired": true,
+          "name": "ACTION1_BASE_URL"
+        },
+        {
+          "description": "Default Action1 organization UUID; each tool can override it with org_id.",
+          "format": "string",
+          "isRequired": true,
+          "name": "ACTION1_ORG_ID"
+        },
+        {
+          "description": "API client ID from the Action1 console, Settings > API Credentials (api-key-...@action1.com). It can run code on every managed endpoint: treat it like an admin password.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "ACTION1_CLIENT_ID"
+        },
+        {
+          "description": "API client secret, shown once when the credential is created.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "ACTION1_CLIENT_SECRET"
+        },
+        {
+          "default": "false",
+          "description": "true lets tools that change state (run scripts, deploy updates, reboot, uninstall) execute; each call still needs confirm \"YES\" and dry_run false. Default false: query only.",
+          "format": "boolean",
+          "name": "ACTION1_ALLOW_DESTRUCTIVE"
+        }
+      ],
+      "fileSha256": "f2042955cfc4bca9d217afc099a1a84ca6c55df0a3d394342bf5f69d0b7c5f65",
+      "identifier": "https://github.com/mguttmann/action1-mcp/releases/download/v0.6.2/action1-mcp-0.6.2.mcpb",
+      "registryType": "mcpb",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.6.2"
+    }
+  ],
+  "provenance": {
+    "identity_key": "5d62ef4736",
+    "published_at": "2026-10-27T11:45:41.74302Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.mguttmann/action1-mcp",
+    "server_version": "0.6.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-27T11:45:41.74302Z"
+  },
+  "title": "Action1 RMM (unofficial)",
+  "type": "mcp_server",
+  "version": "0.6.2"
+}

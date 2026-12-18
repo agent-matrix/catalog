@@ -1,0 +1,81 @@
+{
+  "description": "Local MCP server for persistent AI agent memory",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:46+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-major7apps-pensyve.stdio.742f102b9c",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/major7apps/pensyve",
+    "homepage": "https://github.com/major7apps/pensyve",
+    "repository": "https://github.com/major7apps/pensyve"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Persist memories in a Docker volume",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=volume,src={volume_name},dst=/home/pensyve/data",
+            "variables": {
+              "volume_name": {
+                "default": "pensyve-data",
+                "description": "Docker volume that holds the Pensyve memory store",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/major7apps/pensyve-mcp:6.0.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.major7apps/pensyve",
+  "packages": [
+    {
+      "identifier": "ghcr.io/major7apps/pensyve-mcp:6.0.0",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Persist memories in a Docker volume",
+          "isRequired": true,
+          "name": "--mount",
+          "type": "named",
+          "value": "type=volume,src={volume_name},dst=/home/pensyve/data",
+          "variables": {
+            "volume_name": {
+              "default": "pensyve-data",
+              "description": "Docker volume that holds the Pensyve memory store",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "742f102b9c",
+    "published_at": "2026-11-21T15:45:14.919976Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.major7apps/pensyve",
+    "server_version": "6.0.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-21T15:45:14.919976Z"
+  },
+  "title": "Pensyve",
+  "type": "mcp_server",
+  "version": "6.0.0"
+}

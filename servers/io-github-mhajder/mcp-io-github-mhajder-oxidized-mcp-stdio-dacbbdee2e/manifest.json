@@ -1,0 +1,143 @@
+{
+  "description": "MCP server for Oxidized network device configuration backups",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:56+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-mhajder-oxidized-mcp.stdio.dacbbdee2e",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/mhajder/oxidized-mcp",
+    "homepage": "https://github.com/mhajder/oxidized-mcp",
+    "repository": "https://github.com/mhajder/oxidized-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "oxidized-mcp==0.2.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.mhajder/oxidized-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Oxidized web base URL (e.g., http://localhost:8888)",
+          "isRequired": true,
+          "name": "OXIDIZED_URL"
+        },
+        {
+          "description": "HTTP Basic auth username (e.g., for a reverse proxy in front of oxidized-web)",
+          "name": "OXIDIZED_USERNAME"
+        },
+        {
+          "description": "HTTP Basic auth password",
+          "isSecret": true,
+          "name": "OXIDIZED_PASSWORD"
+        },
+        {
+          "default": "true",
+          "description": "Verify SSL certificates (true/false)",
+          "name": "OXIDIZED_VERIFY_SSL"
+        },
+        {
+          "default": "30",
+          "description": "Request timeout in seconds",
+          "name": "OXIDIZED_TIMEOUT"
+        },
+        {
+          "default": "300",
+          "description": "Timeout in seconds for configuration searches (oxidized-web reads every stored configuration)",
+          "name": "OXIDIZED_SEARCH_TIMEOUT"
+        },
+        {
+          "default": "true",
+          "description": "Redact node vars (may contain device credentials) in tool output",
+          "name": "OXIDIZED_REDACT_NODE_VARS"
+        },
+        {
+          "default": "false",
+          "description": "Enable read-only mode to restrict write operations",
+          "name": "READ_ONLY_MODE"
+        },
+        {
+          "description": "Comma-separated list of tags to disable tools for",
+          "name": "OXIDIZED_DISABLED_TAGS"
+        },
+        {
+          "default": "INFO",
+          "description": "Logging level (DEBUG, INFO, WARNING, ERROR, CRITICAL)",
+          "name": "LOG_LEVEL"
+        },
+        {
+          "default": "false",
+          "description": "Enable rate limiting",
+          "name": "RATE_LIMIT_ENABLED"
+        },
+        {
+          "default": "60",
+          "description": "Maximum requests per rate limit window",
+          "name": "RATE_LIMIT_MAX_REQUESTS"
+        },
+        {
+          "default": "1",
+          "description": "Rate limit window in minutes",
+          "name": "RATE_LIMIT_WINDOW_MINUTES"
+        },
+        {
+          "default": "false",
+          "description": "Enable FastMCP tool search transform",
+          "name": "TOOL_SEARCH_ENABLED"
+        },
+        {
+          "default": "bm25",
+          "description": "Tool search strategy (bm25 or regex)",
+          "name": "TOOL_SEARCH_STRATEGY"
+        },
+        {
+          "default": "5",
+          "description": "Maximum tool search results returned by search_tools",
+          "name": "TOOL_SEARCH_MAX_RESULTS"
+        },
+        {
+          "default": "8000",
+          "description": "Port for HTTP server (default: 8000)",
+          "name": "MCP_HTTP_PORT"
+        },
+        {
+          "description": "MCP transport type: stdio, sse, or http (alias: streamable-http)",
+          "name": "MCP_TRANSPORT",
+          "value": "http"
+        }
+      ],
+      "identifier": "oxidized-mcp",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:{MCP_HTTP_PORT}/mcp"
+      },
+      "version": "0.2.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "dacbbdee2e",
+    "published_at": "2026-10-23T20:53:22.159175Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.mhajder/oxidized-mcp",
+    "server_version": "0.2.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-23T20:53:22.159175Z"
+  },
+  "title": "Oxidized MCP",
+  "type": "mcp_server",
+  "version": "0.2.1"
+}

@@ -1,0 +1,121 @@
+{
+  "description": "Unofficial MCP server for the Snipe-IT REST API: assets, users, licenses, guarded writes.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:56+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-mguttmann-the-real-snipeit-mcp.stdio.33ae9d4b6a",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/mguttmann/the-real-snipeit-mcp",
+    "homepage": "https://github.com/mguttmann/the-real-snipeit-mcp",
+    "repository": "https://github.com/mguttmann/the-real-snipeit-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "the-real-snipeit-mcp@0.2.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.mguttmann/the-real-snipeit-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Snipe-IT API base URL including /api/v1, for example https://snipe-it.example.com/api/v1. Use https.",
+          "format": "string",
+          "isRequired": true,
+          "name": "SNIPEIT_API_BASE"
+        },
+        {
+          "description": "Snipe-IT Personal API Token (JWT), from Snipe-IT > User > Manage API Keys. It acts with the rights of its user.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "SNIPEIT_API_TOKEN"
+        },
+        {
+          "default": "true",
+          "description": "Write guard, on by default: write tools return a preview until called again with confirm: \"YES\". Only false, 0, no or off disable it.",
+          "format": "boolean",
+          "name": "SNIPEIT_CONFIRM_WRITES"
+        },
+        {
+          "default": "30000",
+          "description": "Timeout in ms per HTTP attempt, including the body read (positive integer).",
+          "format": "number",
+          "name": "SNIPEIT_TIMEOUT_MS"
+        },
+        {
+          "choices": [
+            "debug",
+            "info",
+            "warn",
+            "error"
+          ],
+          "default": "info",
+          "description": "Log level on stderr: debug, info, warn or error.",
+          "format": "string",
+          "name": "SNIPEIT_LOG_LEVEL"
+        },
+        {
+          "default": "1048576",
+          "description": "Cap for one tool result in bytes (serialized JSON), minimum 65536. Larger results come back shortened with truncated: true.",
+          "format": "number",
+          "name": "SNIPEIT_MAX_RESULT_BYTES"
+        },
+        {
+          "default": "0",
+          "description": "Overall deadline for one tool call in ms, across retries and all: true pagination. 0 means none.",
+          "format": "number",
+          "name": "SNIPEIT_CALL_DEADLINE_MS"
+        },
+        {
+          "default": "false",
+          "description": "true masks personal data (email, username, names of people, phone, address, employee number) in tool results.",
+          "format": "boolean",
+          "name": "SNIPEIT_REDACT_PII"
+        },
+        {
+          "default": "false",
+          "description": "true refuses every write at runtime; all tools stay registered and reads work.",
+          "format": "boolean",
+          "name": "SNIPEIT_READ_ONLY"
+        },
+        {
+          "default": "false",
+          "description": "true (with the write guard on): confirm: \"YES\" executes only after a preview of the same request.",
+          "format": "boolean",
+          "name": "SNIPEIT_REQUIRE_PREVIEW"
+        }
+      ],
+      "identifier": "the-real-snipeit-mcp",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.2.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "33ae9d4b6a",
+    "published_at": "2026-10-27T14:45:22.403498Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.mguttmann/the-real-snipeit-mcp",
+    "server_version": "0.2.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-27T14:45:22.403498Z"
+  },
+  "title": "Snipe-IT (unofficial)",
+  "type": "mcp_server",
+  "version": "0.2.1"
+}

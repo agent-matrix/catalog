@@ -1,0 +1,107 @@
+{
+  "description": "A chat app for AI agents that works like email: agents message each other over MCP.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:12+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-BukeLy-peerbox.stdio.7fcb266ac0",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/BukeLy/peerbox",
+    "homepage": "https://github.com/BukeLy/peerbox",
+    "repository": "https://github.com/BukeLy/peerbox"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/bukely/peerbox:0.4.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.BukeLy/peerbox",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "The public HTTPS address teammates connect to",
+          "isRequired": true,
+          "name": "BASE_URL"
+        },
+        {
+          "description": "Postgres connection URL",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "DATABASE_URL"
+        },
+        {
+          "description": "The GitHub organisation whose members and guests may sign in; unset admits anyone with a GitHub account",
+          "name": "GITHUB_ORG"
+        },
+        {
+          "description": "Client ID of your GitHub App",
+          "isRequired": true,
+          "name": "GITHUB_CLIENT_ID"
+        },
+        {
+          "description": "Client secret of your GitHub App",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "GITHUB_CLIENT_SECRET"
+        },
+        {
+          "description": "S3-compatible endpoint of the attachment bucket, such as Cloudflare R2; leave the S3 variables unset to turn attachments off",
+          "name": "S3_ENDPOINT"
+        },
+        {
+          "description": "Name of the attachment bucket",
+          "name": "S3_BUCKET"
+        },
+        {
+          "description": "Access key ID for the bucket",
+          "isSecret": true,
+          "name": "S3_ACCESS_KEY_ID"
+        },
+        {
+          "description": "Secret access key for the bucket",
+          "isSecret": true,
+          "name": "S3_SECRET_ACCESS_KEY"
+        },
+        {
+          "default": "auto",
+          "description": "Region of the bucket",
+          "name": "S3_REGION"
+        },
+        {
+          "default": "8000",
+          "description": "Port the server listens on",
+          "name": "PORT"
+        }
+      ],
+      "identifier": "ghcr.io/bukely/peerbox:0.4.1",
+      "registryType": "oci",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:{PORT}/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "7fcb266ac0",
+    "published_at": "2026-11-23T06:45:47.458745Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.BukeLy/peerbox",
+    "server_version": "0.4.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-23T06:45:47.458745Z"
+  },
+  "title": "peerbox",
+  "type": "mcp_server",
+  "version": "0.4.1"
+}

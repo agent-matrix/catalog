@@ -1,0 +1,110 @@
+{
+  "description": "Zoom Phone admin API plus E911, call routing and desk phone audits across client accounts",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:57+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Servosity-zoom-phone-mcp.stdio.8c6e3c7565",
+  "lifecycle": {
+    "reason": "Missing required package metadata (runtimeHint not provided and registryType='mcpb' not in the inference table)",
+    "status": "disabled"
+  },
+  "links": {
+    "documentation": "https://github.com/servosity/msp-skills",
+    "homepage": "https://github.com/servosity/msp-skills",
+    "repository": "https://github.com/servosity/msp-skills"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Servosity/zoom-phone-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Set the ZOOM_PHONE_ACCOUNT_ID credential for the Zoom MCP server.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "ZOOM_PHONE_ACCOUNT_ID"
+        },
+        {
+          "description": "Set the ZOOM_PHONE_CLIENT_ID credential for the Zoom MCP server.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "ZOOM_PHONE_CLIENT_ID"
+        },
+        {
+          "description": "Set the ZOOM_PHONE_CLIENT_SECRET credential for the Zoom MCP server.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "ZOOM_PHONE_CLIENT_SECRET"
+        },
+        {
+          "default": "https://api.zoom.us/v2",
+          "description": "Base URL for the Zoom Phone API. Leave the prefilled default.",
+          "name": "ZOOM_PHONE_BASE_URL"
+        },
+        {
+          "default": "https://zoom.us/oauth/token",
+          "description": "Token endpoint the Server-to-Server OAuth exchange posts to. Leave the prefilled default.",
+          "name": "ZOOM_PHONE_TOKEN_URL"
+        },
+        {
+          "description": "Optional. Leave blank: a Zoom Server-to-Server OAuth token carries the scopes added to the app.",
+          "name": "ZOOM_PHONE_OAUTH_SCOPE"
+        },
+        {
+          "description": "Only for tenant-gated multi-client deployments: binds the MCP server to an existing Printing Press client profile. It does not select a Zoom account. Leave blank for a single-tenant install.",
+          "isSecret": true,
+          "name": "PRINTING_PRESS_CLIENT_PROFILE"
+        },
+        {
+          "description": "Optional. Set to exactly 1 to refuse every write and every secret-returning read. Leave blank to keep every tool available.",
+          "name": "ZOOM_PHONE_MCP_READ_ONLY"
+        },
+        {
+          "description": "Optional. Set to 1 to keep no local copy of API responses: reads go to the API and the response cache is off. The audits that read the local mirror then report nothing assessed. Leave blank to keep the local store.",
+          "name": "ZOOM_PHONE_NO_LOCAL_DATA"
+        },
+        {
+          "description": "Optional. A folder MCP file uploads (audio library files) may be read from by path. Leave blank: uploads then take base64 file content and the server reads no local path.",
+          "name": "ZOOM_PHONE_MCP_UPLOAD_ROOT"
+        },
+        {
+          "description": "Overrides the User-Agent the CLI sends on Zoom requests. Leave blank to use the built-in User-Agent.",
+          "name": "ZOOM_PHONE_USER_AGENT"
+        },
+        {
+          "description": "Required only when running the MCP server with --transport http. Callers must send a matching Authorization: Bearer header. Not needed for the default local stdio transport.",
+          "isSecret": true,
+          "name": "ZOOM_PHONE_MCP_HTTP_TOKEN"
+        }
+      ],
+      "fileSha256": "ee6cc06e28ad594cc73c57175ff64bba2fe6647b5fb6ded9fb03b230029f37d8",
+      "identifier": "https://github.com/Servosity/msp-skills/releases/download/zoom-phone-v0.1.6/zoom-phone-mcp.mcpb",
+      "registryType": "mcpb",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.6"
+    }
+  ],
+  "provenance": {
+    "identity_key": "8c6e3c7565",
+    "published_at": "2026-11-14T11:50:02.483791Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Servosity/zoom-phone-mcp",
+    "server_version": "0.1.6",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-14T11:50:02.483791Z"
+  },
+  "title": "Zoom Phone MCP",
+  "type": "mcp_server",
+  "version": "0.1.6"
+}

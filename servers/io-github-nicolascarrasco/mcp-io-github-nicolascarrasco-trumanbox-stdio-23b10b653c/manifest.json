@@ -1,0 +1,176 @@
+{
+  "description": "Self-hosted Chromium desktops for AI agents: persistent logins, one MCP endpoint, human takeover.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:41+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-NicolasCarrasco-trumanbox.stdio.23b10b653c",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/NicolasCarrasco/trumanbox",
+    "homepage": "https://github.com/NicolasCarrasco/trumanbox",
+    "repository": "https://github.com/NicolasCarrasco/trumanbox"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Container name. The CLI inside it is reached with `docker exec trumanbox trumanbox ...`.",
+            "name": "--name",
+            "type": "named",
+            "value": "trumanbox"
+          },
+          {
+            "name": "--restart",
+            "type": "named",
+            "value": "unless-stopped"
+          },
+          {
+            "description": "Shared memory for Chromium: Docker's default is too small for it.",
+            "name": "--shm-size",
+            "type": "named",
+            "value": "1g"
+          },
+          {
+            "description": "Seccomp profile that lets Chromium's sandbox run (docker/seccomp.json in the repository). Without it Chromium runs without its sandbox.",
+            "isRequired": true,
+            "name": "--security-opt",
+            "type": "named",
+            "value": "seccomp={seccomp_profile}",
+            "variables": {
+              "seccomp_profile": {
+                "default": "seccomp.json",
+                "description": "Path to a copy of docker/seccomp.json from https://github.com/NicolasCarrasco/trumanbox.",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "description": "Panel, viewer and the MCP endpoint (/mcp), on this machine only.",
+            "name": "-p",
+            "type": "named",
+            "value": "127.0.0.1:6900:6900"
+          },
+          {
+            "description": "Remote desktop (RDP) into each box, on this machine only.",
+            "name": "-p",
+            "type": "named",
+            "value": "127.0.0.1:3390-3399:3390-3399"
+          },
+          {
+            "description": "Boxes, browser profiles (logins), settings and the agent token. Keep it to keep the logins.",
+            "name": "-v",
+            "type": "named",
+            "value": "trumanbox-data:/data"
+          },
+          "ghcr.io/nicolascarrasco/trumanbox:0.3.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.NicolasCarrasco/trumanbox",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Time zone the boxes use (for example America/New_York). Without it they say UTC.",
+          "name": "TZ"
+        }
+      ],
+      "identifier": "ghcr.io/nicolascarrasco/trumanbox:0.3.1",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Container name. The CLI inside it is reached with `docker exec trumanbox trumanbox ...`.",
+          "name": "--name",
+          "type": "named",
+          "value": "trumanbox"
+        },
+        {
+          "name": "--restart",
+          "type": "named",
+          "value": "unless-stopped"
+        },
+        {
+          "description": "Shared memory for Chromium: Docker's default is too small for it.",
+          "name": "--shm-size",
+          "type": "named",
+          "value": "1g"
+        },
+        {
+          "description": "Seccomp profile that lets Chromium's sandbox run (docker/seccomp.json in the repository). Without it Chromium runs without its sandbox.",
+          "isRequired": true,
+          "name": "--security-opt",
+          "type": "named",
+          "value": "seccomp={seccomp_profile}",
+          "variables": {
+            "seccomp_profile": {
+              "default": "seccomp.json",
+              "description": "Path to a copy of docker/seccomp.json from https://github.com/NicolasCarrasco/trumanbox.",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        },
+        {
+          "description": "Panel, viewer and the MCP endpoint (/mcp), on this machine only.",
+          "name": "-p",
+          "type": "named",
+          "value": "127.0.0.1:6900:6900"
+        },
+        {
+          "description": "Remote desktop (RDP) into each box, on this machine only.",
+          "name": "-p",
+          "type": "named",
+          "value": "127.0.0.1:3390-3399:3390-3399"
+        },
+        {
+          "description": "Boxes, browser profiles (logins), settings and the agent token. Keep it to keep the logins.",
+          "name": "-v",
+          "type": "named",
+          "value": "trumanbox-data:/data"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "headers": [
+          {
+            "description": "The agent token: `docker exec trumanbox trumanbox token` prints it (tb_...). The panel, at http://localhost:6900, shows it too.",
+            "isRequired": true,
+            "isSecret": true,
+            "name": "Authorization",
+            "value": "Bearer {agent_token}",
+            "variables": {
+              "agent_token": {
+                "description": "Agent token printed by `docker exec trumanbox trumanbox token` (starts with tb_).",
+                "isRequired": true,
+                "isSecret": true
+              }
+            }
+          }
+        ],
+        "type": "streamable-http",
+        "url": "http://localhost:6900/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "23b10b653c",
+    "published_at": "2026-12-15T02:25:38.921453Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.NicolasCarrasco/trumanbox",
+    "server_version": "0.3.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-15T02:25:38.921453Z"
+  },
+  "title": "TrumanBox",
+  "type": "mcp_server",
+  "version": "0.3.1"
+}

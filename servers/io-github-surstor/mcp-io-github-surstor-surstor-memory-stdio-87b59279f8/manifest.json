@@ -1,0 +1,112 @@
+{
+  "description": "Local memory for AI models: store, retrieve and verify records on your own hardware.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:00+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-SurStor-surstor-memory.stdio.87b59279f8",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/SurStor/SurStor_Memory",
+    "homepage": "https://github.com/SurStor/SurStor_Memory",
+    "repository": "https://github.com/SurStor/SurStor_Memory"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "name": "--publish",
+            "type": "named",
+            "value": "127.0.0.1:8484:8484"
+          },
+          {
+            "name": "--volume",
+            "type": "named",
+            "value": "surstor-mcp-memory:/data"
+          },
+          {
+            "name": "--read-only",
+            "type": "named"
+          },
+          {
+            "name": "--cap-drop",
+            "type": "named",
+            "value": "ALL"
+          },
+          {
+            "name": "--security-opt",
+            "type": "named",
+            "value": "no-new-privileges:true"
+          },
+          {
+            "name": "--tmpfs",
+            "type": "named",
+            "value": "/tmp:rw,exec,nosuid,size=1g,mode=1777"
+          },
+          "ghcr.io/surstor/surstor-memory:0.2.0-alpha.3-mcp.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.SurStor/surstor-memory",
+  "packages": [
+    {
+      "identifier": "ghcr.io/surstor/surstor-memory:0.2.0-alpha.3-mcp.1",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "name": "--publish",
+          "type": "named",
+          "value": "127.0.0.1:8484:8484"
+        },
+        {
+          "name": "--volume",
+          "type": "named",
+          "value": "surstor-mcp-memory:/data"
+        },
+        {
+          "name": "--read-only",
+          "type": "named"
+        },
+        {
+          "name": "--cap-drop",
+          "type": "named",
+          "value": "ALL"
+        },
+        {
+          "name": "--security-opt",
+          "type": "named",
+          "value": "no-new-privileges:true"
+        },
+        {
+          "name": "--tmpfs",
+          "type": "named",
+          "value": "/tmp:rw,exec,nosuid,size=1g,mode=1777"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://127.0.0.1:8484/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "87b59279f8",
+    "published_at": "2026-10-30T18:30:48.131722Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.SurStor/surstor-memory",
+    "server_version": "0.2.0-alpha.3-mcp.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-30T18:30:48.131722Z"
+  },
+  "title": "SurStor Memory",
+  "type": "mcp_server",
+  "version": "0.2.0-alpha.3-mcp.1"
+}

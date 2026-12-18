@@ -1,0 +1,96 @@
+{
+  "description": "MCP server for Jamf Pro: Apple device inventory, user onboarding, patching, and encryption health.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:05+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-WYRE-AI-jamf-mcp.stdio.ae8b06c6d6",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/WYRE-AI/jamf-mcp",
+    "homepage": "https://github.com/WYRE-AI/jamf-mcp",
+    "repository": "https://github.com/WYRE-AI/jamf-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/wyre-ai/jamf-mcp:v1.1.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.WYRE-AI/jamf-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Your Jamf Pro server, e.g. https://<your-org>.jamfcloud.com or an on-prem https URL.",
+          "format": "string",
+          "isRequired": true,
+          "name": "JAMF_BASE_URL"
+        },
+        {
+          "description": "Jamf Pro API Client ID (Settings > System > API Roles and Clients).",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "JAMF_CLIENT_ID"
+        },
+        {
+          "description": "Jamf Pro API Client secret, exchanged for a short-lived OAuth token inside the server.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "JAMF_CLIENT_SECRET"
+        },
+        {
+          "default": "read,write",
+          "description": "Comma-separated tool tiers: read, write, admin. Default read,write. admin (wipe/lock/delete/API roles) must be listed explicitly. The X-Conduit-Tool-Tiers request header can only narrow this set.",
+          "format": "string",
+          "name": "JAMF_TOOL_TIERS"
+        },
+        {
+          "default": "stdio",
+          "description": "Set to 'stdio' for local CLI use; the image defaults to 'http' for gateway hosting.",
+          "format": "string",
+          "name": "MCP_TRANSPORT"
+        },
+        {
+          "default": "env",
+          "description": "Credential source: 'env' reads JAMF_* locally; 'gateway' expects X-Jamf-* headers from the WYRE MCP Gateway.",
+          "format": "string",
+          "name": "AUTH_MODE"
+        },
+        {
+          "default": "info",
+          "description": "Log verbosity: debug, info, warn, error",
+          "format": "string",
+          "name": "LOG_LEVEL"
+        }
+      ],
+      "identifier": "ghcr.io/wyre-ai/jamf-mcp:v1.1.1",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "ae8b06c6d6",
+    "published_at": "2026-12-18T00:14:43.309377Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.WYRE-AI/jamf-mcp",
+    "server_version": "1.1.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-18T00:14:43.309377Z"
+  },
+  "title": "Jamf Pro",
+  "type": "mcp_server",
+  "version": "1.1.1"
+}

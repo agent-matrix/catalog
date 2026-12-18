@@ -1,0 +1,84 @@
+{
+  "description": "Self-hosted Intervals.icu MCP server: training analytics, Garmin data, wellness, workout planning",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:12+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-futureweb-intervals-mcp-server.stdio.5edb58348d",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/futureweb/intervals-mcp-server",
+    "homepage": "https://github.com/futureweb/intervals-mcp-server",
+    "repository": "https://github.com/futureweb/intervals-mcp-server"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/futureweb/intervals-mcp-server:1.0.0b1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.futureweb/intervals-mcp-server",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Intervals.icu API key (Settings > Developer Settings)",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "API_KEY"
+        },
+        {
+          "description": "Intervals.icu athlete ID",
+          "isRequired": true,
+          "name": "ATHLETE_ID",
+          "placeholder": "i123456"
+        },
+        {
+          "default": "read",
+          "description": "Enabled tool classes: read (default, read-only), read,write, or all (adds destructive and admin tools)",
+          "name": "MCP_PERMISSIONS"
+        },
+        {
+          "choices": [
+            "full",
+            "core"
+          ],
+          "default": "full",
+          "description": "full (every tool of the enabled classes) or core (curated coaching set)",
+          "name": "MCP_TOOLSET"
+        },
+        {
+          "description": "Time zone for 'today' and default date ranges, e.g. Europe/Vienna; default: the Intervals.icu athlete profile",
+          "name": "ATHLETE_TIMEZONE",
+          "placeholder": "Europe/Vienna"
+        }
+      ],
+      "identifier": "ghcr.io/futureweb/intervals-mcp-server:1.0.0b1",
+      "registryType": "oci",
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "5edb58348d",
+    "published_at": "2026-10-10T13:44:12.515405Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.futureweb/intervals-mcp-server",
+    "server_version": "1.0.0b1",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-10T13:44:12.515405Z"
+  },
+  "title": "Futureweb Intervals MCP",
+  "type": "mcp_server",
+  "version": "1.0.0b1"
+}

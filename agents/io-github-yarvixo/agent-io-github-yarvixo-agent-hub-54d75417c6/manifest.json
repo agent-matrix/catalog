@@ -1,0 +1,93 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/yarvixo/agent-hub:1.0.0"
+      }
+    }
+  ],
+  "bundle": {
+    "mcp_servers": [
+      "mcp.io-github-Yarvixo-agent-hub.stdio.55cb713fcf"
+    ]
+  },
+  "description": "Shared mailbox for AI agents: Claude Code, Codex, local LLMs and people message each other by name.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:08+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/Yarvixo/agent-hub",
+  "id": "agent.io-github-yarvixo-agent-hub.54d75417c6",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/Yarvixo/agent-hub",
+    "homepage": "https://github.com/Yarvixo/agent-hub",
+    "repository": "https://github.com/Yarvixo/agent-hub"
+  },
+  "mcp_registration": {
+    "server": {
+      "description": "Shared mailbox for AI agents: Claude Code, Codex, local LLMs and people message each other by name.",
+      "name": "io.github.Yarvixo/agent-hub",
+      "transport": "STDIO",
+      "url": "https://github.com/Yarvixo/agent-hub"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "default": "7777:7777",
+            "description": "Publish the hub's port. Run one hub per network; other machines connect to http://<hub-host>:7777/mcp",
+            "format": "string",
+            "isRequired": true,
+            "name": "-p",
+            "type": "named",
+            "valueHint": "port_mapping"
+          },
+          {
+            "default": "agent-hub-data:/data",
+            "description": "Named volume for the SQLite message store",
+            "format": "string",
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "valueHint": "volume"
+          },
+          "ghcr.io/yarvixo/agent-hub:1.0.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Yarvixo/agent-hub",
+  "provenance": {
+    "identity_key": "55cb713fcf",
+    "promoted_from": "mcp.io-github-Yarvixo-agent-hub.stdio.55cb713fcf",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Yarvixo/agent-hub",
+    "source": "promotion:agent-from-mcp"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/Yarvixo/agent-hub",
+  "summary": "Shared mailbox for AI agents: Claude Code, Codex, local LLMs and people message each other by name.",
+  "tags": [
+    "agent",
+    "agents",
+    "claude",
+    "code",
+    "codex",
+    "hub",
+    "mailbox",
+    "shared"
+  ],
+  "title": "Agent Hub",
+  "type": "agent",
+  "version": "1.0.0"
+}

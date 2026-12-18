@@ -1,0 +1,81 @@
+{
+  "description": "Read a Beszel hub: systems, metrics, containers, services, disks and alerts. Optional system edits.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:56+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-sapientsai-beszel-mcp-server.stdio.e7fe109f4d",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/sapientsai/mcp-servers",
+    "homepage": "https://github.com/sapientsai/mcp-servers",
+    "repository": "https://github.com/sapientsai/mcp-servers"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "beszel-mcp-server@0.2.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.sapientsai/beszel-mcp-server",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Your Beszel hub's base URL, e.g. https://beszel.example.com",
+          "format": "string",
+          "isRequired": true,
+          "name": "BESZEL_URL"
+        },
+        {
+          "description": "Email of the Beszel user to sign in as, ideally one with the readonly role (the user role for writes). Not needed with BESZEL_TOKEN.",
+          "format": "string",
+          "name": "BESZEL_EMAIL"
+        },
+        {
+          "description": "That user's password. Not needed with BESZEL_TOKEN.",
+          "format": "string",
+          "isSecret": true,
+          "name": "BESZEL_PASSWORD"
+        },
+        {
+          "description": "A PocketBase auth token, instead of an email and password (for hubs that allow OAuth sign-in only).",
+          "format": "string",
+          "isSecret": true,
+          "name": "BESZEL_TOKEN"
+        },
+        {
+          "description": "true adds the tools that rename, move, pause and resume systems and reset their agent fingerprint. Default false: the server only reads.",
+          "format": "boolean",
+          "name": "BESZEL_ENABLE_WRITES"
+        }
+      ],
+      "identifier": "beszel-mcp-server",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.2.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "e7fe109f4d",
+    "published_at": "2026-11-26T15:58:29.866523Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.sapientsai/beszel-mcp-server",
+    "server_version": "0.2.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-26T15:58:29.866523Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "0.2.0"
+}

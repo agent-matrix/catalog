@@ -1,0 +1,77 @@
+{
+  "description": "Security-hardened Ubuntu MCP server with OAuth 2.1 + PKCE, TOTP sudo, PathJail & Streamable HTTP.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:20+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Deepak-Sahu-2376-ubuntu-secure-mcp.stdio.13d7dcead2",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/Deepak-Sahu-2376/ubuntu-secure-mcp",
+    "homepage": "https://github.com/Deepak-Sahu-2376/ubuntu-secure-mcp",
+    "repository": "https://github.com/Deepak-Sahu-2376/ubuntu-secure-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "ubuntu-secure-mcp==1.0.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Deepak-Sahu-2376/ubuntu-secure-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "HMAC-SHA256 signing key (>= 32 chars) for short-lived JWT access tokens.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "SECURE_MCP_JWT_SIGNING_KEY"
+        },
+        {
+          "description": "PBKDF2-HMAC-SHA256 hash of the admin password for /authorize consent.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "SECURE_MCP_ADMIN_PASSWORD_HASH"
+        },
+        {
+          "description": "Base32 TOTP secret for /authorize consent and time-boxed sudo elevation.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "SECURE_MCP_ADMIN_TOTP_SECRET"
+        },
+        {
+          "description": "JSON array of allowed filesystem roots.",
+          "isRequired": true,
+          "name": "SECURE_MCP_ALLOWED_ROOTS"
+        }
+      ],
+      "identifier": "ubuntu-secure-mcp",
+      "registryType": "pypi",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://127.0.0.1:8000/mcp"
+      },
+      "version": "1.0.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "13d7dcead2",
+    "published_at": "2026-12-07T07:02:50.310939Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Deepak-Sahu-2376/ubuntu-secure-mcp",
+    "server_version": "1.0.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-07T07:02:50.310939Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "1.0.0"
+}

@@ -1,0 +1,128 @@
+{
+  "description": "KPN Grexx and Routit IRMA realtime tools for addresses, orders, mobile, cloud and billing.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:05+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-WYRE-AI-kpn-mcp.stdio.6abf45a386",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/WYRE-AI/kpn-mcp",
+    "homepage": "https://github.com/WYRE-AI/kpn-mcp",
+    "repository": "https://github.com/WYRE-AI/kpn-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/wyre-ai/kpn-mcp:v2.4.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.WYRE-AI/kpn-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Grexx API username. Passed to the SDK as the OAuth client_id (portal: API Gegevens). The SDK sends it with HTTP Basic on the token endpoint. This server does not mint the token.",
+          "format": "string",
+          "isRequired": true,
+          "name": "KPN_GREXX_USERNAME"
+        },
+        {
+          "description": "Grexx API password. Passed to the SDK as the OAuth client_secret (scope=all). The SDK sends it with HTTP Basic on the token endpoint.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "KPN_GREXX_PASSWORD"
+        },
+        {
+          "description": "Grexx interface root, without /realtime. No default; acceptatie and production differ. In gateway mode a connection may override it with X-Grexx-Api-Url (together with X-Grexx-Token-Url, allowlisted Grexx hosts only).",
+          "format": "string",
+          "isRequired": true,
+          "name": "KPN_GREXX_BASE_URL"
+        },
+        {
+          "default": "https://service-accept.grexx.today/oauth/access_token",
+          "description": "OAuth token endpoint. Production differs from acceptatie. In gateway mode a connection may override it with X-Grexx-Token-Url (together with X-Grexx-Api-Url).",
+          "format": "string",
+          "name": "KPN_GREXX_TOKEN_URL"
+        },
+        {
+          "description": "Set to 1 to also register the developer.kpn.com tools (disturbances, availability, SIM swap, MSM). Default includes Grexx and Routit IRMA tools.",
+          "format": "string",
+          "name": "KPN_LEGACY_DEVELOPER_API"
+        },
+        {
+          "description": "Legacy developer.kpn.com project client ID. Used only when KPN_LEGACY_DEVELOPER_API=1.",
+          "format": "string",
+          "name": "KPN_CLIENT_ID"
+        },
+        {
+          "description": "Legacy developer.kpn.com project client secret. Used only when KPN_LEGACY_DEVELOPER_API=1, together with KPN_CLIENT_ID.",
+          "format": "string",
+          "isSecret": true,
+          "name": "KPN_CLIENT_SECRET"
+        },
+        {
+          "description": "Optional legacy MSM app ID. Used only when KPN_LEGACY_DEVELOPER_API=1. Must be paired with KPN_MSM_CLIENT_SECRET.",
+          "format": "string",
+          "name": "KPN_MSM_CLIENT_ID"
+        },
+        {
+          "description": "Optional legacy MSM app secret. Used only when KPN_LEGACY_DEVELOPER_API=1, together with KPN_MSM_CLIENT_ID.",
+          "format": "string",
+          "isSecret": true,
+          "name": "KPN_MSM_CLIENT_SECRET"
+        },
+        {
+          "default": "https://api-prd.kpn.com",
+          "description": "Legacy developer.kpn.com base URL. Env only. Used only when KPN_LEGACY_DEVELOPER_API=1.",
+          "format": "string",
+          "name": "KPN_BASE_URL"
+        },
+        {
+          "default": "stdio",
+          "description": "Transport mode. Set to 'stdio' for local CLI use; the image defaults to 'http' for gateway hosting.",
+          "format": "string",
+          "name": "MCP_TRANSPORT"
+        },
+        {
+          "default": "env",
+          "description": "Credential source: 'env' reads KPN_GREXX_* locally, 'gateway' expects X-KPN-Grexx-Username and X-KPN-Grexx-Password, plus optional X-Grexx-Api-Url and X-Grexx-Token-Url per connection.",
+          "format": "string",
+          "name": "AUTH_MODE"
+        },
+        {
+          "default": "info",
+          "description": "Log verbosity: debug, info, warn, error",
+          "format": "string",
+          "name": "LOG_LEVEL"
+        }
+      ],
+      "identifier": "ghcr.io/wyre-ai/kpn-mcp:v2.4.1",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "6abf45a386",
+    "published_at": "2026-12-16T15:29:02.495425Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.WYRE-AI/kpn-mcp",
+    "server_version": "2.4.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-16T15:29:02.495425Z"
+  },
+  "title": "KPN Grexx",
+  "type": "mcp_server",
+  "version": "2.4.1"
+}

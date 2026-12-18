@@ -1,0 +1,86 @@
+{
+  "description": "Self-hosted enterprise MCP gateway: SSO, per-tool ACL, human approvals, verifiable audit log.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:19:08+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.com-neurouter-gateway.stdio.171c1c0226",
+  "lifecycle": {
+    "status": "deprecated"
+  },
+  "links": {
+    "documentation": "https://github.com/neurouter/neurouter",
+    "homepage": "https://github.com/neurouter/neurouter",
+    "repository": "https://github.com/neurouter/neurouter"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/neurouter/neurouter:0.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "com.neurouter/gateway",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "External https base URL (OAuth metadata, origin checks)",
+          "isRequired": true,
+          "name": "PUBLIC_URL"
+        },
+        {
+          "description": "postgres:// URL in production, sqlite: for evaluation",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "DATABASE_URL"
+        },
+        {
+          "description": "Key-encryption keys (id:base64)",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "NEUROUTER_MASTER_KEYS"
+        },
+        {
+          "description": "Active key id",
+          "isRequired": true,
+          "name": "NEUROUTER_ACTIVE_KEY_ID"
+        },
+        {
+          "description": "HMAC pepper for API keys and tokens",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "HASH_PEPPER"
+        },
+        {
+          "default": "3000",
+          "description": "HTTP port",
+          "name": "PORT"
+        }
+      ],
+      "identifier": "ghcr.io/neurouter/neurouter:0.1.0",
+      "registryType": "oci",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:{PORT}/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "171c1c0226",
+    "published_at": "2026-11-24T20:11:19.723264Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "com.neurouter/gateway",
+    "server_version": "0.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-26T01:29:11.963217Z"
+  },
+  "title": "Neurouter MCP Gateway",
+  "type": "mcp_server",
+  "version": "0.1.0"
+}

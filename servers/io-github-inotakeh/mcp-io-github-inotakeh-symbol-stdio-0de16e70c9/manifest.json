@@ -1,0 +1,84 @@
+{
+  "description": "Read-only MCP server for the Symbol blockchain (XYM): node health, harvesting, voting keys.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:28+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-inotakeh-symbol.stdio.0de16e70c9",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/inotakeh/symbol-mcp-server",
+    "homepage": "https://github.com/inotakeh/symbol-mcp-server",
+    "repository": "https://github.com/inotakeh/symbol-mcp-server"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "symbol-mcp-server@0.8.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.inotakeh/symbol",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "REST URL of the Symbol node to query, e.g. https://<node-host>:3001; https:// is required (http:// only for localhost / 127.0.0.1) and the port is used exactly as given.",
+          "format": "string",
+          "isRequired": true,
+          "name": "SYMBOL_NODE_URL"
+        },
+        {
+          "description": "mainnet or testnet; when set, start-up fails if the node reports a different network.",
+          "format": "string",
+          "name": "SYMBOL_NETWORK"
+        },
+        {
+          "description": "IANA zone such as Asia/Tokyo that adds a local time next to every UTC timestamp.",
+          "format": "string",
+          "name": "SYMBOL_TIMEZONE"
+        },
+        {
+          "description": "Comma-separated https:// node URLs that symbol_network_compare and symbol_version_drift check against; no other host is ever contacted.",
+          "format": "string",
+          "name": "SYMBOL_REFERENCE_NODES"
+        },
+        {
+          "description": "Per-request timeout in milliseconds, 100 to 600000 (default 10000).",
+          "format": "string",
+          "name": "SYMBOL_REQUEST_TIMEOUT_MS"
+        },
+        {
+          "description": "Absolute directory where symbol_harvester_watch keeps one snapshot file per node (unlocked harvester public keys, heights and times; no secrets), created on first save with mode 0700; when unset, the tool reports the current list without a comparison.",
+          "format": "string",
+          "name": "SYMBOL_STATE_DIR"
+        }
+      ],
+      "identifier": "symbol-mcp-server",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.8.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "0de16e70c9",
+    "published_at": "2026-09-23T06:45:47.338317Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.inotakeh/symbol",
+    "server_version": "0.8.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-09-23T06:45:47.338317Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "0.8.0"
+}

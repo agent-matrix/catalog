@@ -1,0 +1,180 @@
+{
+  "description": "Microsoft Teams for Claude \u2014 read any chat or channel and its unread messages; send and react",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:36+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-chrischall-microsoft-teams-mcp.stdio.89b257b6ff",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/chrischall/microsoft-teams-mcp",
+    "homepage": "https://github.com/chrischall/microsoft-teams-mcp",
+    "repository": "https://github.com/chrischall/microsoft-teams-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@chrischall/microsoft-teams-mcp@0.15.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.chrischall/microsoft-teams-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "fetchproxy concentrator port used for the browser bridge. Defaults to 37149, the fleet-wide shared port.",
+          "format": "string",
+          "name": "TEAMS_WS_PORT"
+        },
+        {
+          "description": "Bind interface for the bridge (default 127.0.0.1; a literal IP only, anything else is ignored). Keep on loopback \u2014 it exists for ONE topology: a hosted child in its own network namespace.",
+          "format": "string",
+          "name": "FETCHPROXY_WS_HOST"
+        },
+        {
+          "description": "Where to store the long-term fetchproxy identity keypair (default ~/.fetchproxy/identity/; an absolute path only, anything else is ignored). Exists for a host that runs a separate child per caller, so they can share one identity.",
+          "format": "string",
+          "name": "FETCHPROXY_IDENTITY_DIR"
+        },
+        {
+          "description": "A pre-obtained Teams chat-service bearer token (the JWT itself). Leave blank to capture one from your signed-in Teams browser tab via the ContextMint Bridge extension.",
+          "format": "string",
+          "isSecret": true,
+          "name": "TEAMS_ACCESS_TOKEN"
+        },
+        {
+          "description": "Set to true to never capture a token from the browser; then TEAMS_ACCESS_TOKEN is required. Leave blank.",
+          "format": "string",
+          "name": "TEAMS_DISABLE_FETCHPROXY"
+        },
+        {
+          "description": "The Teams chat-service region in the API path. Defaults to amer. Leave blank unless your tenant lives elsewhere.",
+          "format": "string",
+          "name": "TEAMS_CHATSVC_REGION"
+        },
+        {
+          "description": "Full override for the chat-service API base (default https://teams.cloud.microsoft/api/chatsvc/<region>/v1). Leave blank.",
+          "format": "string",
+          "name": "TEAMS_CHATSVC_BASE"
+        },
+        {
+          "description": "Seconds to wait for the Teams tab to issue a chat-service request when capturing a token. Defaults to 30.",
+          "format": "string",
+          "name": "TEAMS_CAPTURE_TIMEOUT"
+        },
+        {
+          "description": "Set to false to never open a shared file's link in a browser tab. Defaults to on: when a shared SharePoint file is on a host the browser has no session for, the file's link opens once in your default browser (or TEAMS_BROWSER) so the browser signs in there, then the download is retried. The tab is left open.",
+          "format": "string",
+          "name": "TEAMS_OPEN_SIGNIN_TAB"
+        },
+        {
+          "description": "Set to false to never open the Teams web app in a browser tab when a token capture starts. Defaults to on for a local install (never on a hosted one): a capture only sees a request the Teams page makes while it waits, and a freshly loading Teams tab makes one at once, so the server opens https://teams.cloud.microsoft/ in your default browser, or TEAMS_BROWSER (at most once per 10 minutes) as a chat-service token capture begins.",
+          "format": "string",
+          "name": "TEAMS_OPEN_TEAMS_TAB"
+        },
+        {
+          "description": "The browser to open tabs in (a shared file's sign-in link, the Teams web app for a token capture): the one the ContextMint Bridge runs in, when it is not your default browser. On macOS an app name such as Microsoft Edge or Google Chrome; on Windows or Linux the browser's executable (a full path, or a name on PATH such as microsoft-edge). Unset: the system default browser.",
+          "format": "string",
+          "name": "TEAMS_BROWSER"
+        },
+        {
+          "description": "Folders (separated by ':' on macOS/Linux, ';' on Windows) that teams_send_message / teams_edit_message may attach local files from. Defaults to your home folder; hidden files and folders are refused either way.",
+          "format": "string",
+          "name": "TEAMS_UPLOAD_DIRS"
+        },
+        {
+          "description": "Your OneDrive host (e.g. contoso-my.sharepoint.com), where attachments sent in chats are uploaded. Defaults to the OneDrive host of a SharePoint host the server already knows (one a shared file was fetched from).",
+          "format": "string",
+          "name": "TEAMS_ONEDRIVE_HOST"
+        },
+        {
+          "description": "Set to false to keep the captured token in memory only. Defaults to on: it is cached so a restart within its ~23h lifetime needs no browser.",
+          "format": "string",
+          "name": "TEAMS_TOKEN_CACHE"
+        },
+        {
+          "description": "Where the captured token is cached. Defaults to ~/.microsoft-teams-mcp/token.json.",
+          "format": "string",
+          "name": "TEAMS_TOKEN_FILE"
+        },
+        {
+          "description": "Where the captured Substrate search token is cached. Defaults to ~/.microsoft-teams-mcp/substrate-token.json.",
+          "format": "string",
+          "name": "TEAMS_SUBSTRATE_TOKEN_FILE"
+        },
+        {
+          "description": "Where the captured meeting-recap token is cached. Defaults to ~/.microsoft-teams-mcp/recap-token.json.",
+          "format": "string",
+          "name": "TEAMS_RECAP_TOKEN_FILE"
+        },
+        {
+          "description": "The region in the Teams meeting-recap API path (teams.cloud.microsoft/api/mcps/<region>). Defaults to us. Leave blank unless your tenant lives elsewhere.",
+          "format": "string",
+          "name": "TEAMS_MCPS_REGION"
+        },
+        {
+          "description": "Where the captured SharePoint tokens are cached. Defaults to ~/.microsoft-teams-mcp/sharepoint-tokens.json.",
+          "format": "string",
+          "name": "TEAMS_SHAREPOINT_TOKEN_FILE"
+        },
+        {
+          "description": "Default IANA time zone (e.g. America/New_York) for time_local on read results. Unset means UTC only.",
+          "format": "string",
+          "name": "TEAMS_TIME_ZONE"
+        },
+        {
+          "description": "Folder teams_export_messages writes exports into. Unset means ~/Downloads/microsoft-teams-mcp.",
+          "format": "string",
+          "name": "TEAMS_OUTPUT_DIR"
+        },
+        {
+          "description": "What the writes (teams_send_message, teams_edit_message, teams_delete_message, teams_react, teams_mark_read, teams_rename_chat, teams_add_chat_members, teams_remove_chat_members, teams_create_group_chat and the read tools' mark_read) do on a client that cannot show a confirmation prompt (claude.ai, Claude Desktop): \"ask-user\" (default: the first call returns a preview and a confirmToken, and the model must get your approval in chat before using it), \"auto\" (the model may use the token after reviewing the preview itself) or \"refuse\". An unrecognised value is treated as refuse.",
+          "format": "string",
+          "name": "MCP_CONFIRM_MODE"
+        },
+        {
+          "description": "\"off\" never shows a confirmation prompt, so every client gets the MCP_CONFIRM_MODE flow. Set it for a client that says it can show prompts but never does. Defaults to on.",
+          "format": "string",
+          "name": "MCP_CONFIRM_ELICITATION"
+        },
+        {
+          "description": "How long a confirmToken stays valid, in seconds. Defaults to 600.",
+          "format": "string",
+          "name": "MCP_CONFIRM_TTL_SECONDS"
+        },
+        {
+          "description": "Signing key for confirmTokens. Random per process by default; set it only if tokens must survive a server restart.",
+          "format": "string",
+          "isSecret": true,
+          "name": "MCP_CONFIRM_SECRET"
+        }
+      ],
+      "identifier": "@chrischall/microsoft-teams-mcp",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.15.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "89b257b6ff",
+    "published_at": "2026-12-02T21:59:23.65286Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.chrischall/microsoft-teams-mcp",
+    "server_version": "0.15.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-02T21:59:23.65286Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "0.15.1"
+}

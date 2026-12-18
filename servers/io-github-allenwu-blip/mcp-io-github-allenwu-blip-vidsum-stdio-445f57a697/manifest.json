@@ -1,0 +1,84 @@
+{
+  "description": "Summarize or transcribe video files and links (YouTube, Bilibili, TikTok...) on Apple Silicon.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:16+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-allenwu-blip-vidsum.stdio.445f57a697",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/allenwu-blip/vidsum",
+    "homepage": "https://github.com/allenwu-blip/vidsum",
+    "repository": "https://github.com/allenwu-blip/vidsum"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "vidsum-local==0.4.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.allenwu-blip/vidsum",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "small",
+          "description": "small (default; measured peak 7.2 GB, 16 GB Macs untested), large (32 GB+) or cloud (experimental: mock-tested only, no OCR outside macOS)",
+          "name": "VIDSUM_PROFILE"
+        },
+        {
+          "description": "For links that need a signed-in session: browser to read cookies from (chrome, firefox, safari, edge, ...), passed to yt-dlp. Set this or VIDSUM_COOKIES, not both",
+          "name": "VIDSUM_COOKIES_FROM_BROWSER"
+        },
+        {
+          "description": "For links that need a signed-in session: full path to a Netscape cookies.txt (yt-dlp gets a temporary copy). Set this or VIDSUM_COOKIES_FROM_BROWSER, not both",
+          "isSecret": true,
+          "name": "VIDSUM_COOKIES"
+        },
+        {
+          "description": "Only for the cloud profile: key for an OpenAI-compatible API",
+          "isSecret": true,
+          "name": "VIDSUM_API_KEY"
+        },
+        {
+          "default": "https://api.openai.com/v1",
+          "description": "Only for the cloud profile: API base URL",
+          "name": "VIDSUM_API_BASE"
+        }
+      ],
+      "identifier": "vidsum-local",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.4.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "445f57a697",
+    "published_at": "2026-11-24T23:45:27.880099Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.allenwu-blip/vidsum",
+    "server_version": "0.4.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-24T23:45:27.880099Z"
+  },
+  "title": "vidsum",
+  "type": "mcp_server",
+  "version": "0.4.0"
+}

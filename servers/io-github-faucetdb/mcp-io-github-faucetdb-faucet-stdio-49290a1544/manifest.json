@@ -1,0 +1,86 @@
+{
+  "description": "SQL database to MCP tools and REST API: PostgreSQL, MySQL, SQL Server, Oracle, SQLite, Snowflake.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:08+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-faucetdb-faucet.stdio.49290a1544",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/faucetdb/faucet",
+    "homepage": "https://github.com/faucetdb/faucet",
+    "repository": "https://github.com/faucetdb/faucet"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Publish Faucet's HTTP port (admin UI, REST API and /mcp)",
+            "name": "-p",
+            "type": "named",
+            "value": "8080:8080"
+          },
+          {
+            "description": "Persist Faucet's config (databases, roles, API keys)",
+            "name": "-v",
+            "type": "named",
+            "value": "faucet-data:/data"
+          },
+          "docker.io/faucetdb/faucet:0.1.15"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.faucetdb/faucet",
+  "packages": [
+    {
+      "identifier": "docker.io/faucetdb/faucet:0.1.15",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Publish Faucet's HTTP port (admin UI, REST API and /mcp)",
+          "name": "-p",
+          "type": "named",
+          "value": "8080:8080"
+        },
+        {
+          "description": "Persist Faucet's config (databases, roles, API keys)",
+          "name": "-v",
+          "type": "named",
+          "value": "faucet-data:/data"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "headers": [
+          {
+            "description": "Faucet API key (create one on the API keys page of the admin UI); its role's RBAC rules apply to every tool call.",
+            "isRequired": true,
+            "isSecret": true,
+            "name": "X-API-Key"
+          }
+        ],
+        "type": "streamable-http",
+        "url": "http://localhost:8080/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "49290a1544",
+    "published_at": "2026-10-09T22:10:59.805647Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.faucetdb/faucet",
+    "server_version": "0.1.15",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-09T22:10:59.805647Z"
+  },
+  "title": "Faucet",
+  "type": "mcp_server",
+  "version": "0.1.15"
+}

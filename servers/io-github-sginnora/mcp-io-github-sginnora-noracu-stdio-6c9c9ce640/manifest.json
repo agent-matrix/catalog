@@ -1,0 +1,99 @@
+{
+  "description": "Local MCP server: operates Mac apps and a browser, yields to keyboard/mouse, and reports delivery.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:59+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-sgInnora-noracu.stdio.6c9c9ce640",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/sgInnora/noracu",
+    "homepage": "https://github.com/sgInnora/noracu",
+    "repository": "https://github.com/sgInnora/noracu"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "noracu@0.3.3"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.sgInnora/noracu",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "choices": [
+            "1"
+          ],
+          "description": "1 refuses all input, browser_tabs, and the clipboard and notification reads; standalone browser_launch and browser_navigate still work, so a page still loads.",
+          "name": "NORACU_READ_ONLY"
+        },
+        {
+          "default": "mac,browser",
+          "description": "Comma-separated layers whose tools are listed: mac, browser, iphone. The iPhone layers are experimental and off by default; add iphone to enable them. An empty value uses mac,browser. An unknown name stops the server.",
+          "name": "NORACU_LAYERS"
+        },
+        {
+          "description": "Path of a file. While it exists, every input tool, including the browser's, returns user_stopped and sends nothing; delete the file to resume. Observation and browser_launch still work.",
+          "format": "filepath",
+          "name": "NORACU_STOP_FILE"
+        },
+        {
+          "description": "Path of a user-owned 0600 JSON file with allow, ask and deny lists of bundle ids or app names for Mac and iPhone input. Unlisted apps return approval_required; a missing or invalid file refuses that input. Browser input is not covered.",
+          "format": "filepath",
+          "name": "NORACU_APPROVAL_FILE"
+        },
+        {
+          "description": "Comma-separated bundle ids or app names that never receive Mac or iPhone input, added to the default list (terminals and IDEs with a terminal); a list that starts with none replaces the default. Browser input is not covered.",
+          "name": "NORACU_DENY_APPS"
+        },
+        {
+          "default": "2",
+          "description": "Seconds without keyboard or mouse input before Mac or iPhone Mirroring input is sent; 0 turns the wait off. Browser and XCUITest input do not wait.",
+          "format": "number",
+          "name": "NORACU_USER_IDLE_S"
+        },
+        {
+          "choices": [
+            "1"
+          ],
+          "description": "Set to 1 to enable browser_evaluate, which runs any JavaScript in the page. Off by default.",
+          "name": "NORACU_ENABLE_EVAL"
+        },
+        {
+          "choices": [
+            "1"
+          ],
+          "description": "Set to 1 to let browser_launch with chrome:true work in your own Chrome instead of a separate profile; Chrome's remote-debugging switch must be on too. Off by default.",
+          "name": "NORACU_ALLOW_CHROME"
+        }
+      ],
+      "identifier": "noracu",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.3.3"
+    }
+  ],
+  "provenance": {
+    "identity_key": "6c9c9ce640",
+    "published_at": "2026-11-29T02:22:31.831646Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.sgInnora/noracu",
+    "server_version": "0.3.3",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-29T02:22:31.831646Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "0.3.3"
+}

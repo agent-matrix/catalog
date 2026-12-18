@@ -1,0 +1,123 @@
+{
+  "description": "Work with your Crunch Accounting books: expenses, receipts, invoices, clients, suppliers and banking",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:50+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-mattoddie-crunch-mcp.stdio.1ecd82552a",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/mattoddie/crunch-mcp",
+    "homepage": "https://github.com/mattoddie/crunch-mcp",
+    "repository": "https://github.com/mattoddie/crunch-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "default": "crunch-data:/data",
+            "description": "Docker volume for the saved login. Keep it: Crunch refresh tokens rotate, so the login is lost without it.",
+            "isRequired": true,
+            "name": "--volume",
+            "type": "named"
+          },
+          "ghcr.io/mattoddie/crunch-mcp:0.4.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.mattoddie/crunch-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Serve MCP over stdio. The image serves HTTP by default.",
+          "name": "MCP_TRANSPORT",
+          "value": "stdio"
+        },
+        {
+          "description": "The client ID Crunch gave you when it approved your API application.",
+          "isRequired": true,
+          "name": "CRUNCH_CLIENT_ID"
+        },
+        {
+          "description": "Only for confidential clients, which Crunch issues a secret. Leave empty for a public client.",
+          "isSecret": true,
+          "name": "CRUNCH_CLIENT_SECRET"
+        },
+        {
+          "description": "Only if your API account has a redirect URI registered with Crunch. Empty means http://127.0.0.1:8976/callback.",
+          "name": "CRUNCH_REDIRECT_URI"
+        },
+        {
+          "description": "Optional refresh token to start from instead of logging in. Don't use it anywhere else afterwards.",
+          "isSecret": true,
+          "name": "CRUNCH_REFRESH_TOKEN"
+        },
+        {
+          "default": "false",
+          "description": "Allow creating and changing records, including issuing invoices. Off means read-only.",
+          "format": "boolean",
+          "name": "CRUNCH_ALLOW_WRITES"
+        },
+        {
+          "default": "false",
+          "description": "Also allow deleting records and removing payments. Needs CRUNCH_ALLOW_WRITES.",
+          "format": "boolean",
+          "name": "CRUNCH_ALLOW_DELETES"
+        },
+        {
+          "default": "false",
+          "description": "Also allow emailing invoices and turning on payment reminders. Needs CRUNCH_ALLOW_WRITES.",
+          "format": "boolean",
+          "name": "CRUNCH_ALLOW_EMAIL"
+        },
+        {
+          "description": "Optional comma-separated toolsets to expose fewer tools, e.g. account,reference,expenses. Empty means all.",
+          "name": "CRUNCH_TOOLSETS"
+        },
+        {
+          "description": "Optional folder, inside the container, for receipts to attach and files to save. Mount it too. Empty turns it off.",
+          "name": "CRUNCH_FILES_DIR"
+        },
+        {
+          "description": "Optional audit log of every change: stderr, or a file path inside the container. Empty turns it off.",
+          "name": "CRUNCH_AUDIT_LOG"
+        }
+      ],
+      "identifier": "ghcr.io/mattoddie/crunch-mcp:0.4.1",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "default": "crunch-data:/data",
+          "description": "Docker volume for the saved login. Keep it: Crunch refresh tokens rotate, so the login is lost without it.",
+          "isRequired": true,
+          "name": "--volume",
+          "type": "named"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "1ecd82552a",
+    "published_at": "2026-10-22T17:21:36.592597Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.mattoddie/crunch-mcp",
+    "server_version": "0.4.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-22T17:21:36.592597Z"
+  },
+  "title": "Crunch Accounting (crunch-mcp)",
+  "type": "mcp_server",
+  "version": "0.4.1"
+}

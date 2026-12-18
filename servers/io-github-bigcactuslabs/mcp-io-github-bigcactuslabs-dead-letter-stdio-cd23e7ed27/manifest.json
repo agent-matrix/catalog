@@ -1,0 +1,185 @@
+{
+  "description": "Convert .eml and .mbox email to clean Markdown for RAG, LLM pipelines, and local knowledge bases",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:11+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-BigCactusLabs-dead-letter.stdio.cd23e7ed27",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/BigCactusLabs/dead-letter",
+    "homepage": "https://github.com/BigCactusLabs/dead-letter",
+    "repository": "https://github.com/BigCactusLabs/dead-letter"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "type": "positional",
+            "value": "--rm"
+          },
+          {
+            "type": "positional",
+            "value": "-i"
+          },
+          {
+            "name": "--network",
+            "type": "named",
+            "value": "none"
+          },
+          {
+            "type": "positional",
+            "value": "--read-only"
+          },
+          {
+            "name": "--cap-drop",
+            "type": "named",
+            "value": "ALL"
+          },
+          {
+            "name": "--security-opt",
+            "type": "named",
+            "value": "no-new-privileges"
+          },
+          {
+            "name": "--tmpfs",
+            "type": "named",
+            "value": "/tmp:rw,noexec,nosuid,size=64m"
+          },
+          {
+            "name": "--user",
+            "type": "named",
+            "value": "{container_user}",
+            "variables": {
+              "container_user": {
+                "default": "10001:10001",
+                "description": "Unprivileged numeric UID:GID; on Linux use your host IDs for private bind mounts",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,source={input_directory},target=/input,readonly",
+            "variables": {
+              "input_directory": {
+                "description": "Existing absolute host directory bind-mounted at /input (read-only)",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,source={output_directory},target=/output",
+            "variables": {
+              "output_directory": {
+                "description": "Existing absolute host directory bind-mounted at /output (writable)",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/bigcactuslabs/dead-letter@sha256:1704ad37393b0c9c9a828b8e5a417e5d6038319881f0e3323f127d32e6716b85"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.BigCactusLabs/dead-letter",
+  "packages": [
+    {
+      "identifier": "ghcr.io/bigcactuslabs/dead-letter@sha256:1704ad37393b0c9c9a828b8e5a417e5d6038319881f0e3323f127d32e6716b85",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "type": "positional",
+          "value": "--rm"
+        },
+        {
+          "type": "positional",
+          "value": "-i"
+        },
+        {
+          "name": "--network",
+          "type": "named",
+          "value": "none"
+        },
+        {
+          "type": "positional",
+          "value": "--read-only"
+        },
+        {
+          "name": "--cap-drop",
+          "type": "named",
+          "value": "ALL"
+        },
+        {
+          "name": "--security-opt",
+          "type": "named",
+          "value": "no-new-privileges"
+        },
+        {
+          "name": "--tmpfs",
+          "type": "named",
+          "value": "/tmp:rw,noexec,nosuid,size=64m"
+        },
+        {
+          "name": "--user",
+          "type": "named",
+          "value": "{container_user}",
+          "variables": {
+            "container_user": {
+              "default": "10001:10001",
+              "description": "Unprivileged numeric UID:GID; on Linux use your host IDs for private bind mounts",
+              "isRequired": true
+            }
+          }
+        },
+        {
+          "name": "--mount",
+          "type": "named",
+          "value": "type=bind,source={input_directory},target=/input,readonly",
+          "variables": {
+            "input_directory": {
+              "description": "Existing absolute host directory bind-mounted at /input (read-only)",
+              "isRequired": true
+            }
+          }
+        },
+        {
+          "name": "--mount",
+          "type": "named",
+          "value": "type=bind,source={output_directory},target=/output",
+          "variables": {
+            "output_directory": {
+              "description": "Existing absolute host directory bind-mounted at /output (writable)",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "cd23e7ed27",
+    "published_at": "2026-12-07T00:40:56.110384Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.BigCactusLabs/dead-letter",
+    "server_version": "0.4.12",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-07T00:40:56.110384Z"
+  },
+  "title": "dead-letter",
+  "type": "mcp_server",
+  "version": "0.4.12"
+}

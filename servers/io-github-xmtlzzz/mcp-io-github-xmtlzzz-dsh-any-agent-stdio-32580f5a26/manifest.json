@@ -1,0 +1,89 @@
+{
+  "description": "Drive DeepSeek Harness (DSH) as a long-lived, resumable coding agent from any MCP client.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:31+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-xmtlzzz-dsh-any-agent.stdio.32580f5a26",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/xmtlzzz/dsh-any-agent",
+    "homepage": "https://github.com/xmtlzzz/dsh-any-agent",
+    "repository": "https://github.com/xmtlzzz/dsh-any-agent"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "dsh-any-agent@0.7.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.xmtlzzz/dsh-any-agent",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Path to @deepseek-ai/dsh/lib/bin.js. Leave unset to auto-detect the DeepSeek Harness desktop app, an npm global install, or the npx cache.",
+          "format": "filepath",
+          "name": "DSH_BIN"
+        },
+        {
+          "choices": [
+            "read-only",
+            "workspace-write",
+            "danger-full-access"
+          ],
+          "default": "workspace-write",
+          "description": "Default permission tier for dsh_start: read-only, workspace-write, or danger-full-access (setting it as the default allows full access on this machine; asking for it per conversation under another default also needs DSH_MCP_ALLOW_FULL_ACCESS=1).",
+          "format": "string",
+          "name": "DSH_MCP_PERMISSION"
+        },
+        {
+          "choices": [
+            "auto-allow",
+            "auto-deny",
+            "ask"
+          ],
+          "default": "auto-allow",
+          "description": "What happens when DSH asks to go beyond its sandbox: auto-allow, auto-deny, or ask (the caller decides with dsh_approval_decide). read-only sessions always use auto-deny.",
+          "format": "string",
+          "name": "DSH_MCP_APPROVAL"
+        },
+        {
+          "choices": [
+            "en",
+            "zh"
+          ],
+          "description": "Language of the tool descriptions and server instructions: en or zh. Unset follows the system locale.",
+          "format": "string",
+          "name": "DSH_MCP_LANG"
+        }
+      ],
+      "identifier": "dsh-any-agent",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.7.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "32580f5a26",
+    "published_at": "2026-11-11T14:31:24.180196Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.xmtlzzz/dsh-any-agent",
+    "server_version": "0.7.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-11T14:31:24.180196Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "0.7.0"
+}

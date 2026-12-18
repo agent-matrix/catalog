@@ -1,0 +1,98 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/shieldaai/security-watch:1.5.0"
+      }
+    }
+  ],
+  "description": "Checks a project's dependencies for known vulnerabilities and malware (OSV, CISA KEV); writes SBOMs.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:57+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/ShieldaAI/security-watch",
+  "id": "tool.io-github-shieldaai-security-watch.ca450e8f44",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/ShieldaAI/security-watch",
+    "homepage": "https://github.com/ShieldaAI/security-watch",
+    "repository": "https://github.com/ShieldaAI/security-watch"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Checks a project's dependencies for known vulnerabilities and malware (OSV, CISA KEV); writes SBOMs.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.ShieldaAI/security-watch",
+      "request_type": "POST",
+      "url": "https://github.com/ShieldaAI/security-watch"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "type": "positional",
+            "value": "-i"
+          },
+          {
+            "type": "positional",
+            "value": "--rm"
+          },
+          {
+            "description": "Mounts the project read-only. check_dependency_change needs git, which the image does not have; write_sbom needs a writable mount.",
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={project},dst=/project,readonly",
+            "variables": {
+              "project": {
+                "description": "Absolute path of the project to check.",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/shieldaai/security-watch:1.5.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.ShieldaAI/security-watch",
+  "provenance": {
+    "identity_key": "8062e1face",
+    "promoted_from": "mcp.io-github-ShieldaAI-security-watch.stdio.8062e1face",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.ShieldaAI/security-watch",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-ShieldaAI-security-watch.stdio.8062e1face",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/ShieldaAI/security-watch",
+  "summary": "Checks a project's dependencies for known vulnerabilities and malware (OSV, CISA KEV); writes SBOMs.",
+  "tags": [
+    "checks",
+    "dependencies",
+    "known",
+    "malware",
+    "project",
+    "security",
+    "vulnerabilities",
+    "watch"
+  ],
+  "title": "Security Watch",
+  "type": "tool",
+  "version": "1.5.0"
+}

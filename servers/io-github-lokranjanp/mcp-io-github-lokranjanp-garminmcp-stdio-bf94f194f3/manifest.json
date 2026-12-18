@@ -1,0 +1,73 @@
+{
+  "description": "Read-only MCP server for Garmin Connect health, sleep, HRV, and activities via the Personal API.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:44+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-lokranjanp-garminmcp.stdio.bf94f194f3",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/lokranjanp/garminmcp",
+    "homepage": "https://github.com/lokranjanp/garminmcp",
+    "repository": "https://github.com/lokranjanp/garminmcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "garminmcplocal==0.2.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.lokranjanp/garminmcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Garmin Connect Personal API key created in Garmin Connect Web settings. Optional if GARMIN_PERSONAL_API_KEY_FILE or ~/.config/garmin/connect-personal-api-key is used.",
+          "format": "string",
+          "isSecret": true,
+          "name": "GARMIN_PERSONAL_API_KEY"
+        },
+        {
+          "description": "Path to a chmod 0600 file containing your Garmin Connect Personal API key (defaults to ~/.config/garmin/connect-personal-api-key).",
+          "format": "filepath",
+          "name": "GARMIN_PERSONAL_API_KEY_FILE",
+          "placeholder": "~/.config/garmin/connect-personal-api-key"
+        },
+        {
+          "default": "true",
+          "description": "Strip GPS coordinates, home location, email, device serials, and tokens from tool responses.",
+          "format": "boolean",
+          "name": "GARMIN_REDACT_PII"
+        }
+      ],
+      "identifier": "garminmcplocal",
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.2.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "bf94f194f3",
+    "published_at": "2026-12-12T08:29:05.001779Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.lokranjanp/garminmcp",
+    "server_version": "0.2.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-12T08:29:05.001779Z"
+  },
+  "title": "Garmin Connect MCP",
+  "type": "mcp_server",
+  "version": "0.2.1"
+}

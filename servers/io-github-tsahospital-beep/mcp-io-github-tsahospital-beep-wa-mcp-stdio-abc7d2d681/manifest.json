@@ -1,0 +1,189 @@
+{
+  "description": "Read, search and send WhatsApp messages through a linked WA MCP bridge.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:19+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-tsahospital-beep-wa-mcp.stdio.abc7d2d681",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/tsahospital-beep/wa-mcp",
+    "homepage": "https://github.com/tsahospital-beep/wa-mcp",
+    "repository": "https://github.com/tsahospital-beep/wa-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "isRequired": true,
+            "type": "positional",
+            "value": "--interactive"
+          },
+          {
+            "isRequired": true,
+            "name": "--network",
+            "type": "named",
+            "value": "container:{bridge}",
+            "variables": {
+              "bridge": {
+                "default": "wa-mcp-bridge-1",
+                "description": "Name or ID of the running, linked bridge container.",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "isRequired": true,
+            "name": "--volume",
+            "type": "named",
+            "value": "{volume}:/data",
+            "variables": {
+              "volume": {
+                "default": "wa-mcp_wa-data",
+                "description": "Existing bridge data volume, which holds messages and the API token.",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,source={key},target=/run/secrets/wa_mcp_key,readonly",
+            "variables": {
+              "key": {
+                "description": "Absolute path to the key file used by the bridge.",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "isRequired": true,
+            "type": "positional",
+            "value": "--no-healthcheck"
+          },
+          "ghcr.io/tsahospital-beep/wa-mcp-server:0.1.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.tsahospital-beep/wa-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "/config/config.json",
+          "description": "Configuration file inside the container.",
+          "name": "WA_MCP_CONFIG"
+        },
+        {
+          "default": "/data/store",
+          "description": "Message database directory inside the shared volume.",
+          "name": "WA_MCP_STORE_DIR"
+        },
+        {
+          "default": "127.0.0.1:8080",
+          "description": "Bridge API host and port.",
+          "name": "WA_MCP_API_LISTEN"
+        },
+        {
+          "description": "Bridge API token if the bridge uses an explicit token.",
+          "isSecret": true,
+          "name": "WA_MCP_API_TOKEN"
+        },
+        {
+          "name": "WA_MCP_ENCRYPTION_MODE",
+          "value": "keyfile"
+        },
+        {
+          "name": "WA_MCP_KEY_FILE",
+          "value": "/run/secrets/wa_mcp_key"
+        }
+      ],
+      "identifier": "ghcr.io/tsahospital-beep/wa-mcp-server:0.1.1",
+      "packageArguments": [
+        {
+          "isRequired": true,
+          "name": "--log-level",
+          "type": "named",
+          "value": "WARNING"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "isRequired": true,
+          "type": "positional",
+          "value": "--interactive"
+        },
+        {
+          "isRequired": true,
+          "name": "--network",
+          "type": "named",
+          "value": "container:{bridge}",
+          "variables": {
+            "bridge": {
+              "default": "wa-mcp-bridge-1",
+              "description": "Name or ID of the running, linked bridge container.",
+              "isRequired": true
+            }
+          }
+        },
+        {
+          "isRequired": true,
+          "name": "--volume",
+          "type": "named",
+          "value": "{volume}:/data",
+          "variables": {
+            "volume": {
+              "default": "wa-mcp_wa-data",
+              "description": "Existing bridge data volume, which holds messages and the API token.",
+              "isRequired": true
+            }
+          }
+        },
+        {
+          "isRequired": true,
+          "name": "--mount",
+          "type": "named",
+          "value": "type=bind,source={key},target=/run/secrets/wa_mcp_key,readonly",
+          "variables": {
+            "key": {
+              "description": "Absolute path to the key file used by the bridge.",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        },
+        {
+          "isRequired": true,
+          "type": "positional",
+          "value": "--no-healthcheck"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "abc7d2d681",
+    "published_at": "2026-11-23T17:18:35.790696Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.tsahospital-beep/wa-mcp",
+    "server_version": "0.1.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-23T17:18:35.790696Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "0.1.1"
+}

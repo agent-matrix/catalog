@@ -1,0 +1,80 @@
+{
+  "description": "Self-hosted MCP task inbox shared by Claude Code, Codex, Gemini CLI and local LLMs.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:02+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-slashman413-cowork.stdio.534a2d6de9",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/slashman413/cowork",
+    "homepage": "https://github.com/slashman413/cowork",
+    "repository": "https://github.com/slashman413/cowork"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "name": "-p",
+            "type": "named",
+            "value": "6868:6868"
+          },
+          {
+            "name": "-v",
+            "type": "named",
+            "value": "cowork-data:/data"
+          },
+          "ghcr.io/slashman413/cowork:1.0.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.slashman413/cowork",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Optional bearer key required on /api and /mcp requests",
+          "isSecret": true,
+          "name": "COWORK_API_KEY"
+        }
+      ],
+      "identifier": "ghcr.io/slashman413/cowork:1.0.0",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "name": "-p",
+          "type": "named",
+          "value": "6868:6868"
+        },
+        {
+          "name": "-v",
+          "type": "named",
+          "value": "cowork-data:/data"
+        }
+      ],
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:6868/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "534a2d6de9",
+    "published_at": "2026-10-17T18:59:49.906798Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.slashman413/cowork",
+    "server_version": "1.0.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-17T18:59:49.906798Z"
+  },
+  "title": "Cowork",
+  "type": "mcp_server",
+  "version": "1.0.0"
+}

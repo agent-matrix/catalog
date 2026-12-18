@@ -1,0 +1,95 @@
+{
+  "description": "Work log for AI agents: record, search and report finished work, with web view and timesheet.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:23+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-axute-worklog-mcp.stdio.da78777efc",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/axute/worklog-mcp",
+    "homepage": "https://github.com/axute/worklog-mcp",
+    "repository": "https://github.com/axute/worklog-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Named volume that keeps the database between sessions",
+            "name": "-v",
+            "type": "named",
+            "value": "worklog-data:/data"
+          },
+          "ghcr.io/axute/worklog-mcp:1.1.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.axute/worklog-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Your user name; all entries belong to this user",
+          "format": "string",
+          "isRequired": true,
+          "name": "WORKLOG_OWNER"
+        },
+        {
+          "default": "stdio",
+          "description": "Agent name stored with every entry, e.g. claude-desktop",
+          "format": "string",
+          "name": "WORKLOG_AGENT"
+        },
+        {
+          "default": "Europe/Berlin",
+          "description": "Time zone for dates, e.g. Europe/Berlin",
+          "format": "string",
+          "name": "TZ"
+        }
+      ],
+      "identifier": "ghcr.io/axute/worklog-mcp:1.1.1",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "worklog-server"
+        },
+        {
+          "type": "positional",
+          "value": "--stdio"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Named volume that keeps the database between sessions",
+          "name": "-v",
+          "type": "named",
+          "value": "worklog-data:/data"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "da78777efc",
+    "published_at": "2026-11-19T17:31:37.078416Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.axute/worklog-mcp",
+    "server_version": "1.1.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-19T17:31:37.078416Z"
+  },
+  "title": "Worklog",
+  "type": "mcp_server",
+  "version": "1.1.1"
+}

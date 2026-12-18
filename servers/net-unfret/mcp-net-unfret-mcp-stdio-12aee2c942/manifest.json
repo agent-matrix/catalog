@@ -1,0 +1,79 @@
+{
+  "description": "Check a store or product page for scam, dropshipping and dark-pattern signals, paid per check",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:25:32+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.net-unfret-mcp.stdio.12aee2c942",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/kroshtan/unfret_backend",
+    "homepage": "https://github.com/kroshtan/unfret_backend",
+    "repository": "https://github.com/kroshtan/unfret_backend"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "unfret-mcp==0.1.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "net.unfret/mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Path to the agent's Solana CLI keypair JSON, the wallet that pays for checks (or set UNFRET_MCP_SECRET_KEY)",
+          "format": "filepath",
+          "isRequired": true,
+          "name": "UNFRET_MCP_KEYPAIR"
+        },
+        {
+          "default": "0.25",
+          "description": "Refuse any single check worth more than this many dollars",
+          "name": "UNFRET_MCP_MAX_PRICE_USD"
+        },
+        {
+          "default": "2.50",
+          "description": "Refuse once the session has spent this many dollars",
+          "name": "UNFRET_MCP_SESSION_CAP_USD"
+        },
+        {
+          "choices": [
+            "solana-mainnet",
+            "solana-devnet"
+          ],
+          "default": "solana-mainnet",
+          "description": "solana-mainnet, or solana-devnet together with UNFRET_API_URL=https://dev.unfret.net",
+          "name": "UNFRET_MCP_NETWORK"
+        }
+      ],
+      "identifier": "unfret-mcp",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "12aee2c942",
+    "published_at": "2026-11-14T08:25:40.634118Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "net.unfret/mcp",
+    "server_version": "0.1.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-14T08:25:40.634118Z"
+  },
+  "title": "Unfret",
+  "type": "mcp_server",
+  "version": "0.1.1"
+}

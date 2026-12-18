@@ -1,0 +1,96 @@
+{
+  "description": "Search, retrieve, store, view, measure and de-identify DICOM images over DIMSE and DICOMweb.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:20+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-arunmk-ms-dicom-agent-mcp.stdio.7112dd4db0",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/arunmk-ms/dicom-agent-mcp",
+    "homepage": "https://github.com/arunmk-ms/dicom-agent-mcp",
+    "repository": "https://github.com/arunmk-ms/dicom-agent-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "dicom-agent-mcp==0.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.arunmk-ms/dicom-agent-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Bearer token for a DICOMweb node configured with token-env=AZURE_DICOM_TOKEN. Use any variable name you reference in --node.",
+          "format": "string",
+          "isSecret": true,
+          "name": "AZURE_DICOM_TOKEN"
+        },
+        {
+          "description": "Secret that makes de-identification pseudonyms and UIDs consistent across calls.",
+          "format": "string",
+          "isSecret": true,
+          "name": "DICOM_AGENT_MCP_DEID_KEY"
+        }
+      ],
+      "identifier": "dicom-agent-mcp",
+      "packageArguments": [
+        {
+          "description": "DICOM node: name=dimse://AE_TITLE@host:port or name=https://server/dicom-web, with optional ;read-only ;token-env=VAR ;user=NAME;password-env=VAR. Repeatable.",
+          "format": "string",
+          "isRepeated": true,
+          "name": "--node",
+          "placeholder": "orthanc=dimse://ORTHANC@localhost:4242",
+          "type": "named"
+        },
+        {
+          "description": "Local cache for retrieved files and renders. Defaults to ~/.dicom-agent-mcp/cache.",
+          "format": "filepath",
+          "name": "--storage-dir",
+          "type": "named"
+        },
+        {
+          "description": "Extra directory the local-file and pixel tools may read. Repeatable.",
+          "format": "filepath",
+          "isRepeated": true,
+          "name": "--allow-path",
+          "type": "named"
+        },
+        {
+          "description": "AE title this server uses for DIMSE. Defaults to DICOM_MCP.",
+          "format": "string",
+          "name": "--calling-ae",
+          "type": "named"
+        }
+      ],
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "7112dd4db0",
+    "published_at": "2026-11-02T19:30:08.407432Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.arunmk-ms/dicom-agent-mcp",
+    "server_version": "0.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-02T19:30:08.407432Z"
+  },
+  "title": "DICOM Agent",
+  "type": "mcp_server",
+  "version": "0.1.0"
+}

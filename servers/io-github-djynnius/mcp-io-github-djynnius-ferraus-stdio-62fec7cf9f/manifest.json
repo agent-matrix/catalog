@@ -1,0 +1,118 @@
+{
+  "description": "Command-line audio workstation: stems, restoration, tuning, sheet music, mastering. JSON everywhere.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:01+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-djynnius-ferraus.stdio.62fec7cf9f",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/djynnius/ferraus",
+    "homepage": "https://github.com/djynnius/ferraus",
+    "repository": "https://github.com/djynnius/ferraus"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "type": "positional",
+            "value": "-i"
+          },
+          {
+            "type": "positional",
+            "value": "--rm"
+          },
+          {
+            "name": "-v",
+            "type": "named",
+            "value": "{music_dir}:/work",
+            "variables": {
+              "music_dir": {
+                "description": "Folder with your audio; ferraus reads and writes only here",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "name": "-v",
+            "type": "named",
+            "value": "ferraus-data:/data"
+          },
+          "ghcr.io/djynnius/ferraus:v0.1.4"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.djynnius/ferraus",
+  "packages": [
+    {
+      "identifier": "ghcr.io/djynnius/ferraus:v0.1.4",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        },
+        {
+          "type": "positional",
+          "value": "serve"
+        },
+        {
+          "name": "--allow",
+          "type": "named",
+          "value": "/work"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "type": "positional",
+          "value": "-i"
+        },
+        {
+          "type": "positional",
+          "value": "--rm"
+        },
+        {
+          "name": "-v",
+          "type": "named",
+          "value": "{music_dir}:/work",
+          "variables": {
+            "music_dir": {
+              "description": "Folder with your audio; ferraus reads and writes only here",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        },
+        {
+          "name": "-v",
+          "type": "named",
+          "value": "ferraus-data:/data"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "62fec7cf9f",
+    "published_at": "2026-11-06T09:29:12.187016Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.djynnius/ferraus",
+    "server_version": "0.1.4",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-06T09:29:12.187016Z"
+  },
+  "title": "ferraus",
+  "type": "mcp_server",
+  "version": "0.1.4"
+}

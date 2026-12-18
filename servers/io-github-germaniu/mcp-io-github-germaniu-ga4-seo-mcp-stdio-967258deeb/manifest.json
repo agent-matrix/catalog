@@ -1,0 +1,160 @@
+{
+  "description": "Set up and audit site measurement: GA4, Search Console and PageSpeed. Read-only unless enabled.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:26+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-GermaniU-ga4-seo-mcp.stdio.967258deeb",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/GermaniU/ga4-seo-mcp",
+    "homepage": "https://github.com/GermaniU/ga4-seo-mcp",
+    "repository": "https://github.com/GermaniU/ga4-seo-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Mount your credentials file (gcloud ADC or a service account key) read-only.",
+            "isRequired": true,
+            "name": "--volume",
+            "type": "named",
+            "value": "{credentials_file}:/creds/credentials.json:ro",
+            "variables": {
+              "credentials_file": {
+                "description": "Host path of the credentials JSON, usually ~/.config/gcloud/application_default_credentials.json.",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "description": "Run as your own uid:gid so the container can read a 0600 credentials file.",
+            "name": "--user",
+            "type": "named",
+            "value": "{uid_gid}",
+            "variables": {
+              "uid_gid": {
+                "description": "Output of: echo \"$(id -u):$(id -g)\"",
+                "format": "string",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/germaniu/ga4-seo-mcp:0.1.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.GermaniU/ga4-seo-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "/creds/credentials.json",
+          "description": "Path of the mounted credentials file inside the container.",
+          "format": "filepath",
+          "isRequired": true,
+          "name": "GOOGLE_APPLICATION_CREDENTIALS"
+        },
+        {
+          "default": "admin,data,gsc,psi",
+          "description": "Comma-separated toolsets: admin,data,gsc,psi,dataforseo,ads.",
+          "format": "string",
+          "name": "GA4SEO_TOOLSETS"
+        },
+        {
+          "choices": [
+            "0",
+            "1"
+          ],
+          "default": "0",
+          "description": "Set to 1 to register tools that create, update, delete, submit or verify. Off by default.",
+          "format": "string",
+          "name": "GA4SEO_ENABLE_WRITES"
+        },
+        {
+          "description": "PageSpeed Insights API key. Recommended: the anonymous quota is shared and often exhausted.",
+          "format": "string",
+          "isSecret": true,
+          "name": "PAGESPEED_API_KEY"
+        },
+        {
+          "description": "DataForSEO login, for the dataforseo toolset.",
+          "format": "string",
+          "name": "DATAFORSEO_LOGIN"
+        },
+        {
+          "description": "DataForSEO password, for the dataforseo toolset.",
+          "format": "string",
+          "isSecret": true,
+          "name": "DATAFORSEO_PASSWORD"
+        },
+        {
+          "description": "Google Ads developer token, for the ads toolset.",
+          "format": "string",
+          "isSecret": true,
+          "name": "GOOGLE_ADS_DEVELOPER_TOKEN"
+        },
+        {
+          "description": "Manager (MCC) customer ID, only when operating through a manager account.",
+          "format": "string",
+          "name": "GOOGLE_ADS_LOGIN_CUSTOMER_ID"
+        }
+      ],
+      "identifier": "ghcr.io/germaniu/ga4-seo-mcp:0.1.2",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Mount your credentials file (gcloud ADC or a service account key) read-only.",
+          "isRequired": true,
+          "name": "--volume",
+          "type": "named",
+          "value": "{credentials_file}:/creds/credentials.json:ro",
+          "variables": {
+            "credentials_file": {
+              "description": "Host path of the credentials JSON, usually ~/.config/gcloud/application_default_credentials.json.",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        },
+        {
+          "description": "Run as your own uid:gid so the container can read a 0600 credentials file.",
+          "name": "--user",
+          "type": "named",
+          "value": "{uid_gid}",
+          "variables": {
+            "uid_gid": {
+              "description": "Output of: echo \"$(id -u):$(id -g)\"",
+              "format": "string",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "967258deeb",
+    "published_at": "2026-10-24T00:11:08.094639Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.GermaniU/ga4-seo-mcp",
+    "server_version": "0.1.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-24T00:11:08.094639Z"
+  },
+  "title": "GA4 SEO MCP",
+  "type": "mcp_server",
+  "version": "0.1.2"
+}

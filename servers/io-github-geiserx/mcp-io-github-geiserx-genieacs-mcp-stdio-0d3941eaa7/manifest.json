@@ -1,0 +1,127 @@
+{
+  "description": "MCP server bridging GenieACS TR-069 ACS instances to LLMs for CPE device management",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:26+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-GeiserX-genieacs-mcp.stdio.0d3941eaa7",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/GeiserX/genieacs-mcp",
+    "homepage": "https://github.com/GeiserX/genieacs-mcp",
+    "repository": "https://github.com/GeiserX/genieacs-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "genieacs-mcp@0.5.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.GeiserX/genieacs-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "http://localhost:7557",
+          "description": "GenieACS NBI URL, without a trailing slash",
+          "format": "string",
+          "name": "ACS_URL"
+        },
+        {
+          "description": "GenieACS NBI basic-auth username",
+          "format": "string",
+          "name": "ACS_USER"
+        },
+        {
+          "description": "GenieACS NBI basic-auth password",
+          "format": "string",
+          "isSecret": true,
+          "name": "ACS_PASS"
+        },
+        {
+          "default": "500",
+          "description": "Max devices returned by genieacs://devices/list (default 500)",
+          "format": "number",
+          "name": "DEVICE_LIMIT"
+        },
+        {
+          "default": "false",
+          "description": "Set to true to serve only the tools that never change a device or the ACS",
+          "format": "boolean",
+          "name": "GENIEACS_READ_ONLY"
+        },
+        {
+          "description": "Comma-separated tool names to serve; every other tool is left out",
+          "format": "string",
+          "name": "GENIEACS_TOOLS"
+        },
+        {
+          "default": "30",
+          "description": "Seconds to wait for one GenieACS NBI request (default 30)",
+          "format": "number",
+          "name": "ACS_TIMEOUT"
+        },
+        {
+          "default": "4194304",
+          "description": "Largest GenieACS NBI response the server reads, in bytes (default 4194304)",
+          "format": "number",
+          "name": "ACS_MAX_RESPONSE_BYTES"
+        },
+        {
+          "description": "PEM file of extra CAs to trust for an https:// NBI",
+          "format": "filepath",
+          "name": "ACS_CA_FILE"
+        },
+        {
+          "description": "PEM client certificate for mutual TLS to the NBI (set with ACS_CLIENT_KEY)",
+          "format": "filepath",
+          "name": "ACS_CLIENT_CERT"
+        },
+        {
+          "description": "PEM private key for mutual TLS to the NBI (set with ACS_CLIENT_CERT)",
+          "format": "filepath",
+          "isSecret": true,
+          "name": "ACS_CLIENT_KEY"
+        },
+        {
+          "default": "stderr",
+          "description": "Where the JSON audit log of tool calls goes: stderr, a file path, or off",
+          "format": "string",
+          "name": "GENIEACS_AUDIT_LOG"
+        },
+        {
+          "default": "false",
+          "description": "Set to true to also audit the tools that only read",
+          "format": "boolean",
+          "name": "GENIEACS_AUDIT_READS"
+        }
+      ],
+      "identifier": "genieacs-mcp",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.5.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "0d3941eaa7",
+    "published_at": "2026-12-14T14:11:21.468872Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.GeiserX/genieacs-mcp",
+    "server_version": "0.5.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-14T14:11:21.468872Z"
+  },
+  "title": "GenieACS",
+  "type": "mcp_server",
+  "version": "0.5.0"
+}

@@ -1,0 +1,78 @@
+{
+  "description": "Any HTTP API for your agents, without its credentials: reads in policy, writes a person approves.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:40+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-kultar-librarian.stdio.9bd9302187",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/kultar/librarian",
+    "homepage": "https://github.com/kultar/librarian",
+    "repository": "https://github.com/kultar/librarian"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Reach librarian from this machine only",
+            "name": "-p",
+            "type": "named",
+            "value": "127.0.0.1:8080:8080"
+          },
+          {
+            "description": "Keep what librarian learns, and the keys it is given",
+            "name": "-v",
+            "type": "named",
+            "value": "librarian-data:/data"
+          },
+          "ghcr.io/kultar/librarian:0.24.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.kultar/librarian",
+  "packages": [
+    {
+      "identifier": "ghcr.io/kultar/librarian:0.24.0",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Reach librarian from this machine only",
+          "name": "-p",
+          "type": "named",
+          "value": "127.0.0.1:8080:8080"
+        },
+        {
+          "description": "Keep what librarian learns, and the keys it is given",
+          "name": "-v",
+          "type": "named",
+          "value": "librarian-data:/data"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://127.0.0.1:8080/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "9bd9302187",
+    "published_at": "2026-12-02T00:33:31.516609Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.kultar/librarian",
+    "server_version": "0.24.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-02T00:33:31.516609Z"
+  },
+  "title": "librarian",
+  "type": "mcp_server",
+  "version": "0.24.0"
+}

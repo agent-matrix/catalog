@@ -1,0 +1,104 @@
+{
+  "description": "Self-hosted kanban board built for AI agents, with a built-in MCP server.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:11+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-acidvegas-kanopy.stdio.599e087bf0",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/acidvegas/kanopy",
+    "homepage": "https://github.com/acidvegas/kanopy",
+    "repository": "https://github.com/acidvegas/kanopy"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "name": "-v",
+            "type": "named",
+            "value": "{data_dir}:/app/data",
+            "variables": {
+              "data_dir": {
+                "description": "Your kanopy data directory, holding kanban.db",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/acidvegas/kanopy:1.9.7"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.acidvegas/kanopy",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "API token from kanopy's Settings, API tokens",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "KANOPY_TOKEN"
+        },
+        {
+          "default": "agent",
+          "description": "Agent name shown in comments and history",
+          "name": "KANOPY_AGENT"
+        }
+      ],
+      "identifier": "ghcr.io/acidvegas/kanopy:1.9.7",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "python"
+        },
+        {
+          "type": "positional",
+          "value": "-m"
+        },
+        {
+          "type": "positional",
+          "value": "kanopy.stdio"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "name": "-v",
+          "type": "named",
+          "value": "{data_dir}:/app/data",
+          "variables": {
+            "data_dir": {
+              "description": "Your kanopy data directory, holding kanban.db",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "599e087bf0",
+    "published_at": "2026-12-08T22:13:26.97146Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.acidvegas/kanopy",
+    "server_version": "1.9.7",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-08T22:13:26.97146Z"
+  },
+  "title": "kanopy",
+  "type": "mcp_server",
+  "version": "1.9.7"
+}

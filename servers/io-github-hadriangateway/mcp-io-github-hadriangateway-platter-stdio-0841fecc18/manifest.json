@@ -1,0 +1,84 @@
+{
+  "description": "MCP server exposing Read, Write, Edit, Bash, Glob, Grep, and JS tools over stdio.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:19+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-hadriangateway-platter.stdio.0841fecc18",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/hadriangateway/platter",
+    "homepage": "https://github.com/hadriangateway/platter",
+    "repository": "https://github.com/hadriangateway/platter"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "name": "-p",
+            "type": "named",
+            "value": "3100:3100"
+          },
+          {
+            "name": "-e",
+            "type": "named",
+            "value": "MCP_DANGEROUSLY_ALLOW_INSECURE_ISSUER_URL=true"
+          },
+          "ghcr.io/hadriangateway/platter:2.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.hadriangateway/platter",
+  "packages": [
+    {
+      "identifier": "ghcr.io/hadriangateway/platter:2.1.0",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "--transport=http"
+        },
+        {
+          "type": "positional",
+          "value": "--host=0.0.0.0"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "name": "-p",
+          "type": "named",
+          "value": "3100:3100"
+        },
+        {
+          "name": "-e",
+          "type": "named",
+          "value": "MCP_DANGEROUSLY_ALLOW_INSECURE_ISSUER_URL=true"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:3100/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "0841fecc18",
+    "published_at": "2026-11-10T12:02:04.06341Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.hadriangateway/platter",
+    "server_version": "2.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-10T12:02:04.06341Z"
+  },
+  "title": "Platter",
+  "type": "mcp_server",
+  "version": "2.1.0"
+}

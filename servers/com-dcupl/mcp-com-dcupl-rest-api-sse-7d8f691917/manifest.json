@@ -1,0 +1,61 @@
+{
+  "description": "Read-only tools over a deployed dcupl application: models, query, facet, aggregate, pivot.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:18:44+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.com-dcupl-rest-api.sse.7d8f691917",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {},
+  "mcp_registration": {
+    "server": {
+      "transport": "SSE",
+      "url": "https://run.dcupl.com/runner/{runnerKey}/instance/{instanceKey}/mcp"
+    }
+  },
+  "name": "com.dcupl/rest-api",
+  "provenance": {
+    "identity_key": "7d8f691917",
+    "published_at": "2026-11-27T11:46:16.921554Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "com.dcupl/rest-api",
+    "server_version": "3.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-27T11:46:16.921554Z"
+  },
+  "remotes": [
+    {
+      "headers": [
+        {
+          "description": "The API key of the instance\u2019s template. Only an open instance (a template without a key) accepts requests without it.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "api-key"
+        },
+        {
+          "description": "The current v from GET \u2026/instance/{instanceKey}/status. Needed only where the template turns v-Guard on; it changes with every redeploy.",
+          "name": "v"
+        }
+      ],
+      "type": "streamable-http",
+      "url": "https://run.dcupl.com/runner/{runnerKey}/instance/{instanceKey}/mcp",
+      "variables": {
+        "instanceKey": {
+          "description": "The instance key from the runner tab\u2019s Instance column: {projectId}-{template key}. MCP is served where the deployed template turns it on (mcp.enabled: true).",
+          "isRequired": true,
+          "placeholder": "your-project-id-orders-api"
+        },
+        "runnerKey": {
+          "default": "dcupl-runner-01",
+          "description": "The runner the instance is deployed to, as the Console shows it on the runner tab.",
+          "isRequired": true
+        }
+      }
+    }
+  ],
+  "title": "dcupl REST API instance",
+  "type": "mcp_server",
+  "version": "3.1.0"
+}

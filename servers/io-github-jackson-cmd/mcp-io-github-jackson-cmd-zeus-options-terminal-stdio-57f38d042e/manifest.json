@@ -1,0 +1,89 @@
+{
+  "description": "Self-hosted options trading terminal: positions and Greeks, risk, paper trading, news, journal",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:30+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-jackson-cmd-zeus-options-terminal.stdio.57f38d042e",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/jackson-cmd/zeus-options-terminal",
+    "homepage": "https://github.com/jackson-cmd/zeus-options-terminal",
+    "repository": "https://github.com/jackson-cmd/zeus-options-terminal"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Publish the page and /mcp on this computer only; ZEUS has no login",
+            "name": "-p",
+            "type": "named",
+            "value": "127.0.0.1:8765:8765"
+          },
+          {
+            "description": "Volume for settings, trades and caches",
+            "name": "-v",
+            "type": "named",
+            "value": "zeus-data:/data"
+          },
+          {
+            "description": "Answer MCP over HTTP from this computer (otherwise only through docker exec)",
+            "name": "-e",
+            "type": "named",
+            "value": "ZEUS_MCP_FROM_HOST=1"
+          },
+          "ghcr.io/jackson-cmd/zeus-options-terminal:0.7.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.jackson-cmd/zeus-options-terminal",
+  "packages": [
+    {
+      "identifier": "ghcr.io/jackson-cmd/zeus-options-terminal:0.7.1",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Publish the page and /mcp on this computer only; ZEUS has no login",
+          "name": "-p",
+          "type": "named",
+          "value": "127.0.0.1:8765:8765"
+        },
+        {
+          "description": "Volume for settings, trades and caches",
+          "name": "-v",
+          "type": "named",
+          "value": "zeus-data:/data"
+        },
+        {
+          "description": "Answer MCP over HTTP from this computer (otherwise only through docker exec)",
+          "name": "-e",
+          "type": "named",
+          "value": "ZEUS_MCP_FROM_HOST=1"
+        }
+      ],
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:8765/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "57f38d042e",
+    "published_at": "2026-11-13T19:19:42.252145Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.jackson-cmd/zeus-options-terminal",
+    "server_version": "0.7.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-13T19:19:42.252145Z"
+  },
+  "title": "ZEUS Terminal",
+  "type": "mcp_server",
+  "version": "0.7.1"
+}

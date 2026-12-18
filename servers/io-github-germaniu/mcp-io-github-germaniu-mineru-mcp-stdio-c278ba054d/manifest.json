@@ -1,0 +1,107 @@
+{
+  "description": "Parse PDF, DOCX, PPTX, XLSX and images to Markdown (tables, LaTeX) via a self-hosted MinerU API.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:26+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-GermaniU-mineru-mcp.stdio.c278ba054d",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/GermaniU/mineru-mcp",
+    "homepage": "https://github.com/GermaniU/mineru-mcp",
+    "repository": "https://github.com/GermaniU/mineru-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Lets the container reach a mineru-api running on the Docker host (needed on Linux; harmless on Docker Desktop).",
+            "name": "--add-host",
+            "type": "named",
+            "value": "host.docker.internal:host-gateway"
+          },
+          "ghcr.io/germaniu/mineru-mcp:0.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.GermaniU/mineru-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "http://host.docker.internal:8000",
+          "description": "URL of the mineru-api engine. Only loopback or host.docker.internal is accepted; any other host is treated as external and documents are not sent.",
+          "format": "string",
+          "name": "MINERU_URL"
+        },
+        {
+          "choices": [
+            "pipeline",
+            "hybrid-engine",
+            "vlm-engine"
+          ],
+          "default": "pipeline",
+          "description": "Backend used when a call leaves backend empty. pipeline needs the least VRAM; hybrid-engine and vlm-engine need ~4GB.",
+          "format": "string",
+          "name": "MINERU_BACKEND"
+        },
+        {
+          "choices": [
+            "auto",
+            "txt",
+            "ocr"
+          ],
+          "default": "auto",
+          "description": "Extraction method used when a call leaves parse_method empty.",
+          "format": "string",
+          "name": "MINERU_PARSE_METHOD"
+        },
+        {
+          "default": "es",
+          "description": "OCR language used when a call leaves lang empty.",
+          "format": "string",
+          "name": "MINERU_LANG"
+        }
+      ],
+      "identifier": "ghcr.io/germaniu/mineru-mcp:0.1.0",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "--stdio"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Lets the container reach a mineru-api running on the Docker host (needed on Linux; harmless on Docker Desktop).",
+          "name": "--add-host",
+          "type": "named",
+          "value": "host.docker.internal:host-gateway"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "c278ba054d",
+    "published_at": "2026-10-19T07:37:16.140276Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.GermaniU/mineru-mcp",
+    "server_version": "0.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-19T07:37:16.140276Z"
+  },
+  "title": "MinerU MCP",
+  "type": "mcp_server",
+  "version": "0.1.0"
+}

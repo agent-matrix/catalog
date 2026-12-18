@@ -1,0 +1,107 @@
+{
+  "description": "MCP server for GroupDocs.Search \u2014 index documents and run full-text search via AI agents.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:18+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-groupdocs-search-groupdocs-search-mcp.stdio.6e37f23978",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/groupdocs-search/GroupDocs.Search.Mcp",
+    "homepage": "https://github.com/groupdocs-search/GroupDocs.Search.Mcp",
+    "repository": "https://github.com/groupdocs-search/GroupDocs.Search.Mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/groupdocs-search/search-net-mcp:26.10.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.groupdocs-search/groupdocs-search-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "name": "GROUPDOCS_MCP_STORAGE_PATH",
+          "value": "{storage_path}",
+          "variables": {
+            "storage_path": {
+              "description": "Folder that holds the documents to index; tool paths are relative to it. In the container image this is /data."
+            }
+          }
+        },
+        {
+          "name": "GROUPDOCS_MCP_OUTPUT_PATH",
+          "value": "{output_path}",
+          "variables": {
+            "output_path": {
+              "description": "Optional - writable folder; when set and GROUPDOCS_MCP_INDEX_PATH is not, indexes are kept under it. Defaults to GROUPDOCS_MCP_STORAGE_PATH."
+            }
+          }
+        },
+        {
+          "name": "GROUPDOCS_MCP_INDEX_PATH",
+          "value": "{index_path}",
+          "variables": {
+            "index_path": {
+              "description": "Optional - folder that holds the search indexes. Defaults to '.groupdocs-search-index' inside the output (or storage) folder, which keeps indexes next to the documents and excludes them from indexing. Set it when the documents folder is read-only."
+            }
+          }
+        },
+        {
+          "name": "GROUPDOCS_LICENSE_PATH",
+          "value": "{license_path}",
+          "variables": {
+            "license_path": {
+              "description": "Path to a GroupDocs license file (GroupDocs.Search.lic or GroupDocs.Total.lic), as seen inside the container. Omit to run in evaluation mode (100 documents per index, 10 documents per search result). Ignored when metered keys are set."
+            }
+          }
+        },
+        {
+          "name": "GROUPDOCS_METERED_PUBLIC_KEY",
+          "value": "{metered_public_key}",
+          "variables": {
+            "metered_public_key": {
+              "description": "Metered (pay-per-use) public key. Requires GROUPDOCS_METERED_PRIVATE_KEY as well. Takes precedence over GROUPDOCS_LICENSE_PATH. Metered mode reports usage to GroupDocs servers, so it needs outbound connectivity."
+            }
+          }
+        },
+        {
+          "name": "GROUPDOCS_METERED_PRIVATE_KEY",
+          "value": "{metered_private_key}",
+          "variables": {
+            "metered_private_key": {
+              "description": "Metered (pay-per-use) private key. Treat as a secret: supply it via an environment variable or a secret store, never hardcoded in a committed MCP client config.",
+              "isSecret": true
+            }
+          }
+        }
+      ],
+      "identifier": "ghcr.io/groupdocs-search/search-net-mcp:26.10.1",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "6e37f23978",
+    "published_at": "2026-10-15T11:47:24.336091Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.groupdocs-search/groupdocs-search-mcp",
+    "server_version": "26.10.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-15T11:47:24.336091Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "26.10.1"
+}

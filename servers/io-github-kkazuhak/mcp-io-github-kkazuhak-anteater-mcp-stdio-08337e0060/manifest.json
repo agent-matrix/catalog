@@ -1,0 +1,74 @@
+{
+  "description": "UCI course search and registration planning: live sections, grades, prerequisites, conflicts.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:33+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-KKazuhaK-anteater-mcp.stdio.08337e0060",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/KKazuhaK/Anteater-MCP",
+    "homepage": "https://github.com/KKazuhaK/Anteater-MCP",
+    "repository": "https://github.com/KKazuhaK/Anteater-MCP"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/kkazuhak/anteater-mcp:v0.0.10"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.KKazuhaK/anteater-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Shared secret clients must present as 'Authorization: Bearer <token>'. Required before exposing the server beyond loopback.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "ANTEATER_MCP_TOKEN"
+        },
+        {
+          "description": "Your own Anteater API key. Optional, but anonymous calls share a global hourly quota. Request one at https://dashboard.anteaterapi.com and choose type 'secret'.",
+          "isSecret": true,
+          "name": "ANTEATER_API_KEY"
+        },
+        {
+          "default": "private",
+          "description": "Which peers may set X-Forwarded-*. Defaults to 'private', which covers the Docker bridge. Without it the server ignores forwarded headers, because they are client-supplied.",
+          "name": "ANTEATER_TRUSTED_PROXIES"
+        },
+        {
+          "default": "https://zotcourse.appspot.com",
+          "description": "Independent fallback for live schedule data when Anteater API is unavailable. Set to 'off' to disable.",
+          "name": "ZOTCOURSE_API_BASE"
+        }
+      ],
+      "identifier": "ghcr.io/kkazuhak/anteater-mcp:v0.0.10",
+      "registryType": "oci",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:8787/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "08337e0060",
+    "published_at": "2026-09-18T08:11:24.995057Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.KKazuhaK/anteater-mcp",
+    "server_version": "0.0.10",
+    "source": "mcp-registry",
+    "updated_at": "2026-09-18T08:11:24.995057Z"
+  },
+  "title": "Anteater MCP",
+  "type": "mcp_server",
+  "version": "0.0.10"
+}

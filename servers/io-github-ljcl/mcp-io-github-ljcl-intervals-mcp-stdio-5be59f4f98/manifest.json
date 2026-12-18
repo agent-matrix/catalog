@@ -1,0 +1,87 @@
+{
+  "description": "Remote MCP server for intervals.icu run data and analysis",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:44+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-ljcl-intervals-mcp.stdio.5be59f4f98",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/ljcl/intervals-mcp",
+    "homepage": "https://github.com/ljcl/intervals-mcp",
+    "repository": "https://github.com/ljcl/intervals-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/ljcl/intervals-mcp:2.10.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.ljcl/intervals-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "intervals.icu personal API key (Settings, Developer Settings)",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "INTERVALS_API_KEY"
+        },
+        {
+          "description": "Athlete id: 0 (default, the API key's own athlete) or e.g. i12345",
+          "format": "string",
+          "name": "INTERVALS_ATHLETE_ID"
+        },
+        {
+          "description": "IANA time zone for local dates, e.g. Australia/Sydney; unset or UTC follows the athlete's intervals.icu time zone (Etc/UTC pins UTC)",
+          "format": "string",
+          "name": "TZ"
+        },
+        {
+          "description": "Shared secret (32+ characters) gating /mcp and detailed /health (recommended when internet-facing)",
+          "format": "string",
+          "isSecret": true,
+          "name": "MCP_AUTH_TOKEN"
+        },
+        {
+          "description": "Server port, 1-65535 (default 3000)",
+          "format": "number",
+          "name": "PORT"
+        },
+        {
+          "description": "Public URL, used only to warn when /mcp is exposed without MCP_AUTH_TOKEN",
+          "format": "string",
+          "name": "PUBLIC_URL"
+        }
+      ],
+      "identifier": "ghcr.io/ljcl/intervals-mcp:2.10.0",
+      "registryType": "oci",
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:3000/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "5be59f4f98",
+    "published_at": "2026-11-02T06:16:01.986913Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.ljcl/intervals-mcp",
+    "server_version": "2.10.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-02T06:16:01.986913Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "2.10.0"
+}

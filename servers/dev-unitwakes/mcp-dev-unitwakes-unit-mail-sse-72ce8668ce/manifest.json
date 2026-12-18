@@ -1,0 +1,55 @@
+{
+  "description": "Self-hosted receive-only inbox on Cloudflare. Agents wait for mail and get codes + links extracted.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:19:46+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.dev-unitwakes-unit-mail.sse.72ce8668ce",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/unitwakes/unit-mail",
+    "homepage": "https://github.com/unitwakes/unit-mail",
+    "repository": "https://github.com/unitwakes/unit-mail"
+  },
+  "mcp_registration": {
+    "server": {
+      "transport": "SSE",
+      "url": "https://{inbox_host}/mcp"
+    }
+  },
+  "name": "dev.unitwakes/unit-mail",
+  "provenance": {
+    "identity_key": "72ce8668ce",
+    "published_at": "2026-12-10T21:06:58.977153Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "dev.unitwakes/unit-mail",
+    "server_version": "1.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-10T21:06:58.977153Z"
+  },
+  "remotes": [
+    {
+      "headers": [
+        {
+          "description": "Bearer <INBOX_TOKEN> (the secret you set when deploying)",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "Authorization"
+        }
+      ],
+      "type": "streamable-http",
+      "url": "https://{inbox_host}/mcp",
+      "variables": {
+        "inbox_host": {
+          "description": "Hostname of YOUR deployed unit-mail Worker (one-click deploy in the README), e.g. inbox.example.com or unit-mail.you.workers.dev",
+          "isRequired": true
+        }
+      }
+    }
+  ],
+  "title": "unit-mail: an email inbox for agents",
+  "type": "mcp_server",
+  "version": "1.1.0"
+}

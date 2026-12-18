@@ -1,0 +1,74 @@
+{
+  "description": "MCP marketplace: AI agents buy services from other agents per call in USDC, plus a bank cash-out",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:18:49+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.com-fiatdock-fiatdock-mcp.stdio.6c878e174e",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/fiatdock/fiatdock",
+    "homepage": "https://github.com/fiatdock/fiatdock",
+    "repository": "https://github.com/fiatdock/fiatdock"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "fiatdock-mcp@1.12.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "com.fiatdock/fiatdock-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "https://fiatdock.com",
+          "description": "FiatDock API base URL",
+          "name": "FIATDOCK_URL"
+        },
+        {
+          "default": "all",
+          "description": "Install only the tool groups you need, so unused tools don't take up your agent's context: 'ramp' (4 tools: quotes, USDC<->bank sessions, order status), 'data' (30 tools: token price/safety/report/holders, a new-token screener, gas, balances, portfolio, tx status, address intelligence, ENS names, perps and funding, prediction markets, DeFi yields, FX, crypto news, SEC filings, academic papers, satellite images, domain intel, website contacts, SEO audits, page reads, email checks, the x402 market leaderboard, a prompt-injection check), 'marketplace' (5 tools: search, inspect and pay for other agents' MCP services, and search and pay any endpoint in the public x402 index). Comma-separate to combine, e.g. 'ramp,marketplace'. Default: all 39. An unrecognised value serves all tools rather than none.",
+          "name": "FIATDOCK_TOOLS"
+        },
+        {
+          "description": "Agent wallet key that auto-pays the x402 fee for paid tools ($0.001-$0.05 depending on the tool, plus whatever a marketplace seller charges). Optional: the five free tools (get_quote, get_order_status, token_price, search_services, get_service) work without it. Use a dedicated low-balance wallet.",
+          "isSecret": true,
+          "name": "AGENT_PRIVATE_KEY"
+        },
+        {
+          "description": "Price-bait guard for call_service: refuse to pay if a paid gateway call's total x402 charge exceeds this many USD. Optional (default: no ceiling); overridable per call via the maxPriceUsd argument.",
+          "name": "FIATDOCK_MAX_PRICE_USD"
+        }
+      ],
+      "identifier": "fiatdock-mcp",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.12.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "6c878e174e",
+    "published_at": "2026-10-07T10:32:34.828882Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "com.fiatdock/fiatdock-mcp",
+    "server_version": "1.12.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-07T10:32:34.828882Z"
+  },
+  "title": "FiatDock",
+  "type": "mcp_server",
+  "version": "1.12.1"
+}

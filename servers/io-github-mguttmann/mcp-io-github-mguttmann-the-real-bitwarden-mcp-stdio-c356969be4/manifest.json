@@ -1,0 +1,147 @@
+{
+  "description": "Unofficial MCP server for the Bitwarden Public API and Secrets Manager, self-hosted or cloud.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:56+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-mguttmann-the-real-bitwarden-mcp.stdio.c356969be4",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/mguttmann/the-real-bitwarden-mcp",
+    "homepage": "https://github.com/mguttmann/the-real-bitwarden-mcp",
+    "repository": "https://github.com/mguttmann/the-real-bitwarden-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "the-real-bitwarden-mcp@0.3.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.mguttmann/the-real-bitwarden-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Self-hosted instance: API base URL, e.g. https://vault.example.com/api. Configure all four BITWARDEN_SELFHOST_* or all four BITWARDEN_CLOUD_* variables (or both); a partial set is fatal.",
+          "format": "string",
+          "name": "BITWARDEN_SELFHOST_API_BASE"
+        },
+        {
+          "description": "Self-hosted instance: identity URL, e.g. https://vault.example.com/identity.",
+          "format": "string",
+          "name": "BITWARDEN_SELFHOST_IDENTITY_URL"
+        },
+        {
+          "description": "Self-hosted instance: organization Public API client id (organization.<uuid>).",
+          "format": "string",
+          "name": "BITWARDEN_SELFHOST_CLIENT_ID"
+        },
+        {
+          "description": "Self-hosted instance: organization Public API client secret. It can manage members, groups, collections and policies, including creating Owners.",
+          "format": "string",
+          "isSecret": true,
+          "name": "BITWARDEN_SELFHOST_CLIENT_SECRET"
+        },
+        {
+          "description": "Bitwarden Cloud: API base URL, e.g. https://api.bitwarden.com. Used for license and subscription tools.",
+          "format": "string",
+          "name": "BITWARDEN_CLOUD_API_BASE"
+        },
+        {
+          "description": "Bitwarden Cloud: identity URL, e.g. https://identity.bitwarden.com.",
+          "format": "string",
+          "name": "BITWARDEN_CLOUD_IDENTITY_URL"
+        },
+        {
+          "description": "Bitwarden Cloud: organization Public API client id (organization.<uuid>).",
+          "format": "string",
+          "name": "BITWARDEN_CLOUD_CLIENT_ID"
+        },
+        {
+          "description": "Bitwarden Cloud: organization Public API client secret.",
+          "format": "string",
+          "isSecret": true,
+          "name": "BITWARDEN_CLOUD_CLIENT_SECRET"
+        },
+        {
+          "description": "Optional: Secrets Manager machine account access token; enables the bws_* tools. A malformed token is fatal at startup.",
+          "format": "string",
+          "isSecret": true,
+          "name": "BWS_ACCESS_TOKEN"
+        },
+        {
+          "description": "Optional: organization UUID for the Secrets Manager tools, used when a call passes no organizationId.",
+          "format": "string",
+          "name": "BWS_ORG_ID"
+        },
+        {
+          "description": "Optional: Secrets Manager API base URL; defaults to BITWARDEN_SELFHOST_API_BASE.",
+          "format": "string",
+          "name": "BWS_API_BASE"
+        },
+        {
+          "description": "Optional: Secrets Manager identity URL; defaults to BITWARDEN_SELFHOST_IDENTITY_URL.",
+          "format": "string",
+          "name": "BWS_IDENTITY_URL"
+        },
+        {
+          "default": "true",
+          "description": "true: write tools return a preview unless the call carries confirm \"YES\". The model sets confirm itself, so this is friction, not a security boundary.",
+          "format": "boolean",
+          "name": "BITWARDEN_CONFIRM_WRITES"
+        },
+        {
+          "default": "false",
+          "description": "true: write tools stay listed but refuse to run, and bw_raw_request allows GET only.",
+          "format": "boolean",
+          "name": "BITWARDEN_READ_ONLY"
+        },
+        {
+          "choices": [
+            "debug",
+            "info",
+            "warn",
+            "error"
+          ],
+          "default": "warn",
+          "description": "Log level of the JSON log lines on stderr.",
+          "format": "string",
+          "name": "LOG_LEVEL"
+        },
+        {
+          "default": "1048576",
+          "description": "Successful tool output above this many bytes is cut to valid JSON with a responseTruncated marker that says how to narrow or page the query.",
+          "format": "number",
+          "name": "BW_MCP_MAX_RESPONSE_BYTES"
+        }
+      ],
+      "identifier": "the-real-bitwarden-mcp",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.3.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "c356969be4",
+    "published_at": "2026-10-27T17:36:33.400219Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.mguttmann/the-real-bitwarden-mcp",
+    "server_version": "0.3.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-27T17:36:33.400219Z"
+  },
+  "title": "Bitwarden Public API and Secrets Manager (unofficial)",
+  "type": "mcp_server",
+  "version": "0.3.0"
+}

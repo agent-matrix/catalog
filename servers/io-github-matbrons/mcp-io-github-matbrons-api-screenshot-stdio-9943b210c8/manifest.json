@@ -1,0 +1,73 @@
+{
+  "description": "Clean full-page screenshots of real sites: cookie banners, pop-ups, chat widgets and ads removed.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:49+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-matbrons-api-screenshot.stdio.9943b210c8",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/matbrons/api-screenshot",
+    "homepage": "https://github.com/matbrons/api-screenshot",
+    "repository": "https://github.com/matbrons/api-screenshot"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/matbrons/api-screenshot:0.1.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.matbrons/api-screenshot",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Key every request must carry, 16 characters or more. Make one with: openssl rand -hex 32",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "API_KEY"
+        },
+        {
+          "default": "3000",
+          "description": "Port the API listens on",
+          "name": "PORT"
+        }
+      ],
+      "identifier": "ghcr.io/matbrons/api-screenshot:0.1.1",
+      "registryType": "oci",
+      "transport": {
+        "headers": [
+          {
+            "description": "The same API_KEY the container runs with",
+            "isRequired": true,
+            "isSecret": true,
+            "name": "Authorization",
+            "value": "Bearer {API_KEY}"
+          }
+        ],
+        "type": "streamable-http",
+        "url": "http://localhost:{PORT}/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "9943b210c8",
+    "published_at": "2026-11-15T17:40:03.004947Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.matbrons/api-screenshot",
+    "server_version": "0.1.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-15T17:40:03.004947Z"
+  },
+  "title": "API Screenshot",
+  "type": "mcp_server",
+  "version": "0.1.1"
+}

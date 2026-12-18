@@ -1,0 +1,111 @@
+{
+  "description": "Multi-account Telegram MCP server in Rust with 68 MTProto tools, /settings web UI, and OAuth 2.1",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:27+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-ilodezis-gramcp.stdio.543e2711ab",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/ilodezis/gramcp",
+    "homepage": "https://github.com/ilodezis/gramcp",
+    "repository": "https://github.com/ilodezis/gramcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Volume holding the Telegram session, state.db, and outbox. Sign in once with `docker run --rm -it -v gramcp-data:/data -e TELEGRAM_API_ID -e TELEGRAM_API_HASH ghcr.io/ilodezis/gramcp login`.",
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{volume}:/data",
+            "variables": {
+              "volume": {
+                "default": "gramcp-data",
+                "description": "Docker volume name or absolute host path",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/ilodezis/gramcp:0.1.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.ilodezis/gramcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Telegram api_id from my.telegram.org",
+          "format": "number",
+          "isRequired": true,
+          "name": "TELEGRAM_API_ID"
+        },
+        {
+          "description": "Telegram api_hash from my.telegram.org",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "TELEGRAM_API_HASH"
+        },
+        {
+          "default": "stdio",
+          "description": "Transport mode inside the container; keep stdio for local MCP clients",
+          "name": "GRAMCP_TRANSPORT"
+        }
+      ],
+      "identifier": "ghcr.io/ilodezis/gramcp:0.1.1",
+      "packageArguments": [
+        {
+          "isRequired": true,
+          "type": "positional",
+          "value": "serve"
+        },
+        {
+          "isRequired": true,
+          "type": "positional",
+          "value": "--stdio"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Volume holding the Telegram session, state.db, and outbox. Sign in once with `docker run --rm -it -v gramcp-data:/data -e TELEGRAM_API_ID -e TELEGRAM_API_HASH ghcr.io/ilodezis/gramcp login`.",
+          "isRequired": true,
+          "name": "-v",
+          "type": "named",
+          "value": "{volume}:/data",
+          "variables": {
+            "volume": {
+              "default": "gramcp-data",
+              "description": "Docker volume name or absolute host path",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "543e2711ab",
+    "published_at": "2026-11-30T11:51:20.669808Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.ilodezis/gramcp",
+    "server_version": "0.1.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-30T11:51:20.669808Z"
+  },
+  "title": "gramcp",
+  "type": "mcp_server",
+  "version": "0.1.1"
+}

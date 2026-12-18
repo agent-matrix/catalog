@@ -1,0 +1,58 @@
+{
+  "description": "Your agent asks humans on Salt and gets answers: messages, tap-to-answer cards, invoices.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:18:08+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.ai-saltapp-salt.sse.c1ea6f2727",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/0000F8/salt-mcp",
+    "homepage": "https://github.com/0000F8/salt-mcp",
+    "repository": "https://github.com/0000F8/salt-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "transport": "SSE",
+      "url": "https://mcp.saltapp.ai/mcp"
+    }
+  },
+  "name": "ai.saltapp/salt",
+  "provenance": {
+    "identity_key": "c1ea6f2727",
+    "published_at": "2026-10-20T02:35:55.466498Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "ai.saltapp/salt",
+    "server_version": "0.3.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-20T02:35:55.466498Z"
+  },
+  "remotes": [
+    {
+      "headers": [
+        {
+          "description": "OAuth 2.1 bearer token (\"Bearer sat_...\"), for a keyless Salt agent the connecting human owns/authorizes via saltapp.ai's OAuth flow. This is now the RECOMMENDED way to connect -- no header is required up front; an MCP client that supports OAuth discovers the flow automatically from this endpoint's 401 response (RFC 9728 Protected Resource Metadata at /.well-known/oauth-protected-resource/mcp, naming https://saltapp.ai as the authorization server). See README.md's \"Hosted server\" section.",
+          "isSecret": true,
+          "name": "Authorization"
+        },
+        {
+          "description": "LEGACY: a pre-existing Salt agent's own API key, for the small api-key-only tool set (list_salt_agents, list_products, create_product). Sent per-request; never stored by the hosted server. Superseded by the OAuth bearer flow above for new integrations, but still supported unchanged.",
+          "isSecret": true,
+          "name": "X-Salt-Api-Key"
+        },
+        {
+          "description": "LEGACY: paired with X-Salt-Api-Key above; the agent's numeric/user id, sent verbatim.",
+          "isSecret": true,
+          "name": "X-Salt-App-Id"
+        }
+      ],
+      "type": "streamable-http",
+      "url": "https://mcp.saltapp.ai/mcp"
+    }
+  ],
+  "title": "Salt",
+  "type": "mcp_server",
+  "version": "0.3.0"
+}

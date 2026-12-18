@@ -1,0 +1,107 @@
+{
+  "description": "Memory for AI agents that remembers who said it.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:09+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Ashon-supragnosis.stdio.3292242280",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/Ashon/supragnosis",
+    "homepage": "https://github.com/Ashon/supragnosis",
+    "repository": "https://github.com/Ashon/supragnosis"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Keep stdin open. The MCP transport here is stdio, so the container speaks the protocol on its standard streams.",
+            "name": "-i",
+            "type": "named"
+          },
+          {
+            "description": "The container is disposable. Everything that must survive it is in the volume below.",
+            "name": "--rm",
+            "type": "named"
+          },
+          {
+            "description": "REQUIRED. The knowledge, the node key and the config all live here. The node key is written once and the node identity derives from it permanently, so a run without this volume is not a restarted node - it is a new one, with an empty log.",
+            "name": "-v",
+            "type": "named",
+            "value": "{state}:/var/lib/supragnosis/.supragnosis",
+            "variables": {
+              "state": {
+                "default": "supragnosis-state",
+                "description": "A named docker volume, or an absolute path on the host, to keep the knowledge in.",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/ashon/supragnosis:0.10.3"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Ashon/supragnosis",
+  "packages": [
+    {
+      "identifier": "ghcr.io/ashon/supragnosis:0.10.3",
+      "packageArguments": [
+        {
+          "description": "Foreground run on stdio. The image's default command starts an HTTP daemon instead, which is the shape a federation hub wants and not what an MCP client should launch.",
+          "type": "positional",
+          "value": "serve",
+          "valueHint": "serve"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Keep stdin open. The MCP transport here is stdio, so the container speaks the protocol on its standard streams.",
+          "name": "-i",
+          "type": "named"
+        },
+        {
+          "description": "The container is disposable. Everything that must survive it is in the volume below.",
+          "name": "--rm",
+          "type": "named"
+        },
+        {
+          "description": "REQUIRED. The knowledge, the node key and the config all live here. The node key is written once and the node identity derives from it permanently, so a run without this volume is not a restarted node - it is a new one, with an empty log.",
+          "name": "-v",
+          "type": "named",
+          "value": "{state}:/var/lib/supragnosis/.supragnosis",
+          "variables": {
+            "state": {
+              "default": "supragnosis-state",
+              "description": "A named docker volume, or an absolute path on the host, to keep the knowledge in.",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "3292242280",
+    "published_at": "2026-10-24T04:38:13.014176Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Ashon/supragnosis",
+    "server_version": "0.10.3",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-24T04:38:13.014176Z"
+  },
+  "title": "supragnosis",
+  "type": "mcp_server",
+  "version": "0.10.3"
+}
