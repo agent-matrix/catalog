@@ -80,6 +80,42 @@ class ParseRealIssues(unittest.TestCase):
         self.assertEqual(r.manifest["name"], "io.github.ApatheticMioz/clawguard")
 
 
+def render_form(values: dict) -> str:
+    """Render an issue body the way GitHub renders our issue forms."""
+    return "\n\n".join(f"### {k}\n\n{v if v else '_No response_'}" for k, v in values.items())
+
+
+class NewForms(unittest.TestCase):
+    def test_agent_form(self):
+        body_ = render_form({
+            "Name": "Research Agent", "Folder slug": "", "Version": "1.2.0",
+            "Summary": "Researches a topic and writes a cited summary.", "Description": "",
+            "Connection": "Remote — Streamable HTTP", "Remote URL": "https://agent.example.com/mcp",
+            "Package": "", "Source repository": "https://github.com/acme/research-agent",
+            "Homepage": "", "Documentation": "", "Authentication": "OAuth",
+            "Official MCP Registry name": "", "Tags": "research, writing", "License": "MIT"})
+        sub = S.submission_from_issue(body_, "Add agent: Research Agent")
+        r = S.build_manifest(sub, 99)
+        self.assertEqual(r.status, "ok", r.errors)
+        self.assertEqual(r.folder, "agents/research-agent")
+        self.assertEqual(r.manifest["remotes"][0]["type"], "streamable-http")
+        self.assertEqual(r.manifest["authentication"], "OAuth")
+        self.assertEqual(r.manifest["tags"], ["research", "writing"])
+        self.assertEqual(r.manifest["license"], "MIT")
+
+    def test_tool_form_local_package_and_legacy_sse(self):
+        body_ = render_form({"Name": "PDF Tables", "Version": "0.3.0", "Summary": "Extracts tables.",
+                             "Connection": "Local — stdio package", "Package": "uvx pdf-tables-mcp",
+                             "Authentication": "None"})
+        r = S.build_manifest(S.submission_from_issue(body_, "Add tool: PDF Tables"))
+        self.assertEqual((r.folder, r.manifest["packages"][0]["registryType"]), ("tools/pdf-tables", "pypi"))
+        self.assertNotIn("authentication", r.manifest)
+        body_ = render_form({"Name": "Old Sse", "Version": "1.0.0", "Summary": "Legacy.",
+                             "Connection": "Remote — SSE (legacy)", "Remote URL": "https://x.example.com/events"})
+        r = S.build_manifest(S.submission_from_issue(body_, "Add server: Old Sse"))
+        self.assertEqual(r.manifest["remotes"][0]["type"], "sse")
+
+
 class Outcomes(unittest.TestCase):
     INDEX = {"items": [
         {"type": "mcp_server", "status": "active", "name": "io.github.proompteng/bilig-workpaper",

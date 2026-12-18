@@ -1,0 +1,108 @@
+name: "Add a tool"
+description: "Submit a tool to MatrixHub (no fork needed)."
+title: "Add tool: "
+labels: ["submission", "tool"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Fill in what you can; a bot checks the submission within a minute and either opens a pull request
+        for review or comments with what is missing. Edit the issue to fix anything and it re-checks.
+
+        **Already in the [official MCP Registry](https://registry.modelcontextprotocol.io)?** Then you do not
+        need this form: MatrixHub imports the registry every week, including new versions.
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      placeholder: "PDF Table Extractor"
+    validations:
+      required: true
+  - type: input
+    id: slug
+    attributes:
+      label: Folder slug
+      description: "Optional. Lowercase letters, digits and hyphens. Defaults to the name."
+      placeholder: "my-project"
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: summary
+    attributes:
+      label: Summary
+      description: "One sentence, at most 240 characters."
+      placeholder: "Extracts tables from PDF files as CSV."
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: "What it does, what it needs (accounts, keys) and anything users should know."
+  - type: dropdown
+    id: connection
+    attributes:
+      label: Connection
+      options:
+        - "Remote — Streamable HTTP"
+        - "Remote — SSE (legacy)"
+        - "Local — stdio package"
+    validations:
+      required: true
+  - type: input
+    id: remote_url
+    attributes:
+      label: Remote URL
+      description: "For remote connections: the public https endpoint."
+      placeholder: "https://example.com/mcp"
+  - type: input
+    id: package
+    attributes:
+      label: Package
+      description: "For local connections: how to run it."
+      placeholder: "npx -y @scope/package · uvx package · pypi: package · ghcr.io/org/image:1.0.0"
+  - type: input
+    id: repository
+    attributes:
+      label: Source repository
+      placeholder: "https://github.com/you/project"
+  - type: input
+    id: homepage
+    attributes:
+      label: Homepage
+      placeholder: "https://example.com"
+  - type: input
+    id: documentation
+    attributes:
+      label: Documentation
+      placeholder: "https://example.com/docs"
+  - type: dropdown
+    id: auth
+    attributes:
+      label: Authentication
+      options:
+        - "None"
+        - "API key"
+        - "OAuth"
+        - "Account required"
+  - type: input
+    id: registry_name
+    attributes:
+      label: Official MCP Registry name
+      description: "Optional, if it is published there (for example io.github.you/project)."
+  - type: input
+    id: tags
+    attributes:
+      label: Tags
+      description: "Optional, comma-separated."
+      placeholder: "search, developer-tools"
+  - type: input
+    id: license
+    attributes:
+      label: License
+      placeholder: "MIT"
