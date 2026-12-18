@@ -1,0 +1,104 @@
+{
+  "description": "Preflight and convert 450+ file types for AI via TweekIT MCP & SDK (Cloud CGN or On-Prem Miner).",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:06+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-equilibrium-team-tweekit.stdio.34672a0305",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/equilibrium-team/tweekit-mcp",
+    "homepage": "https://github.com/equilibrium-team/tweekit-mcp",
+    "repository": "https://github.com/equilibrium-team/tweekit-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "tweekit==1.8.3"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.equilibrium-team/tweekit",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "TweekIT API key issued from the TweekIT account portal (optional when targeting a loopback NOAUTH Miner Renderery via TWEEKIT_MINER_NOAUTH=1).",
+          "format": "string",
+          "isSecret": true,
+          "name": "TWEEKIT_API_KEY"
+        },
+        {
+          "description": "API secret paired with TWEEKIT_API_KEY for authenticated conversions (optional when TWEEKIT_MINER_NOAUTH=1 is enabled on loopback).",
+          "format": "string",
+          "isSecret": true,
+          "name": "TWEEKIT_API_SECRET"
+        },
+        {
+          "description": "Optional TweekIT API or On-Premises Miner Renderery URL (e.g., http://127.0.0.1:16377/api/image/ for localhost processing).",
+          "format": "string",
+          "name": "TWEEKIT_API_BASE_URL"
+        },
+        {
+          "description": "Optional flag ('1' or '0'). When '1', defaults API routing to the local On-Premises Miner Renderery (http://127.0.0.1:16377/api/image/).",
+          "format": "string",
+          "name": "TWEEKIT_MINER_LOCAL"
+        },
+        {
+          "description": "Optional flag ('1' or '0'). When '1', enforces localhost/on-prem Miner Renderery routing and blocks third-party cloud egress.",
+          "format": "string",
+          "name": "TWEEKIT_LOCAL_ONLY"
+        },
+        {
+          "description": "Optional flag ('1' or '0'). When '1', allows loopback Miner Renderery requests without cloud API credentials.",
+          "format": "string",
+          "name": "TWEEKIT_MINER_NOAUTH"
+        },
+        {
+          "description": "Optional comma-separated list of trusted private LAN Miner Renderery hostnames or IPs permitted under TWEEKIT_LOCAL_ONLY=1.",
+          "format": "string",
+          "name": "TWEEKIT_ONPREM_HOSTS"
+        },
+        {
+          "description": "Optional flag ('1' or '0'). When '1', convert_file refuses to upload local files unless routed to a local or on-prem Miner Renderery.",
+          "format": "string",
+          "name": "TWEEKIT_REQUIRE_LOCAL_MINER_FOR_FILES"
+        }
+      ],
+      "identifier": "tweekit",
+      "packageArguments": [
+        {
+          "name": "--transport",
+          "type": "named",
+          "value": "stdio"
+        }
+      ],
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.8.3"
+    }
+  ],
+  "provenance": {
+    "identity_key": "34672a0305",
+    "published_at": "2026-11-10T19:43:41.402585Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.equilibrium-team/tweekit",
+    "server_version": "1.8.3",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-10T19:43:41.402585Z"
+  },
+  "title": "TweekIT MCP Server",
+  "type": "mcp_server",
+  "version": "1.8.3"
+}

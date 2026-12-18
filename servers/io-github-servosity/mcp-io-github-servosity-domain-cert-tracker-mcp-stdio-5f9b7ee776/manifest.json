@@ -1,0 +1,79 @@
+{
+  "description": "Every client's domains and certificates in one inventory: what expires, unlocks or changes.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:57+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Servosity-domain-cert-tracker-mcp.stdio.5f9b7ee776",
+  "lifecycle": {
+    "reason": "Missing required package metadata (runtimeHint not provided and registryType='mcpb' not in the inference table)",
+    "status": "disabled"
+  },
+  "links": {
+    "documentation": "https://github.com/servosity/msp-skills",
+    "homepage": "https://github.com/servosity/msp-skills",
+    "repository": "https://github.com/servosity/msp-skills"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Servosity/domain-cert-tracker-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "https://rdap.org",
+          "description": "Optional server for single lookups. Leave the default; sweep always routes each domain to its registry. A server named here is reached even on a private address or another port.",
+          "name": "DOMAIN_CERT_TRACKER_BASE_URL"
+        },
+        {
+          "description": "Optional: binds the MCP server to an existing tenant-gated Printing Press client profile. Leave unset for a single-tenant install.",
+          "isSecret": true,
+          "name": "PRINTING_PRESS_CLIENT_PROFILE"
+        },
+        {
+          "description": "Optional. Set to exactly 1 to expose only read-only tools and refuse any state-changing call.",
+          "name": "DOMAIN_CERT_TRACKER_MCP_READ_ONLY"
+        },
+        {
+          "description": "Optional. Set to 1 to keep no local store or response cache; sweep is then refused.",
+          "name": "DOMAIN_CERT_TRACKER_NO_LOCAL_DATA"
+        },
+        {
+          "description": "Overrides the User-Agent the CLI sends to RDAP servers and crt.sh.",
+          "name": "DOMAIN_CERT_TRACKER_USER_AGENT"
+        },
+        {
+          "description": "Required only when running the MCP server with --transport http. Not needed for the default local stdio transport.",
+          "isSecret": true,
+          "name": "DOMAIN_CERT_TRACKER_MCP_HTTP_TOKEN"
+        }
+      ],
+      "fileSha256": "9173e6e77b84402855327d85af010ab6d9a7bf2fc4fc189e239e1e93e5ccd568",
+      "identifier": "https://github.com/Servosity/msp-skills/releases/download/domain-cert-tracker-v0.1.1/domain-cert-tracker-mcp.mcpb",
+      "registryType": "mcpb",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "5f9b7ee776",
+    "published_at": "2026-11-09T20:08:20.787733Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Servosity/domain-cert-tracker-mcp",
+    "server_version": "0.1.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-09T20:08:20.787733Z"
+  },
+  "title": "Domain and Certificate Tracker MCP",
+  "type": "mcp_server",
+  "version": "0.1.1"
+}

@@ -1,0 +1,99 @@
+{
+  "description": "AI firewall MCP server for Odoo 14-20: GDPR PII masking, guarded drafts and human approvals.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:46+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-makelele29-odoo-safe-mcp.stdio.a37fdd4ac7",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/makelele29/odoo-safe-mcp",
+    "homepage": "https://github.com/makelele29/odoo-safe-mcp",
+    "repository": "https://github.com/makelele29/odoo-safe-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "odoo-safe-mcp==3.1.3"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.makelele29/odoo-safe-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Base URL of your Odoo instance (e.g. https://company.odoo.com or http://127.0.0.1:8069).",
+          "format": "string",
+          "isRequired": true,
+          "name": "ODOO_URL"
+        },
+        {
+          "description": "Odoo database name.",
+          "format": "string",
+          "isRequired": true,
+          "name": "ODOO_DB"
+        },
+        {
+          "description": "Dedicated least-privilege AI bot login.",
+          "format": "string",
+          "isRequired": true,
+          "name": "ODOO_USERNAME"
+        },
+        {
+          "description": "Odoo API key for the AI bot user (stays local, never sent to Guard Cloud).",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "ODOO_API_KEY"
+        },
+        {
+          "description": "Optional Pro/Business licence key for Slack/Teams/Telegram human approvals and audit log.",
+          "format": "string",
+          "isSecret": true,
+          "name": "ODOO_SAFE_GUARD_KEY"
+        },
+        {
+          "description": "Optional GDPR PII shield for reads: off, mask, or strict.",
+          "format": "string",
+          "name": "ODOO_PII_MODE"
+        },
+        {
+          "description": "Optional comma-separated Odoo company IDs to lock all queries and writes.",
+          "format": "string",
+          "name": "ODOO_ALLOWED_COMPANY_IDS"
+        },
+        {
+          "description": "Optional max total amount for auto-approved drafts before escalating to human approval.",
+          "format": "string",
+          "name": "ODOO_DRAFT_MAX_AMOUNT"
+        }
+      ],
+      "identifier": "odoo-safe-mcp",
+      "registryType": "pypi",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "3.1.3"
+    }
+  ],
+  "provenance": {
+    "identity_key": "a37fdd4ac7",
+    "published_at": "2026-12-14T20:13:25.159058Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.makelele29/odoo-safe-mcp",
+    "server_version": "3.1.3",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-14T20:13:25.159058Z"
+  },
+  "title": "Odoo Safe MCP",
+  "type": "mcp_server",
+  "version": "3.1.3"
+}

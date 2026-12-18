@@ -1,0 +1,55 @@
+{
+  "description": "Self-hosted cron/heartbeat monitor on Cloudflare. Agents see overdue checks and ping their own runs.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:19:46+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.dev-unitwakes-lastping.sse.bcc5d1178b",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/unitwakes/lastping",
+    "homepage": "https://github.com/unitwakes/lastping",
+    "repository": "https://github.com/unitwakes/lastping"
+  },
+  "mcp_registration": {
+    "server": {
+      "transport": "SSE",
+      "url": "https://{lastping_host}/mcp"
+    }
+  },
+  "name": "dev.unitwakes/lastping",
+  "provenance": {
+    "identity_key": "bcc5d1178b",
+    "published_at": "2026-12-10T21:17:35.725676Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "dev.unitwakes/lastping",
+    "server_version": "1.2.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-10T21:17:35.725676Z"
+  },
+  "remotes": [
+    {
+      "headers": [
+        {
+          "description": "Bearer <PING_KEY> (the secret you set when deploying)",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "Authorization"
+        }
+      ],
+      "type": "streamable-http",
+      "url": "https://{lastping_host}/mcp",
+      "variables": {
+        "lastping_host": {
+          "description": "Hostname of YOUR deployed lastping Worker (one-click deploy in the README), e.g. lastping.you.workers.dev",
+          "isRequired": true
+        }
+      }
+    }
+  ],
+  "title": "lastping: dead-man's switch for cron jobs and agents",
+  "type": "mcp_server",
+  "version": "1.2.1"
+}

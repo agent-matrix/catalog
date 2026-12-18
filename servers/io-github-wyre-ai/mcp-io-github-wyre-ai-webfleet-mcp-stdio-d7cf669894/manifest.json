@@ -1,0 +1,104 @@
+{
+  "description": "Read-only MCP server for Bridgestone Webfleet (WEBFLEET.connect): vehicles, drivers, trips, events.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:05+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-WYRE-AI-webfleet-mcp.stdio.d7cf669894",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/WYRE-AI/webfleet-mcp",
+    "homepage": "https://github.com/WYRE-AI/webfleet-mcp",
+    "repository": "https://github.com/WYRE-AI/webfleet-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/wyre-ai/webfleet-mcp:v1.0.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.WYRE-AI/webfleet-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "WEBFLEET.connect account name.",
+          "format": "string",
+          "isRequired": true,
+          "name": "WEBFLEET_ACCOUNT"
+        },
+        {
+          "description": "Webfleet user with the WEBFLEET.connect access right (sent only via HTTP Basic Auth).",
+          "format": "string",
+          "isRequired": true,
+          "name": "WEBFLEET_USERNAME"
+        },
+        {
+          "description": "Password of that user (sent only via HTTP Basic Auth).",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "WEBFLEET_PASSWORD"
+        },
+        {
+          "description": "WEBFLEET.connect API key (exactly 36 characters).",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "WEBFLEET_API_KEY"
+        },
+        {
+          "default": "read",
+          "description": "Comma-separated tool tiers: read, write, and/or admin. Default is read only (admin off). Every tool in this server is read-tier today. The X-Conduit-Tool-Tiers request header can only narrow this set.",
+          "format": "string",
+          "name": "WEBFLEET_TOOL_TIERS"
+        },
+        {
+          "description": "Must be 'stdio' when run from the registry; the image defaults to 'http' for gateway hosting.",
+          "format": "string",
+          "isRequired": true,
+          "name": "MCP_TRANSPORT",
+          "value": "stdio"
+        },
+        {
+          "description": "Credential source: 'env' reads WEBFLEET_* locally; 'gateway' expects the X-Webfleet-* headers from the WYRE MCP Gateway and never reads env. The image sets 'gateway', so registry clients must set 'env'.",
+          "format": "string",
+          "isRequired": true,
+          "name": "AUTH_MODE",
+          "value": "env"
+        },
+        {
+          "default": "info",
+          "description": "Log verbosity: debug, info, warn, error",
+          "format": "string",
+          "name": "LOG_LEVEL"
+        }
+      ],
+      "identifier": "ghcr.io/wyre-ai/webfleet-mcp:v1.0.0",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "d7cf669894",
+    "published_at": "2026-12-02T14:07:48.328948Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.WYRE-AI/webfleet-mcp",
+    "server_version": "1.0.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-02T14:07:48.328948Z"
+  },
+  "title": "Webfleet",
+  "type": "mcp_server",
+  "version": "1.0.0"
+}

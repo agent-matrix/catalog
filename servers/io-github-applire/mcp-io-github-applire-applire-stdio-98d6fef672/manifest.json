@@ -1,0 +1,172 @@
+{
+  "description": "Self-hosted job applications: vault, truthfulness audit, CVs. Needs a running Applire instance.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:08+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Applire-applire.stdio.98d6fef672",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/Applire/Applire",
+    "homepage": "https://github.com/Applire/Applire",
+    "repository": "https://github.com/Applire/Applire"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Join your running Applire instance's Docker network, so the server reaches its database.",
+            "isRequired": true,
+            "name": "--network",
+            "type": "named",
+            "value": "{instance_network}",
+            "variables": {
+              "instance_network": {
+                "default": "applire_default",
+                "description": "The instance's compose network (see `docker network ls`).",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "description": "Your instance's .env: database URL, LLM provider and key, base URL.",
+            "isRequired": true,
+            "name": "--env-file",
+            "type": "named",
+            "value": "{instance_env_file}",
+            "variables": {
+              "instance_env_file": {
+                "description": "Absolute path to the .env next to your Applire docker-compose.yml.",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "description": "The instance's uploads volume, so imported CVs and photos land where the instance keeps them.",
+            "isRequired": true,
+            "name": "--volume",
+            "type": "named",
+            "value": "{instance_uploads_volume}:/app/data/uploads",
+            "variables": {
+              "instance_uploads_volume": {
+                "default": "applire_applire_uploads",
+                "description": "The instance's uploads volume (see `docker volume ls`).",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "description": "Pass the agent token from the client environment into the container.",
+            "name": "-e",
+            "type": "named",
+            "value": "APPLIRE_AGENT_TOKEN"
+          },
+          "ghcr.io/applire/applire-backend:0.45.0-beta"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Applire/applire",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Your personal agent token: Applire \u2192 Settings \u2192 Tokens (shown once). The server refuses to start without it.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "APPLIRE_AGENT_TOKEN"
+        }
+      ],
+      "identifier": "ghcr.io/applire/applire-backend:0.45.0-beta",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "python"
+        },
+        {
+          "type": "positional",
+          "value": "-m"
+        },
+        {
+          "type": "positional",
+          "value": "applire.mcp"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Join your running Applire instance's Docker network, so the server reaches its database.",
+          "isRequired": true,
+          "name": "--network",
+          "type": "named",
+          "value": "{instance_network}",
+          "variables": {
+            "instance_network": {
+              "default": "applire_default",
+              "description": "The instance's compose network (see `docker network ls`).",
+              "isRequired": true
+            }
+          }
+        },
+        {
+          "description": "Your instance's .env: database URL, LLM provider and key, base URL.",
+          "isRequired": true,
+          "name": "--env-file",
+          "type": "named",
+          "value": "{instance_env_file}",
+          "variables": {
+            "instance_env_file": {
+              "description": "Absolute path to the .env next to your Applire docker-compose.yml.",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        },
+        {
+          "description": "The instance's uploads volume, so imported CVs and photos land where the instance keeps them.",
+          "isRequired": true,
+          "name": "--volume",
+          "type": "named",
+          "value": "{instance_uploads_volume}:/app/data/uploads",
+          "variables": {
+            "instance_uploads_volume": {
+              "default": "applire_applire_uploads",
+              "description": "The instance's uploads volume (see `docker volume ls`).",
+              "isRequired": true
+            }
+          }
+        },
+        {
+          "description": "Pass the agent token from the client environment into the container.",
+          "name": "-e",
+          "type": "named",
+          "value": "APPLIRE_AGENT_TOKEN"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "98d6fef672",
+    "published_at": "2026-11-10T05:18:24.370025Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Applire/applire",
+    "server_version": "0.45.0-beta",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-10T05:18:24.370025Z"
+  },
+  "title": "Applire",
+  "type": "mcp_server",
+  "version": "0.45.0-beta"
+}

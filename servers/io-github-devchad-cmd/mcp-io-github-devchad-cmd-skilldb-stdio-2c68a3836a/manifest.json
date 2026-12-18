@@ -1,7 +1,7 @@
 {
-  "description": "A registry of 5,900+ peer-authored skills any MCP agent can search and load on demand.",
+  "description": "Search and load AI agent skills. Free metadata; full content requires a Pro or Studio account.",
   "harvest": {
-    "last_seen_at": "2026-09-14T07:54:31+00:00",
+    "last_seen_at": "2026-12-18T14:22:00+00:00",
     "seen_in_latest_run": true
   },
   "id": "mcp.io-github-devchad-cmd-skilldb.stdio.2c68a3836a",
@@ -18,6 +18,15 @@
       "exec": {
         "cmd": [
           "npx",
+          {
+            "type": "positional",
+            "value": "--yes"
+          },
+          {
+            "description": "Makes the following generated skilldb@0.8.3 identifier an npm package selection; the command is skilldb-mcp.",
+            "type": "positional",
+            "value": "--package"
+          },
           "skilldb@0.8.3"
         ],
         "env": {}
@@ -28,9 +37,35 @@
   "name": "io.github.devchad-cmd/skilldb",
   "packages": [
     {
+      "environmentVariables": [
+        {
+          "description": "Optional for local metadata search; full skill content requires a Pro or Studio API key. Get a key at skilldb.dev/api-access.",
+          "isSecret": true,
+          "name": "SKILLDB_API_KEY"
+        }
+      ],
       "identifier": "skilldb",
+      "packageArguments": [
+        {
+          "description": "Run the MCP binary from the selected package instead of the interactive SkillDB CLI.",
+          "type": "positional",
+          "value": "skilldb-mcp"
+        }
+      ],
       "registryBaseUrl": "https://registry.npmjs.org",
       "registryType": "npm",
+      "runtimeArguments": [
+        {
+          "type": "positional",
+          "value": "--yes"
+        },
+        {
+          "description": "Makes the following generated skilldb@0.8.3 identifier an npm package selection; the command is skilldb-mcp.",
+          "type": "positional",
+          "value": "--package"
+        }
+      ],
+      "runtimeHint": "npx",
       "transport": {
         "type": "stdio"
       },
@@ -39,14 +74,14 @@
   ],
   "provenance": {
     "identity_key": "2c68a3836a",
-    "published_at": "2026-06-22T23:50:41.446919Z",
+    "published_at": "2026-10-05T23:23:10.5536Z",
     "registry_base_url": "https://registry.modelcontextprotocol.io",
     "server_name": "io.github.devchad-cmd/skilldb",
-    "server_version": "0.8.3",
+    "server_version": "0.8.4-registry.1",
     "source": "mcp-registry",
-    "updated_at": "2026-06-22T23:50:41.446919Z"
+    "updated_at": "2026-10-05T23:23:10.5536Z"
   },
   "title": "SkillDB",
   "type": "mcp_server",
-  "version": "0.8.3"
+  "version": "0.8.4-registry.1"
 }

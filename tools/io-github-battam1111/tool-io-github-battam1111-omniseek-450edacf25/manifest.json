@@ -1,0 +1,96 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/battam1111/omniseek:v0.3.0"
+      }
+    }
+  ],
+  "description": "Give your AI agent what web search doesn't reach: podcasts and videos, Chinese communities, papers.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:10+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/Battam1111/omniseek",
+  "id": "tool.io-github-battam1111-omniseek.450edacf25",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/Battam1111/omniseek",
+    "homepage": "https://github.com/Battam1111/omniseek",
+    "repository": "https://github.com/Battam1111/omniseek"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Give your AI agent what web search doesn't reach: podcasts and videos, Chinese communities, papers.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.Battam1111/omniseek",
+      "request_type": "POST",
+      "url": "https://github.com/Battam1111/omniseek"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Serve HTTP on port 8765 of this machine only",
+            "name": "--publish",
+            "type": "named",
+            "value": "127.0.0.1:8765:8765"
+          },
+          {
+            "description": "Keep OmniSeek's state, including its bearer token, between runs",
+            "name": "--volume",
+            "type": "named",
+            "value": "{data_dir}:/root/.omniseek",
+            "variables": {
+              "data_dir": {
+                "default": "~/.omniseek-docker",
+                "description": "A folder on this machine for OmniSeek's state",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/battam1111/omniseek:v0.3.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Battam1111/omniseek",
+  "provenance": {
+    "identity_key": "7e923704c0",
+    "promoted_from": "mcp.io-github-Battam1111-omniseek.stdio.7e923704c0",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Battam1111/omniseek",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-Battam1111-omniseek.stdio.7e923704c0",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/Battam1111/omniseek",
+  "summary": "Give your AI agent what web search doesn't reach: podcasts and videos, Chinese communities, papers.",
+  "tags": [
+    "doesn",
+    "give",
+    "omniseek",
+    "podcasts",
+    "reach",
+    "search",
+    "what"
+  ],
+  "title": "OmniSeek",
+  "type": "tool",
+  "version": "0.3.0"
+}

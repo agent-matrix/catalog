@@ -1,0 +1,85 @@
+{
+  "description": "Read-only Keeper MSP posture across every client, with history, a change feed and no path to a",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:57+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Servosity-keeper-mcp.stdio.c72a3c1c81",
+  "lifecycle": {
+    "reason": "Missing required package metadata (runtimeHint not provided and registryType='mcpb' not in the inference table)",
+    "status": "disabled"
+  },
+  "links": {
+    "documentation": "https://github.com/servosity/msp-skills",
+    "homepage": "https://github.com/servosity/msp-skills",
+    "repository": "https://github.com/servosity/msp-skills"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Servosity/keeper-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "The Keeper Commander Service Mode API key service-create printed. It is sent only to your Service Mode host.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "KEEPER_API_KEY"
+        },
+        {
+          "default": "https://localhost:9090",
+          "description": "Your Keeper Commander Service Mode host, e.g. https://keeper-svc.example.internal:9090 (https only; run Service Mode with TLS).",
+          "isRequired": true,
+          "name": "KEEPER_BASE_URL"
+        },
+        {
+          "description": "Optional. Set to exactly 1 to remove every MCP tool that writes this connector's local files. Keeper reads stay available.",
+          "name": "KEEPER_MCP_READ_ONLY"
+        },
+        {
+          "description": "Optional. Set to 1 to refuse posture report, the one command that saves Keeper data locally. Live reads still work.",
+          "name": "KEEPER_NO_LOCAL_DATA"
+        },
+        {
+          "description": "Required only when running the MCP server with --transport http (a remote or hosted deployment). Callers must send a matching Authorization: Bearer header. Not needed for the default local stdio transport.",
+          "isSecret": true,
+          "name": "KEEPER_MCP_HTTP_TOKEN"
+        },
+        {
+          "description": "Optional. Overrides the User-Agent the client sends to your Service Mode host.",
+          "name": "KEEPER_USER_AGENT"
+        },
+        {
+          "description": "Optional. The name of a client profile to bind this MCP server to.",
+          "name": "PRINTING_PRESS_CLIENT_PROFILE"
+        }
+      ],
+      "fileSha256": "0f6c75145d4adfeda7a7e8727d128093a3ffe90fd1b210a64315196a94ad20fd",
+      "identifier": "https://github.com/Servosity/msp-skills/releases/download/keeper-v0.1.4/keeper-mcp.mcpb",
+      "registryType": "mcpb",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.4"
+    }
+  ],
+  "provenance": {
+    "identity_key": "c72a3c1c81",
+    "published_at": "2026-12-17T18:00:33.226771Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Servosity/keeper-mcp",
+    "server_version": "0.1.4",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-17T18:00:33.226771Z"
+  },
+  "title": "Keeper Security MCP",
+  "type": "mcp_server",
+  "version": "0.1.4"
+}

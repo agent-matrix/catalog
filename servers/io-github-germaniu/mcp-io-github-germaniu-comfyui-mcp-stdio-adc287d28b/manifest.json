@@ -1,0 +1,75 @@
+{
+  "description": "MCP server that wraps ComfyUI (SDXL/Wan 2.2) for image and short-video generation.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:26+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-GermaniU-comfyui-mcp.stdio.adc287d28b",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/GermaniU/comfyui-mcp",
+    "homepage": "https://github.com/GermaniU/comfyui-mcp",
+    "repository": "https://github.com/GermaniU/comfyui-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/germaniu/comfyui-mcp:0.1.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.GermaniU/comfyui-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "http://127.0.0.1:8188",
+          "description": "Loopback URL of the ComfyUI engine. Inside a container 127.0.0.1 is the container itself, so point it at the host running ComfyUI (e.g. http://host.docker.internal:8188 or the LAN IP).",
+          "format": "string",
+          "name": "COMFYUI_URL"
+        },
+        {
+          "description": "LAN base URL used to build direct image download links.",
+          "format": "string",
+          "name": "COMFYUI_PUBLIC_URL"
+        },
+        {
+          "description": "Only applies when the container runs in HTTP mode. If set, every HTTP request must carry an Authorization: Bearer header.",
+          "format": "string",
+          "isSecret": true,
+          "name": "MCP_AUTH_TOKEN"
+        }
+      ],
+      "identifier": "ghcr.io/germaniu/comfyui-mcp:0.1.1",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "--stdio"
+        }
+      ],
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "adc287d28b",
+    "published_at": "2026-10-17T09:53:39.869467Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.GermaniU/comfyui-mcp",
+    "server_version": "0.1.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-17T09:53:39.869467Z"
+  },
+  "title": "ComfyUI MCP",
+  "type": "mcp_server",
+  "version": "0.1.1"
+}

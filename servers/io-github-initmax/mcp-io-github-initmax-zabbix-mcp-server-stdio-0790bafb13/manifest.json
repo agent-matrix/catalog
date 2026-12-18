@@ -1,0 +1,93 @@
+{
+  "description": "The complete Zabbix API as MCP tools: 250+ tools, Zabbix 5.0 to 8.0, self-hosted, OAuth 2.1",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:28+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-initMAX-zabbix-mcp-server.stdio.0790bafb13",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/initMAX/zabbix-mcp-server",
+    "homepage": "https://github.com/initMAX/zabbix-mcp-server",
+    "repository": "https://github.com/initMAX/zabbix-mcp-server"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/initmax/zabbix-mcp-server:1.48"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.initMAX/zabbix-mcp-server",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Address of your Zabbix frontend, for example https://zabbix.example.com",
+          "isRequired": true,
+          "name": "ZABBIX_URL"
+        },
+        {
+          "description": "API token of the Zabbix user the server works as (Zabbix: Users - API tokens)",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "ZABBIX_API_TOKEN"
+        },
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "default": "true",
+          "description": "true: the assistant can only read from Zabbix. false: it can also create, change and delete",
+          "name": "ZABBIX_READ_ONLY"
+        },
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "default": "true",
+          "description": "Set to false only for a self-signed certificate of your Zabbix",
+          "name": "ZABBIX_VERIFY_SSL"
+        }
+      ],
+      "identifier": "ghcr.io/initmax/zabbix-mcp-server:1.48",
+      "packageArguments": [
+        {
+          "name": "--config",
+          "type": "named",
+          "value": "/etc/zabbix-mcp/config.toml"
+        },
+        {
+          "name": "--transport",
+          "type": "named",
+          "value": "stdio"
+        }
+      ],
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "0790bafb13",
+    "published_at": "2026-12-11T11:46:38.936852Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.initMAX/zabbix-mcp-server",
+    "server_version": "1.48.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-11T11:46:38.936852Z"
+  },
+  "title": "Zabbix MCP Server by initMAX",
+  "type": "mcp_server",
+  "version": "1.48.0"
+}

@@ -1,0 +1,94 @@
+{
+  "description": "Self-hosted AI agent platform: each call held to a declaration, risky ones approved, all logged.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:52+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Quilzo-quilzo.stdio.b8450af65f",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/Quilzo/Quilzo",
+    "homepage": "https://github.com/Quilzo/Quilzo",
+    "repository": "https://github.com/Quilzo/Quilzo"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "The Docker volume holding the Quilzo installation, as INSTALL makes it",
+            "isRequired": true,
+            "name": "--volume",
+            "type": "named",
+            "value": "{volume}:/srv",
+            "variables": {
+              "volume": {
+                "default": "quilzo",
+                "description": "The volume's name",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/quilzo/quilzo:0.1.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Quilzo/quilzo",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "A Quilzo token (quilzo token issue). The agent may do what the token's holder may, and every call is recorded.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "QUILZO_TOKEN"
+        }
+      ],
+      "identifier": "ghcr.io/quilzo/quilzo:0.1.1",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "The Docker volume holding the Quilzo installation, as INSTALL makes it",
+          "isRequired": true,
+          "name": "--volume",
+          "type": "named",
+          "value": "{volume}:/srv",
+          "variables": {
+            "volume": {
+              "default": "quilzo",
+              "description": "The volume's name",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "b8450af65f",
+    "published_at": "2026-12-02T22:03:16.248441Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Quilzo/quilzo",
+    "server_version": "0.1.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-02T22:03:16.248441Z"
+  },
+  "title": "Quilzo",
+  "type": "mcp_server",
+  "version": "0.1.1"
+}

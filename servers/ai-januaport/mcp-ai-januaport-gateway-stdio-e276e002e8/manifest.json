@@ -1,0 +1,55 @@
+{
+  "description": "The self-hosted governance layer between your AI agents and your business systems, on your rules.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:18:05+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.ai-januaport-gateway.stdio.e276e002e8",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {},
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/januaport/januaport:0.114.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "ai.januaport/gateway",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Vault master key, 64 hex characters. Optional: if unset, the gateway generates one at first start and prints it once in the startup log. Keep it safe and set it explicitly in production. The admin password is set in the admin UI on first access, not through an environment variable.",
+          "format": "string",
+          "isSecret": true,
+          "name": "JNPT_MASTER_KEY"
+        }
+      ],
+      "identifier": "ghcr.io/januaport/januaport:0.114.0",
+      "registryType": "oci",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:8484/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "e276e002e8",
+    "published_at": "2026-12-07T08:52:23.893774Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "ai.januaport/gateway",
+    "server_version": "0.114.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-07T08:52:23.893774Z"
+  },
+  "title": "JanuaPort Gateway",
+  "type": "mcp_server",
+  "version": "0.114.0"
+}

@@ -1,7 +1,7 @@
 {
-  "description": "Generate org charts, MCD/ERD data models, and C4 architecture diagrams \u2014 pilot OrgGen AI via MCP.",
+  "description": "Project steering for IT teams: one source of truth people and AI agents share asynchronously.",
   "harvest": {
-    "last_seen_at": "2026-09-14T07:53:09+00:00",
+    "last_seen_at": "2026-12-18T14:18:07+00:00",
     "seen_in_latest_run": true
   },
   "id": "mcp.ai-orggen-orggen.sse.2485b9cc39",
@@ -9,9 +9,9 @@
     "status": "active"
   },
   "links": {
-    "documentation": "https://github.com/ms-spown/orgschema-ai",
-    "homepage": "https://github.com/ms-spown/orgschema-ai",
-    "repository": "https://github.com/ms-spown/orgschema-ai"
+    "documentation": "https://github.com/OrgGen-AI/orggen-mcp",
+    "homepage": "https://github.com/OrgGen-AI/orggen-mcp",
+    "repository": "https://github.com/OrgGen-AI/orggen-mcp"
   },
   "mcp_registration": {
     "server": {
@@ -22,24 +22,24 @@
   "name": "ai.orggen/orggen",
   "provenance": {
     "identity_key": "2485b9cc39",
-    "published_at": "2026-05-17T19:54:05.296818Z",
+    "published_at": "2026-11-29T23:55:42.920596Z",
     "registry_base_url": "https://registry.modelcontextprotocol.io",
     "server_name": "ai.orggen/orggen",
-    "server_version": "1.0.0",
+    "server_version": "1.0.4",
     "source": "mcp-registry",
-    "updated_at": "2026-05-17T19:54:05.296818Z"
+    "updated_at": "2026-11-29T23:55:42.920596Z"
   },
   "remotes": [
     {
       "headers": [
         {
-          "description": "Bearer token. Generate an API key from https://www.orggen.ai/settings (Pro plan required).",
+          "description": "API key, sent as a bearer token in the Authorization header. Create it at https://www.orggen.ai/settings/api-keys with a free account (500 requests/day per account; higher limits on paid plans). Claude and ChatGPT can connect by OAuth instead, as a custom connector with the server address alone.",
           "isRequired": true,
           "isSecret": true,
           "name": "Authorization"
         },
         {
-          "description": "Optional. UUID of the project to operate on. If omitted, the key's stored active_project_id is used \u2014 set it once via the set_active_project tool and forget. Override per-call by passing this header.",
+          "description": "Optional. UUID of a project to bind this connection to: a call that does not name its project acts on it. A key carries no project; without this header, each call names its project with the expectedProjectId tool argument, which takes precedence over this header.",
           "name": "X-Project-Id"
         }
       ],
@@ -49,5 +49,5 @@
   ],
   "title": "OrgGen AI",
   "type": "mcp_server",
-  "version": "1.0.0"
+  "version": "1.0.4"
 }

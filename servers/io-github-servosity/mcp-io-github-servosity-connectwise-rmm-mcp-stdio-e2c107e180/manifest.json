@@ -1,0 +1,99 @@
+{
+  "description": "ConnectWise RMM (Asio) MCP: offline agents, patch posture, and script runs across every client.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:56+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Servosity-connectwise-rmm-mcp.stdio.e2c107e180",
+  "lifecycle": {
+    "reason": "Missing required package metadata (runtimeHint not provided and registryType='mcpb' not in the inference table)",
+    "status": "disabled"
+  },
+  "links": {
+    "documentation": "https://github.com/servosity/msp-skills",
+    "homepage": "https://github.com/servosity/msp-skills",
+    "repository": "https://github.com/servosity/msp-skills"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Servosity/connectwise-rmm-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "ConnectWise RMM (Asio) API client ID from Integrations > API Access in the ConnectWise portal. Its prefix picks the region (0e30 North America, 0e31 Europe, 0e32 Australia).",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "CONNECTWISE_RMM_CLIENT_ID"
+        },
+        {
+          "description": "Client secret paired with the API client ID. The connector exchanges the pair for a short-lived bearer token.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "CONNECTWISE_RMM_CLIENT_SECRET"
+        },
+        {
+          "description": "Space-separated scopes to request. Leave blank to request every scope the connector uses; if your API key lacks one, the whole token request fails, so paste the line `connectwise-rmm-cli scopes` prints.",
+          "name": "CONNECTWISE_RMM_OAUTH_SCOPE"
+        },
+        {
+          "description": "Leave blank to follow the client ID's region (NA openapi.service.itsupport247.net, EU openapi.service.euplatform.connectwise.com, AU openapi.service.auplatform.connectwise.com). Set it only to pin a different host.",
+          "name": "CONNECTWISE_RMM_BASE_URL"
+        },
+        {
+          "description": "Leave blank to mint tokens at <base URL>/v1/token for your region. Set it only if ConnectWise gives you a different token endpoint.",
+          "name": "CONNECTWISE_RMM_TOKEN_URL"
+        },
+        {
+          "description": "Overrides the User-Agent the CLI sends on ConnectWise RMM requests. Leave blank to use the CLI's own.",
+          "name": "CONNECTWISE_RMM_USER_AGENT"
+        },
+        {
+          "default": "1",
+          "description": "Set to 1 to make the MCP server read-only: it drops its write tools (run, sync; import is never an MCP tool) and refuses any non-GET API call. Leave blank for the full tool set.",
+          "name": "CONNECTWISE_RMM_MCP_READ_ONLY"
+        },
+        {
+          "description": "Required only when running the MCP server with --transport http (a remote or hosted deployment). Callers must send a matching Authorization: Bearer header. Not needed for the default local stdio transport that Claude Desktop uses.",
+          "isSecret": true,
+          "name": "CONNECTWISE_RMM_MCP_HTTP_TOKEN"
+        },
+        {
+          "description": "Optional. Set to 1 to keep no local copy of API responses: reads go to the API and the response cache is off.",
+          "name": "CONNECTWISE_RMM_NO_LOCAL_DATA"
+        },
+        {
+          "description": "Leave blank. This connector registers no tenant-gated profile source, so the value is read but changes nothing; one MCP server serves the one API key it is given.",
+          "isSecret": true,
+          "name": "PRINTING_PRESS_CLIENT_PROFILE"
+        }
+      ],
+      "fileSha256": "51e5f11f3c923bf71b54ca3326ea81be7e33a41c788fa8c6ca026dcf83e4790e",
+      "identifier": "https://github.com/Servosity/msp-skills/releases/download/connectwise-rmm-v0.1.7/connectwise-rmm-mcp.mcpb",
+      "registryType": "mcpb",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.7"
+    }
+  ],
+  "provenance": {
+    "identity_key": "e2c107e180",
+    "published_at": "2026-11-11T09:40:44.64106Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Servosity/connectwise-rmm-mcp",
+    "server_version": "0.1.7",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-11T09:40:44.64106Z"
+  },
+  "title": "ConnectWise RMM MCP",
+  "type": "mcp_server",
+  "version": "0.1.7"
+}

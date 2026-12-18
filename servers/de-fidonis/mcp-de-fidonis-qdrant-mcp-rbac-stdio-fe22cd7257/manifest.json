@@ -1,0 +1,78 @@
+{
+  "description": "Role-based access to your Qdrant vector store, via MCP. OIDC in, scoped JWTs out.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:19:35+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.de-fidonis-qdrant-mcp-rbac.stdio.fe22cd7257",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/Fidonis/qdrant-mcp-rbac",
+    "homepage": "https://github.com/Fidonis/qdrant-mcp-rbac",
+    "repository": "https://github.com/Fidonis/qdrant-mcp-rbac"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/fidonis/qdrant-mcp-rbac:0.4.3"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "de.fidonis/qdrant-mcp-rbac",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "OIDC issuer / realm URL, e.g. https://kc.example.com/realms/myrealm",
+          "format": "string",
+          "isRequired": true,
+          "name": "OIDC_ISSUER_URL"
+        },
+        {
+          "description": "Expected aud claim of incoming access tokens, e.g. mcp-server",
+          "format": "string",
+          "isRequired": true,
+          "name": "OIDC_AUDIENCE"
+        },
+        {
+          "description": "Qdrant HTTP endpoint, e.g. http://qdrant:6333",
+          "format": "string",
+          "isRequired": true,
+          "name": "QDRANT_URL"
+        },
+        {
+          "description": "HS256 signing secret, at least 32 bytes; must equal Qdrant's service.api_key",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "QDRANT_JWT_SECRET"
+        }
+      ],
+      "identifier": "ghcr.io/fidonis/qdrant-mcp-rbac:0.4.3",
+      "registryType": "oci",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:8000/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "fe22cd7257",
+    "published_at": "2026-11-30T10:12:15.675604Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "de.fidonis/qdrant-mcp-rbac",
+    "server_version": "0.4.3",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-30T10:12:15.675604Z"
+  },
+  "title": "Qdrant RBAC",
+  "type": "mcp_server",
+  "version": "0.4.3"
+}

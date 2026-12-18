@@ -1,0 +1,77 @@
+{
+  "description": "MCP server for AlertOps' incident alerting/on-call API.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:05+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-WYRE-AI-alertops-mcp.stdio.0b36330f9a",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/WYRE-AI/alertops-mcp",
+    "homepage": "https://github.com/WYRE-AI/alertops-mcp",
+    "repository": "https://github.com/WYRE-AI/alertops-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/wyre-ai/alertops-mcp:v1.0.3"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.WYRE-AI/alertops-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "AlertOps API key, sent as the `APIKey` query parameter on every REST call. Generate one under Account Settings -> Configurations -> Integrations -> API.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "ALERTOPS_API_KEY"
+        },
+        {
+          "default": "stdio",
+          "description": "Transport mode for the server. Set to 'stdio' for local CLI use; the image defaults to 'http' for gateway hosting.",
+          "format": "string",
+          "name": "MCP_TRANSPORT"
+        },
+        {
+          "default": "env",
+          "description": "Credential source: 'env' reads vars locally, 'gateway' expects header injection from the WYRE MCP Gateway.",
+          "format": "string",
+          "name": "AUTH_MODE"
+        },
+        {
+          "default": "info",
+          "description": "Log verbosity: debug, info, warn, error",
+          "format": "string",
+          "name": "LOG_LEVEL"
+        }
+      ],
+      "identifier": "ghcr.io/wyre-ai/alertops-mcp:v1.0.3",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "0b36330f9a",
+    "published_at": "2026-11-20T18:39:14.11599Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.WYRE-AI/alertops-mcp",
+    "server_version": "1.0.3",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-20T18:39:14.11599Z"
+  },
+  "title": "AlertOps",
+  "type": "mcp_server",
+  "version": "1.0.3"
+}

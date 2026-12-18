@@ -1,0 +1,148 @@
+{
+  "description": "Identity-scoped schema selection for text-to-SQL. Returns only the tables the caller may read.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:20+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-ashishsinha1602-schemagate.stdio.409c056575",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/ashishsinha1602/schemagate",
+    "homepage": "https://github.com/ashishsinha1602/schemagate",
+    "repository": "https://github.com/ashishsinha1602/schemagate"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "python",
+          "schemagate-mcp==1.26.5"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.ashishsinha1602/schemagate",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "choices": [
+            "demo",
+            "postgresql",
+            "mysql",
+            "mssql",
+            "oracle",
+            "sqlite",
+            "duckdb",
+            "snowflake",
+            "databricks",
+            "bigquery"
+          ],
+          "default": "demo",
+          "description": "Database type. 'demo' is a built-in sample database: nothing else to fill in",
+          "isRequired": true,
+          "name": "SCHEMAGATE_DB_TYPE"
+        },
+        {
+          "description": "Host name or IP. Snowflake: account id. Databricks: workspace host. BigQuery: project id. Empty for demo, SQLite, DuckDB",
+          "name": "SCHEMAGATE_DB_HOST"
+        },
+        {
+          "description": "Port. Empty for the usual one (PostgreSQL 5432, MySQL 3306, SQL Server 1433, Oracle 1521)",
+          "name": "SCHEMAGATE_DB_PORT"
+        },
+        {
+          "description": "User name (a read-only user is best). Databricks: empty",
+          "name": "SCHEMAGATE_DB_USER"
+        },
+        {
+          "description": "Password, typed as it is (no URL encoding needed). Databricks: personal access token. Snowflake: password or access token, empty with a key pair",
+          "isSecret": true,
+          "name": "SCHEMAGATE_DB_PASSWORD"
+        },
+        {
+          "description": "Database name. Oracle: service name or connect string. SQLite/DuckDB: file path. Databricks: catalog or catalog.schema. BigQuery: dataset",
+          "name": "SCHEMAGATE_DB_NAME"
+        },
+        {
+          "description": "Oracle only: the name of a connection saved in SQL Developer for VS Code or SQLcl. Fills host, port, service and user; type its password above",
+          "name": "SCHEMAGATE_DB_CONNECTION"
+        },
+        {
+          "description": "Extra settings as key=value&key=value. Databricks: http_path=/sql/1.0/warehouses/<id>. Snowflake: warehouse=WH&role=R, and private_key_file=/path/key.p8 for key-pair sign-in",
+          "name": "SCHEMAGATE_DB_OPTIONS"
+        },
+        {
+          "description": "Advanced: a full SQLAlchemy URL instead of the fields above. Leave empty to use the fields",
+          "isSecret": true,
+          "name": "SCHEMAGATE_DATABASE_URL"
+        },
+        {
+          "default": "0",
+          "description": "1 = show each caller only the tables and columns its database GRANTs allow (the client must send the caller's identity)",
+          "name": "SCHEMAGATE_RESTRICT_FROM_GRANTS"
+        },
+        {
+          "default": "0",
+          "description": "1 = a model reorders the top 20 tables before the pick (better picks on large or cryptic schemas). Needs the three fields below. Sends table names and descriptions, never rows",
+          "name": "SCHEMAGATE_MCP_RERANK"
+        },
+        {
+          "choices": [
+            "none",
+            "anthropic",
+            "openai",
+            "gemini",
+            "oci",
+            "local"
+          ],
+          "default": "none",
+          "description": "Model provider for reranking. 'none' = no model, selection stays local",
+          "name": "SCHEMAGATE_MCP_PROVIDER"
+        },
+        {
+          "description": "Model name at that provider, as the provider spells it. A small fast model is enough. Empty when the provider is 'none'",
+          "name": "SCHEMAGATE_MCP_MODEL"
+        },
+        {
+          "description": "API key for that provider (anthropic, openai, gemini). Empty for none, oci and local, or when the provider's own key variable is already set",
+          "isSecret": true,
+          "name": "SCHEMAGATE_MCP_API_KEY"
+        }
+      ],
+      "identifier": "schemagate-mcp",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "-m"
+        },
+        {
+          "type": "positional",
+          "value": "schemagate.mcp_server"
+        }
+      ],
+      "registryType": "pypi",
+      "runtimeHint": "python",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.26.5"
+    }
+  ],
+  "provenance": {
+    "identity_key": "409c056575",
+    "published_at": "2026-12-15T03:21:22.952792Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.ashishsinha1602/schemagate",
+    "server_version": "1.26.5",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-15T03:21:22.952792Z"
+  },
+  "title": "schemagate",
+  "type": "mcp_server",
+  "version": "1.26.5"
+}

@@ -1,0 +1,292 @@
+{
+  "description": "Zero-trust RouterOS v7 HTTPS REST MCP: 29 tools (25 RO, 4 Mut), Safe Mode 60s, 36 CIS & SARIF.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:10+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-tecno-consultores-mcp-mikrotik-rest.stdio.720d80065a",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/tecno-consultores/mcp-mikrotik-rest",
+    "homepage": "https://github.com/tecno-consultores/mcp-mikrotik-rest",
+    "repository": "https://github.com/tecno-consultores/mcp-mikrotik-rest"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@sinfallas/mcp-mikrotik-rest@2.0.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.tecno-consultores/mcp-mikrotik-rest",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Target MikroTik RouterOS v7.13+ HTTPS host or URL (single-router mode).",
+          "name": "MIKROTIK_HOST",
+          "placeholder": "https://192.168.88.1"
+        },
+        {
+          "default": "443",
+          "description": "Optional HTTPS REST port override in single-router mode (default 443).",
+          "name": "MIKROTIK_PORT"
+        },
+        {
+          "default": "default",
+          "description": "Optional router_id slug in single-router mode (default 'default').",
+          "name": "MIKROTIK_ROUTER_ID",
+          "placeholder": "edge-01"
+        },
+        {
+          "choices": [
+            "EDGE_BGP",
+            "CORE",
+            "BRAS",
+            "ACCESS",
+            "CAPSMAN",
+            "CORP"
+          ],
+          "default": "CORP",
+          "description": "Logical router role in single-router mode (EDGE_BGP, CORE, BRAS, ACCESS, CAPSMAN, CORP).",
+          "name": "MIKROTIK_ROLE"
+        },
+        {
+          "description": "Optional comma-separated tags for RBAC allowed_tags filtering in single-router mode.",
+          "name": "MIKROTIK_TAGS",
+          "placeholder": "prod,edge"
+        },
+        {
+          "description": "Least-privilege RouterOS REST API username.",
+          "name": "MIKROTIK_USERNAME",
+          "placeholder": "mcp-ro"
+        },
+        {
+          "description": "RouterOS REST API password (kept strictly in process memory).",
+          "isSecret": true,
+          "name": "MIKROTIK_PASSWORD"
+        },
+        {
+          "description": "Path to 0600 JSON or YAML multi-router fleet inventory file using password_env references.",
+          "name": "MIKROTIK_INVENTORY_FILE",
+          "placeholder": "~/.config/mcp-mikrotik-rest/routers.yaml"
+        },
+        {
+          "description": "SHA-256 TOFU TLS certificate fingerprint pin (64 hex chars, colons allowed) for RouterOS HTTPS.",
+          "name": "MIKROTIK_TLS_FINGERPRINT_SHA256",
+          "placeholder": "a1b2c3... (64 hex chars)"
+        },
+        {
+          "description": "Optional PEM CA bundle path for validating MikroTik RouterOS HTTPS certificates.",
+          "name": "MIKROTIK_CA_CERT_PATH",
+          "placeholder": "~/.config/mcp-mikrotik-rest/ca.pem"
+        },
+        {
+          "choices": [
+            "false",
+            "true"
+          ],
+          "default": "false",
+          "description": "Explicit lab-only opt-in to disable TLS certificate verification (default false).",
+          "name": "MIKROTIK_ALLOW_INSECURE_TLS"
+        },
+        {
+          "choices": [
+            "false",
+            "true"
+          ],
+          "default": "false",
+          "description": "Optional opt-in for Kubernetes/Secret-mount symlinks where 0600 mode checks cannot apply (default false).",
+          "name": "MIKROTIK_SKIP_PERMS_CHECK"
+        },
+        {
+          "choices": [
+            "false",
+            "true"
+          ],
+          "default": "false",
+          "description": "Disable external HTTPS calls (NVD, MikroTik docs, npmjs) when running air-gapped (accepts true/false/1/0; default false).",
+          "name": "MIKROTIK_OFFLINE"
+        },
+        {
+          "choices": [
+            "false",
+            "true"
+          ],
+          "default": "false",
+          "description": "Fail-closed global mutation gate (default false; multi-router inventory also requires per-router allow_writes: true).",
+          "name": "MIKROTIK_ENABLE_MUTATIONS"
+        },
+        {
+          "choices": [
+            "auto",
+            "elicitation-required",
+            "code-only"
+          ],
+          "default": "auto",
+          "description": "Human-in-the-loop approval policy for Safe Mode mutations (auto uses MCP elicitation when supported, falling back to confirmation_code).",
+          "name": "MIKROTIK_APPROVAL_MODE"
+        },
+        {
+          "choices": [
+            "full",
+            "noc-l1",
+            "isp-bras",
+            "core-routing",
+            "secops-audit"
+          ],
+          "default": "full",
+          "description": "Scoped MCP toolset profile exposed to clients (default full).",
+          "name": "MIKROTIK_TOOLSET_PROFILE"
+        },
+        {
+          "description": "Restricted root directory for golden .rsc baselines and opt-in compliance exports.",
+          "name": "MIKROTIK_BASELINES_DIR",
+          "placeholder": "~/.config/mcp-mikrotik-rest/baselines"
+        },
+        {
+          "description": "Optional Ed25519 PEM public key path for detached .sig verification in mikrotik_diff_config.",
+          "name": "MIKROTIK_BASELINE_PUBKEY_PATH",
+          "placeholder": "~/.config/mcp-mikrotik-rest/baseline-ed25519.pub.pem"
+        },
+        {
+          "default": "127.0.0.1",
+          "description": "Bind address for stateless Streamable HTTP mode (default 127.0.0.1).",
+          "name": "MCP_HTTP_HOST"
+        },
+        {
+          "default": "3000",
+          "description": "Bind port for stateless Streamable HTTP mode (default 3000).",
+          "name": "MCP_HTTP_PORT"
+        },
+        {
+          "description": "Optional canonical public HTTPS origin advertised in RFC 9728 OAuth Protected Resource metadata.",
+          "name": "MCP_HTTP_PUBLIC_URL",
+          "placeholder": "https://mcp.example.net"
+        },
+        {
+          "description": "Legacy single-tenant HTTP Bearer token (>= 32 chars) when RBAC/JWT files are not configured.",
+          "isSecret": true,
+          "name": "MCP_HTTP_BEARER_TOKEN"
+        },
+        {
+          "description": "Path to 0600 YAML/JSON multi-operator RBAC file referencing token_env variables, roles, and allowed_tags.",
+          "name": "MCP_HTTP_SCOPED_TOKENS_FILE",
+          "placeholder": "~/.config/mcp-mikrotik-rest/http-rbac.yaml"
+        },
+        {
+          "description": "Local PEM public key path for ES256/RS256 JWT verification (rejects alg:none and HS*).",
+          "name": "MCP_HTTP_JWT_PUBKEY_PATH",
+          "placeholder": "~/.config/mcp-mikrotik-rest/jwt-pub.pem"
+        },
+        {
+          "description": "Required expected JWT issuer (iss) claim when MCP_HTTP_JWT_PUBKEY_PATH is enabled.",
+          "name": "MCP_HTTP_JWT_ISSUER",
+          "placeholder": "https://idp.example.net"
+        },
+        {
+          "description": "Required expected JWT audience (aud) claim when MCP_HTTP_JWT_PUBKEY_PATH is enabled.",
+          "name": "MCP_HTTP_JWT_AUDIENCE",
+          "placeholder": "mcp-mikrotik-rest"
+        },
+        {
+          "description": "Required fail-closed comma-separated IPv4/IPv6 CIDR allowlist evaluated pre-route in HTTP mode.",
+          "name": "MCP_HTTP_ALLOWED_CIDRS",
+          "placeholder": "127.0.0.1/32,::1/128"
+        },
+        {
+          "description": "Optional comma-separated Host header allowlist (DNS-rebinding protection; required when binding non-loopback without MCP_HTTP_PUBLIC_URL).",
+          "name": "MCP_HTTP_ALLOWED_HOSTS",
+          "placeholder": "mcp.example.net,127.0.0.1"
+        },
+        {
+          "choices": [
+            "false",
+            "true"
+          ],
+          "default": "false",
+          "description": "Enable X-Forwarded-For extraction behind a trusted reverse proxy (default false; requires MCP_HTTP_TRUSTED_PROXY_CIDRS).",
+          "name": "MCP_HTTP_TRUST_PROXY"
+        },
+        {
+          "description": "Required comma-separated CIDR allowlist of reverse-proxy peers when MCP_HTTP_TRUST_PROXY=true.",
+          "name": "MCP_HTTP_TRUSTED_PROXY_CIDRS",
+          "placeholder": "127.0.0.1/32,::1/128"
+        },
+        {
+          "default": "1",
+          "description": "Number of trusted reverse-proxy hops when resolving rightmost X-Forwarded-For IP in HTTP mode (1..10, default 1).",
+          "name": "MCP_HTTP_TRUSTED_PROXY_HOPS"
+        },
+        {
+          "default": "60000",
+          "description": "Per-request HTTP execution timeout in milliseconds (100..300000, default 60000).",
+          "name": "MCP_HTTP_REQUEST_TIMEOUT_MS"
+        },
+        {
+          "description": "Optional symlink-safe append-only 0600 NDJSON HTTP audit log file path (auto-rotated).",
+          "name": "MCP_HTTP_AUDIT_LOG_PATH",
+          "placeholder": "~/.config/mcp-mikrotik-rest/http-audit.ndjson"
+        },
+        {
+          "default": "10485760",
+          "description": "Maximum NDJSON audit log size in bytes before rotation (default 10485760).",
+          "name": "MCP_HTTP_AUDIT_MAX_BYTES"
+        },
+        {
+          "description": "Optional HTTPS or loopback OpenTelemetry OTLP/HTTP JSON endpoint (zero-secret allowlisted span attributes).",
+          "name": "MCP_OTLP_ENDPOINT",
+          "placeholder": "http://127.0.0.1:4318/v1/traces"
+        },
+        {
+          "description": "Optional comma-separated key=value authentication headers sent to MCP_OTLP_ENDPOINT (never logged).",
+          "isSecret": true,
+          "name": "MCP_OTLP_HEADERS"
+        },
+        {
+          "description": "Optional NIST NVD v2.0 API key for higher CVE lookup rate limits.",
+          "isSecret": true,
+          "name": "NVD_API_KEY"
+        },
+        {
+          "choices": [
+            "debug",
+            "info",
+            "warn",
+            "error"
+          ],
+          "default": "info",
+          "description": "Structured stderr log verbosity (debug, info, warn, error; default info).",
+          "name": "LOG_LEVEL"
+        }
+      ],
+      "identifier": "@sinfallas/mcp-mikrotik-rest",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "2.0.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "720d80065a",
+    "published_at": "2026-12-13T13:21:59.318978Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.tecno-consultores/mcp-mikrotik-rest",
+    "server_version": "2.0.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-13T13:21:59.318978Z"
+  },
+  "title": "MikroTik RouterOS v7 REST MCP",
+  "type": "mcp_server",
+  "version": "2.0.0"
+}

@@ -1,0 +1,73 @@
+{
+  "description": "Remote MCP for Sonarr: TV library, health, queue, stuck-import triage, add series, searches.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:43+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-corytron-sonarr-remote-mcp.stdio.1439c61d66",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/corytron/sonarr-remote-mcp",
+    "homepage": "https://github.com/corytron/sonarr-remote-mcp",
+    "repository": "https://github.com/corytron/sonarr-remote-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/corytron/sonarr-remote-mcp:v1.0-beta.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.corytron/sonarr-remote-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Public https origin of this server; the MCP URL is this plus /mcp",
+          "isRequired": true,
+          "name": "SONARR_MCP_PUBLIC_URL"
+        },
+        {
+          "description": "Sonarr's URL as this container reaches it, http://<host>:8989 (plus any URL base)",
+          "isRequired": true,
+          "name": "SONARR_MCP_SONARR_URL"
+        },
+        {
+          "description": "Sonarr API key (Settings > General)",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "SONARR_MCP_SONARR_API_KEY"
+        },
+        {
+          "description": "true turns on delete_series (off by default)",
+          "name": "SONARR_MCP_ENABLE_DELETE"
+        }
+      ],
+      "identifier": "ghcr.io/corytron/sonarr-remote-mcp:v1.0-beta.2",
+      "registryType": "oci",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:8080/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "1439c61d66",
+    "published_at": "2026-12-15T01:39:02.689165Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.corytron/sonarr-remote-mcp",
+    "server_version": "1.0-beta.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-15T01:39:02.689165Z"
+  },
+  "title": "Sonarr Remote MCP",
+  "type": "mcp_server",
+  "version": "1.0-beta.2"
+}

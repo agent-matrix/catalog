@@ -1,0 +1,83 @@
+{
+  "description": "Read-only MCP server for the OpenAI Admin API: users, projects, key metadata, audit logs, usage.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:05+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-WYRE-AI-openai-admin-mcp.stdio.d8e9122dba",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/WYRE-AI/openai-admin-mcp",
+    "homepage": "https://github.com/WYRE-AI/openai-admin-mcp",
+    "repository": "https://github.com/WYRE-AI/openai-admin-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/wyre-ai/openai-admin-mcp:v1.0.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.WYRE-AI/openai-admin-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "OpenAI Admin API key (OpenAI Platform > Organization settings > Admin keys). Project keys (sk-proj-) are rejected.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "OPENAI_ADMIN_KEY"
+        },
+        {
+          "default": "read",
+          "description": "Comma-separated tool tiers. Every tool is read-only, so the only valid value is read (the default). The X-Conduit-Tool-Tiers request header can only narrow this set.",
+          "format": "string",
+          "name": "OPENAI_ADMIN_TOOL_TIERS"
+        },
+        {
+          "default": "stdio",
+          "description": "Set to 'stdio' for local CLI use; the image defaults to 'http' for gateway hosting.",
+          "format": "string",
+          "name": "MCP_TRANSPORT"
+        },
+        {
+          "default": "env",
+          "description": "Credential source: 'env' reads OPENAI_ADMIN_KEY locally; 'gateway' expects the X-OpenAI-Admin-Key header from the WYRE MCP Gateway and never reads env.",
+          "format": "string",
+          "name": "AUTH_MODE"
+        },
+        {
+          "default": "info",
+          "description": "Log verbosity: debug, info, warn, error",
+          "format": "string",
+          "name": "LOG_LEVEL"
+        }
+      ],
+      "identifier": "ghcr.io/wyre-ai/openai-admin-mcp:v1.0.2",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "d8e9122dba",
+    "published_at": "2026-12-17T01:39:36.190839Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.WYRE-AI/openai-admin-mcp",
+    "server_version": "1.0.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-17T01:39:36.190839Z"
+  },
+  "title": "OpenAI Admin",
+  "type": "mcp_server",
+  "version": "1.0.2"
+}

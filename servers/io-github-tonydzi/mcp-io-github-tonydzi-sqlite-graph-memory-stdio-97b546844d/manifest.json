@@ -1,0 +1,81 @@
+{
+  "description": "Recall over your markdown notes: vector search plus your [[wikilinks]] as a graph, in SQLite.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:18+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-tonydzi-sqlite-graph-memory.stdio.97b546844d",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/tonydzi/sqlite-graph-memory",
+    "homepage": "https://github.com/tonydzi/sqlite-graph-memory",
+    "repository": "https://github.com/tonydzi/sqlite-graph-memory"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          {
+            "description": "Recall needs the embedding and reranker models; the base package leaves them out to stay small.",
+            "name": "--with",
+            "type": "named",
+            "value": "sqlite-graph-memory[embeddings]==0.3.1"
+          },
+          "sqlite-graph-memory==0.3.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.tonydzi/sqlite-graph-memory",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Directory holding the index. Build it once with `sgm-index /path/to/notes`.",
+          "format": "filepath",
+          "isRequired": true,
+          "name": "BRAIN_INDEX_DIR"
+        },
+        {
+          "default": "./turnstate.db",
+          "description": "SQLite file for recall telemetry.",
+          "format": "filepath",
+          "name": "TURNSTATE_DB"
+        }
+      ],
+      "identifier": "sqlite-graph-memory",
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "runtimeArguments": [
+        {
+          "description": "Recall needs the embedding and reranker models; the base package leaves them out to stay small.",
+          "name": "--with",
+          "type": "named",
+          "value": "sqlite-graph-memory[embeddings]==0.3.1"
+        }
+      ],
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.3.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "97b546844d",
+    "published_at": "2026-10-19T13:37:21.78938Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.tonydzi/sqlite-graph-memory",
+    "server_version": "0.3.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-19T13:37:21.78938Z"
+  },
+  "title": "sqlite-graph-memory",
+  "type": "mcp_server",
+  "version": "0.3.1"
+}

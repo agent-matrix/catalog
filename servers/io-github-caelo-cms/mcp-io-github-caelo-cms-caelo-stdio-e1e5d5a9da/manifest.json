@@ -1,0 +1,79 @@
+{
+  "description": "Edit a self-hosted Caelo CMS site from your agent. Changes land in a draft; a human publishes.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:32+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-caelo-cms-caelo.stdio.e1e5d5a9da",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/caelo-cms/caelo-cms",
+    "homepage": "https://github.com/caelo-cms/caelo-cms",
+    "repository": "https://github.com/caelo-cms/caelo-cms"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "bunx",
+          "@caelo-cms/mcp-server@0.11.12"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.caelo-cms/caelo",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Your Caelo admin's https:// address, e.g. https://admin.example.com",
+          "format": "string",
+          "isRequired": true,
+          "name": "CAELO_ADMIN_URL"
+        },
+        {
+          "description": "MCP token minted at /settings/mcp on your install",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "CAELO_MCP_TOKEN"
+        },
+        {
+          "description": "Only for Google Cloud (IAP) installs; /settings/mcp shows the value",
+          "format": "string",
+          "name": "CAELO_IAP_SERVICE_ACCOUNT"
+        }
+      ],
+      "identifier": "@caelo-cms/mcp-server",
+      "packageArguments": [
+        {
+          "description": "Pass 'admin' for Power-MCP (the full tool catalogue, needs an admin-scoped token). Omit for caelo_chat.",
+          "type": "positional",
+          "valueHint": "admin"
+        }
+      ],
+      "registryType": "npm",
+      "runtimeHint": "bunx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.11.12"
+    }
+  ],
+  "provenance": {
+    "identity_key": "e1e5d5a9da",
+    "published_at": "2026-11-03T22:30:25.118892Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.caelo-cms/caelo",
+    "server_version": "0.11.12",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-03T22:30:25.118892Z"
+  },
+  "title": "Caelo CMS",
+  "type": "mcp_server",
+  "version": "0.11.12"
+}

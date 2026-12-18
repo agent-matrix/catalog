@@ -1,0 +1,80 @@
+{
+  "description": "The IDE for agents: read by symbol, edit against a revision, validate with your own build, revert.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:35+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-julianbei-jade.stdio.e17c42552e",
+  "lifecycle": {
+    "status": "deprecated"
+  },
+  "links": {
+    "documentation": "https://github.com/julianbei/jade",
+    "homepage": "https://github.com/julianbei/jade",
+    "repository": "https://github.com/julianbei/jade"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Mount the repository Jade should work on at /workspace",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={workspace},dst=/workspace",
+            "variables": {
+              "workspace": {
+                "description": "Absolute path of the repository on the host",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/julianbei/jade-mcp:v0.0.11"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.julianbei/jade",
+  "packages": [
+    {
+      "identifier": "ghcr.io/julianbei/jade-mcp:v0.0.11",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Mount the repository Jade should work on at /workspace",
+          "isRequired": true,
+          "name": "--mount",
+          "type": "named",
+          "value": "type=bind,src={workspace},dst=/workspace",
+          "variables": {
+            "workspace": {
+              "description": "Absolute path of the repository on the host",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "e17c42552e",
+    "published_at": "2026-09-14T21:52:43.827617Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.julianbei/jade",
+    "server_version": "0.0.11",
+    "source": "mcp-registry",
+    "updated_at": "2026-09-16T11:21:05.588503Z"
+  },
+  "title": "Jade",
+  "type": "mcp_server",
+  "version": "0.0.11"
+}

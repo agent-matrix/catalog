@@ -1,0 +1,79 @@
+{
+  "description": "ZStudio EIS MCP server: data validation, DRT, equivalent-circuit fitting, and plotting.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:09+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-fieldcure-zstudio.stdio.89567ce078",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {},
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "dnx",
+          "FieldCure.Mcp.ZStudio==1.0.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.fieldcure/zstudio",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "name": "ZSTUDIO_LICENSE_KEY",
+          "value": "{zstudio_license_key}",
+          "variables": {
+            "zstudio_license_key": {
+              "description": "ZStudio license key carrying the zstudio-ai (MCP) entitlement. Omit to use the fingerprint-bound server-issued trial.",
+              "isSecret": true
+            }
+          }
+        },
+        {
+          "name": "ZSTUDIO_WORKDIR",
+          "value": "{zstudio_workdir}",
+          "variables": {
+            "zstudio_workdir": {
+              "description": "Default folder for reading and writing .zstudy files when a tool is called without an explicit path. Defaults to a 'ZStudio' folder under your Documents. Paste a full folder path, e.g. C:\\Workspace"
+            }
+          }
+        },
+        {
+          "name": "ZSTUDIO_AUTOSAVE",
+          "value": "{zstudio_autosave}",
+          "variables": {
+            "zstudio_autosave": {
+              "description": "Auto-save each affected study to its .zstudy after every successful mutating tool call. On by default \u2014 leave empty. Set to 'off' to explore a study without modifying the file on disk (there is no undo once a change is saved); you must then call save_study explicitly to persist."
+            }
+          }
+        }
+      ],
+      "identifier": "FieldCure.Mcp.ZStudio",
+      "registryBaseUrl": "https://api.nuget.org/v3/index.json",
+      "registryType": "nuget",
+      "runtimeHint": "dnx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.0.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "89567ce078",
+    "published_at": "2026-10-15T06:42:28.520647Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.fieldcure/zstudio",
+    "server_version": "1.0.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-15T06:42:28.520647Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "1.0.0"
+}

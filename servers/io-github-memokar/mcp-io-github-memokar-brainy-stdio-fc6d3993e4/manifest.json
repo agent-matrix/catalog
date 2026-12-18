@@ -1,0 +1,67 @@
+{
+  "description": "Shared knowledge base + task queue so Claude, ChatGPT and other agents can work together safely.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:55+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-memokar-brainy.stdio.fc6d3993e4",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/memokar/brainy",
+    "homepage": "https://github.com/memokar/brainy",
+    "repository": "https://github.com/memokar/brainy"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/memokar/brainy:0.1.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.memokar/brainy",
+  "packages": [
+    {
+      "identifier": "ghcr.io/memokar/brainy:0.1.1",
+      "registryType": "oci",
+      "transport": {
+        "headers": [
+          {
+            "description": "Brainy service token (printed once on first container start: docker logs <container>)",
+            "isRequired": true,
+            "isSecret": true,
+            "name": "Authorization",
+            "value": "Bearer {brainy_token}",
+            "variables": {
+              "brainy_token": {
+                "description": "Brainy service token",
+                "isRequired": true,
+                "isSecret": true
+              }
+            }
+          }
+        ],
+        "type": "streamable-http",
+        "url": "http://localhost:8765/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "fc6d3993e4",
+    "published_at": "2026-10-07T10:40:53.948491Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.memokar/brainy",
+    "server_version": "0.1.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-07T10:40:53.948491Z"
+  },
+  "title": "Brainy",
+  "type": "mcp_server",
+  "version": "0.1.1"
+}

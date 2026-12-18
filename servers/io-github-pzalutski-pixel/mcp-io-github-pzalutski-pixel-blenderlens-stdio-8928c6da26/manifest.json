@@ -1,0 +1,125 @@
+{
+  "description": "MCP server that lets AI agents build, check, preview and export game assets in Blender",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:43+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-pzalutski-pixel-blenderlens.stdio.8928c6da26",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/pzalutski-pixel/blenderlens-mcp",
+    "homepage": "https://github.com/pzalutski-pixel/blenderlens-mcp",
+    "repository": "https://github.com/pzalutski-pixel/blenderlens-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "blenderlens-mcp==0.2.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.pzalutski-pixel/blenderlens",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Blender executable, for background sessions, install-addon, and the check command on a .blend; found on PATH or in the usual install folders when unset",
+          "format": "filepath",
+          "name": "BLENDER_BIN"
+        },
+        {
+          "choices": [
+            "auto",
+            "live",
+            "background"
+          ],
+          "default": "auto",
+          "description": "auto (the Blender window running the add-on if it responds, otherwise a background Blender), live, or background",
+          "format": "string",
+          "name": "BLENDERLENS_MODE"
+        },
+        {
+          "default": "127.0.0.1",
+          "description": "The address the server connects to for the BlenderLens add-on in live mode",
+          "format": "string",
+          "name": "BLENDERLENS_HOST"
+        },
+        {
+          "default": "9877",
+          "description": "The add-on's port, as set in its preferences",
+          "format": "number",
+          "name": "BLENDERLENS_PORT"
+        },
+        {
+          "description": "Overrides the token the server reads from the add-on's connection file (live-<port>.json)",
+          "format": "string",
+          "isSecret": true,
+          "name": "BLENDERLENS_TOKEN"
+        },
+        {
+          "default": "120",
+          "description": "Seconds to wait for one call; render_preview, run_python, run_script and bake_texture also take a timeout of their own",
+          "format": "number",
+          "name": "BLENDERLENS_TIMEOUT"
+        },
+        {
+          "default": "90",
+          "description": "Seconds to wait for a background Blender to come up",
+          "format": "number",
+          "name": "BLENDERLENS_START_TIMEOUT"
+        },
+        {
+          "description": "Where render_preview writes when given no path. When unset, blenderlens/renders in the system temp folder, where previews older than 7 days are removed when the server starts",
+          "format": "string",
+          "name": "BLENDERLENS_RENDER_DIR"
+        },
+        {
+          "choices": [
+            "1",
+            "0"
+          ],
+          "default": "1",
+          "description": "0 leaves run_python and run_script out of the tool list and refuses them (not_allowed)",
+          "format": "string",
+          "name": "BLENDERLENS_ALLOW_PYTHON"
+        },
+        {
+          "description": "Folders that every path given to a tool must lie inside, separated by ; on Windows and : elsewhere. render_preview may also write to its render folder (BLENDERLENS_RENDER_DIR). When unset, paths are not confined",
+          "format": "string",
+          "name": "BLENDERLENS_ALLOWED_DIRS"
+        },
+        {
+          "description": "Where the add-on writes live-<port>.json for the server, and where recovery copies go; Blender and the server must agree. Default: %LOCALAPPDATA%\\blenderlens on Windows, ~/Library/Application Support/blenderlens on macOS, and $XDG_STATE_HOME/blenderlens or ~/.local/state/blenderlens elsewhere",
+          "format": "filepath",
+          "name": "BLENDERLENS_RUNTIME_DIR"
+        }
+      ],
+      "identifier": "blenderlens-mcp",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.2.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "8928c6da26",
+    "published_at": "2026-10-10T19:45:51.414985Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.pzalutski-pixel/blenderlens",
+    "server_version": "0.2.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-10T19:45:51.414985Z"
+  },
+  "title": "BlenderLens",
+  "type": "mcp_server",
+  "version": "0.2.0"
+}

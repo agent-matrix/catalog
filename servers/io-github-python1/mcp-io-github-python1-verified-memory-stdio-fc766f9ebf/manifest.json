@@ -1,0 +1,106 @@
+{
+  "description": "Offline read-only search over a checksum-verified, optionally signed memory pack, with exact quotes",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:43+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-python1-verified-memory.stdio.fc766f9ebf",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/python1/data-lore-hive",
+    "homepage": "https://github.com/python1/data-lore-hive",
+    "repository": "https://github.com/python1/data-lore-hive"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@python1/verified-memory-mcp@0.4.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.python1/verified-memory",
+  "packages": [
+    {
+      "identifier": "@python1/verified-memory-mcp",
+      "packageArguments": [
+        {
+          "description": "Absolute path to a pack directory containing exactly MEMORY.md, README.md, records.jsonl and SHA256SUMS, plus an optional PACK.json (creation and expiry dates) and SHA256SUMS.sig. The whole pack is verified at startup; the server refuses to start if any check fails.",
+          "format": "filepath",
+          "isRequired": true,
+          "name": "--pack",
+          "type": "named",
+          "valueHint": "pack_dir"
+        },
+        {
+          "description": "Absolute path to a file of public keys you trust to sign packs, one per line: name ssh-ed25519 AAAA\u2026 [comment]. A pack signed by a listed key reports that signer; a valid signature by any other key is reported as untrusted.",
+          "format": "filepath",
+          "name": "--trusted-keys",
+          "type": "named",
+          "valueHint": "trusted_keys_file"
+        },
+        {
+          "description": "Recommended for signed packs. The SHA256:\u2026 fingerprint of a key allowed to sign packs, as ssh-keygen -l prints it; repeat the flag (or separate with commas) for several. If set, only a pack signed by one of these keys is accepted, whatever --trusted-keys says. Implies --require-signature.",
+          "format": "string",
+          "isRepeated": true,
+          "name": "--trusted-fingerprint",
+          "type": "named",
+          "valueHint": "fingerprint"
+        },
+        {
+          "description": "Absolute path to a file of revoked key fingerprints, one SHA256:\u2026 per line. A pack signed by a revoked key is always refused, even if pinned or trusted.",
+          "format": "filepath",
+          "name": "--revoked-keys",
+          "type": "named",
+          "valueHint": "revoked_keys_file"
+        },
+        {
+          "description": "Refuse any pack whose signed PACK.json sequence is missing or lower than N, so an older validly signed pack cannot replace a newer one. Implies --require-signature. No state is kept: raise N yourself when you install a newer pack.",
+          "format": "number",
+          "name": "--min-sequence",
+          "type": "named",
+          "valueHint": "N"
+        },
+        {
+          "default": "false",
+          "description": "Set to true to refuse to start unless the pack is signed by a pinned (--trusted-fingerprint) or trusted (--trusted-keys) key. Freshness is reported but not enforced. When false or omitted, unsigned packs load and are reported as unsigned.",
+          "format": "boolean",
+          "name": "--require-signature",
+          "type": "named"
+        },
+        {
+          "default": "false",
+          "description": "Set to true to refuse to start (and to stop serving) unless the pack is signed by a pinned (--trusted-fingerprint) or trusted (--trusted-keys) key and is fresh: PACK.json present and not expired. Implies --require-signature. When false or omitted, undated and stale packs load and every result reports their status.",
+          "format": "boolean",
+          "name": "--strict",
+          "type": "named"
+        }
+      ],
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.4.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "fc766f9ebf",
+    "published_at": "2026-10-18T03:48:46.546573Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.python1/verified-memory",
+    "server_version": "0.4.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-18T03:48:46.546573Z"
+  },
+  "title": "Verified Memory",
+  "type": "mcp_server",
+  "version": "0.4.1"
+}

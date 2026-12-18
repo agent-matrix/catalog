@@ -1,0 +1,103 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/psalm/psalm-mcp:7.29.0"
+      }
+    }
+  ],
+  "description": "PHP security analysis: Psalm's taint analysis finds SQL injection, XSS and more, plus type checks",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:42+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/psalm/agent-plugins",
+  "id": "tool.io-github-psalm-psalm.ff35de01ca",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/psalm/agent-plugins",
+    "homepage": "https://github.com/psalm/agent-plugins",
+    "repository": "https://github.com/psalm/agent-plugins"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "PHP security analysis: Psalm's taint analysis finds SQL injection, XSS and more, plus type checks",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.psalm/psalm",
+      "request_type": "POST",
+      "url": "https://github.com/psalm/agent-plugins"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "The PHP project, mounted at its own path",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={project},dst={project}",
+            "variables": {
+              "project": {
+                "description": "The directory of the PHP project that Psalm analyzes",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "description": "The PHP project",
+            "isRequired": true,
+            "name": "--workdir",
+            "type": "named",
+            "value": "{project}",
+            "variables": {
+              "project": {
+                "description": "The directory of the PHP project that Psalm analyzes",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/psalm/psalm-mcp:7.29.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.psalm/psalm",
+  "provenance": {
+    "identity_key": "3cea67e493",
+    "promoted_from": "mcp.io-github-psalm-psalm.stdio.3cea67e493",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.psalm/psalm",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-psalm-psalm.stdio.3cea67e493",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/psalm/agent-plugins",
+  "summary": "PHP security analysis: Psalm's taint analysis finds SQL injection, XSS and more, plus type checks",
+  "tags": [
+    "analysis",
+    "finds",
+    "injection",
+    "psalm",
+    "security",
+    "taint"
+  ],
+  "title": "Psalm",
+  "type": "tool",
+  "version": "7.29.0"
+}

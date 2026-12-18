@@ -1,0 +1,184 @@
+{
+  "description": "MCP server for Commodore 64 Ultimate hardware and VICE emulator control.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:37+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-chrisgleissner-c64bridge.stdio.d424ef6b81",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/chrisgleissner/c64bridge",
+    "homepage": "https://github.com/chrisgleissner/c64bridge",
+    "repository": "https://github.com/chrisgleissner/c64bridge"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "c64bridge@1.3.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.chrisgleissner/c64bridge",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "choices": [
+            "debug",
+            "info",
+            "warn",
+            "error"
+          ],
+          "default": "info",
+          "description": "Logger verbosity.",
+          "format": "string",
+          "name": "LOG_LEVEL"
+        },
+        {
+          "default": "~/.c64bridge.json",
+          "description": "Path to the C64 Bridge configuration file.",
+          "format": "filepath",
+          "name": "C64BRIDGE_CONFIG"
+        },
+        {
+          "description": "Additional directories allowed for host file paths in tool arguments, separated by the path delimiter; * disables the check.",
+          "format": "string",
+          "name": "C64BRIDGE_ALLOWED_DIRS"
+        },
+        {
+          "choices": [
+            "full",
+            "no-destructive",
+            "read-only"
+          ],
+          "default": "full",
+          "description": "Access mode limiting which operations may be called.",
+          "format": "string",
+          "name": "C64BRIDGE_ACCESS"
+        },
+        {
+          "description": "Bearer token required by the optional HTTP transport.",
+          "format": "string",
+          "isSecret": true,
+          "name": "C64BRIDGE_HTTP_TOKEN"
+        },
+        {
+          "default": "200",
+          "description": "Number of diagnostics files kept at startup (files older than 30 days are always removed).",
+          "format": "number",
+          "name": "C64BRIDGE_DIAGNOSTICS_KEEP"
+        },
+        {
+          "description": "Set to 1 to include full per-operation schemas in tools/list.",
+          "format": "string",
+          "name": "C64BRIDGE_VERBOSE_SCHEMA"
+        },
+        {
+          "choices": [
+            "c64u",
+            "u2",
+            "vice"
+          ],
+          "default": "c64u",
+          "description": "Active backend (c64u/U64 hardware, u2/U2-family cartridge, or vice emulator).",
+          "format": "string",
+          "name": "C64_MODE"
+        },
+        {
+          "default": "c64u",
+          "description": "Ultimate 64 host name or IP address.",
+          "format": "string",
+          "name": "C64U_HOST"
+        },
+        {
+          "default": "80",
+          "description": "Ultimate 64 REST port.",
+          "format": "number",
+          "name": "C64U_PORT"
+        },
+        {
+          "description": "Ultimate 64 network password sent as X-Password.",
+          "format": "string",
+          "isSecret": true,
+          "name": "C64U_PASSWORD"
+        },
+        {
+          "description": "U2/U2+/U2+L host name or IP address when C64_MODE=u2.",
+          "format": "string",
+          "name": "U2_HOST"
+        },
+        {
+          "description": "U2-family REST port when C64_MODE=u2.",
+          "format": "number",
+          "name": "U2_PORT"
+        },
+        {
+          "description": "U2-family network password sent as X-Password.",
+          "format": "string",
+          "isSecret": true,
+          "name": "U2_PASSWORD"
+        },
+        {
+          "default": "x64sc",
+          "description": "VICE emulator binary to launch.",
+          "format": "string",
+          "name": "VICE_BINARY"
+        },
+        {
+          "default": "true",
+          "description": "Launch VICE with a visible window when possible.",
+          "format": "boolean",
+          "name": "VICE_VISIBLE"
+        },
+        {
+          "default": "false",
+          "description": "Enable VICE warp mode.",
+          "format": "boolean",
+          "name": "VICE_WARP"
+        },
+        {
+          "description": "GitHub token for optional RAG discovery against GitHub.",
+          "format": "string",
+          "isSecret": true,
+          "name": "GITHUB_TOKEN"
+        },
+        {
+          "description": "Set to 1 to allow hidden host path components; protected configuration and task-state files remain inaccessible.",
+          "format": "string",
+          "name": "C64BRIDGE_ALLOW_HIDDEN_PATHS"
+        },
+        {
+          "default": "~/.c64bridge",
+          "description": "Root directory for task state, run artifacts and diagnostics.",
+          "format": "filepath",
+          "name": "C64BRIDGE_STATE_DIR"
+        }
+      ],
+      "identifier": "c64bridge",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.3.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "d424ef6b81",
+    "published_at": "2026-11-20T19:13:19.242873Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.chrisgleissner/c64bridge",
+    "server_version": "1.3.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-20T19:13:19.242873Z"
+  },
+  "title": "C64 Bridge",
+  "type": "mcp_server",
+  "version": "1.3.1"
+}

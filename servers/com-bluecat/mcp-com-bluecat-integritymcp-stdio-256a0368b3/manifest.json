@@ -1,0 +1,132 @@
+{
+  "description": "BlueCat Integrity MCP Server",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:18:38+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.com-bluecat-integritymcp.stdio.256a0368b3",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {},
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "isRequired": true,
+            "name": "-p",
+            "type": "named",
+            "value": "9998:9998"
+          },
+          "quay.io/bluecat/integritymcp@sha256:28096b6c183b2ac88833c20cf3977ca0d6561372a46b7baeb5d9dc3d60a1d812"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "com.bluecat/integritymcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Base URL of Address Manager (BAM), for example https://bam.example.com.",
+          "isRequired": true,
+          "name": "BAM_BASE_URL"
+        },
+        {
+          "description": "BAM service-account username. Required unless the SSO pair (BAM_SSO_USERNAME + BAM_SSO_PASSWORD) is used instead \u2014 the server needs exactly one of the two pairs.",
+          "name": "BAM_USERNAME"
+        },
+        {
+          "description": "BAM service-account password. Required alongside BAM_USERNAME, unless the SSO pair is used instead.",
+          "isSecret": true,
+          "name": "BAM_PASSWORD"
+        },
+        {
+          "description": "BAM SSO username. Alternative to BAM_USERNAME + BAM_PASSWORD; the server needs exactly one of the two pairs.",
+          "name": "BAM_SSO_USERNAME"
+        },
+        {
+          "description": "BAM SSO password. Required alongside BAM_SSO_USERNAME when using the SSO pair.",
+          "isSecret": true,
+          "name": "BAM_SSO_PASSWORD"
+        },
+        {
+          "description": "Client authentication mode for the /mcp endpoint. One of: none | static-key | signed-key | resource-server. Required at runtime \u2014 the server refuses to start without it (no default).",
+          "isRequired": true,
+          "name": "MCP_AUTH_MODE"
+        },
+        {
+          "description": "Static bearer token clients present as `Authorization: Bearer <key>`. Required only when MCP_AUTH_MODE=static-key.",
+          "isSecret": true,
+          "name": "MCP_API_KEY"
+        },
+        {
+          "description": "HMAC key (at least 32 bytes) sealing the approval-gated write tools' requestState on MCP 2026-07-28 connections, and the token in every download link. Optional: unset uses a random per-process key, which is fine for a single replica; set the same value on every replica of a multi-replica deployment.",
+          "isSecret": true,
+          "name": "MCP_REQUEST_STATE_KEY"
+        },
+        {
+          "description": "Second requestState HMAC key, accepted for opening a sealed plan or a download link but never for sealing one: two-key rotation of MCP_REQUEST_STATE_KEY. Optional, and only valid together with MCP_REQUEST_STATE_KEY. When rolling the key across replicas set this to the old key, and remove it two minutes after the last replica restarted.",
+          "isSecret": true,
+          "name": "MCP_REQUEST_STATE_KEY_PREVIOUS"
+        },
+        {
+          "description": "Ed25519 public key that MCP_AUTH_MODE=signed-key verifies license tokens against: the one BlueCat supplies with your license tokens, as the raw 32-byte public key, base64url-encoded without padding (43 characters). Required when MCP_AUTH_MODE=signed-key \u2014 the server refuses to start in that mode without it.",
+          "name": "MCP_ED25519_PUBLIC_KEY"
+        },
+        {
+          "description": "When set, a license token must carry exactly this audience or it is rejected \u2014 a declarative scope check on top of the key, so a token minted for another deployment fails even if it verifies. Unset means the aud claim is not checked. Only meaningful with MCP_AUTH_MODE=signed-key.",
+          "name": "MCP_SIGNED_KEY_AUDIENCE"
+        },
+        {
+          "description": "Token issuer URL, matched against the iss claim of incoming JWTs. Required when MCP_AUTH_MODE=resource-server \u2014 the server refuses to start in that mode without it.",
+          "name": "MCP_OAUTH_ISSUER"
+        },
+        {
+          "description": "JWKS endpoint whose public keys verify the signature on every incoming Bearer JWT. Required when MCP_AUTH_MODE=resource-server \u2014 the server refuses to start in that mode without it.",
+          "name": "MCP_OAUTH_JWKS_URI"
+        },
+        {
+          "description": "Expected JWT aud claim for MCP_AUTH_MODE=resource-server. A token carrying a different audience, or no aud claim at all, is rejected. Unset skips audience validation entirely.",
+          "name": "MCP_OAUTH_AUDIENCE"
+        },
+        {
+          "description": "Set to Y (or Yes/YES, any casing) to accept the BlueCat End User License Agreement. The container refuses to start without it.",
+          "isRequired": true,
+          "name": "ACCEPT_EULA"
+        }
+      ],
+      "identifier": "quay.io/bluecat/integritymcp@sha256:28096b6c183b2ac88833c20cf3977ca0d6561372a46b7baeb5d9dc3d60a1d812",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "isRequired": true,
+          "name": "-p",
+          "type": "named",
+          "value": "9998:9998"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:9998/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "256a0368b3",
+    "published_at": "2026-12-15T20:26:01.909258Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "com.bluecat/integritymcp",
+    "server_version": "26.1.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-15T20:26:01.909258Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "26.1.2"
+}

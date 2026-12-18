@@ -1,0 +1,107 @@
+{
+  "description": "Every Jira Service Management Cloud request-API (servicedeskapi) and Assets endpoint in one binary",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:57+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Servosity-jira-service-management-mcp.stdio.d444751ebd",
+  "lifecycle": {
+    "reason": "Missing required package metadata (runtimeHint not provided and registryType='mcpb' not in the inference table)",
+    "status": "disabled"
+  },
+  "links": {
+    "documentation": "https://github.com/servosity/msp-skills",
+    "homepage": "https://github.com/servosity/msp-skills",
+    "repository": "https://github.com/servosity/msp-skills"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Servosity/jira-service-management-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Atlassian API token from id.atlassian.com/manage-profile/security/api-tokens (Basic auth password).",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "JIRA_SERVICE_MANAGEMENT_API_TOKEN"
+        },
+        {
+          "description": "Assets only: your site's cloudId. Leave blank if you do not use Assets; 'cmdb discover' prints it.",
+          "name": "JIRA_SERVICE_MANAGEMENT_CLOUD_ID"
+        },
+        {
+          "description": "Atlassian account email (Basic auth username).",
+          "isRequired": true,
+          "name": "JIRA_SERVICE_MANAGEMENT_EMAIL"
+        },
+        {
+          "description": "Your Atlassian site subdomain: acme for acme.atlassian.net.",
+          "isRequired": true,
+          "name": "JIRA_SERVICE_MANAGEMENT_SITE"
+        },
+        {
+          "description": "Assets only: your Assets workspaceId. Leave blank if you do not use Assets; 'cmdb discover' prints it.",
+          "name": "JIRA_SERVICE_MANAGEMENT_WORKSPACE_ID"
+        },
+        {
+          "description": "Optional. Replaces the request-API root built from your site. Leave blank: set the site instead, because this override also redirects Assets calls.",
+          "name": "JIRA_SERVICE_MANAGEMENT_BASE_URL"
+        },
+        {
+          "default": "1",
+          "description": "Optional. Set to 1 to drop the MCP server's write tools and refuse any non-GET execute call.",
+          "name": "JIRA_SERVICE_MANAGEMENT_MCP_READ_ONLY"
+        },
+        {
+          "description": "Required only when running the MCP server with --transport http (a remote/hosted deployment); callers must send a matching Authorization: Bearer header. Not needed for the default local stdio transport Claude Desktop uses.",
+          "isSecret": true,
+          "name": "JIRA_SERVICE_MANAGEMENT_MCP_HTTP_TOKEN"
+        },
+        {
+          "description": "Optional. Overrides the User-Agent the CLI sends to Atlassian. Leave blank to use the built-in one.",
+          "name": "JIRA_SERVICE_MANAGEMENT_USER_AGENT"
+        },
+        {
+          "description": "Only used when the MCP server is bound to a tenant-gated client profile. This connector registers no tenant-gated source, so leave it blank.",
+          "isSecret": true,
+          "name": "PRINTING_PRESS_CLIENT_PROFILE"
+        },
+        {
+          "description": "Optional. Set to 1 to keep no local copy of API responses: reads go to the API, the response cache is off, and sync refuses to run. Leave blank to keep the local store.",
+          "name": "JIRA_SERVICE_MANAGEMENT_NO_LOCAL_DATA"
+        },
+        {
+          "description": "Optional. Leave blank: MCP file uploads then take the file as base64 content and the server never opens a local path. Set it to a folder only to let MCP uploads read files from inside that folder.",
+          "name": "JIRA_SERVICE_MANAGEMENT_MCP_UPLOAD_ROOT"
+        }
+      ],
+      "fileSha256": "6d1d03dbc7ca35d28afc24f86fb21f73c461a3009fc2b513c9b2ea9617277599",
+      "identifier": "https://github.com/Servosity/msp-skills/releases/download/jira-service-management-v0.1.5/jira-service-management-mcp.mcpb",
+      "registryType": "mcpb",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.5"
+    }
+  ],
+  "provenance": {
+    "identity_key": "d444751ebd",
+    "published_at": "2026-11-08T05:33:57.341313Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Servosity/jira-service-management-mcp",
+    "server_version": "0.1.5",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-08T05:33:57.341313Z"
+  },
+  "title": "Jira Service Management MCP",
+  "type": "mcp_server",
+  "version": "0.1.5"
+}

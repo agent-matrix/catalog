@@ -1,0 +1,89 @@
+{
+  "description": "Every Salesbuildr resource as a scriptable command, plus offline margin and pipeline analytics.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:57+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Servosity-salesbuildr-mcp.stdio.518f768491",
+  "lifecycle": {
+    "reason": "Missing required package metadata (runtimeHint not provided and registryType='mcpb' not in the inference table)",
+    "status": "disabled"
+  },
+  "links": {
+    "documentation": "https://github.com/servosity/msp-skills",
+    "homepage": "https://github.com/servosity/msp-skills",
+    "repository": "https://github.com/servosity/msp-skills"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Servosity/salesbuildr-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Set the SALESBUILDR_API_KEY credential for the Salesbuildr MCP server.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "SALESBUILDR_API_KEY"
+        },
+        {
+          "description": "Full API base URL. Leave blank: the CLI builds it from SALESBUILDR_TENANT. Set it only to point at a different host.",
+          "name": "SALESBUILDR_BASE_URL"
+        },
+        {
+          "default": "your-tenant",
+          "description": "Your Salesbuildr tenant subdomain (the {tenant} in https://{tenant}.salesbuildr.com).",
+          "isRequired": true,
+          "name": "SALESBUILDR_TENANT"
+        },
+        {
+          "description": "Set to 1 to make the MCP server refuse every write to Salesbuildr: only read tools are callable. Leave blank to allow writes (each MCP write still previews first and sends only when called again with confirm set to true).",
+          "name": "SALESBUILDR_MCP_READ_ONLY"
+        },
+        {
+          "description": "Optional. Set to 1 to keep no local copy of API responses: reads go to the API and sync refuses to run. Leave blank to keep the local store.",
+          "name": "SALESBUILDR_NO_LOCAL_DATA"
+        },
+        {
+          "description": "Overrides the User-Agent the CLI sends on Salesbuildr requests. Leave blank to use the CLI's built-in User-Agent.",
+          "name": "SALESBUILDR_USER_AGENT"
+        },
+        {
+          "description": "Required only when running the MCP server with --transport http (a remote or hosted deployment); at least 32 characters. Callers must send a matching Authorization: Bearer header. Not needed for the default local stdio transport that Claude Desktop uses.",
+          "isSecret": true,
+          "name": "SALESBUILDR_MCP_HTTP_TOKEN"
+        },
+        {
+          "description": "Binds this MCP server to one tenant-gated client profile. Leave blank to use the profile configured as default_client_profile.",
+          "name": "PRINTING_PRESS_CLIENT_PROFILE"
+        }
+      ],
+      "fileSha256": "b93d1153368d2243ee1c9694d760edcda85a270b61664a3d24afad7ae4ca39b1",
+      "identifier": "https://github.com/Servosity/msp-skills/releases/download/salesbuildr-v0.1.11/salesbuildr-mcp.mcpb",
+      "registryType": "mcpb",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.11"
+    }
+  ],
+  "provenance": {
+    "identity_key": "518f768491",
+    "published_at": "2026-11-11T13:59:51.921622Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Servosity/salesbuildr-mcp",
+    "server_version": "0.1.11",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-11T13:59:51.921622Z"
+  },
+  "title": "Salesbuildr MCP",
+  "type": "mcp_server",
+  "version": "0.1.11"
+}

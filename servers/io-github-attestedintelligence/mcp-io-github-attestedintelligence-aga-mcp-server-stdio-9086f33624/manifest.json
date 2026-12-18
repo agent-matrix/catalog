@@ -1,0 +1,64 @@
+{
+  "description": "Verifiable decision records for AI agents: signed receipts for calls to its own governed tools.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:21+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-attestedintelligence-aga-mcp-server.stdio.9086f33624",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/attestedintelligence/aga-mcp-server",
+    "homepage": "https://github.com/attestedintelligence/aga-mcp-server",
+    "repository": "https://github.com/attestedintelligence/aga-mcp-server"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@attested-intelligence/aga-mcp-server@3.6.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.attestedintelligence/aga-mcp-server",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Ed25519 seed, 64 hex characters, that signs this server's evidence-bundle receipts and checkpoint, so gateway_public_key (get_server_info) is the same after a restart and can be pinned. Set in your MCP client's configuration, the seed sits inside the governed client's trust domain. Receipts are kept in memory only; save a generate_evidence_bundle result before the server stops. Unset or invalid: a new key each start, warned on stderr. When set, even to an invalid value, AGA_GATEWAY_KEY_FILE is not read.",
+          "format": "string",
+          "isSecret": true,
+          "name": "AGA_GATEWAY_KEY"
+        },
+        {
+          "description": "Path to a file holding the 64-hex Ed25519 seed; read only when AGA_GATEWAY_KEY is unset or empty, with the same effect. A stdio server started by your MCP client runs as the client's OS user, so the file sits inside the governed client's trust domain. Missing, unreadable or invalid: a new key each start, warned on stderr.",
+          "format": "filepath",
+          "name": "AGA_GATEWAY_KEY_FILE"
+        }
+      ],
+      "identifier": "@attested-intelligence/aga-mcp-server",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "3.6.2"
+    }
+  ],
+  "provenance": {
+    "identity_key": "9086f33624",
+    "published_at": "2026-09-26T12:05:55.883227Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.attestedintelligence/aga-mcp-server",
+    "server_version": "3.6.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-09-26T12:05:55.883227Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "3.6.2"
+}

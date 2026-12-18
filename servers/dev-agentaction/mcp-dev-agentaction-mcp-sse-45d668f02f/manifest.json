@@ -1,0 +1,55 @@
+{
+  "description": "Verify AgentAction receipts, read a workspace audit trail and check public MCP servers.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:19:35+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.dev-agentaction-mcp.sse.45d668f02f",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/dinpd/agentaction",
+    "homepage": "https://github.com/dinpd/agentaction",
+    "repository": "https://github.com/dinpd/agentaction"
+  },
+  "mcp_registration": {
+    "server": {
+      "transport": "SSE",
+      "url": "https://mcp.agentaction.dev/mcp"
+    }
+  },
+  "name": "dev.agentaction/mcp",
+  "provenance": {
+    "identity_key": "45d668f02f",
+    "published_at": "2026-12-14T20:17:40.940262Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "dev.agentaction/mcp",
+    "server_version": "0.62.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-14T20:17:40.940262Z"
+  },
+  "remotes": [
+    {
+      "headers": [
+        {
+          "description": "Only for the get_audit_trail tool: a read-only workspace audit key, sent as \"Bearer aa_audit_...\". Create one under Workspace settings, Audit keys in the console. verify_receipt and check_mcp_server need no key.",
+          "isSecret": true,
+          "name": "Authorization",
+          "value": "Bearer {audit_key}",
+          "variables": {
+            "audit_key": {
+              "description": "Workspace audit key (starts with aa_audit_).",
+              "isSecret": true
+            }
+          }
+        }
+      ],
+      "type": "streamable-http",
+      "url": "https://mcp.agentaction.dev/mcp"
+    }
+  ],
+  "title": "AgentAction",
+  "type": "mcp_server",
+  "version": "0.62.0"
+}

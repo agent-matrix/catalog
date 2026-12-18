@@ -1,0 +1,109 @@
+{
+  "description": "Search and read UK legislation at any date, resolve citations, list amendments, track changes.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:54+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-cyanheads-uk-legislation-mcp-server.stdio.7c2225b6f3",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/cyanheads/uk-legislation-mcp-server",
+    "homepage": "https://github.com/cyanheads/uk-legislation-mcp-server",
+    "repository": "https://github.com/cyanheads/uk-legislation-mcp-server"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@cyanheads/uk-legislation-mcp-server@0.1.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.cyanheads/uk-legislation-mcp-server",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Selects the HTTP transport.",
+          "format": "string",
+          "name": "MCP_TRANSPORT_TYPE",
+          "value": "http"
+        },
+        {
+          "default": "127.0.0.1",
+          "description": "The hostname for the HTTP server.",
+          "format": "string",
+          "name": "MCP_HTTP_HOST"
+        },
+        {
+          "default": "3010",
+          "description": "The port to run the HTTP server on.",
+          "format": "string",
+          "name": "MCP_HTTP_PORT"
+        },
+        {
+          "default": "/mcp",
+          "description": "The endpoint path for the MCP server.",
+          "format": "string",
+          "name": "MCP_HTTP_ENDPOINT_PATH"
+        },
+        {
+          "default": "none",
+          "description": "Authentication mode to use: 'none', 'jwt', or 'oauth'.",
+          "format": "string",
+          "name": "MCP_AUTH_MODE"
+        },
+        {
+          "description": "Email or URL appended to the User-Agent so legislation.gov.uk can reach the operator. Set it on hosted deployments.",
+          "format": "string",
+          "name": "UK_LEGISLATION_CONTACT"
+        },
+        {
+          "default": "1000",
+          "description": "Minimum gap between legislation.gov.uk request starts, in ms (minimum 250). Replicas sharing one User-Agent divide the fair use limit: use at least 250 ms x replica count.",
+          "format": "number",
+          "name": "UK_LEGISLATION_MIN_REQUEST_GAP_MS"
+        },
+        {
+          "default": "64",
+          "description": "Response cache size bound, in MB (8-1024).",
+          "format": "number",
+          "name": "UK_LEGISLATION_CACHE_MAX_MB"
+        },
+        {
+          "default": "info",
+          "description": "Sets the minimum log level for output (e.g., 'debug', 'info', 'warn').",
+          "format": "string",
+          "name": "MCP_LOG_LEVEL"
+        }
+      ],
+      "identifier": "@cyanheads/uk-legislation-mcp-server",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:3010/mcp"
+      },
+      "version": "0.1.2"
+    }
+  ],
+  "provenance": {
+    "identity_key": "7c2225b6f3",
+    "published_at": "2026-10-09T09:04:31.29488Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.cyanheads/uk-legislation-mcp-server",
+    "server_version": "0.1.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-09T09:04:31.29488Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "0.1.2"
+}

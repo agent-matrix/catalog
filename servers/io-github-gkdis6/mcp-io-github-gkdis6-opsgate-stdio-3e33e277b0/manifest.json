@@ -1,0 +1,108 @@
+{
+  "description": "Kubernetes MCP server where AI proposes changes and you approve each with a passkey on your phone.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:16+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-gkdis6-opsgate.stdio.3e33e277b0",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/gkdis6/opsgate",
+    "homepage": "https://github.com/gkdis6/opsgate",
+    "repository": "https://github.com/gkdis6/opsgate"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Mount your opsgate.yaml (write it with `opsgate init`)",
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{config_file}:/etc/opsgate/opsgate.yaml:ro",
+            "variables": {
+              "config_file": {
+                "description": "Absolute path of your opsgate.yaml",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "description": "Mount the kubeconfig the configuration uses (kubeconfig: /home/nonroot/.kube/config)",
+            "name": "-v",
+            "type": "named",
+            "value": "{kubeconfig}:/home/nonroot/.kube/config:ro",
+            "variables": {
+              "kubeconfig": {
+                "description": "Absolute path of a kubeconfig with the access you want opsgate to have"
+              }
+            }
+          },
+          "ghcr.io/gkdis6/opsgate:v0.5.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.gkdis6/opsgate",
+  "packages": [
+    {
+      "identifier": "ghcr.io/gkdis6/opsgate:v0.5.0",
+      "packageArguments": [
+        {
+          "description": "Configuration file inside the container",
+          "name": "-config",
+          "type": "named",
+          "value": "/etc/opsgate/opsgate.yaml"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Mount your opsgate.yaml (write it with `opsgate init`)",
+          "isRequired": true,
+          "name": "-v",
+          "type": "named",
+          "value": "{config_file}:/etc/opsgate/opsgate.yaml:ro",
+          "variables": {
+            "config_file": {
+              "description": "Absolute path of your opsgate.yaml",
+              "isRequired": true
+            }
+          }
+        },
+        {
+          "description": "Mount the kubeconfig the configuration uses (kubeconfig: /home/nonroot/.kube/config)",
+          "name": "-v",
+          "type": "named",
+          "value": "{kubeconfig}:/home/nonroot/.kube/config:ro",
+          "variables": {
+            "kubeconfig": {
+              "description": "Absolute path of a kubeconfig with the access you want opsgate to have"
+            }
+          }
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "3e33e277b0",
+    "published_at": "2026-11-09T00:58:49.135034Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.gkdis6/opsgate",
+    "server_version": "0.5.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-09T00:58:49.135034Z"
+  },
+  "title": "opsgate",
+  "type": "mcp_server",
+  "version": "0.5.0"
+}

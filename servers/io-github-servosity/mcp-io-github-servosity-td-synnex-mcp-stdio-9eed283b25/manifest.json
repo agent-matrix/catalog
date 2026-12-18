@@ -1,0 +1,98 @@
+{
+  "description": "StreamOne ION reseller API plus a local licence book: renewals, margin, seat true-up",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:57+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Servosity-td-synnex-mcp.stdio.9eed283b25",
+  "lifecycle": {
+    "reason": "Missing required package metadata (runtimeHint not provided and registryType='mcpb' not in the inference table)",
+    "status": "disabled"
+  },
+  "links": {
+    "documentation": "https://github.com/servosity/msp-skills",
+    "homepage": "https://github.com/servosity/msp-skills",
+    "repository": "https://github.com/servosity/msp-skills"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Servosity/td-synnex-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Your StreamOne ION reseller account ID (portal Quick Access > Account Information). Fills {accountId} in every API path.",
+          "isRequired": true,
+          "name": "TD_SYNNEX_ACCOUNT_ID"
+        },
+        {
+          "description": "Optional override; leave blank. Run `td-synnex-cli auth mint --refresh-token-stdin` once instead: it saves the token this server reads, and `auth mint --if-expiring 15m` keeps it fresh. A pasted access token expires after 2 hours and keeps overriding the saved one.",
+          "isSecret": true,
+          "name": "TD_SYNNEX_ACCESS_TOKEN"
+        },
+        {
+          "description": "Leave blank. Read only by `td-synnex-cli auth mint` before its first exchange; the MCP server never uses it. ION refresh tokens are single-use, so pipe it to `auth mint --refresh-token-stdin` instead.",
+          "isSecret": true,
+          "name": "TD_SYNNEX_REFRESH_TOKEN"
+        },
+        {
+          "description": "Optional; leave blank. Sends every ION call to this base URL instead of https://ion.tdsynnex.com/api/v3, for tests and mock servers. It is never saved to the config file.",
+          "name": "TD_SYNNEX_BASE_URL"
+        },
+        {
+          "default": "1",
+          "description": "Optional. Set to 1 to remove every tool that can change StreamOne ION (orders, cancellations, cart checkout, customer and product changes, subscriptions set). Any value except blank, 0, false, no or off turns it on. It also removes sync and the learning writers; the tools it keeps still write the synced store, command journal and recall statistics.",
+          "name": "TD_SYNNEX_MCP_READ_ONLY"
+        },
+        {
+          "description": "Required only when running the MCP server with --transport http (a remote/hosted deployment); callers must send a matching Authorization: Bearer header. Leave blank for Claude Desktop.",
+          "isSecret": true,
+          "name": "TD_SYNNEX_MCP_HTTP_TOKEN"
+        },
+        {
+          "description": "Optional. Overrides the User-Agent the CLI sends to StreamOne ION. Leave blank to use the built-in one.",
+          "name": "TD_SYNNEX_USER_AGENT"
+        },
+        {
+          "description": "Optional; leave blank. Raises the 50-page cap the CLI tail command drains per poll. Not used by MCP tools.",
+          "name": "TD_SYNNEX_TAIL_MAX_PAGES"
+        },
+        {
+          "description": "Only used when the MCP server is bound to a tenant-gated client profile. This connector registers no tenant-gated source, so leave it blank.",
+          "isSecret": true,
+          "name": "PRINTING_PRESS_CLIENT_PROFILE"
+        },
+        {
+          "description": "Optional: set to 1 to keep no local copy of StreamOne ION data (no response cache, no store writes, sync refused).",
+          "name": "TD_SYNNEX_NO_LOCAL_DATA"
+        }
+      ],
+      "fileSha256": "c128c3d6094e3c8169b2d93183467249ef85edb1c88014f2931336d46ddecfbd",
+      "identifier": "https://github.com/Servosity/msp-skills/releases/download/td-synnex-v0.1.7/td-synnex-mcp.mcpb",
+      "registryType": "mcpb",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.7"
+    }
+  ],
+  "provenance": {
+    "identity_key": "9eed283b25",
+    "published_at": "2026-11-12T09:25:13.10054Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Servosity/td-synnex-mcp",
+    "server_version": "0.1.7",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-12T09:25:13.10054Z"
+  },
+  "title": "TD SYNNEX MCP",
+  "type": "mcp_server",
+  "version": "0.1.7"
+}

@@ -1,0 +1,97 @@
+{
+  "description": "The first real CLI for the Acronis Cyber Protect Cloud platform  -  every tenant, agent, and usage",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:56+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Servosity-acronis-mcp.stdio.38028deaa7",
+  "lifecycle": {
+    "reason": "Missing required package metadata (runtimeHint not provided and registryType='mcpb' not in the inference table)",
+    "status": "disabled"
+  },
+  "links": {
+    "documentation": "https://github.com/servosity/msp-skills",
+    "homepage": "https://github.com/servosity/msp-skills",
+    "repository": "https://github.com/servosity/msp-skills"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Servosity/acronis-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Full API base URL. Leave blank: the CLI builds it from ACRONIS_DATACENTER. Set it only to point at a different host.",
+          "name": "ACRONIS_BASE_URL"
+        },
+        {
+          "description": "Sets ACRONIS_BEARER_AUTH for the Acronis Cyber Protect Cloud MCP server.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "ACRONIS_BEARER_AUTH"
+        },
+        {
+          "description": "OAuth2 client ID of the Acronis API client (Acronis console: Settings > API clients). Used with ACRONIS_CLIENT_SECRET to mint a bearer token.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "ACRONIS_CLIENT_ID"
+        },
+        {
+          "description": "OAuth2 client secret paired with ACRONIS_CLIENT_ID. Acronis shows it once, when the API client is created.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "ACRONIS_CLIENT_SECRET"
+        },
+        {
+          "default": "eu2-cloud",
+          "description": "Acronis datacenter host prefix (for example eu2-cloud or us-cloud).",
+          "name": "ACRONIS_DATACENTER"
+        },
+        {
+          "default": "1",
+          "description": "Optional. Set to exactly 1 to expose only read-only tools and refuse any non-GET execute call. Preset to 1; clear it only when you want the agent to run the tools this switch hides.",
+          "name": "ACRONIS_MCP_READ_ONLY"
+        },
+        {
+          "description": "Optional. Set to 1 to keep no local copy of API responses: reads go to the API, the response cache is off, and sync refuses to run. Leave blank to keep the local store.",
+          "name": "ACRONIS_NO_LOCAL_DATA"
+        },
+        {
+          "description": "Required only when running the MCP server with --transport http (a remote/hosted deployment). Callers must send a matching Authorization: Bearer header. Not needed for the default local stdio transport that Claude Desktop uses.",
+          "isSecret": true,
+          "name": "ACRONIS_MCP_HTTP_TOKEN"
+        },
+        {
+          "description": "Overrides the User-Agent the CLI sends on Acronis requests. Leave blank to use the CLI's own built-in User-Agent.",
+          "name": "ACRONIS_USER_AGENT"
+        }
+      ],
+      "fileSha256": "c7a605c58e2678d5fe6b5b4da029cac58c7ec709ea121f0024fff207668ab23b",
+      "identifier": "https://github.com/Servosity/msp-skills/releases/download/acronis-v0.1.14/acronis-mcp.mcpb",
+      "registryType": "mcpb",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.14"
+    }
+  ],
+  "provenance": {
+    "identity_key": "38028deaa7",
+    "published_at": "2026-12-17T16:17:47.799654Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Servosity/acronis-mcp",
+    "server_version": "0.1.14",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-17T16:17:47.799654Z"
+  },
+  "title": "Acronis MCP",
+  "type": "mcp_server",
+  "version": "0.1.14"
+}

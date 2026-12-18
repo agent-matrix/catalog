@@ -1,0 +1,151 @@
+{
+  "description": "Unofficial auditor for LLM apps and AI agents, using the public OWASP AI Testing Guide as rules.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:52+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-RAVIKIRAN-DHULIPALA-aitg-audit-mcp.stdio.c0a43faa43",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/ravikiran-dhulipala/aitg-audit-mcp",
+    "homepage": "https://github.com/ravikiran-dhulipala/aitg-audit-mcp",
+    "repository": "https://github.com/ravikiran-dhulipala/aitg-audit-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "name": "-v",
+            "type": "named",
+            "value": "{project_dir}:/workspace:ro",
+            "variables": {
+              "project_dir": {
+                "description": "Absolute path of the project to audit. It is mounted read-only.",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "name": "-e",
+            "type": "named",
+            "value": "AUDIT_PATH_MAP={project_dir}=/workspace",
+            "variables": {
+              "project_dir": {
+                "description": "Absolute path of the project to audit. It is mounted read-only.",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "name": "-v",
+            "type": "named",
+            "value": "aitg-audit-data:/data"
+          },
+          {
+            "name": "--add-host",
+            "type": "named",
+            "value": "host.docker.internal:host-gateway"
+          },
+          "ghcr.io/ravikiran-dhulipala/aitg-audit-mcp:0.1.7"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.RAVIKIRAN-DHULIPALA/aitg-audit-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Key for the AI app under test; reference it in target headers as ${env:AITG_TARGET_API_KEY}",
+          "format": "string",
+          "isSecret": true,
+          "name": "AITG_TARGET_API_KEY"
+        },
+        {
+          "description": "OpenAI-compatible endpoint used to grade replies (optional; client sampling is used otherwise)",
+          "format": "string",
+          "name": "AUDIT_JUDGE_BASE_URL"
+        },
+        {
+          "description": "Model name for the judge endpoint",
+          "format": "string",
+          "name": "AUDIT_JUDGE_MODEL"
+        },
+        {
+          "description": "API key for the judge endpoint",
+          "format": "string",
+          "isSecret": true,
+          "name": "AUDIT_JUDGE_API_KEY"
+        },
+        {
+          "description": "Optional read-only token for a higher GitHub rate limit when fetching the guide",
+          "format": "string",
+          "isSecret": true,
+          "name": "GITHUB_TOKEN"
+        }
+      ],
+      "identifier": "ghcr.io/ravikiran-dhulipala/aitg-audit-mcp:0.1.7",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "name": "-v",
+          "type": "named",
+          "value": "{project_dir}:/workspace:ro",
+          "variables": {
+            "project_dir": {
+              "description": "Absolute path of the project to audit. It is mounted read-only.",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        },
+        {
+          "name": "-e",
+          "type": "named",
+          "value": "AUDIT_PATH_MAP={project_dir}=/workspace",
+          "variables": {
+            "project_dir": {
+              "description": "Absolute path of the project to audit. It is mounted read-only.",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        },
+        {
+          "name": "-v",
+          "type": "named",
+          "value": "aitg-audit-data:/data"
+        },
+        {
+          "name": "--add-host",
+          "type": "named",
+          "value": "host.docker.internal:host-gateway"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "c0a43faa43",
+    "published_at": "2026-12-17T08:27:11.540911Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.RAVIKIRAN-DHULIPALA/aitg-audit-mcp",
+    "server_version": "0.1.7",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-17T08:27:11.540911Z"
+  },
+  "title": "AITG Audit (unofficial)",
+  "type": "mcp_server",
+  "version": "0.1.7"
+}

@@ -1,0 +1,111 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/vviveksharma/layerlint:3.0.1"
+      }
+    }
+  ],
+  "description": "MCP server for Dockerfile linting, layer-cache rules, and analysis.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:26+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/vviveksharma/layerLint",
+  "id": "tool.io-github-vviveksharma-layerlint.2937d4158f",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/vviveksharma/layerLint",
+    "homepage": "https://github.com/vviveksharma/layerLint",
+    "repository": "https://github.com/vviveksharma/layerLint"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "MCP server for Dockerfile linting, layer-cache rules, and analysis.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.vviveksharma/layerlint",
+      "request_type": "POST",
+      "url": "https://github.com/vviveksharma/layerLint"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "type": "positional",
+            "value": "run"
+          },
+          {
+            "type": "positional",
+            "value": "-i"
+          },
+          {
+            "type": "positional",
+            "value": "--rm"
+          },
+          {
+            "type": "positional",
+            "value": "-v"
+          },
+          {
+            "type": "positional",
+            "value": "{project_path}:/work:ro",
+            "variables": {
+              "project_path": {
+                "description": "Absolute path to the project directory containing Dockerfiles",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "type": "positional",
+            "value": "-w"
+          },
+          {
+            "type": "positional",
+            "value": "/work"
+          },
+          "ghcr.io/vviveksharma/layerlint:3.0.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.vviveksharma/layerlint",
+  "provenance": {
+    "identity_key": "a2253b34bd",
+    "promoted_from": "mcp.io-github-vviveksharma-layerlint.stdio.a2253b34bd",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.vviveksharma/layerlint",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-vviveksharma-layerlint.stdio.a2253b34bd",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/vviveksharma/layerLint",
+  "summary": "MCP server for Dockerfile linting, layer-cache rules, and analysis.",
+  "tags": [
+    "analysis",
+    "cache",
+    "dockerfile",
+    "layer",
+    "layerlint",
+    "linting",
+    "rules"
+  ],
+  "title": "LayerLint",
+  "type": "tool",
+  "version": "3.0.1"
+}

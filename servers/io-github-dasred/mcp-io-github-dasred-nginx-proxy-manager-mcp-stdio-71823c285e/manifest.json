@@ -1,0 +1,125 @@
+{
+  "description": "Manage Nginx Proxy Manager hosts, certificates and access lists. Read-only by default.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:19+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-DasRed-nginx-proxy-manager-mcp.stdio.71823c285e",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/DasRed/nginx-proxy-manager-mcp",
+    "homepage": "https://github.com/DasRed/nginx-proxy-manager-mcp",
+    "repository": "https://github.com/DasRed/nginx-proxy-manager-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "default": "3000:3000",
+            "description": "Port mapping host:container. The URL below assumes host port 3000.",
+            "isRequired": true,
+            "name": "-p",
+            "type": "named"
+          },
+          "ghcr.io/dasred/nginx-proxy-manager-mcp:1.1.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.DasRed/nginx-proxy-manager-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Admin URL of Nginx Proxy Manager (port 81) as reachable from the container",
+          "isRequired": true,
+          "name": "NPM_URL",
+          "placeholder": "http://nginx-proxy-manager:81"
+        },
+        {
+          "description": "Email of a dedicated NPM user without two-factor authentication",
+          "isRequired": true,
+          "name": "NPM_EMAIL"
+        },
+        {
+          "description": "Password of that NPM user",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "NPM_PASSWORD"
+        },
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "default": "true",
+          "description": "Only expose the read-only tools",
+          "format": "boolean",
+          "name": "MCP_READ_ONLY"
+        },
+        {
+          "description": "Comma separated tool names to keep, * as wildcard",
+          "name": "MCP_TOOLS_ALLOW",
+          "placeholder": "list_*,get_*"
+        },
+        {
+          "description": "Comma separated tool names to remove, * as wildcard",
+          "name": "MCP_TOOLS_DENY",
+          "placeholder": "*_user,delete_*"
+        },
+        {
+          "description": "If set, the MCP endpoint requires Authorization: Bearer <token>",
+          "isSecret": true,
+          "name": "MCP_AUTH_TOKEN"
+        },
+        {
+          "default": "30000",
+          "description": "Request timeout against NPM in milliseconds",
+          "format": "number",
+          "name": "NPM_TIMEOUT_MS"
+        }
+      ],
+      "identifier": "ghcr.io/dasred/nginx-proxy-manager-mcp:1.1.1",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "default": "3000:3000",
+          "description": "Port mapping host:container. The URL below assumes host port 3000.",
+          "isRequired": true,
+          "name": "-p",
+          "type": "named"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "headers": [
+          {
+            "description": "\"Bearer <token>\", only needed when MCP_AUTH_TOKEN is set",
+            "isSecret": true,
+            "name": "Authorization"
+          }
+        ],
+        "type": "streamable-http",
+        "url": "http://localhost:3000/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "71823c285e",
+    "published_at": "2026-11-24T09:10:15.584944Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.DasRed/nginx-proxy-manager-mcp",
+    "server_version": "1.1.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-24T09:10:15.584944Z"
+  },
+  "title": "Nginx Proxy Manager",
+  "type": "mcp_server",
+  "version": "1.1.1"
+}

@@ -1,7 +1,7 @@
 {
-  "description": "Historical football results, teams, competitions and draw/streak statistics via 10 read-only tools.",
+  "description": "Historical football results, draws and no-draw streaks. 11 read-only tools, 6 need no API key.",
   "harvest": {
-    "last_seen_at": "2026-09-14T07:53:38+00:00",
+    "last_seen_at": "2026-12-18T14:19:55+00:00",
     "seen_in_latest_run": true
   },
   "id": "mcp.io-fdb4-football-database-and-results.sse.e50ea68cbb",
@@ -18,26 +18,24 @@
   "name": "io.fdb4/football-database-and-results",
   "provenance": {
     "identity_key": "e50ea68cbb",
-    "published_at": "2026-08-31T10:38:33.377124Z",
+    "published_at": "2026-09-22T14:54:10.135989Z",
     "registry_base_url": "https://registry.modelcontextprotocol.io",
     "server_name": "io.fdb4/football-database-and-results",
-    "server_version": "1.0.0",
+    "server_version": "1.1.0",
     "source": "mcp-registry",
-    "updated_at": "2026-08-31T10:38:33.377124Z"
+    "updated_at": "2026-09-22T14:54:10.135989Z"
   },
   "remotes": [
     {
       "headers": [
         {
-          "description": "Bearer <API key> \u2014 create a key at https://fdb4.io/api. Each tool call costs 1 point; initialize/tools/list are free.",
-          "isRequired": true,
+          "description": "OPTIONAL. Six tools answer without it: get_team_streaks, list_teams, get_team, list_tournaments, list_countries and search_results over the last 7 days. A key opens the draw models, the all-time leaderboard, full head-to-head records and the whole results archive; it is free to create at https://fdb4.io/mcp and starts with 10 points, then 1 call = 1 point = 1 cent.",
           "isSecret": true,
           "name": "Authorization",
           "value": "Bearer {api_key}",
           "variables": {
             "api_key": {
-              "description": "FDB4 API key",
-              "isRequired": true,
+              "description": "FDB4 API key \u2014 optional, create one at https://fdb4.io/mcp",
               "isSecret": true
             }
           }
@@ -49,5 +47,5 @@
   ],
   "title": "Football Database and Results",
   "type": "mcp_server",
-  "version": "1.0.0"
+  "version": "1.1.0"
 }

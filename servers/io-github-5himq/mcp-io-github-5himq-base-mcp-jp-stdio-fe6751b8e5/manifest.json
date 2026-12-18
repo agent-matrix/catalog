@@ -1,0 +1,137 @@
+{
+  "description": "Japanese MCP server for BASE shops: items, stock, orders, sales, reports. All 37 official endpoints.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:19:56+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-5himq-base-mcp-jp.stdio.fe6751b8e5",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/5himq/base-mcp-jp",
+    "homepage": "https://github.com/5himq/base-mcp-jp",
+    "repository": "https://github.com/5himq/base-mcp-jp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "base-mcp-jp@0.12.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.5himq/base-mcp-jp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "BASE Personal Access Token (user.read / items.read / orders.read recommended)",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "BASE_ACCESS_TOKEN"
+        },
+        {
+          "description": "Set to 1 or true to enable write tools (each also needs confirm=true, dry-run by default)",
+          "name": "BASE_MCP_ENABLE_WRITE"
+        },
+        {
+          "description": "Set to 1 or true (with BASE_MCP_ENABLE_WRITE) to enable delete tools; each also needs confirm=true and confirm_target_id",
+          "name": "BASE_MCP_ENABLE_DELETE"
+        },
+        {
+          "description": "Set to 1 or true (with BASE_MCP_ENABLE_WRITE) to enable item visibility toggling",
+          "name": "BASE_MCP_ENABLE_PUBLISH"
+        },
+        {
+          "description": "Set to 1 or true (with BASE_MCP_ENABLE_WRITE) to enable order dispatch and cancellation",
+          "name": "BASE_MCP_ENABLE_DISPATCH_CANCEL"
+        },
+        {
+          "description": "Set to 1 or true (with BASE_MCP_ENABLE_WRITE) to enable order amount/email/shipping-address/delivery-datetime updates",
+          "name": "BASE_MCP_ENABLE_ORDER_PERSONAL_UPDATE"
+        },
+        {
+          "description": "Set to 1 or true to allow include_personal_info=true to return unmasked personal data (masked by default)",
+          "name": "BASE_MCP_UNMASK"
+        },
+        {
+          "description": "Slack (hooks.slack.com) or Discord (discord.com/api/webhooks) incoming webhook URL for notify_* tools",
+          "isSecret": true,
+          "name": "BASE_MCP_WEBHOOK_URL"
+        },
+        {
+          "description": "Optional HMAC secret for the local webhook receiver (--webhook-receiver)",
+          "isSecret": true,
+          "name": "BASE_MCP_WEBHOOK_SECRET"
+        },
+        {
+          "description": "Comma-separated shop aliases for multi-shop profiles; tokens in BASE_MCP_TOKEN_<ALIAS>",
+          "name": "BASE_MCP_SHOPS"
+        },
+        {
+          "description": "Shop profiles as name=TOKEN_ENV pairs, comma-separated (takes precedence over BASE_MCP_SHOPS)",
+          "name": "BASE_MCP_PROFILES"
+        },
+        {
+          "description": "Optional file path for dangerous-operation audit log (hash-chained; no personal data). Defaults to stderr",
+          "name": "BASE_MCP_AUDIT_LOG"
+        },
+        {
+          "description": "Set to 0 or false to disable the TTL response cache",
+          "name": "BASE_MCP_CACHE"
+        },
+        {
+          "description": "Set to 1 or true to disable Elicitation confirmation for dangerous operations",
+          "name": "BASE_MCP_DISABLE_ELICITATION"
+        },
+        {
+          "description": "Set to 1 or true (or --mask-pii) to mask personal data in all tool output",
+          "name": "BASE_MCP_MASK_PII"
+        },
+        {
+          "description": "Set to 1 or true (or --mock) to run with fictional mock data, no token or API access",
+          "name": "BASE_MCP_MOCK"
+        },
+        {
+          "description": "Set to 1 or true (or --readonly) to register read-only tools only",
+          "name": "BASE_MCP_READONLY"
+        },
+        {
+          "description": "Tool profile: all / readonly / catalog / orders / analytics / marketing",
+          "name": "BASE_MCP_TOOL_PROFILE"
+        },
+        {
+          "description": "Path to scheduler config JSON (read-only scheduled checks, JST)",
+          "name": "BASE_MCP_SCHEDULE_FILE"
+        },
+        {
+          "description": "Override BASE API base URL (for testing; default https://apiv2.thebase.com)",
+          "name": "BASE_API_BASE_URL"
+        }
+      ],
+      "identifier": "base-mcp-jp",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.12.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "fe6751b8e5",
+    "published_at": "2026-12-13T11:48:57.745192Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.5himq/base-mcp-jp",
+    "server_version": "0.12.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-13T11:48:57.745192Z"
+  },
+  "title": "BASE MCP (Japanese)",
+  "type": "mcp_server",
+  "version": "0.12.0"
+}

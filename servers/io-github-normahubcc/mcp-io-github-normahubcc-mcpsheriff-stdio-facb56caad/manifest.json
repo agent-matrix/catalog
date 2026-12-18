@@ -1,0 +1,88 @@
+{
+  "description": "Offline zero-LLM MCP security auditor: 40 rules for configs, skills, hooks, OAuth & drift.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:12+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-normahubcc-mcpsheriff.stdio.facb56caad",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/normahubcc/mcpsheriff",
+    "homepage": "https://github.com/normahubcc/mcpsheriff",
+    "repository": "https://github.com/normahubcc/mcpsheriff"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={workspace_dir},dst=/workspace,readonly",
+            "variables": {
+              "workspace_dir": {
+                "description": "Host workspace directory to audit (mounted read-only)",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/normahubcc/mcpsheriff:2.0.5"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.normahubcc/mcpsheriff",
+  "packages": [
+    {
+      "identifier": "ghcr.io/normahubcc/mcpsheriff:2.0.5",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp-serve"
+        },
+        {
+          "name": "--workspace",
+          "type": "named",
+          "value": "/workspace"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "name": "--mount",
+          "type": "named",
+          "value": "type=bind,src={workspace_dir},dst=/workspace,readonly",
+          "variables": {
+            "workspace_dir": {
+              "description": "Host workspace directory to audit (mounted read-only)",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "facb56caad",
+    "published_at": "2026-12-07T08:48:24.86802Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.normahubcc/mcpsheriff",
+    "server_version": "2.0.5",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-07T08:48:24.86802Z"
+  },
+  "title": "mcpsheriff",
+  "type": "mcp_server",
+  "version": "2.0.5"
+}

@@ -1,0 +1,166 @@
+{
+  "description": "MCP server for 389 Directory Server health diagnostics, log analysis, and SOS-report investigation",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:03+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-droideck-ldap-assistant-mcp.stdio.240a45578c",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/droideck/ldap-assistant-mcp",
+    "homepage": "https://github.com/droideck/ldap-assistant-mcp",
+    "repository": "https://github.com/droideck/ldap-assistant-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "ldap-assistant-mcp==0.6.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.droideck/ldap-assistant-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Absolute path to the servers.json file describing the LDAP servers, offline instances, or SOS-report archives to analyze",
+          "format": "filepath",
+          "name": "LDAP_SERVERS_CONFIG"
+        },
+        {
+          "description": "Provider name. Defaults to dirsrv. OpenLDAP requires the experimental opt-in.",
+          "name": "LDAP_PROVIDER"
+        },
+        {
+          "description": "Enable the experimental two-tool OpenLDAP provider.",
+          "name": "LDAP_MCP_EXPERIMENTAL_OPENLDAP"
+        },
+        {
+          "description": "Full ldap:// or ldaps:// URL for an environment-configured server.",
+          "name": "LDAP_URL"
+        },
+        {
+          "description": "Single-server hostname when LDAP_URL is unset.",
+          "name": "LDAP_HOSTNAME"
+        },
+        {
+          "description": "Single-server TCP port when LDAP_URL is unset.",
+          "name": "LDAP_PORT"
+        },
+        {
+          "description": "Use LDAPS for a single-server connection.",
+          "name": "LDAP_USE_SSL"
+        },
+        {
+          "description": "Verify the LDAPS server certificate. Defaults to true.",
+          "name": "LDAP_TLS_VERIFY"
+        },
+        {
+          "description": "Permit a remote plaintext SIMPLE bind for an isolated lab.",
+          "name": "LDAP_ALLOW_INSECURE_PLAINTEXT"
+        },
+        {
+          "description": "Base DN for a single-server directory.",
+          "name": "LDAP_BASE_DN"
+        },
+        {
+          "description": "Distinguished name for a SIMPLE bind.",
+          "isSecret": true,
+          "name": "LDAP_BIND_DN"
+        },
+        {
+          "description": "Bind password. Set only one password source.",
+          "isSecret": true,
+          "name": "LDAP_BIND_PASSWORD"
+        },
+        {
+          "description": "Path to an owner-only file containing the bind password.",
+          "format": "filepath",
+          "name": "LDAP_BIND_PASSWORD_FILE"
+        },
+        {
+          "description": "Authentication method for the environment-configured server.",
+          "name": "LDAP_AUTH_METHOD"
+        },
+        {
+          "description": "Enable local instance filesystem access.",
+          "name": "LDAP_IS_LOCAL"
+        },
+        {
+          "description": "Local 389 DS instance identifier.",
+          "name": "LDAP_SERVERID"
+        },
+        {
+          "description": "Use the local instance socket with LDAP_IS_LOCAL and LDAP_SERVERID.",
+          "name": "LDAP_USE_LDAPI"
+        },
+        {
+          "description": "Analyze a stopped local 389 DS instance.",
+          "name": "LDAP_IS_OFFLINE"
+        },
+        {
+          "description": "LDAP connection timeout in seconds.",
+          "name": "LDAP_CONNECT_TIMEOUT"
+        },
+        {
+          "description": "Expose sensitive diagnostic data. Defaults to false.",
+          "name": "LDAP_MCP_EXPOSE_SENSITIVE_DATA"
+        },
+        {
+          "description": "Enable debug logging.",
+          "name": "LDAP_MCP_DEBUG"
+        },
+        {
+          "description": "Default tool timeout in seconds.",
+          "name": "LDAP_MCP_TOOL_TIMEOUT"
+        },
+        {
+          "description": "Maximum tool timeout in seconds.",
+          "name": "LDAP_MCP_MAX_TOOL_TIMEOUT"
+        },
+        {
+          "default": "false",
+          "description": "Opt in to local content-free activity metrics for 389 DS tools (default false); no uploads",
+          "name": "LDAP_MCP_METRICS_ENABLED"
+        },
+        {
+          "description": "Local JSONL output file; required when metrics collection is enabled",
+          "format": "filepath",
+          "name": "LDAP_MCP_METRICS_FILE"
+        },
+        {
+          "default": "52428800",
+          "description": "Stop collection at this file size without deleting existing records (default 52428800 bytes)",
+          "name": "LDAP_MCP_METRICS_MAX_BYTES"
+        }
+      ],
+      "identifier": "ldap-assistant-mcp",
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.6.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "240a45578c",
+    "published_at": "2026-12-08T08:47:32.356606Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.droideck/ldap-assistant-mcp",
+    "server_version": "0.6.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-08T08:47:32.356606Z"
+  },
+  "title": "LDAP Assistant MCP",
+  "type": "mcp_server",
+  "version": "0.6.0"
+}

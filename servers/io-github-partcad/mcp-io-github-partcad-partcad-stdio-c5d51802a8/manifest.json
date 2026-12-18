@@ -1,0 +1,115 @@
+{
+  "description": "Inspect, render, test and export the parts and assemblies of PartCAD hardware packages",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:17+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-partcad-partcad.stdio.c5d51802a8",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/partcad/partcad",
+    "homepage": "https://github.com/partcad/partcad",
+    "repository": "https://github.com/partcad/partcad"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "The PartCAD workspace to serve: the directory holding partcad.yaml, or a repository above it.",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={workspace},dst=/workspace",
+            "variables": {
+              "workspace": {
+                "description": "The absolute path of the workspace on this machine.",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "description": "Serve the workspace mounted above, and write into it as the user who owns it.",
+            "isRequired": true,
+            "name": "-w",
+            "type": "named",
+            "value": "/workspace"
+          },
+          {
+            "description": "Keep PartCAD's sandboxes and caches between runs. Without it every run builds a CAD sandbox from nothing, which takes minutes.",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=volume,src=partcad-home,dst=/home/pc/.partcad"
+          },
+          "ghcr.io/partcad/partcad:0.10.107"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.partcad/partcad",
+  "packages": [
+    {
+      "identifier": "ghcr.io/partcad/partcad:0.10.107",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "The PartCAD workspace to serve: the directory holding partcad.yaml, or a repository above it.",
+          "isRequired": true,
+          "name": "--mount",
+          "type": "named",
+          "value": "type=bind,src={workspace},dst=/workspace",
+          "variables": {
+            "workspace": {
+              "description": "The absolute path of the workspace on this machine.",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        },
+        {
+          "description": "Serve the workspace mounted above, and write into it as the user who owns it.",
+          "isRequired": true,
+          "name": "-w",
+          "type": "named",
+          "value": "/workspace"
+        },
+        {
+          "description": "Keep PartCAD's sandboxes and caches between runs. Without it every run builds a CAD sandbox from nothing, which takes minutes.",
+          "isRequired": true,
+          "name": "--mount",
+          "type": "named",
+          "value": "type=volume,src=partcad-home,dst=/home/pc/.partcad"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "c5d51802a8",
+    "published_at": "2026-12-17T06:58:54.828707Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.partcad/partcad",
+    "server_version": "0.10.107",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-17T06:58:54.828707Z"
+  },
+  "title": "PartCAD",
+  "type": "mcp_server",
+  "version": "0.10.107"
+}

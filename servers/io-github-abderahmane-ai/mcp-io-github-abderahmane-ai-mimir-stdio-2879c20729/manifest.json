@@ -1,0 +1,108 @@
+{
+  "description": "Typed, calibrated and certified decisions over a context, with abstention and evidence.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:11+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-abderahmane-ai-mimir.stdio.2879c20729",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/abderahmane-ai/mimir",
+    "homepage": "https://github.com/abderahmane-ai/mimir",
+    "repository": "https://github.com/abderahmane-ai/mimir"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "The YAML file declaring the decision tools to expose.",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={tools_file},dst=/config/tools.yaml,readonly",
+            "variables": {
+              "tools_file": {
+                "description": "Path of the tools file on the host.",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "description": "Keep the downloaded model between runs.",
+            "name": "--volume",
+            "type": "named",
+            "value": "mimir-models:/models"
+          },
+          "ghcr.io/abderahmane-ai/mimir:1.1.0-cpu"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.abderahmane-ai/mimir",
+  "packages": [
+    {
+      "identifier": "ghcr.io/abderahmane-ai/mimir:1.1.0-cpu",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        },
+        {
+          "name": "--tools",
+          "type": "named",
+          "value": "/config/tools.yaml"
+        },
+        {
+          "name": "--model-cache",
+          "type": "named",
+          "value": "/models"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "The YAML file declaring the decision tools to expose.",
+          "isRequired": true,
+          "name": "--mount",
+          "type": "named",
+          "value": "type=bind,src={tools_file},dst=/config/tools.yaml,readonly",
+          "variables": {
+            "tools_file": {
+              "description": "Path of the tools file on the host.",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        },
+        {
+          "description": "Keep the downloaded model between runs.",
+          "name": "--volume",
+          "type": "named",
+          "value": "mimir-models:/models"
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "2879c20729",
+    "published_at": "2026-09-29T20:09:46.692421Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.abderahmane-ai/mimir",
+    "server_version": "1.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-09-29T20:09:46.692421Z"
+  },
+  "title": "MIMIR",
+  "type": "mcp_server",
+  "version": "1.1.0"
+}

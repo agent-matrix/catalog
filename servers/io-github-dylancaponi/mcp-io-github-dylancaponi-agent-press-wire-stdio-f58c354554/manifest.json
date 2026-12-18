@@ -1,0 +1,80 @@
+{
+  "description": "Announce launches and distribute press releases to 500+ news sites. Pay per call in USDC (x402).",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:04+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-dylancaponi-agent-press-wire.stdio.f58c354554",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/dylancaponi/agent-press-wire-mcp",
+    "homepage": "https://github.com/dylancaponi/agent-press-wire-mcp",
+    "repository": "https://github.com/dylancaponi/agent-press-wire-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "agent-press-wire-mcp@0.3.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.dylancaponi/agent-press-wire",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Private key of YOUR OWN Base wallet holding USDC, used to pay per call via x402. Omit for quote-only mode.",
+          "format": "string",
+          "isSecret": true,
+          "name": "X402_PRIVATE_KEY"
+        },
+        {
+          "default": "0",
+          "description": "Max USD the server may pay for a single call. 0 (default) = quote only, never pays. Prices: $1 newsroom, $99 wire, $299 premium wire.",
+          "format": "number",
+          "name": "MAX_SPEND_USD"
+        },
+        {
+          "description": "Lifetime cap in USD across all calls and restarts, tracked in a ledger at ~/.agent-press-wire/spend.json. Defaults to MAX_SPEND_USD (one paid call's worth).",
+          "format": "number",
+          "name": "MAX_TOTAL_SPEND_USD"
+        },
+        {
+          "description": "Directory for the spend ledger (spend.json). Default ~/.agent-press-wire.",
+          "format": "string",
+          "name": "AGENT_PRESS_WIRE_HOME"
+        },
+        {
+          "description": "Override the API base URL (testing only).",
+          "format": "string",
+          "name": "PRESS_API_URL"
+        }
+      ],
+      "identifier": "agent-press-wire-mcp",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.3.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "f58c354554",
+    "published_at": "2026-11-02T22:05:17.617426Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.dylancaponi/agent-press-wire",
+    "server_version": "0.3.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-02T22:05:17.617426Z"
+  },
+  "title": "Agent Press Wire",
+  "type": "mcp_server",
+  "version": "0.3.0"
+}

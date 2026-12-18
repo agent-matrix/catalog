@@ -1,0 +1,102 @@
+{
+  "description": "Search that learns from feedback, over text and images: embeds locally, sends DNA only vectors.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:18:04+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.ai-hashgrid-sdk.stdio.67606cd220",
+  "lifecycle": {
+    "status": "deprecated"
+  },
+  "links": {
+    "documentation": "https://github.com/hashgrid-labs/sdk",
+    "homepage": "https://github.com/hashgrid-labs/sdk",
+    "repository": "https://github.com/hashgrid-labs/sdk"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          {
+            "description": "The local embedder, the default",
+            "name": "--with",
+            "type": "named",
+            "value": "fastembed>=0.7"
+          },
+          "hashgrid==1.0.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "ai.hashgrid/sdk",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Your DNA API key, hg-\u2026. No key yet? Write to office@hashgrid.ai.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "HASHGRID_API_KEY"
+        },
+        {
+          "default": "fastembed:BAAI/bge-small-en-v1.5",
+          "description": "The embedder, one per grid: fastembed:<model> (local; fastembed:Qdrant/clip-ViT-B-32 for images), openai:<model> or voyage:<model>.",
+          "name": "HASHGRID_EMBEDDER"
+        },
+        {
+          "description": "For an openai:<model> embedder.",
+          "isSecret": true,
+          "name": "OPENAI_API_KEY"
+        },
+        {
+          "description": "For a voyage:<model> embedder.",
+          "isSecret": true,
+          "name": "VOYAGE_API_KEY"
+        },
+        {
+          "default": "~/.hashgrid/index.sqlite",
+          "description": "The local index: a sqlite file that maps DNA ids to your text.",
+          "format": "filepath",
+          "name": "HASHGRID_INDEX"
+        }
+      ],
+      "identifier": "hashgrid",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "runtimeArguments": [
+        {
+          "description": "The local embedder, the default",
+          "name": "--with",
+          "type": "named",
+          "value": "fastembed>=0.7"
+        }
+      ],
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.0.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "67606cd220",
+    "published_at": "2026-10-19T16:51:31.855853Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "ai.hashgrid/sdk",
+    "server_version": "1.0.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-06T15:38:10.77726Z"
+  },
+  "title": "Hashgrid DNA (local)",
+  "type": "mcp_server",
+  "version": "1.0.0"
+}

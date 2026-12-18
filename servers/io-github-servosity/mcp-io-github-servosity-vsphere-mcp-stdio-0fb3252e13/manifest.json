@@ -1,0 +1,93 @@
+{
+  "description": "Read-only vCenter inventory for migration planning: blockers, snapshots, per-core licence exposure",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:57+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Servosity-vsphere-mcp.stdio.0fb3252e13",
+  "lifecycle": {
+    "reason": "Missing required package metadata (runtimeHint not provided and registryType='mcpb' not in the inference table)",
+    "status": "disabled"
+  },
+  "links": {
+    "documentation": "https://github.com/servosity/msp-skills",
+    "homepage": "https://github.com/servosity/msp-skills",
+    "repository": "https://github.com/servosity/msp-skills"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Servosity/vsphere-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Password for VSPHERE_USERNAME.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "VSPHERE_PASSWORD"
+        },
+        {
+          "description": "vCenter SSO user, for example readonly@vsphere.local. A Read-Only role is enough.",
+          "isRequired": true,
+          "name": "VSPHERE_USERNAME"
+        },
+        {
+          "description": "Your vCenter, https://<vcenter> (https only).",
+          "isRequired": true,
+          "name": "VSPHERE_BASE_URL"
+        },
+        {
+          "description": "Optional. Only for a self-signed vCenter certificate: its SHA-256 fingerprint (comma-separate several).",
+          "name": "VSPHERE_TLS_FINGERPRINT"
+        },
+        {
+          "description": "Optional. Overrides the User-Agent the CLI sends to vCenter. Leave blank to use the built-in one.",
+          "name": "VSPHERE_USER_AGENT"
+        },
+        {
+          "description": "Optional. Binds the MCP server to one saved client profile. Leave blank for the default.",
+          "name": "PRINTING_PRESS_CLIENT_PROFILE"
+        },
+        {
+          "description": "Optional. Set to exactly 1 to expose only read-only tools. vCenter is only ever read; the tools that write this CLI's own files (learnings, playbooks, the local store, exports) act only with confirm set to true, and this switch hides them. Leave blank.",
+          "name": "VSPHERE_MCP_READ_ONLY"
+        },
+        {
+          "description": "Optional. Set to 1 to keep no local copy of API responses: reads go to vCenter and nothing is written to the local store. Leave blank to keep the local store.",
+          "name": "VSPHERE_NO_LOCAL_DATA"
+        },
+        {
+          "description": "Required only when running the MCP server with --transport http (a remote/hosted deployment). Callers must send a matching Authorization: Bearer header. Not needed for the default local stdio transport that Claude Desktop uses.",
+          "isSecret": true,
+          "name": "VSPHERE_MCP_HTTP_TOKEN"
+        }
+      ],
+      "fileSha256": "7dfd182f1aa3523a25bc260dae697bfbeac9a951af438cbc20340c21a8823ab4",
+      "identifier": "https://github.com/Servosity/msp-skills/releases/download/vsphere-v0.1.5/vsphere-mcp.mcpb",
+      "registryType": "mcpb",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.5"
+    }
+  ],
+  "provenance": {
+    "identity_key": "0fb3252e13",
+    "published_at": "2026-11-14T11:46:42.825728Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Servosity/vsphere-mcp",
+    "server_version": "0.1.5",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-14T11:46:42.825728Z"
+  },
+  "title": "VMware vSphere MCP",
+  "type": "mcp_server",
+  "version": "0.1.5"
+}

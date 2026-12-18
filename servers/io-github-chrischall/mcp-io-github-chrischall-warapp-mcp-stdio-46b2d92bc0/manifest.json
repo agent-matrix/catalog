@@ -1,0 +1,116 @@
+{
+  "description": "war.app (Warzone) game advisor \u2014 games, maps, bonuses, routes, live board, picks, turns and chat",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:37+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-chrischall-warapp-mcp.stdio.46b2d92bc0",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/chrischall/warapp-mcp",
+    "homepage": "https://github.com/chrischall/warapp-mcp",
+    "repository": "https://github.com/chrischall/warapp-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@chrischall/warapp-mcp@0.16.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.chrischall/warapp-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "The email address you sign in to war.app with.",
+          "format": "string",
+          "isRequired": true,
+          "name": "WARAPP_EMAIL"
+        },
+        {
+          "description": "Your war.app API token, from https://war.app/API/GetAPIToken while signed in.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "WARAPP_API_TOKEN"
+        },
+        {
+          "description": "fetchproxy bridge concentrator port for the live-game tools. Defaults to the fleet-shared 37149.",
+          "format": "string",
+          "name": "WARAPP_WS_PORT"
+        },
+        {
+          "description": "Optional dotenv file with WARAPP_EMAIL / WARAPP_API_TOKEN (default ~/.config/warapp-mcp/.env)",
+          "format": "string",
+          "name": "WARAPP_ENV_FILE"
+        },
+        {
+          "description": "How the live-game tools reach war.app: auto (default, direct when a session is linked else the browser bridge), direct, or fetchproxy.",
+          "format": "string",
+          "name": "WARAPP_TRANSPORT"
+        },
+        {
+          "description": "Where the linked direct-transport session is stored (default <data dir>/session.json). Local-only, file mode 0600.",
+          "format": "string",
+          "name": "WARAPP_SESSION_FILE"
+        },
+        {
+          "description": "The name-free cross-game record of how other players kept truces (salted hashes, no names). On by default; set off to turn it off.",
+          "format": "string",
+          "name": "WARAPP_PLAYER_RECORD"
+        },
+        {
+          "description": "Opponent profiling: counts of what each opponent did on the turns your boards showed (gameplay only, no names or chat), kept per game, and folded name-free (salted-hash keys) into counts across finished games. On by default; set off to turn it off.",
+          "format": "string",
+          "name": "WARAPP_PLAYER_PROFILE"
+        },
+        {
+          "description": "Whether an agent may send chat replies the owner did not ask for. Off by default (chat is read, labelled and advised on; the owner sends every reply); set on to let the advice offer the exact send, which still needs confirming.",
+          "format": "string",
+          "name": "WARAPP_CHAT_AUTOMATION"
+        },
+        {
+          "description": "Whether unread chat that may change the turn (a truce message from a partner, a threat from a neighbour, a surrender awaiting acceptance, a teammate asking about this turn) stops a turn submission until it is read. Off by default (the submit preview only warns); set on to refuse until the messages are marked seen or the submit says chat_reviewed.",
+          "format": "string",
+          "name": "WARAPP_CHAT_BLOCKS_TURN"
+        },
+        {
+          "description": "An IANA time zone name (e.g. America/New_York). When set, every timestamp in a tool's answer gains a sibling in that zone (time -> localTime, e.g. \"Tue 24 Nov, 6:14 am EST\"); the UTC fields are unchanged. Unset or invalid: UTC only.",
+          "format": "string",
+          "name": "WARAPP_TIMEZONE"
+        },
+        {
+          "description": "A per-game log of each turn's view, the plan, the orders sent and, once the game ends, the true figures (player ids and numbers, no names or chat), for offline review and replay. On by default; set off to turn it off, or full to keep every turn uncompacted.",
+          "format": "string",
+          "name": "WARAPP_DECISION_LOG"
+        }
+      ],
+      "identifier": "@chrischall/warapp-mcp",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.16.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "46b2d92bc0",
+    "published_at": "2026-11-25T03:42:42.497595Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.chrischall/warapp-mcp",
+    "server_version": "0.16.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-25T03:42:42.497595Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "0.16.0"
+}

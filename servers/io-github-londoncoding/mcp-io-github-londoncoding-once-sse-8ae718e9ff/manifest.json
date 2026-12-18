@@ -1,0 +1,65 @@
+{
+  "description": "Track GitHub issue and Stripe test-payment outcomes; recover uncertain supported actions.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:44+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-londoncoding-once.sse.8ae718e9ff",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {},
+  "mcp_registration": {
+    "server": {
+      "transport": "SSE",
+      "url": "https://once.aiagenthuddle.com/mcp"
+    }
+  },
+  "name": "io.github.londoncoding/once",
+  "provenance": {
+    "identity_key": "8ae718e9ff",
+    "published_at": "2026-10-10T11:38:14.011553Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.londoncoding/once",
+    "server_version": "0.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-10T11:38:14.011553Z"
+  },
+  "remotes": [
+    {
+      "headers": [
+        {
+          "description": "Your ONCE project API key from https://once.aiagenthuddle.com/. Signup and email confirmation required.",
+          "name": "Authorization",
+          "value": "Bearer {api_key}",
+          "variables": {
+            "api_key": {
+              "description": "ONCE project API key; keep server-side.",
+              "isRequired": true,
+              "isSecret": true
+            }
+          }
+        },
+        {
+          "description": "Optional repository-restricted GitHub token with Issues read/write. Required for GitHub create/retry/reconcile; never a tool argument.",
+          "isSecret": true,
+          "name": "Once-GitHub-Token"
+        },
+        {
+          "description": "Optional owner/repository matching the token. Required with Once-GitHub-Token.",
+          "name": "Once-GitHub-Repository"
+        },
+        {
+          "description": "Optional Stripe test secret key for test PaymentIntents only. Live Stripe execution is rejected.",
+          "isSecret": true,
+          "name": "Once-Stripe-Test-Key"
+        }
+      ],
+      "type": "streamable-http",
+      "url": "https://once.aiagenthuddle.com/mcp"
+    }
+  ],
+  "title": "ONCE \u2014 AI Agent Huddle",
+  "type": "mcp_server",
+  "version": "0.1.0"
+}

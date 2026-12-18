@@ -1,0 +1,95 @@
+{
+  "description": "Talk to your car from AI: OBD-II, UDS, CAN and J1939 via ELM327 dongles, CAN adapters or a simulator",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:08+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-farzadnadiri-peykan.stdio.51790d5bc7",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/farzadnadiri/peykan",
+    "homepage": "https://github.com/farzadnadiri/peykan",
+    "repository": "https://github.com/farzadnadiri/peykan"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "peykan==0.3.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.farzadnadiri/peykan",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "choices": [
+            "virtual",
+            "elm327",
+            "socketcan",
+            "pcan",
+            "kvaser",
+            "vector",
+            "slcan"
+          ],
+          "default": "virtual",
+          "description": "virtual (built-in simulated car, no hardware), elm327 (OBD-II dongle), or a python-can interface such as socketcan, pcan, kvaser, vector, slcan",
+          "name": "PEYKAN_CAN_INTERFACE"
+        },
+        {
+          "description": "Adapter channel: a serial port for ELM327 (COM5, /dev/rfcomm0, /dev/ttyUSB0) or socket://192.168.0.10:35000 for Wi-Fi dongles; can0, PCAN_USBBUS1, ... for CAN adapters",
+          "name": "PEYKAN_CAN_CHANNEL",
+          "placeholder": "/dev/rfcomm0"
+        },
+        {
+          "description": "Real hardware is read-only until this is true; then read-only diagnostic requests (OBD-II, UDS read services) may be sent",
+          "format": "boolean",
+          "name": "PEYKAN_ALLOW_TRANSMIT"
+        },
+        {
+          "description": "Your vehicle's DBC file, or opendbc:<name> for one from commaai/opendbc (e.g. opendbc:toyota_nodsu_pt_generated)",
+          "format": "string",
+          "name": "PEYKAN_DBC_PATH"
+        }
+      ],
+      "identifier": "peykan",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "demo"
+        },
+        {
+          "name": "--transport",
+          "type": "named",
+          "value": "stdio"
+        }
+      ],
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.3.2"
+    }
+  ],
+  "provenance": {
+    "identity_key": "51790d5bc7",
+    "published_at": "2026-12-02T23:26:32.52513Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.farzadnadiri/peykan",
+    "server_version": "0.3.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-02T23:26:32.52513Z"
+  },
+  "title": "Peykan",
+  "type": "mcp_server",
+  "version": "0.3.2"
+}

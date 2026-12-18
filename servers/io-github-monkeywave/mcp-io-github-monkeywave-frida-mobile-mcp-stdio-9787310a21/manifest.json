@@ -1,0 +1,205 @@
+{
+  "description": "Mobile Frida MCP Server - AI-powered mobile app exploration and testing via Frida instrumentation",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:00+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-monkeywave-frida-mobile-mcp.stdio.9787310a21",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/monkeywave/frida-mobile-mcp",
+    "homepage": "https://github.com/monkeywave/frida-mobile-mcp",
+    "repository": "https://github.com/monkeywave/frida-mobile-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "frida-mobile-mcp@0.7.3"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.monkeywave/frida-mobile-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Default Frida device ID to use (e.g. emulator-5554 or a USB serial). Can also be set with --device.",
+          "name": "FRIDA_DEVICE_ID"
+        },
+        {
+          "choices": [
+            "0",
+            "1"
+          ],
+          "default": "0",
+          "description": "Set to \"1\" to enable execution of custom Frida scripts (execute_script and custom hook_function handlers). Disabled by default.",
+          "name": "FRIDA_MCP_ALLOW_CUSTOM_SCRIPTS"
+        },
+        {
+          "choices": [
+            "0",
+            "1"
+          ],
+          "default": "0",
+          "description": "Set to \"1\" to enable the write_memory tool. Disabled by default for safety.",
+          "name": "FRIDA_MCP_MEMORY_WRITE"
+        },
+        {
+          "choices": [
+            "0",
+            "1"
+          ],
+          "default": "0",
+          "description": "Set to \"1\" to enable the inject_library tool (loads a native .so/.dylib into the target via Frida's injector). Disabled by default.",
+          "name": "FRIDA_MCP_ALLOW_NATIVE_INJECTION"
+        },
+        {
+          "choices": [
+            "0",
+            "1"
+          ],
+          "default": "0",
+          "description": "Set to \"1\" to enable the adb_shell tool (arbitrary shell commands on an Android device via adb). Disabled by default.",
+          "name": "FRIDA_MCP_ALLOW_ADB_SHELL"
+        },
+        {
+          "choices": [
+            "0",
+            "1"
+          ],
+          "default": "0",
+          "description": "Set to \"1\" to use V8 script-runtime snapshots to speed up repeated script loads (requires FRIDA_MCP_RUNTIME=v8). Disabled by default.",
+          "name": "FRIDA_MCP_SNAPSHOTS"
+        },
+        {
+          "choices": [
+            "0",
+            "1"
+          ],
+          "default": "1",
+          "description": "Set to \"0\" to stop persisting every tool result (params, status, structured result) to the evidence store; \"1\" forces it on. Enabled by default.",
+          "name": "FRIDA_MCP_EVIDENCE"
+        },
+        {
+          "description": "Directory of the evidence store (records at <path>/YYYY-MM-DD/<evidence_id>.json plus index.jsonl, mode 0600). Defaults to ~/.config/frida-mobile-mcp/evidence.",
+          "name": "FRIDA_MCP_EVIDENCE_PATH"
+        },
+        {
+          "default": "200",
+          "description": "Size cap of the evidence store in MB; oldest records are pruned beyond it. Defaults to 200.",
+          "name": "FRIDA_MCP_EVIDENCE_MAX_MB"
+        },
+        {
+          "description": "host[:port] of a remote frida-server to add as a remote device at startup (port defaults to 27042).",
+          "name": "FRIDA_MCP_REMOTE"
+        },
+        {
+          "description": "Auth token of the remote frida-server in FRIDA_MCP_REMOTE (frida-server --token).",
+          "isSecret": true,
+          "name": "FRIDA_MCP_REMOTE_TOKEN"
+        },
+        {
+          "description": "Path to the PEM certificate of a TLS remote frida-server in FRIDA_MCP_REMOTE (frida-server --certificate).",
+          "name": "FRIDA_MCP_REMOTE_CERT"
+        },
+        {
+          "choices": [
+            "full",
+            "compact"
+          ],
+          "default": "full",
+          "description": "Tool schema profile. \"compact\" shortens tool schemas and descriptions for clients with small context windows.",
+          "name": "FRIDA_MCP_SCHEMA_PROFILE"
+        },
+        {
+          "choices": [
+            "full",
+            "core"
+          ],
+          "default": "full",
+          "description": "Tool exposure profile. \"core\" registers only 32 core tools to keep the tool catalog small next to other MCP servers.",
+          "name": "FRIDA_MCP_TOOL_PROFILE"
+        },
+        {
+          "description": "Comma-separated tool-name globs that are never registered, e.g. \"adb_*,frida_server_*\".",
+          "name": "FRIDA_MCP_TOOLS_EXCLUDE"
+        },
+        {
+          "default": "25000",
+          "description": "Maximum number of characters in a single tool response; longer output is truncated.",
+          "format": "number",
+          "name": "FRIDA_MCP_MAX_RESPONSE_CHARS"
+        },
+        {
+          "description": "Bearer token required by HTTP clients. Only used with --transport http (required when --host is not loopback); unused for the default stdio transport.",
+          "isSecret": true,
+          "name": "FRIDA_MCP_HTTP_TOKEN"
+        },
+        {
+          "choices": [
+            "qjs",
+            "v8"
+          ],
+          "description": "Frida script runtime to use for injected agents.",
+          "name": "FRIDA_MCP_RUNTIME"
+        },
+        {
+          "choices": [
+            "0",
+            "1"
+          ],
+          "default": "0",
+          "description": "Set to \"1\" to enable debug logging on stderr. Can also be set with --debug.",
+          "name": "FRIDA_MCP_DEBUG"
+        },
+        {
+          "description": "Directory with prebuilt Java/ObjC bridge bundles (defaults to dist/bridges inside the package)",
+          "name": "FRIDA_MCP_BRIDGES_DIR"
+        },
+        {
+          "description": "Cache directory for the frida.Compiler project used to compile ES module scripts",
+          "name": "FRIDA_MCP_COMPILER_PROJECT_DIR"
+        },
+        {
+          "description": "Path to a friTap fritap_agent.js bundle for capture_tls (otherwise the installed friTap Python package or a pinned download is used)",
+          "name": "FRITAP_AGENT_PATH"
+        },
+        {
+          "description": "friTap release tag to download when no local agent is found (default v2.6.5)",
+          "name": "FRITAP_VERSION"
+        },
+        {
+          "description": "Bare sha256 of the downloaded friTap agent for the selected FRITAP_VERSION tag. v2.6.5 is pinned in the package; set this for other tags.",
+          "name": "FRITAP_AGENT_SHA256"
+        }
+      ],
+      "identifier": "frida-mobile-mcp",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.7.3"
+    }
+  ],
+  "provenance": {
+    "identity_key": "9787310a21",
+    "published_at": "2026-11-12T15:43:27.10356Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.monkeywave/frida-mobile-mcp",
+    "server_version": "0.7.3",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-12T15:43:27.10356Z"
+  },
+  "title": "Frida Mobile MCP",
+  "type": "mcp_server",
+  "version": "0.7.3"
+}

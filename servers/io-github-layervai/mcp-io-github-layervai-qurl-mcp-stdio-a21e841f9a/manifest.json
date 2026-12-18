@@ -1,0 +1,151 @@
+{
+  "description": "Share local apps with approved reviewers. Identity before connection; zero public inbound app ports.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:41+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-layervai-qurl-mcp.stdio.a21e841f9a",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/layervai/qurl-mcp",
+    "homepage": "https://github.com/layervai/qurl-mcp",
+    "repository": "https://github.com/layervai/qurl-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@layervai/qurl-mcp@0.11.5"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.layervai/qurl-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Optional. Without it, the tools run through the local qURL CLI (qurl), which needs no account. With it, the tools use the qURL API: a key with qurl:read, qurl:write, and/or qurl:resolve scopes from https://layerv.ai.",
+          "format": "string",
+          "isSecret": true,
+          "name": "QURL_API_KEY"
+        },
+        {
+          "default": "https://api.layerv.ai",
+          "description": "qURL API base URL. Defaults to https://api.layerv.ai. Override only for testing against a non-production qURL backend.",
+          "format": "string",
+          "name": "QURL_API_URL"
+        },
+        {
+          "description": "Connector base URL used by local-file, file-data, and text-to-PDF upload tools before minting a qURL.",
+          "format": "string",
+          "name": "QURL_CONNECTOR_URL"
+        },
+        {
+          "description": "Optional comma-separated exact hostnames or IPs for uploaded-file links. No schemes, ports, or wildcards. Blank values retain any file-configured policy.",
+          "format": "string",
+          "name": "QURL_LINK_HOSTS"
+        },
+        {
+          "description": "Optional path to a shared qURL MCP config file. Both stdio and HTTP modes can read SMTP, connector, and default API settings from this file.",
+          "format": "string",
+          "name": "QURL_MCP_CONFIG"
+        },
+        {
+          "default": "10mb",
+          "description": "Maximum decoded/local upload size. Accepts bytes or units such as 10mb; capped at 100mb.",
+          "format": "string",
+          "name": "MCP_MAX_UPLOAD_FILE_DATA_BYTES"
+        },
+        {
+          "description": "SMTP hostname for optional qURL link delivery.",
+          "format": "string",
+          "name": "QURL_SMTP_HOST"
+        },
+        {
+          "description": "SMTP port for optional qURL link delivery.",
+          "format": "string",
+          "name": "QURL_SMTP_PORT"
+        },
+        {
+          "description": "Whether SMTP uses an implicit TLS connection (true/false).",
+          "format": "string",
+          "name": "QURL_SMTP_SECURE"
+        },
+        {
+          "description": "SMTP authentication username.",
+          "format": "string",
+          "isSecret": true,
+          "name": "QURL_SMTP_USERNAME"
+        },
+        {
+          "description": "SMTP authentication password or app-specific credential.",
+          "format": "string",
+          "isSecret": true,
+          "name": "QURL_SMTP_PASSWORD"
+        },
+        {
+          "description": "Validated sender email address for qURL delivery.",
+          "format": "string",
+          "name": "QURL_SMTP_FROM_EMAIL"
+        },
+        {
+          "description": "Optional sender display name for qURL delivery.",
+          "format": "string",
+          "name": "QURL_SMTP_FROM_NAME"
+        },
+        {
+          "description": "Optional comma-separated exact recipient allowlist.",
+          "format": "string",
+          "name": "QURL_SMTP_ALLOWED_RECIPIENTS"
+        },
+        {
+          "description": "Optional comma-separated recipient-domain allowlist.",
+          "format": "string",
+          "name": "QURL_SMTP_ALLOWED_RECIPIENT_DOMAINS"
+        },
+        {
+          "default": "10",
+          "description": "Maximum recipients in one delivery request (default 10).",
+          "format": "string",
+          "name": "QURL_SMTP_MAX_RECIPIENTS_PER_MESSAGE"
+        },
+        {
+          "default": "100",
+          "description": "Maximum attempted recipients per qURL key per fixed hourly window (default 100).",
+          "format": "string",
+          "name": "QURL_SMTP_MAX_RECIPIENTS_PER_HOUR"
+        },
+        {
+          "default": "on",
+          "description": "Set to off to hide and disable outbound LayerV product feedback. Default on. Feedback is sent only by an explicit submit_feedback tool call.",
+          "format": "string",
+          "name": "QURL_MCP_FEEDBACK"
+        }
+      ],
+      "identifier": "@layervai/qurl-mcp",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.11.5"
+    }
+  ],
+  "provenance": {
+    "identity_key": "a21e841f9a",
+    "published_at": "2026-11-18T01:32:52.884987Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.layervai/qurl-mcp",
+    "server_version": "0.11.5",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-18T01:32:52.884987Z"
+  },
+  "title": "qURL",
+  "type": "mcp_server",
+  "version": "0.11.5"
+}

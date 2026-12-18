@@ -1,0 +1,136 @@
+{
+  "description": "Read-only PostgreSQL for AI agents: every statement is checked before it runs. No account needed.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:19:31+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.com-vericto-vericto-proxy.stdio.f528fc1d4d",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/vericto/vericto-proxy",
+    "homepage": "https://github.com/vericto/vericto-proxy",
+    "repository": "https://github.com/vericto/vericto-proxy"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Your uid:gid (the output of `id -u`:`id -g`), so the container can read your 0600 URL file",
+            "isRequired": true,
+            "name": "--user",
+            "type": "named",
+            "value": "{uid_gid}",
+            "variables": {
+              "uid_gid": {
+                "description": "uid:gid, for example 1000:1000",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "description": "Mount the file that holds the postgres:// URL of a read-only role, read-only",
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{db_url_file}:/run/secrets/db.url:ro",
+            "variables": {
+              "db_url_file": {
+                "description": "Absolute path of the URL file, for example /home/me/.config/vericto/shop.url (mode 0600)",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "docker.io/vericto/vericto-proxy:4.23.0@sha256:c13b87f448548d6090d29462e75ca10551172a7b3d2cdd60fa408e0338e52e31"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "com.vericto/vericto-proxy",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Optional. A runtime key (rules:read, telemetry:write, sql:read) links the server to your workspace's rules. Leave unset for local mode on the built-in rules.",
+          "isSecret": true,
+          "name": "VERICTO_API_KEY"
+        },
+        {
+          "description": "Optional, with VERICTO_API_KEY: the Vericto database ID",
+          "name": "VERICTO_DATABASE_ID"
+        }
+      ],
+      "identifier": "docker.io/vericto/vericto-proxy:4.23.0@sha256:c13b87f448548d6090d29462e75ca10551172a7b3d2cdd60fa408e0338e52e31",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "/usr/local/bin/vericto-proxy"
+        },
+        {
+          "type": "positional",
+          "value": "mcp"
+        },
+        {
+          "type": "positional",
+          "value": "--database-url-file"
+        },
+        {
+          "type": "positional",
+          "value": "/run/secrets/db.url"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Your uid:gid (the output of `id -u`:`id -g`), so the container can read your 0600 URL file",
+          "isRequired": true,
+          "name": "--user",
+          "type": "named",
+          "value": "{uid_gid}",
+          "variables": {
+            "uid_gid": {
+              "description": "uid:gid, for example 1000:1000",
+              "isRequired": true
+            }
+          }
+        },
+        {
+          "description": "Mount the file that holds the postgres:// URL of a read-only role, read-only",
+          "isRequired": true,
+          "name": "-v",
+          "type": "named",
+          "value": "{db_url_file}:/run/secrets/db.url:ro",
+          "variables": {
+            "db_url_file": {
+              "description": "Absolute path of the URL file, for example /home/me/.config/vericto/shop.url (mode 0600)",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "f528fc1d4d",
+    "published_at": "2026-11-01T20:33:52.359376Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "com.vericto/vericto-proxy",
+    "server_version": "4.23.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-01T20:33:52.359376Z"
+  },
+  "title": "Vericto Proxy mode (local, PostgreSQL)",
+  "type": "mcp_server",
+  "version": "4.23.0"
+}

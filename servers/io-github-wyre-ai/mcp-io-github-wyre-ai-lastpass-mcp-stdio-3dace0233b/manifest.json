@@ -1,0 +1,83 @@
+{
+  "description": "Read-only MCP server for the LastPass Business and MSP admin API: companies, users, groups, reports.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:05+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-WYRE-AI-lastpass-mcp.stdio.3dace0233b",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/WYRE-AI/lastpass-mcp",
+    "homepage": "https://github.com/WYRE-AI/lastpass-mcp",
+    "repository": "https://github.com/WYRE-AI/lastpass-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/wyre-ai/lastpass-mcp:v1.0.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.WYRE-AI/lastpass-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "LastPass API key (starts with lpkey_; Admin Console > Advanced > LastPass API). The API is early access and needs a Business, Business Max, or MSP account that has opted in.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "LASTPASS_API_KEY"
+        },
+        {
+          "default": "read",
+          "description": "Comma-separated tool tiers. Every tool is read-only, so the only valid value is read (the default). The X-Conduit-Tool-Tiers request header can only narrow this set.",
+          "format": "string",
+          "name": "LASTPASS_TOOL_TIERS"
+        },
+        {
+          "default": "stdio",
+          "description": "Set to 'stdio' for local CLI use; the image defaults to 'http' for gateway hosting.",
+          "format": "string",
+          "name": "MCP_TRANSPORT"
+        },
+        {
+          "default": "env",
+          "description": "Credential source: 'env' reads LASTPASS_API_KEY locally; 'gateway' expects the X-LastPass-API-Key header from the WYRE MCP Gateway and never reads env.",
+          "format": "string",
+          "name": "AUTH_MODE"
+        },
+        {
+          "default": "info",
+          "description": "Log verbosity: debug, info, warn, error",
+          "format": "string",
+          "name": "LOG_LEVEL"
+        }
+      ],
+      "identifier": "ghcr.io/wyre-ai/lastpass-mcp:v1.0.2",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "3dace0233b",
+    "published_at": "2026-12-18T00:14:09.114571Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.WYRE-AI/lastpass-mcp",
+    "server_version": "1.0.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-18T00:14:09.114571Z"
+  },
+  "title": "LastPass (Business + MSP admin)",
+  "type": "mcp_server",
+  "version": "1.0.2"
+}

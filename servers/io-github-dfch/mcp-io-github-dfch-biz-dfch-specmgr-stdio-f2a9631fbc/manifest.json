@@ -1,0 +1,160 @@
+{
+  "description": "An artifact manager for system specifications.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:00+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-dfch-biz-dfch-specmgr.stdio.f2a9631fbc",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/dfch/biz.dfch.SpecMgr",
+    "homepage": "https://github.com/dfch/biz.dfch.SpecMgr",
+    "repository": "https://github.com/dfch/biz.dfch.SpecMgr"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          {
+            "description": "Install with the 'mcp' extra so the MCP server dependencies (mcp SDK) are available; the base package alone has no MCP support.",
+            "name": "--from",
+            "type": "named",
+            "value": "biz-dfch-specmgr[mcp]"
+          },
+          {
+            "type": "positional",
+            "value": "python"
+          },
+          "biz-dfch-specmgr==0.39.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.dfch/biz-dfch-specmgr",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "choices": [
+            "stdio",
+            "sse",
+            "streamable-http"
+          ],
+          "default": "stdio",
+          "description": "Transport mode for the MCP server.",
+          "name": "SPECMGR_MCP_TRANSPORT"
+        },
+        {
+          "default": "localhost",
+          "description": "Bind address, SSE/streamable-http mode only.",
+          "name": "SPECMGR_MCP_HOST"
+        },
+        {
+          "default": "8000",
+          "description": "TCP port, SSE/streamable-http mode only.",
+          "format": "number",
+          "name": "SPECMGR_MCP_PORT"
+        },
+        {
+          "default": "docs",
+          "description": "Shared base directory root for the document-type domains that do not have their own dedicated directory environment variable (req, uc, tsk, qa, prb, gol, rsk, dec, sop, vcr, sysrs, txt, set, svg). Each domain's own subdirectory is appended automatically, e.g. docs/req; every such domain directory holds per-language sharded subdirectories, English included (docs/req/en/<id[:2]>/..., the shard named by the id's first two hex digits), and the base resolved for an omitted language is docs/<type>/en/.",
+          "format": "filepath",
+          "name": "SPECMGR_DOCS_DIR"
+        },
+        {
+          "default": ".specmgr/feat",
+          "description": "Base directory scanned for Feature folders (<base>/<id>/README.md).",
+          "format": "filepath",
+          "name": "SPECMGR_FEAT_DIR"
+        },
+        {
+          "description": "Presence-based opt-out for the semantic-similarity search feature (the find_related and find_similar_text tools): set to any value to disable the feature, so that every call returns a structured unavailable result and the embedding model is never loaded, and to skip the similarity phase of the unified server-startup warmup thread. Unset by default. Its resolved state is reported by the similarity section of the specmgr://config resource.",
+          "name": "SPECMGR_SIMILARITY_DISABLED"
+        },
+        {
+          "description": "Presence-based opt-out for the feat domain's two background cache-warming phases (frontmatter and full-parse) of the unified server-startup warmup thread: set to any value to skip both phases; when set together with SPECMGR_SIMILARITY_DISABLED, no warmup thread is started at all. Unset by default. Its resolved state is reported by the feat_warmup_disabled field of the specmgr://config resource.",
+          "name": "SPECMGR_FEAT_WARMUP_DISABLED"
+        },
+        {
+          "description": "Path to a plantuml.jar, one of exactly three PlantUML validation-source selectors (the first one set, in JAR then BIN then URL order, is the only source used; no fall-through, no PATH discovery, no public default; all three unset is the offline structure-only floor). Unset by default. The selected source is reported by the plantuml section of the specmgr://config resource.",
+          "name": "SPECMGR_PLANTUML_JAR"
+        },
+        {
+          "description": "Path to an executable speaking the PlantUML CLI contract, one of exactly three PlantUML validation-source selectors (the first one set, in JAR then BIN then URL order, is the only source used; no fall-through, no PATH discovery, no public default; all three unset is the offline structure-only floor). Unset by default. The selected source is reported by the plantuml section of the specmgr://config resource.",
+          "name": "SPECMGR_PLANTUML_BIN"
+        },
+        {
+          "description": "PlantUML server base URL, one of exactly three PlantUML validation-source selectors (the first one set, in JAR then BIN then URL order, is the only source used; no fall-through, no PATH discovery, no public default; all three unset is the offline structure-only floor). Diagram content is only sent to a PlantUML server if this variable is set. Unset by default. The selected source is reported by the plantuml section of the specmgr://config resource.",
+          "name": "SPECMGR_PLANTUML_URL"
+        },
+        {
+          "default": "40",
+          "description": "Maximum length (in characters) of a resolved node's title label in the reference-graph diagrams (the get_reference_diagram / get_reference_diagram_all MCP tools and the specmgr diagram refs CLI): labels longer than the limit are cut at the last word boundary within the limit (a hard cut when there is none) with an ellipsis appended; the diagram title itself and unresolved node ids are never truncated. An integer; the default 40 applies when the variable is unset or set to an invalid value (empty, non-integer, or less than 1).",
+          "format": "number",
+          "name": "SPECMGR_DIAGRAM_MAX_TITLE"
+        },
+        {
+          "description": "Presence-based test/CI sentinel: set to any value to skip the CLI's module-level default .env load entirely, so the process runs under the CI (source-less) condition whatever the local (gitignored) .env configures; this is what keeps the specmgr coverage-badge pre-commit hook's source-less re-run source-less end-to-end. Unset by default, never set outside test runs.",
+          "name": "SPECMGR_TESTS_NO_DOTENV"
+        },
+        {
+          "default": "<tempdir>/fastembed_cache",
+          "description": "Cache directory for the semantic-similarity feature's embedding model (the third-party fastembed backend's own variable, not a SPECMGR_* one): set to a directory to cache the model there; an unset or empty value falls back to the default <tempdir>/fastembed_cache, where <tempdir> is the process's temporary directory (e.g. /tmp on Linux). Unset by default. The resolved directory is reported by the similarity section of the specmgr://config resource.",
+          "format": "filepath",
+          "name": "FASTEMBED_CACHE_PATH"
+        }
+      ],
+      "identifier": "biz-dfch-specmgr",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "-m"
+        },
+        {
+          "type": "positional",
+          "value": "biz.dfch.specmgr"
+        },
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "runtimeArguments": [
+        {
+          "description": "Install with the 'mcp' extra so the MCP server dependencies (mcp SDK) are available; the base package alone has no MCP support.",
+          "name": "--from",
+          "type": "named",
+          "value": "biz-dfch-specmgr[mcp]"
+        },
+        {
+          "type": "positional",
+          "value": "python"
+        }
+      ],
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.39.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "f2a9631fbc",
+    "published_at": "2026-12-09T15:39:52.904254Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.dfch/biz-dfch-specmgr",
+    "server_version": "0.39.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-09T15:39:52.904254Z"
+  },
+  "title": "SpecMgr",
+  "type": "mcp_server",
+  "version": "0.39.0"
+}

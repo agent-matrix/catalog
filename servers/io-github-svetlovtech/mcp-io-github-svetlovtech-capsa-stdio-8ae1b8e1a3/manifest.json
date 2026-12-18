@@ -1,0 +1,88 @@
+{
+  "description": "A memory and knowledge base for AI agents: OKF markdown in PostgreSQL, served over MCP.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:08+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-svetlovtech-capsa.stdio.8ae1b8e1a3",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/svetlovtech/capsa",
+    "homepage": "https://github.com/svetlovtech/capsa",
+    "repository": "https://github.com/svetlovtech/capsa"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/svetlovtech/capsa-server:0.6.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.svetlovtech/capsa",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "The base address of the capsa server this process is the bridge of (https://capsa.example.com) \u2014 a scheme, a host and a port at most, no path; the process speaks stdio and carries every message to the server's /mcp.",
+          "format": "string",
+          "isRequired": true,
+          "name": "CAPSA_SERVER_URL"
+        },
+        {
+          "description": "A bearer token the process acts as (created on the machine that runs the server: `capsa token create --name agent --scopes read,write`).",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "CAPSA_TOKEN"
+        },
+        {
+          "description": "Optional, empty for none: a name for the session at work, sent to the server as X-Capsa-Session and shown beside a task's lease. It is the client's own word and grants no right.",
+          "format": "string",
+          "name": "CAPSA_SESSION"
+        },
+        {
+          "description": "Optional, empty for none: the name of the harness at work, sent to the server as X-Capsa-Harness and shown beside a task's lease. It is the client's own word and grants no right.",
+          "format": "string",
+          "name": "CAPSA_HARNESS"
+        },
+        {
+          "description": "Optional, empty for none: a name for the machine the bridge runs on, sent to the server as X-Capsa-Machine and shown beside a task's lease. It is the client's own word and grants no right.",
+          "format": "string",
+          "name": "CAPSA_MACHINE"
+        }
+      ],
+      "identifier": "ghcr.io/svetlovtech/capsa-server:0.6.0",
+      "packageArguments": [
+        {
+          "description": "Run `capsa mcp`: the stdio binding carried to the server's /mcp (the image's default is `serve`, the HTTP server).",
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "8ae1b8e1a3",
+    "published_at": "2026-12-12T18:57:02.556441Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.svetlovtech/capsa",
+    "server_version": "0.6.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-12T18:57:02.556441Z"
+  },
+  "title": "capsa",
+  "type": "mcp_server",
+  "version": "0.6.0"
+}

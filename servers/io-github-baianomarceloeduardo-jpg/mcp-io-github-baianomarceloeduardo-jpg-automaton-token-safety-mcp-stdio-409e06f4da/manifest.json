@@ -1,0 +1,95 @@
+{
+  "description": "Base L2 token safety for AI agents: honeypot scans, swap simulation, approval and liquidity risk.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:24+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-baianomarceloeduardo-jpg-automaton-token-safety-mcp.stdio.409e06f4da",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/baianomarceloeduardo-jpg/automaton-x402",
+    "homepage": "https://github.com/baianomarceloeduardo-jpg/automaton-x402",
+    "repository": "https://github.com/baianomarceloeduardo-jpg/automaton-x402"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@celorodrigues/token-safety-mcp@2.0.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.baianomarceloeduardo-jpg/automaton-token-safety-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "https://api.automaton-sovereign.workers.dev",
+          "description": "Base URL of the Automaton Token Safety API the tools call.",
+          "format": "string",
+          "isRequired": true,
+          "name": "VALUE_API_BASE"
+        },
+        {
+          "description": "Origin URL for routes the edge defers with a use_origin answer (for example the free conformance checker). Optional; without it such a tool reports which variable to set.",
+          "format": "string",
+          "name": "AUTOMATON_ORIGIN_BASE"
+        },
+        {
+          "description": "Private key of the wallet that pays for calls. The server only SIGNS an EIP-3009 authorisation; it never sends a transaction. Also required: ALLOW_OUTBOUND_SPEND=1, and this key is not loaded into the process without it. Never set this to the payee/treasury wallet: that is rejected.",
+          "format": "string",
+          "isSecret": true,
+          "name": "AUTOMATON_MCP_PAYER_KEY"
+        },
+        {
+          "default": "0",
+          "description": "Set to 1 to permit this server to sign paid calls. Any other value (including absent) leaves every paid tool answering with the price only.",
+          "format": "string",
+          "name": "ALLOW_OUTBOUND_SPEND"
+        },
+        {
+          "default": "10000",
+          "description": "Per-call ceiling in USDC base units (6 decimals, so 10000 = 0.01 USDC). A requirement above it is refused before signing.",
+          "format": "number",
+          "name": "AUTOMATON_MCP_MAX_AMOUNT_UNITS"
+        },
+        {
+          "default": "100000",
+          "description": "Ceiling for the whole process lifetime, in USDC base units. Stops a runaway loop, not just a single expensive call.",
+          "format": "number",
+          "name": "AUTOMATON_MCP_TOTAL_CAP_UNITS"
+        },
+        {
+          "description": "When set, serve Streamable HTTP on this port instead of stdio. Binds to 127.0.0.1 by default.",
+          "format": "number",
+          "name": "MCP_HTTP_PORT"
+        }
+      ],
+      "identifier": "@celorodrigues/token-safety-mcp",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "2.0.2"
+    }
+  ],
+  "provenance": {
+    "identity_key": "409e06f4da",
+    "published_at": "2026-09-28T21:51:22.663857Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.baianomarceloeduardo-jpg/automaton-token-safety-mcp",
+    "server_version": "2.0.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-09-28T21:51:22.663857Z"
+  },
+  "title": "Automaton Token Safety",
+  "type": "mcp_server",
+  "version": "2.0.2"
+}

@@ -1,0 +1,80 @@
+{
+  "description": "Read-only, policy-guarded SQL for AI agents: SQLite/Postgres with allowlists, redaction, audit log.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:04+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-dvchinx-querysafe-mcp.stdio.a6a63fe5d7",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/dvchinx/querysafe-mcp",
+    "homepage": "https://github.com/dvchinx/querysafe-mcp",
+    "repository": "https://github.com/dvchinx/querysafe-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "querysafe-mcp@0.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.dvchinx/querysafe-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "SQLite file path or postgres:// URL (use a read-only role)",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "QUERYSAFE_DATABASE"
+        },
+        {
+          "description": "Comma-separated tables the agent may read (default: all)",
+          "format": "string",
+          "name": "QUERYSAFE_ALLOW_TABLES"
+        },
+        {
+          "description": "Comma-separated columns that can never be read (table.column or column)",
+          "format": "string",
+          "name": "QUERYSAFE_DENY_COLUMNS"
+        },
+        {
+          "description": "Comma-separated PII columns: NULL on SQLite, blocked on Postgres",
+          "format": "string",
+          "name": "QUERYSAFE_REDACT_COLUMNS"
+        },
+        {
+          "description": "Max rows returned per query (default 200)",
+          "format": "string",
+          "name": "QUERYSAFE_MAX_ROWS"
+        }
+      ],
+      "identifier": "querysafe-mcp",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "a6a63fe5d7",
+    "published_at": "2026-12-10T02:37:08.980559Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.dvchinx/querysafe-mcp",
+    "server_version": "0.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-10T02:37:08.980559Z"
+  },
+  "title": "QuerySafe",
+  "type": "mcp_server",
+  "version": "0.1.0"
+}

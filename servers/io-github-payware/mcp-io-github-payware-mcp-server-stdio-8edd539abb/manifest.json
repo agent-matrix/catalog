@@ -1,0 +1,114 @@
+{
+  "description": "payware A2A payments API for merchants, ISVs, payment institutions and buying agents",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:18+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-payware-mcp-server.stdio.8edd539abb",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/payware/mcp-server",
+    "homepage": "https://github.com/payware/mcp-server",
+    "repository": "https://github.com/payware/mcp-server"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@payware/mcp-server@2.8.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.payware/mcp-server",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "choices": [
+            "merchant",
+            "isv",
+            "payment_institution",
+            "payer"
+          ],
+          "default": "merchant",
+          "description": "Partner role: merchant, isv, payment_institution or payer (a buying agent, no keys needed)",
+          "format": "string",
+          "name": "PAYWARE_PARTNER_TYPE"
+        },
+        {
+          "description": "Partner ID from the payware dashboard (not needed for the payer role)",
+          "format": "string",
+          "name": "PAYWARE_PARTNER_ID"
+        },
+        {
+          "description": "Path to the RSA private key for the sandbox (not needed for the payer role)",
+          "format": "filepath",
+          "name": "PAYWARE_SANDBOX_PRIVATE_KEY_PATH"
+        },
+        {
+          "description": "Path to the RSA private key for production",
+          "format": "filepath",
+          "name": "PAYWARE_PRODUCTION_PRIVATE_KEY_PATH"
+        },
+        {
+          "description": "Key ID of the sandbox private key, sent as kid in the JWT header; needed once you hold more than one active sandbox key",
+          "name": "PAYWARE_SANDBOX_KEY_ID"
+        },
+        {
+          "description": "Key ID of the production private key, sent as kid in the JWT header; needed once you hold more than one active production key",
+          "name": "PAYWARE_PRODUCTION_KEY_ID"
+        },
+        {
+          "description": "OAuth2 client ID (ISV partners only)",
+          "format": "string",
+          "name": "PAYWARE_OAUTH_CLIENT_ID"
+        },
+        {
+          "description": "OAuth2 client secret (ISV partners only)",
+          "format": "string",
+          "isSecret": true,
+          "name": "PAYWARE_OAUTH_CLIENT_SECRET"
+        },
+        {
+          "description": "Payer role only: the base URL of the public link host, e.g. http://localhost:8080 for a local payware server. Defaults to https://go-sandbox.payware.eu (sandbox) or https://go.payware.eu (production)",
+          "format": "string",
+          "name": "PAYWARE_LINKS_BASE_URL"
+        },
+        {
+          "description": "Comma-separated partner types this installation may start as; unset allows all. A server started by the Claude Code plugin allows merchant,isv,payer only",
+          "format": "string",
+          "name": "PAYWARE_ALLOWED_PARTNER_TYPES"
+        },
+        {
+          "description": "Comma-separated toolsets to load, e.g. products,placements. Unset loads every tool. Toolsets: auth, transactions, products, placements, data, logs, poi, shops, onboarding, utils, payer",
+          "format": "string",
+          "name": "PAYWARE_MCP_TOOLSETS"
+        }
+      ],
+      "identifier": "@payware/mcp-server",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "2.8.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "8edd539abb",
+    "published_at": "2026-12-10T21:22:15.527131Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.payware/mcp-server",
+    "server_version": "2.8.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-10T21:22:15.527131Z"
+  },
+  "title": "payware",
+  "type": "mcp_server",
+  "version": "2.8.1"
+}

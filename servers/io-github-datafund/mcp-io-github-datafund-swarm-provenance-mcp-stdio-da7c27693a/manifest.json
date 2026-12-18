@@ -1,0 +1,71 @@
+{
+  "description": "MCP server that lets AI agents store, sign, anchor and verify data provenance on Swarm.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:56+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-datafund-swarm-provenance-mcp.stdio.da7c27693a",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/datafund/swarm_provenance_MCP",
+    "homepage": "https://github.com/datafund/swarm_provenance_MCP",
+    "repository": "https://github.com/datafund/swarm_provenance_MCP"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/datafund/swarm-provenance-mcp:0.4.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.datafund/swarm-provenance-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "https://provenance-gateway.datafund.io",
+          "description": "Provenance gateway URL",
+          "name": "SWARM_GATEWAY_URL"
+        },
+        {
+          "description": "Chain tools on Base Sepolia. Unset: the read-only tools (verify, lineage). true: also the write tools (anchor), which need PROVENANCE_WALLET_KEY. false: none",
+          "name": "CHAIN_ENABLED"
+        },
+        {
+          "default": "true",
+          "description": "Let health_check ask pypi.org whether a newer release exists (true or false)",
+          "name": "UPDATE_CHECK"
+        },
+        {
+          "description": "Private key of a funded Base Sepolia wallet, needed only for chain writes",
+          "isSecret": true,
+          "name": "PROVENANCE_WALLET_KEY"
+        }
+      ],
+      "identifier": "ghcr.io/datafund/swarm-provenance-mcp:0.4.0",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "da7c27693a",
+    "published_at": "2026-12-15T12:31:06.414547Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.datafund/swarm-provenance-mcp",
+    "server_version": "0.4.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-15T12:31:06.414547Z"
+  },
+  "title": "Swarm Provenance",
+  "type": "mcp_server",
+  "version": "0.4.0"
+}

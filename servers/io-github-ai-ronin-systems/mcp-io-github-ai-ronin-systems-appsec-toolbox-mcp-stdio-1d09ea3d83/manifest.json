@@ -1,0 +1,185 @@
+{
+  "description": "Passive AppSec scanners as eight parameterless MCP tools; the audited repository is data.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:13+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-ai-ronin-systems-appsec-toolbox-mcp.stdio.1d09ea3d83",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/ai-ronin-systems/appsec-toolbox-mcp",
+    "homepage": "https://github.com/ai-ronin-systems/appsec-toolbox-mcp",
+    "repository": "https://github.com/ai-ronin-systems/appsec-toolbox-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Read-only root filesystem",
+            "name": "--read-only",
+            "type": "named"
+          },
+          {
+            "description": "Drop all Linux capabilities",
+            "name": "--cap-drop",
+            "type": "named",
+            "value": "ALL"
+          },
+          {
+            "description": "No privilege escalation",
+            "name": "--security-opt",
+            "type": "named",
+            "value": "no-new-privileges:true"
+          },
+          {
+            "description": "Scanner caches; counts toward --memory",
+            "name": "--tmpfs",
+            "type": "named",
+            "value": "/tmp:rw,nosuid,nodev,size=3g"
+          },
+          {
+            "description": "Memory cap, including the /tmp tmpfs",
+            "name": "--memory",
+            "type": "named",
+            "value": "6g"
+          },
+          {
+            "description": "Process cap",
+            "name": "--pids-limit",
+            "type": "named",
+            "value": "512"
+          },
+          {
+            "description": "The repository to audit, mounted read-only",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={target_dir},dst=/runner/target,readonly",
+            "variables": {
+              "target_dir": {
+                "description": "Absolute host path of the repository to audit",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "description": "Where reports, the run manifest, and the audit log are written",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={output_dir},dst=/runner/output",
+            "variables": {
+              "output_dir": {
+                "description": "Absolute host path for the evidence; must be writable by the container user",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/ai-ronin-systems/appsec-toolbox-mcp:0.3.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.ai-ronin-systems/appsec-toolbox-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "auto",
+          "description": "Language profiles: auto, none, or a list such as python,node",
+          "name": "APPSEC_LANGS"
+        }
+      ],
+      "identifier": "ghcr.io/ai-ronin-systems/appsec-toolbox-mcp:0.3.0",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Read-only root filesystem",
+          "name": "--read-only",
+          "type": "named"
+        },
+        {
+          "description": "Drop all Linux capabilities",
+          "name": "--cap-drop",
+          "type": "named",
+          "value": "ALL"
+        },
+        {
+          "description": "No privilege escalation",
+          "name": "--security-opt",
+          "type": "named",
+          "value": "no-new-privileges:true"
+        },
+        {
+          "description": "Scanner caches; counts toward --memory",
+          "name": "--tmpfs",
+          "type": "named",
+          "value": "/tmp:rw,nosuid,nodev,size=3g"
+        },
+        {
+          "description": "Memory cap, including the /tmp tmpfs",
+          "name": "--memory",
+          "type": "named",
+          "value": "6g"
+        },
+        {
+          "description": "Process cap",
+          "name": "--pids-limit",
+          "type": "named",
+          "value": "512"
+        },
+        {
+          "description": "The repository to audit, mounted read-only",
+          "isRequired": true,
+          "name": "--mount",
+          "type": "named",
+          "value": "type=bind,src={target_dir},dst=/runner/target,readonly",
+          "variables": {
+            "target_dir": {
+              "description": "Absolute host path of the repository to audit",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        },
+        {
+          "description": "Where reports, the run manifest, and the audit log are written",
+          "isRequired": true,
+          "name": "--mount",
+          "type": "named",
+          "value": "type=bind,src={output_dir},dst=/runner/output",
+          "variables": {
+            "output_dir": {
+              "description": "Absolute host path for the evidence; must be writable by the container user",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "1d09ea3d83",
+    "published_at": "2026-10-25T13:57:57.911846Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.ai-ronin-systems/appsec-toolbox-mcp",
+    "server_version": "0.3.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-25T13:57:57.911846Z"
+  },
+  "title": "AppSec Toolbox MCP",
+  "type": "mcp_server",
+  "version": "0.3.0"
+}

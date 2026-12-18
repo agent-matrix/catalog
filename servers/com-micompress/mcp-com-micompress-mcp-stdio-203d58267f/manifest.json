@@ -1,0 +1,87 @@
+{
+  "description": "Compress images, PDFs, video, audio, documents & archives via micompress.com",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:19:06+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.com-micompress-mcp.stdio.203d58267f",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/micompress/micompress-mcp",
+    "homepage": "https://github.com/micompress/micompress-mcp",
+    "repository": "https://github.com/micompress/micompress-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Mount the folder whose files the agent should compress; paths are relative to /data.",
+            "name": "-v",
+            "type": "named",
+            "value": "{host_dir}:/data",
+            "variables": {
+              "host_dir": {
+                "description": "Absolute path of the folder on your machine",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "docker.io/huuhuybn/micompress-mcp:0.1.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "com.micompress/mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Optional personal API key from https://micompress.com/account (bigger files, monthly allowance).",
+          "format": "string",
+          "isSecret": true,
+          "name": "MICOMPRESS_API_KEY"
+        }
+      ],
+      "identifier": "docker.io/huuhuybn/micompress-mcp:0.1.2",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Mount the folder whose files the agent should compress; paths are relative to /data.",
+          "name": "-v",
+          "type": "named",
+          "value": "{host_dir}:/data",
+          "variables": {
+            "host_dir": {
+              "description": "Absolute path of the folder on your machine",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "203d58267f",
+    "published_at": "2026-11-04T03:45:19.006121Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "com.micompress/mcp",
+    "server_version": "0.1.3",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-04T03:45:19.006121Z"
+  },
+  "title": "MiCompress",
+  "type": "mcp_server",
+  "version": "0.1.3"
+}

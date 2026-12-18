@@ -1,0 +1,103 @@
+{
+  "description": "Screen people and businesses against the HHS OIG exclusion list (LEIE) by name, NPI, or UPIN.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:49+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-cyanheads-hhs-oig-exclusions-mcp-server.stdio.dbf2814e40",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/cyanheads/hhs-oig-exclusions-mcp-server",
+    "homepage": "https://github.com/cyanheads/hhs-oig-exclusions-mcp-server",
+    "repository": "https://github.com/cyanheads/hhs-oig-exclusions-mcp-server"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@cyanheads/hhs-oig-exclusions-mcp-server@0.2.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.cyanheads/hhs-oig-exclusions-mcp-server",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Selects the HTTP transport.",
+          "format": "string",
+          "name": "MCP_TRANSPORT_TYPE",
+          "value": "http"
+        },
+        {
+          "default": "127.0.0.1",
+          "description": "The hostname for the HTTP server.",
+          "format": "string",
+          "name": "MCP_HTTP_HOST"
+        },
+        {
+          "default": "3010",
+          "description": "The port to run the HTTP server on.",
+          "format": "string",
+          "name": "MCP_HTTP_PORT"
+        },
+        {
+          "default": "/mcp",
+          "description": "The endpoint path for the MCP server.",
+          "format": "string",
+          "name": "MCP_HTTP_ENDPOINT_PATH"
+        },
+        {
+          "default": "none",
+          "description": "Authentication mode to use: 'none', 'jwt', or 'oauth'.",
+          "format": "string",
+          "name": "MCP_AUTH_MODE"
+        },
+        {
+          "default": "info",
+          "description": "Sets the minimum log level for output (e.g., 'debug', 'info', 'warn').",
+          "format": "string",
+          "name": "MCP_LOG_LEVEL"
+        },
+        {
+          "description": "Directory shared by the LEIE mirror CLI and server. Leave blank to use the operating system\u2019s user cache.",
+          "format": "string",
+          "name": "OIG_MIRROR_DIR"
+        },
+        {
+          "default": "true",
+          "description": "Keep personal details redacted. false, 0, no, off, n, or disabled selects the full-detail local mirror; an unrecognized value stops the server.",
+          "format": "string",
+          "name": "OIG_REDACT_PII"
+        }
+      ],
+      "identifier": "@cyanheads/hhs-oig-exclusions-mcp-server",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:3010/mcp"
+      },
+      "version": "0.2.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "dbf2814e40",
+    "published_at": "2026-11-30T21:00:53.275954Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.cyanheads/hhs-oig-exclusions-mcp-server",
+    "server_version": "0.2.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-30T21:00:53.275954Z"
+  },
+  "title": "hhs-oig-exclusions-mcp-server",
+  "type": "mcp_server",
+  "version": "0.2.0"
+}

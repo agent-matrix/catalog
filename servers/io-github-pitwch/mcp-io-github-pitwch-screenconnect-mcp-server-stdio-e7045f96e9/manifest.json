@@ -1,0 +1,88 @@
+{
+  "description": "MCP server for ScreenConnect RESTful API Manager: read, write and gated destructive tools",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:40+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-pitwch-screenconnect-mcp-server.stdio.e7045f96e9",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/pitwch/screenconnect-mcp-server",
+    "homepage": "https://github.com/pitwch/screenconnect-mcp-server",
+    "repository": "https://github.com/pitwch/screenconnect-mcp-server"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "screenconnect-mcp-server@0.1.5"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.pitwch/screenconnect-mcp-server",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "ScreenConnect instance HTTPS URL, e.g. https://your-instance.example.com (http is rejected)",
+          "format": "string",
+          "isRequired": true,
+          "name": "SCREENCONNECT_BASE_URL"
+        },
+        {
+          "description": "RESTful API Manager extension shared secret (sent as CTRLAuthHeader)",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "SCREENCONNECT_API_SECRET"
+        },
+        {
+          "choices": [
+            "read",
+            "write",
+            "destructive"
+          ],
+          "default": "read",
+          "description": "Tool mode: read (default), write or destructive",
+          "format": "string",
+          "name": "SCREENCONNECT_MODE"
+        },
+        {
+          "default": "false",
+          "description": "Must be true to expose destructive tools (commands, toolbox, create_session)",
+          "format": "string",
+          "name": "SCREENCONNECT_ENABLE_COMMANDS"
+        },
+        {
+          "description": "Optional comma-separated full session group paths. Leave empty unless group fields are returned by your instance",
+          "format": "string",
+          "name": "SCREENCONNECT_ALLOWED_GROUPS"
+        }
+      ],
+      "identifier": "screenconnect-mcp-server",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.5"
+    }
+  ],
+  "provenance": {
+    "identity_key": "e7045f96e9",
+    "published_at": "2026-11-27T10:18:33.784968Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.pitwch/screenconnect-mcp-server",
+    "server_version": "0.1.5",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-27T10:18:33.784968Z"
+  },
+  "title": "ScreenConnect",
+  "type": "mcp_server",
+  "version": "0.1.5"
+}

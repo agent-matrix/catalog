@@ -1,0 +1,126 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/nicolascarrasco/trumanbox:0.3.1"
+      }
+    }
+  ],
+  "description": "Self-hosted Chromium desktops for AI agents: persistent logins, one MCP endpoint, human takeover.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:41+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/NicolasCarrasco/trumanbox",
+  "id": "tool.io-github-nicolascarrasco-trumanbox.0fd5a89469",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/NicolasCarrasco/trumanbox",
+    "homepage": "https://github.com/NicolasCarrasco/trumanbox",
+    "repository": "https://github.com/NicolasCarrasco/trumanbox"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Self-hosted Chromium desktops for AI agents: persistent logins, one MCP endpoint, human takeover.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.NicolasCarrasco/trumanbox",
+      "request_type": "POST",
+      "url": "https://github.com/NicolasCarrasco/trumanbox"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Container name. The CLI inside it is reached with `docker exec trumanbox trumanbox ...`.",
+            "name": "--name",
+            "type": "named",
+            "value": "trumanbox"
+          },
+          {
+            "name": "--restart",
+            "type": "named",
+            "value": "unless-stopped"
+          },
+          {
+            "description": "Shared memory for Chromium: Docker's default is too small for it.",
+            "name": "--shm-size",
+            "type": "named",
+            "value": "1g"
+          },
+          {
+            "description": "Seccomp profile that lets Chromium's sandbox run (docker/seccomp.json in the repository). Without it Chromium runs without its sandbox.",
+            "isRequired": true,
+            "name": "--security-opt",
+            "type": "named",
+            "value": "seccomp={seccomp_profile}",
+            "variables": {
+              "seccomp_profile": {
+                "default": "seccomp.json",
+                "description": "Path to a copy of docker/seccomp.json from https://github.com/NicolasCarrasco/trumanbox.",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "description": "Panel, viewer and the MCP endpoint (/mcp), on this machine only.",
+            "name": "-p",
+            "type": "named",
+            "value": "127.0.0.1:6900:6900"
+          },
+          {
+            "description": "Remote desktop (RDP) into each box, on this machine only.",
+            "name": "-p",
+            "type": "named",
+            "value": "127.0.0.1:3390-3399:3390-3399"
+          },
+          {
+            "description": "Boxes, browser profiles (logins), settings and the agent token. Keep it to keep the logins.",
+            "name": "-v",
+            "type": "named",
+            "value": "trumanbox-data:/data"
+          },
+          "ghcr.io/nicolascarrasco/trumanbox:0.3.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.NicolasCarrasco/trumanbox",
+  "provenance": {
+    "identity_key": "23b10b653c",
+    "promoted_from": "mcp.io-github-NicolasCarrasco-trumanbox.stdio.23b10b653c",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.NicolasCarrasco/trumanbox",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-NicolasCarrasco-trumanbox.stdio.23b10b653c",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/NicolasCarrasco/trumanbox",
+  "summary": "Self-hosted Chromium desktops for AI agents: persistent logins, one MCP endpoint, human takeover.",
+  "tags": [
+    "agents",
+    "chromium",
+    "desktops",
+    "hosted",
+    "persistent",
+    "self",
+    "trumanbox"
+  ],
+  "title": "TrumanBox",
+  "type": "tool",
+  "version": "0.3.1"
+}

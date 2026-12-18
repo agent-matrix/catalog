@@ -1,0 +1,172 @@
+{
+  "description": "User files for a SaaS, under one person's authority: list, share with an expiry, revoke.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:19:39+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.dev-filelayer-core.stdio.0c166f34d2",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/filelayer/filelayer",
+    "homepage": "https://github.com/filelayer/filelayer",
+    "repository": "https://github.com/filelayer/filelayer"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@filelayer/core@0.37.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "dev.filelayer/core",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Your own PostgreSQL, where this library keeps file ownership, grants and the audit chain. Apply node_modules/@filelayer/core/schema.sql once before starting.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "DATABASE_URL"
+        },
+        {
+          "description": "The ONE subject this server speaks for, in your own id space. Fixed for the life of the process: no tool reads it as an argument and no tool can change it, which is the only reason exposing these tools to an agent is safe. Write it yourself or have your provisioning write it, never derive it from a conversation. Serving several people means starting several servers.",
+          "isRequired": true,
+          "name": "FILELAYER_AS"
+        },
+        {
+          "description": "The organisation this server is scoped to, in your own id space.",
+          "isRequired": true,
+          "name": "FILELAYER_ORG"
+        },
+        {
+          "description": "A local directory for the bytes. Needs no bucket and no IAM user. Set this OR the S3_* block: with neither, the server refuses to start rather than falling back to memory, which would work in a demo and lose the first real file.",
+          "name": "FILELAYER_DATA_DIR"
+        },
+        {
+          "description": "An S3-compatible endpoint, for example https://<account>.r2.cloudflarestorage.com. Setting it makes S3_BUCKET, S3_ACCESS_KEY_ID and S3_SECRET_ACCESS_KEY required.",
+          "name": "S3_ENDPOINT"
+        },
+        {
+          "description": "The bucket. It must be private: this library decides who may be GIVEN a URL and has no say in who the object store will answer. `npx -p @filelayer/core filelayer doctor` reports whether yours serves unauthenticated reads.",
+          "name": "S3_BUCKET"
+        },
+        {
+          "default": "auto",
+          "description": "Region, or `auto` for Cloudflare R2.",
+          "name": "S3_REGION"
+        },
+        {
+          "description": "Access key id for the bucket.",
+          "isSecret": true,
+          "name": "S3_ACCESS_KEY_ID"
+        },
+        {
+          "description": "Secret access key for the bucket.",
+          "isSecret": true,
+          "name": "S3_SECRET_ACCESS_KEY"
+        },
+        {
+          "default": "filelayer-mcp",
+          "description": "How this agent names itself in the audit trail, recorded on every event these tools produce. It is what lets the chain separate \"the partner opened this document\" from \"the partner's assistant opened this document\".",
+          "name": "FILELAYER_MCP_AGENT_LABEL"
+        },
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "default": "false",
+          "description": "Set to exactly `true` to register delete_file. Off by default because deleting is not recoverable and an agent that misreads a sentence deletes the wrong thing silently.",
+          "name": "FILELAYER_MCP_ALLOW_DESTRUCTIVE"
+        },
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "default": "false",
+          "description": "Set to exactly `true` to register file_audit. Off by default because the trail is an organisation's whole history and a tool that returns it copies every file name, actor and denial into the model's context. Reading it is itself audited since 0.27.0, which was the previous reason; the default did not move.",
+          "name": "FILELAYER_MCP_EXPOSE_AUDIT"
+        },
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "default": "false",
+          "description": "Set to exactly `true` to register read_file. Off by default because a document returned by a tool is a document copied into a model's context; file_info plus a share link is usually what was actually needed.",
+          "name": "FILELAYER_MCP_RETURN_BYTES"
+        },
+        {
+          "description": "The base of the share URLs this instance mints. Without it, share links come back without a URL.",
+          "name": "FILELAYER_BASE_URL"
+        }
+      ],
+      "identifier": "@filelayer/core",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "-p"
+        },
+        {
+          "type": "positional",
+          "value": "@filelayer/core"
+        },
+        {
+          "type": "positional",
+          "value": "-p"
+        },
+        {
+          "type": "positional",
+          "value": "pg"
+        },
+        {
+          "type": "positional",
+          "value": "-p"
+        },
+        {
+          "type": "positional",
+          "value": "@modelcontextprotocol/sdk"
+        },
+        {
+          "type": "positional",
+          "value": "-p"
+        },
+        {
+          "type": "positional",
+          "value": "zod"
+        },
+        {
+          "type": "positional",
+          "value": "filelayer-mcp"
+        }
+      ],
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.37.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "0c166f34d2",
+    "published_at": "2026-11-26T19:35:39.151612Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "dev.filelayer/core",
+    "server_version": "0.37.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-26T19:35:39.151612Z"
+  },
+  "title": "Filelayer",
+  "type": "mcp_server",
+  "version": "0.37.1"
+}

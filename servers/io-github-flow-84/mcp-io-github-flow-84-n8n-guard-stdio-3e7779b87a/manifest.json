@@ -1,0 +1,94 @@
+{
+  "description": "Read-only health checks for self-hosted n8n: datastore growth, stuck runs, retention, git drift.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:10+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-flow-84-n8n-guard.stdio.3e7779b87a",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/flow-84/n8n-guard",
+    "homepage": "https://github.com/flow-84/n8n-guard",
+    "repository": "https://github.com/flow-84/n8n-guard"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "n8n-guard@0.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.flow-84/n8n-guard",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Base URL of the n8n instance. Defaults to http://localhost:5678.",
+          "name": "N8N_URL"
+        },
+        {
+          "description": "n8n Public API key. Required for the execution and workflow checks.",
+          "isSecret": true,
+          "name": "N8N_API_KEY"
+        },
+        {
+          "description": "Path to the n8n database.sqlite file. Required for datastore checks on SQLite.",
+          "format": "filepath",
+          "name": "N8N_SQLITE_PATH"
+        },
+        {
+          "description": "Postgres connection string. Takes precedence over N8N_SQLITE_PATH.",
+          "isSecret": true,
+          "name": "N8N_POSTGRES_URL"
+        },
+        {
+          "description": "Checkout holding exported workflow JSON. Required for the git drift check.",
+          "format": "filepath",
+          "name": "N8N_GIT_REPO_PATH"
+        },
+        {
+          "description": "Minutes a run may stay in `running` before it counts as stuck. Defaults to 15.",
+          "name": "N8N_GUARD_STUCK_MINUTES"
+        },
+        {
+          "description": "Datastore warning threshold in bytes. Defaults to 1073741824 (1 GB).",
+          "name": "N8N_GUARD_DB_WARN_BYTES"
+        },
+        {
+          "description": "Datastore critical threshold in bytes. Defaults to 4294967296 (4 GB).",
+          "name": "N8N_GUARD_DB_CRITICAL_BYTES"
+        },
+        {
+          "description": "Per-request API timeout in milliseconds. Defaults to 15000.",
+          "name": "N8N_GUARD_TIMEOUT_MS"
+        }
+      ],
+      "identifier": "n8n-guard",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "3e7779b87a",
+    "published_at": "2026-11-12T12:41:16.447113Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.flow-84/n8n-guard",
+    "server_version": "0.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-12T12:41:16.447113Z"
+  },
+  "title": "n8n-guard",
+  "type": "mcp_server",
+  "version": "0.1.0"
+}

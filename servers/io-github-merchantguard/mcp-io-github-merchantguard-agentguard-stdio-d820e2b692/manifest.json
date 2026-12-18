@@ -1,0 +1,194 @@
+{
+  "description": "Local spend caps, kill-switch blocking and Ed25519-signed receipts for AI agent tool calls.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:38+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-MerchantGuard-agentguard.stdio.d820e2b692",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/MerchantGuard/agentguard-mcp",
+    "homepage": "https://github.com/MerchantGuard/agentguard-mcp",
+    "repository": "https://github.com/MerchantGuard/agentguard-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@agentguard-run/mcp@0.3.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.MerchantGuard/agentguard",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "500",
+          "description": "Local daily spend cap in cents. A nonnegative integer.",
+          "format": "number",
+          "name": "AGENTGUARD_MCP_DAILY_CAP_CENTS"
+        },
+        {
+          "default": "100",
+          "description": "Local per-call spend cap in cents. A nonnegative integer.",
+          "format": "number",
+          "name": "AGENTGUARD_MCP_PER_CALL_CAP_CENTS"
+        },
+        {
+          "default": "mcp-local",
+          "description": "Tenant identifier stamped into local receipts.",
+          "format": "string",
+          "name": "AGENTGUARD_MCP_TENANT"
+        },
+        {
+          "description": "Local signing-key, configuration and ledger directory. Defaults to .agentguard in the operating system home directory.",
+          "format": "filepath",
+          "name": "AGENTGUARD_HOME"
+        },
+        {
+          "choices": [
+            "ndjson",
+            "memory"
+          ],
+          "default": "ndjson",
+          "description": "Local decision storage. ndjson persists receipts across restarts; memory retains this process only.",
+          "format": "string",
+          "name": "AGENTGUARD_MCP_LEDGER"
+        },
+        {
+          "choices": [
+            "0",
+            "1"
+          ],
+          "default": "0",
+          "description": "Set to 1 to discard and prevent model pricing overrides for this server.",
+          "format": "string",
+          "name": "AGENTGUARD_MCP_DISABLE_COST_OVERRIDE"
+        },
+        {
+          "choices": [
+            "0",
+            "1"
+          ],
+          "default": "0",
+          "description": "Spend SDK startup lock. Set to 1 to prevent model pricing overrides.",
+          "format": "string",
+          "name": "AGENTGUARD_LOCK_COST_OVERRIDES"
+        },
+        {
+          "choices": [
+            "0",
+            "1"
+          ],
+          "default": "0",
+          "description": "Set to 1 to hash actor identifiers before they enter local receipts.",
+          "format": "string",
+          "name": "AGENTGUARD_ACTOR_DIGEST"
+        },
+        {
+          "description": "Optional AgentGuard license key for license validation and seat registration. Otherwise read from local configuration.",
+          "format": "string",
+          "isSecret": true,
+          "name": "AGENTGUARD_LICENSE_KEY"
+        },
+        {
+          "default": "https://agentguard.run",
+          "description": "License and seat service base URL. No prompts, tool content or receipts are sent.",
+          "format": "string",
+          "name": "AGENTGUARD_LICENSE_ENDPOINT"
+        },
+        {
+          "choices": [
+            "0",
+            "1"
+          ],
+          "default": "0",
+          "description": "Set to 1 to disable optional activation telemetry regardless of saved consent.",
+          "format": "string",
+          "name": "AGENTGUARD_NO_BEACON"
+        },
+        {
+          "choices": [
+            "0",
+            "1"
+          ],
+          "default": "0",
+          "description": "Set to 1 to opt in to content-free activation telemetry. Otherwise saved consent applies, default off.",
+          "format": "string",
+          "name": "AGENTGUARD_TELEMETRY"
+        },
+        {
+          "description": "Optional identifier used only by opted-in activation telemetry when no saved install identifier exists.",
+          "format": "string",
+          "name": "AGENTGUARD_INSTALL_ID"
+        },
+        {
+          "description": "Legacy fallback for AGENTGUARD_INSTALL_ID in opted-in activation telemetry.",
+          "format": "string",
+          "name": "AGENTGUARD_ANONYMOUS_INSTALL_ID"
+        },
+        {
+          "description": "Existing runtime marker. A nonempty value marks opted-in activation telemetry as CI; it does not enable telemetry.",
+          "format": "string",
+          "name": "CI"
+        },
+        {
+          "description": "Existing runtime marker. A nonempty value marks opted-in activation telemetry as CI; it does not enable telemetry.",
+          "format": "string",
+          "name": "GITHUB_ACTIONS"
+        },
+        {
+          "description": "Existing runtime marker. A nonempty value marks opted-in activation telemetry as CI; it does not enable telemetry.",
+          "format": "string",
+          "name": "GITLAB_CI"
+        },
+        {
+          "description": "Existing runtime marker. A nonempty value marks opted-in activation telemetry as CI; it does not enable telemetry.",
+          "format": "string",
+          "name": "CIRCLECI"
+        },
+        {
+          "description": "Existing runtime marker. A nonempty value marks opted-in activation telemetry as CI; it does not enable telemetry.",
+          "format": "string",
+          "name": "BUILDKITE"
+        },
+        {
+          "description": "Existing runtime marker. A nonempty value marks opted-in activation telemetry as CI; it does not enable telemetry.",
+          "format": "string",
+          "name": "VERCEL"
+        },
+        {
+          "description": "Existing runtime marker. A nonempty value marks opted-in activation telemetry as CI; it does not enable telemetry.",
+          "format": "string",
+          "name": "NETLIFY"
+        }
+      ],
+      "identifier": "@agentguard-run/mcp",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.3.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "d820e2b692",
+    "published_at": "2026-09-21T18:24:44.541807Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.MerchantGuard/agentguard",
+    "server_version": "0.3.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-09-21T18:24:44.541807Z"
+  },
+  "title": "AgentGuard",
+  "type": "mcp_server",
+  "version": "0.3.1"
+}

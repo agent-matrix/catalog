@@ -1,0 +1,80 @@
+{
+  "description": "Read-only health, jail-risk, halt and upgrade checks for CometBFT validators and nodes",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:28+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-wookja-0-cometbft-mcp.stdio.3b04bed923",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/wookja-0/cometbft-mcp",
+    "homepage": "https://github.com/wookja-0/cometbft-mcp",
+    "repository": "https://github.com/wookja-0/cometbft-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Mount your cometbft-mcp config.yaml (node RPC URLs, optional Cosmos REST URL) read-only into the container",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={config_path},dst=/config/config.yaml,readonly",
+            "variables": {
+              "config_path": {
+                "description": "Absolute path to config.yaml on the host",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/wookja-0/cometbft-mcp:0.4.5"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.wookja-0/cometbft-mcp",
+  "packages": [
+    {
+      "identifier": "ghcr.io/wookja-0/cometbft-mcp:0.4.5",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Mount your cometbft-mcp config.yaml (node RPC URLs, optional Cosmos REST URL) read-only into the container",
+          "isRequired": true,
+          "name": "--mount",
+          "type": "named",
+          "value": "type=bind,src={config_path},dst=/config/config.yaml,readonly",
+          "variables": {
+            "config_path": {
+              "description": "Absolute path to config.yaml on the host",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "3b04bed923",
+    "published_at": "2026-11-06T08:55:38.571628Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.wookja-0/cometbft-mcp",
+    "server_version": "0.4.5",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-06T08:55:38.571628Z"
+  },
+  "title": "CometBFT validator ops",
+  "type": "mcp_server",
+  "version": "0.4.5"
+}

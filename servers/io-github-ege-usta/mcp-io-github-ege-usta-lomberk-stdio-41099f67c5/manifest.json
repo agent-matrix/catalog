@@ -1,0 +1,74 @@
+{
+  "description": "Postgres gateway for AI agents: blocks destructive SQL, holds risky writes, undoes applied ones.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:05+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-ege-usta-lomberk.stdio.41099f67c5",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/ege-usta/lomberk",
+    "homepage": "https://github.com/ege-usta/lomberk",
+    "repository": "https://github.com/ege-usta/lomberk"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "lomberk==0.2.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.ege-usta/lomberk",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Absolute path to the lomberk.yaml that `lomberk setup` wrote. The connection strings and keys are read from the .env beside it.",
+          "isRequired": true,
+          "name": "LOMBERK_CONFIG"
+        },
+        {
+          "description": "Connection string for the low-privilege role the agent's SQL runs as. Only needed when the .env beside lomberk.yaml doesn't set it.",
+          "isSecret": true,
+          "name": "LOMBERK_AGENT_DSN"
+        },
+        {
+          "description": "Connection string for the control role that owns the lomberk schema (checkpoints, undo, ledger). Only needed when the .env beside lomberk.yaml doesn't set it.",
+          "isSecret": true,
+          "name": "LOMBERK_ADMIN_DSN"
+        }
+      ],
+      "identifier": "lomberk",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "serve"
+        }
+      ],
+      "registryType": "pypi",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.2.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "41099f67c5",
+    "published_at": "2026-11-13T20:20:26.893472Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.ege-usta/lomberk",
+    "server_version": "0.2.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-13T20:20:26.893472Z"
+  },
+  "title": "Lomberk",
+  "type": "mcp_server",
+  "version": "0.2.1"
+}

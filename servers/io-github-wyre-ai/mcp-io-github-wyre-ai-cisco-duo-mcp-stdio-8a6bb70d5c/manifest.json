@@ -1,0 +1,89 @@
+{
+  "description": "MCP server for Cisco Duo's identity/MFA administration API.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:05+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-WYRE-AI-cisco-duo-mcp.stdio.8a6bb70d5c",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/WYRE-AI/cisco-duo-mcp",
+    "homepage": "https://github.com/WYRE-AI/cisco-duo-mcp",
+    "repository": "https://github.com/WYRE-AI/cisco-duo-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/wyre-ai/cisco-duo-mcp:v1.0.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.WYRE-AI/cisco-duo-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Duo integration key (Basic-auth username for the v5 signed-request scheme). Not secret on its own, but paired with DUO_SKEY it authenticates as this integration.",
+          "format": "string",
+          "isRequired": true,
+          "name": "DUO_IKEY"
+        },
+        {
+          "description": "Duo secret key - HMAC-SHA512 signing key for every request. Bearer-equivalent for this integration's admin scope.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "DUO_SKEY"
+        },
+        {
+          "description": "This account's Duo API hostname, e.g. api-xxxxxxxx.duosecurity.com.",
+          "format": "string",
+          "isRequired": true,
+          "name": "DUO_API_HOST"
+        },
+        {
+          "default": "stdio",
+          "description": "Transport mode for the server. Set to 'stdio' for local CLI use; the image defaults to 'http' for gateway hosting.",
+          "format": "string",
+          "name": "MCP_TRANSPORT"
+        },
+        {
+          "default": "env",
+          "description": "Credential source: 'env' reads vars locally, 'gateway' expects header injection from the WYRE MCP Gateway.",
+          "format": "string",
+          "name": "AUTH_MODE"
+        },
+        {
+          "default": "info",
+          "description": "Log verbosity: debug, info, warn, error",
+          "format": "string",
+          "name": "LOG_LEVEL"
+        }
+      ],
+      "identifier": "ghcr.io/wyre-ai/cisco-duo-mcp:v1.0.1",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "8a6bb70d5c",
+    "published_at": "2026-11-03T17:39:20.919043Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.WYRE-AI/cisco-duo-mcp",
+    "server_version": "1.0.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-03T17:39:20.919043Z"
+  },
+  "title": "Cisco Duo",
+  "type": "mcp_server",
+  "version": "1.0.1"
+}

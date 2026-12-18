@@ -1,0 +1,114 @@
+{
+  "description": "Coordinate AI-agent work on a local-first, owner-controlled MCP board",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:08+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-swisspra-pursers.stdio.f55d378dbe",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/swisspra/Pursers",
+    "homepage": "https://github.com/swisspra/Pursers",
+    "repository": "https://github.com/swisspra/Pursers"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          {
+            "description": "Install the release-manifest-pinned client package before running pursers-mcp",
+            "name": "--from",
+            "type": "named",
+            "value": "pursers-client==0.1.7"
+          },
+          "pursers-client==0.1.7"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.swisspra/pursers",
+  "packages": [
+    {
+      "identifier": "pursers-client",
+      "packageArguments": [
+        {
+          "description": "The stdio MCP relay console script",
+          "type": "positional",
+          "value": "pursers-mcp"
+        },
+        {
+          "description": "URL of the Pursers Central MCP service",
+          "isRequired": true,
+          "name": "--central-url",
+          "type": "named",
+          "valueHint": "central_url"
+        },
+        {
+          "description": "Pursers board ID exposed through this relay",
+          "isRequired": true,
+          "name": "--board",
+          "type": "named",
+          "valueHint": "board_id"
+        },
+        {
+          "description": "Path to the bearer-token file; token values are never accepted here",
+          "format": "filepath",
+          "isRequired": true,
+          "name": "--token-file",
+          "type": "named",
+          "valueHint": "token_file"
+        },
+        {
+          "description": "Optional CA certificate file for the Central connection",
+          "format": "filepath",
+          "name": "--ca-file",
+          "type": "named",
+          "valueHint": "ca_file"
+        },
+        {
+          "choices": [
+            "default",
+            "worker",
+            "reviewer",
+            "all"
+          ],
+          "default": "default",
+          "description": "Tool surface exposed by the relay",
+          "name": "--tools",
+          "type": "named"
+        }
+      ],
+      "registryType": "pypi",
+      "runtimeArguments": [
+        {
+          "description": "Install the release-manifest-pinned client package before running pursers-mcp",
+          "name": "--from",
+          "type": "named",
+          "value": "pursers-client==0.1.7"
+        }
+      ],
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.7"
+    }
+  ],
+  "provenance": {
+    "identity_key": "f55d378dbe",
+    "published_at": "2026-10-01T17:47:47.392775Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.swisspra/pursers",
+    "server_version": "5.0.9",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-01T17:47:47.392775Z"
+  },
+  "title": "Pursers",
+  "type": "mcp_server",
+  "version": "5.0.9"
+}

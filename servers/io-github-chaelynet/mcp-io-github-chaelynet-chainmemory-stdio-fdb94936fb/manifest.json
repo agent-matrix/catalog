@@ -1,0 +1,87 @@
+{
+  "description": "Verifiable, portable AI memory. Optional vault: encrypted on your machine, 12 words only you hold.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:34+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-chaelynet-chainmemory.stdio.fdb94936fb",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/chaelynet/chainmemory-mcp",
+    "homepage": "https://github.com/chaelynet/chainmemory-mcp",
+    "repository": "https://github.com/chaelynet/chainmemory-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "chainmemory-mcp@2.9.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.chaelynet/chainmemory",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "ChainMemory API key. REQUIRED for every tool except chainmemory_seal. Get one at https://faucet.chainmemory.ai",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "CHAINMEMORY_API_KEY"
+        },
+        {
+          "description": "12-word BIP-39 phrase for the blind vault. Optional: without it the server works exactly as before. With it, sealed:true encrypts a memory on your machine and computes its search vector here, so sealed memories can still be found, and searches send the query's vector instead of its text. Generate one with chainmemory_new_seed. It never leaves your machine and cannot be recovered.",
+          "format": "string",
+          "isSecret": true,
+          "name": "CHAINMEMORY_SEED_PHRASE"
+        },
+        {
+          "description": "API base URL (default: https://api.chainmemory.ai)",
+          "format": "string",
+          "name": "CHAINMEMORY_API_BASE"
+        },
+        {
+          "description": "Folder for the 45 MB search model used with the blind vault (default: ~/.chainmemory/models). Downloaded once from models.chainmemory.ai and checked against its SHA-256 anchored on ChainMemory's chain.",
+          "format": "string",
+          "name": "CHAINMEMORY_MODELS_DIR"
+        },
+        {
+          "description": "NOT NEEDED for normal use \u2014 leave it empty. Only the chainmemory_seal tool reads it, to sign a contract call yourself instead of letting the API anchor the memory (which chainmemory_remember already does). If you do set it, it is a wallet private key: use a dedicated wallet holding only a few AIC, never your main one. No other tool uses it.",
+          "format": "string",
+          "isSecret": true,
+          "name": "AICHAIN_KEY"
+        },
+        {
+          "description": "RPC endpoint used only by chainmemory_seal (default: https://rpc.chainmemory.ai). Leave it empty unless you set AICHAIN_KEY.",
+          "format": "string",
+          "name": "AICHAIN_RPC"
+        }
+      ],
+      "identifier": "chainmemory-mcp",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "2.9.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "fdb94936fb",
+    "published_at": "2026-10-06T10:10:11.490722Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.chaelynet/chainmemory",
+    "server_version": "2.9.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-06T10:10:11.490722Z"
+  },
+  "title": "ChainMemory",
+  "type": "mcp_server",
+  "version": "2.9.0"
+}

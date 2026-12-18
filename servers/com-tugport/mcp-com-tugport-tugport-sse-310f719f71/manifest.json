@@ -1,0 +1,65 @@
+{
+  "description": "Deploy, roll back, read logs and manage apps, databases and backups on your self-hosted Tugport.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:19:29+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.com-tugport-tugport.sse.310f719f71",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/backmeupplz/tugport",
+    "homepage": "https://github.com/backmeupplz/tugport",
+    "repository": "https://github.com/backmeupplz/tugport"
+  },
+  "mcp_registration": {
+    "server": {
+      "transport": "SSE",
+      "url": "https://{panel_host}/mcp"
+    }
+  },
+  "name": "com.tugport/tugport",
+  "provenance": {
+    "identity_key": "310f719f71",
+    "published_at": "2026-10-28T14:57:45.347915Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "com.tugport/tugport",
+    "server_version": "0.1.30",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-28T14:57:45.347915Z"
+  },
+  "remotes": [
+    {
+      "headers": [
+        {
+          "description": "Bearer API key from your Tugport panel; the agent gets exactly that key's roles and grants",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "Authorization",
+          "value": "Bearer {api_key}",
+          "variables": {
+            "api_key": {
+              "description": "Tugport API key",
+              "isRequired": true,
+              "isSecret": true,
+              "placeholder": "tpk_..."
+            }
+          }
+        }
+      ],
+      "type": "streamable-http",
+      "url": "https://{panel_host}/mcp",
+      "variables": {
+        "panel_host": {
+          "description": "Your Tugport panel's HTTPS domain (each Tugport is self-hosted, so the endpoint is yours)",
+          "isRequired": true,
+          "placeholder": "panel.example.com"
+        }
+      }
+    }
+  ],
+  "title": "Tugport",
+  "type": "mcp_server",
+  "version": "0.1.30"
+}

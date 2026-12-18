@@ -1,0 +1,97 @@
+{
+  "description": "MCP server for MarketSharp CRM contacts, inquiries, appointments, jobs, notes and activities.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:05+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-WYRE-AI-marketsharp-mcp.stdio.5bab904020",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/WYRE-AI/marketsharp-mcp",
+    "homepage": "https://github.com/WYRE-AI/marketsharp-mcp",
+    "repository": "https://github.com/WYRE-AI/marketsharp-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/wyre-ai/marketsharp-mcp:v1.0.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.WYRE-AI/marketsharp-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "MarketSharp Company ID (shown under your username in MarketSharp).",
+          "format": "string",
+          "isRequired": true,
+          "name": "MARKETSHARP_COMPANY_ID"
+        },
+        {
+          "description": "API key from MarketSharp: Admin \u2192 Apps & Add-ons Setup \u2192 API maintenance \u2192 Create New API Key.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "MARKETSHARP_API_KEY"
+        },
+        {
+          "description": "API secret issued with the API key. If there's no secret, ask MarketSharp support to turn on API access.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "MARKETSHARP_API_SECRET"
+        },
+        {
+          "description": "Optional MarketSharp employee ID. The contact, inquiry and job search tools and marketsharp_notes_list need it, and act with that employee's permissions.",
+          "format": "string",
+          "name": "MARKETSHARP_EMPLOYEE_ID"
+        },
+        {
+          "default": "stdio",
+          "description": "Transport mode. Registry installs run the image over stdio, so this is 'stdio'. The image itself defaults to 'http' for gateway hosting.",
+          "format": "string",
+          "isRequired": true,
+          "name": "MCP_TRANSPORT"
+        },
+        {
+          "default": "env",
+          "description": "Credential source. Registry installs read the MARKETSHARP_* variables above, so this is 'env'. The image itself defaults to 'gateway', where credentials come only from x-marketsharp-* headers sent by the WYRE AI gateway and MARKETSHARP_* env is never read.",
+          "format": "string",
+          "isRequired": true,
+          "name": "AUTH_MODE"
+        },
+        {
+          "default": "info",
+          "description": "Log verbosity: debug, info, warn, error",
+          "format": "string",
+          "name": "LOG_LEVEL"
+        }
+      ],
+      "identifier": "ghcr.io/wyre-ai/marketsharp-mcp:v1.0.0",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "5bab904020",
+    "published_at": "2026-11-11T14:47:05.742723Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.WYRE-AI/marketsharp-mcp",
+    "server_version": "1.0.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-11T14:47:05.742723Z"
+  },
+  "title": "MarketSharp",
+  "type": "mcp_server",
+  "version": "1.0.0"
+}

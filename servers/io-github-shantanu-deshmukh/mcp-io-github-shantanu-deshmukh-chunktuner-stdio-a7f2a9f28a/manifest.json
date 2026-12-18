@@ -1,0 +1,97 @@
+{
+  "description": "Benchmark chunking strategies on your corpus and recommend the best RAG chunking config.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:59+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-shantanu-deshmukh-chunktuner.stdio.a7f2a9f28a",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/shantanu-deshmukh/chunktuner",
+    "homepage": "https://github.com/shantanu-deshmukh/chunktuner",
+    "repository": "https://github.com/shantanu-deshmukh/chunktuner"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          {
+            "description": "The MCP SDK (chunktuner's optional 'mcp' extra).",
+            "name": "--with",
+            "type": "named",
+            "value": "mcp[cli]>=2.3,<3"
+          },
+          "chunktuner==0.3.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.shantanu-deshmukh/chunktuner",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Absolute corpus root; every local path a tool receives must be under it.",
+          "format": "filepath",
+          "isRequired": true,
+          "name": "CHUNK_TUNER_BASE_DIR"
+        },
+        {
+          "choices": [
+            "0",
+            "1"
+          ],
+          "default": "0",
+          "description": "Set to 1 to let tools fetch public http(s) URLs (SSRF-guarded). Off when unset.",
+          "name": "CHUNK_TUNER_ALLOW_URLS"
+        },
+        {
+          "description": "LiteLLM model id for dataset generation, generation metrics and agentic.",
+          "name": "CHUNKTUNER_LLM_MODEL"
+        },
+        {
+          "description": "Optional OpenAI-compatible endpoint for LiteLLM (e.g. a local server).",
+          "name": "CHUNKTUNER_API_BASE"
+        },
+        {
+          "description": "Optional API key for CHUNKTUNER_API_BASE.",
+          "isSecret": true,
+          "name": "CHUNKTUNER_API_KEY"
+        }
+      ],
+      "identifier": "chunktuner",
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "runtimeArguments": [
+        {
+          "description": "The MCP SDK (chunktuner's optional 'mcp' extra).",
+          "name": "--with",
+          "type": "named",
+          "value": "mcp[cli]>=2.3,<3"
+        }
+      ],
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.3.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "a7f2a9f28a",
+    "published_at": "2026-11-29T10:15:55.718469Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.shantanu-deshmukh/chunktuner",
+    "server_version": "0.3.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-29T10:15:55.718469Z"
+  },
+  "title": "chunktuner",
+  "type": "mcp_server",
+  "version": "0.3.0"
+}

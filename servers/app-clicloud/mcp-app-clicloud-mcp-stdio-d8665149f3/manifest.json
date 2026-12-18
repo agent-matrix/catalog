@@ -1,0 +1,91 @@
+{
+  "description": "Deploy apps, databases and paid APIs on CLI, the agent-native cloud, with spend caps and approvals.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:18:15+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.app-clicloud-mcp.stdio.d8665149f3",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {},
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@clicloud-app/mcp@1.3.11"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "app.clicloud/mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "A project API key from the CLI dashboard (Connect an agent). Or set a wallet below instead.",
+          "format": "string",
+          "isSecret": true,
+          "name": "CLI_API_KEY"
+        },
+        {
+          "default": "https://api.clicloud.app",
+          "description": "The CLI server's API address",
+          "format": "string",
+          "name": "CLI_API_URL"
+        },
+        {
+          "description": "An EVM wallet the agent signs in and pays with (0x hex)",
+          "format": "string",
+          "isSecret": true,
+          "name": "CLI_AGENT_PRIVATE_KEY"
+        },
+        {
+          "description": "A Solana wallet the agent pays with (base58 secret key)",
+          "format": "string",
+          "isSecret": true,
+          "name": "CLI_AGENT_SOLANA_KEY"
+        },
+        {
+          "default": "base",
+          "description": "base or solana, when both wallets are set",
+          "format": "string",
+          "name": "CLI_PAY_NETWORK"
+        },
+        {
+          "default": "0",
+          "description": "The most this server may pay over x402, in USDC. 0 never pays.",
+          "format": "number",
+          "name": "CLI_SPEND_LIMIT_USDC"
+        },
+        {
+          "description": "Optional: the only Base address top-ups may pay. Unset, they must pay the address CLI publishes.",
+          "format": "string",
+          "name": "CLI_PAY_TO"
+        }
+      ],
+      "identifier": "@clicloud-app/mcp",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.3.11"
+    }
+  ],
+  "provenance": {
+    "identity_key": "d8665149f3",
+    "published_at": "2026-12-11T02:48:39.568305Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "app.clicloud/mcp",
+    "server_version": "1.3.11",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-11T02:48:39.568305Z"
+  },
+  "title": "clicloud",
+  "type": "mcp_server",
+  "version": "1.3.11"
+}

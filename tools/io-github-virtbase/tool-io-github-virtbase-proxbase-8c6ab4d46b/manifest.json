@@ -1,0 +1,109 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/virtbase/proxbase:0.4.2"
+      }
+    }
+  ],
+  "description": "Create, test and break real Proxmox VE clusters in QEMU/KVM on the local host.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:24+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/virtbase/proxbase",
+  "id": "tool.io-github-virtbase-proxbase.8c6ab4d46b",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/virtbase/proxbase",
+    "homepage": "https://github.com/virtbase/proxbase",
+    "repository": "https://github.com/virtbase/proxbase"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Create, test and break real Proxmox VE clusters in QEMU/KVM on the local host.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.virtbase/proxbase",
+      "request_type": "POST",
+      "url": "https://github.com/virtbase/proxbase"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "KVM for the node VMs",
+            "isRequired": true,
+            "name": "--device",
+            "type": "named",
+            "value": "/dev/kvm"
+          },
+          {
+            "description": "Group that may use /dev/kvm",
+            "isRequired": true,
+            "name": "--group-add",
+            "type": "named",
+            "value": "{kvm_gid}",
+            "variables": {
+              "kvm_gid": {
+                "description": "GID of /dev/kvm on the host (stat -c %g /dev/kvm)",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "description": "Reach the nodes' web UI, API and SSH ports from the host",
+            "name": "--network",
+            "type": "named",
+            "value": "host"
+          },
+          {
+            "description": "Keep clusters, ISOs and base images between runs",
+            "isRequired": true,
+            "name": "--volume",
+            "type": "named",
+            "value": "proxbase:/data"
+          },
+          "ghcr.io/virtbase/proxbase:0.4.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.virtbase/proxbase",
+  "provenance": {
+    "identity_key": "466e71423c",
+    "promoted_from": "mcp.io-github-virtbase-proxbase.stdio.466e71423c",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.virtbase/proxbase",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-virtbase-proxbase.stdio.466e71423c",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/virtbase/proxbase",
+  "summary": "Create, test and break real Proxmox VE clusters in QEMU/KVM on the local host.",
+  "tags": [
+    "break",
+    "clusters",
+    "create",
+    "proxbase",
+    "proxmox",
+    "real",
+    "test"
+  ],
+  "title": "Proxbase",
+  "type": "tool",
+  "version": "0.4.2"
+}

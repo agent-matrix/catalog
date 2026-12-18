@@ -1,0 +1,145 @@
+{
+  "description": "IMAP MCP server: your AI agent searches, reads, files, drafts and sends email in any IMAP mailbox.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:41+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-langmail-imap-mcp.stdio.90f5b6e5e4",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/langmail/imap-mcp",
+    "homepage": "https://github.com/langmail/imap-mcp",
+    "repository": "https://github.com/langmail/imap-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "imap-mcp@4.8.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.langmail/imap-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Hostname of the IMAP server (e.g. imap.example.com)",
+          "format": "string",
+          "isRequired": true,
+          "name": "IMAP_HOST"
+        },
+        {
+          "default": "993",
+          "description": "Port of the IMAP server",
+          "format": "number",
+          "name": "IMAP_PORT"
+        },
+        {
+          "description": "Username for IMAP authentication, also the default From address",
+          "format": "string",
+          "isRequired": true,
+          "name": "IMAP_USERNAME"
+        },
+        {
+          "description": "Password for IMAP authentication",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "IMAP_PASSWORD"
+        },
+        {
+          "default": "false",
+          "description": "Set to true to connect over TLS",
+          "format": "boolean",
+          "name": "IMAP_USE_SSL"
+        },
+        {
+          "default": "true",
+          "description": "Set to false to accept a server certificate that is self-signed or not valid for IMAP_HOST",
+          "format": "boolean",
+          "name": "IMAP_TLS_REJECT_UNAUTHORIZED"
+        },
+        {
+          "choices": [
+            "read-only",
+            "no-send",
+            "everything"
+          ],
+          "default": "everything",
+          "description": "What the agent may do: read-only reads the mailbox; no-send also changes it, such as filing mail and saving drafts, but sends nothing; everything also reaches other people, such as sending mail",
+          "format": "string",
+          "name": "MCP_ACCESS"
+        },
+        {
+          "default": "127.0.0.1",
+          "description": "Where the listener for the download and upload links binds",
+          "format": "string",
+          "name": "MCP_HOST"
+        },
+        {
+          "description": "Port of the listener for the download and upload links; a free port when unset",
+          "format": "number",
+          "name": "MCP_PORT"
+        },
+        {
+          "description": "Base URL the download and upload links are minted under; defaults to http://<host>:<port>",
+          "format": "string",
+          "name": "MCP_PUBLIC_URL"
+        },
+        {
+          "description": "Hostname of the SMTP server (e.g. smtp.example.com); set, it turns on send_draft",
+          "format": "string",
+          "name": "SMTP_HOST"
+        },
+        {
+          "default": "465",
+          "description": "Port of the SMTP server",
+          "format": "number",
+          "name": "SMTP_PORT"
+        },
+        {
+          "default": "true",
+          "description": "true connects over TLS; false upgrades the connection with STARTTLS",
+          "format": "boolean",
+          "name": "SMTP_USE_SSL"
+        },
+        {
+          "description": "Username for SMTP authentication; defaults to IMAP_USERNAME",
+          "format": "string",
+          "name": "SMTP_USERNAME"
+        },
+        {
+          "description": "Password for SMTP authentication; defaults to IMAP_PASSWORD",
+          "format": "string",
+          "isSecret": true,
+          "name": "SMTP_PASSWORD"
+        }
+      ],
+      "identifier": "imap-mcp",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "4.8.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "90f5b6e5e4",
+    "published_at": "2026-12-09T09:54:47.128739Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.langmail/imap-mcp",
+    "server_version": "4.8.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-09T09:54:47.128739Z"
+  },
+  "title": "IMAP MCP",
+  "type": "mcp_server",
+  "version": "4.8.0"
+}

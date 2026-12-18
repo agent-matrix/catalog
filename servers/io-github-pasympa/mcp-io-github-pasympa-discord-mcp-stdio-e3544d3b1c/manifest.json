@@ -1,0 +1,123 @@
+{
+  "description": "Run your Discord from Claude, Codex, Cursor or VS Code: messages, moderation, roles, forums, events",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:50+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-PaSympa-discord-mcp.stdio.e3544d3b1c",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/PaSympa/discord-mcp",
+    "homepage": "https://github.com/PaSympa/discord-mcp",
+    "repository": "https://github.com/PaSympa/discord-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "docker.io/pasympa/discord-mcp:2.4.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.PaSympa/discord-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Discord bot token",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "DISCORD_TOKEN"
+        },
+        {
+          "default": "all",
+          "description": "Comma-separated toolsets to expose: discovery, messages, channels, permissions, members, roles, moderation, screening, stats, forums, webhooks, scheduled_events, invites, dm, or all. An unknown name stops the server at startup.",
+          "format": "string",
+          "name": "DISCORD_MCP_TOOLSETS"
+        },
+        {
+          "default": "false",
+          "description": "Set to true to expose only the read-only tools of the selected toolsets: write tools are neither listed nor callable. Any value other than true/false, 1/0, yes/no or on/off stops the server at startup.",
+          "format": "boolean",
+          "name": "DISCORD_MCP_READ_ONLY"
+        },
+        {
+          "description": "Comma-separated guild IDs the server may act on. Calls that target any other guild are rejected. Unset allows every guild.",
+          "format": "string",
+          "name": "DISCORD_ALLOWED_GUILDS",
+          "placeholder": "123456789012345678,234567890123456789"
+        },
+        {
+          "default": "true",
+          "description": "Set to false to stop requesting the Message Content privileged intent at connect time.",
+          "format": "boolean",
+          "name": "DISCORD_MESSAGE_CONTENT"
+        },
+        {
+          "default": "true",
+          "description": "Set to false to stop requesting the Server Members privileged intent at connect time.",
+          "format": "boolean",
+          "name": "DISCORD_GUILD_MEMBERS"
+        },
+        {
+          "choices": [
+            "stdio",
+            "http"
+          ],
+          "default": "stdio",
+          "description": "stdio, or http to serve Streamable HTTP on /mcp for remote clients such as the OpenAI Responses API, Codex or n8n. Any other value stops the server at startup.",
+          "format": "string",
+          "name": "DISCORD_MCP_TRANSPORT"
+        },
+        {
+          "description": "Bearer token every HTTP request must carry. Required when DISCORD_MCP_TRANSPORT is http: at least 32 characters from the RFC 6750 b64token alphabet, different from DISCORD_TOKEN. Generate one with openssl rand -hex 32.",
+          "format": "string",
+          "isSecret": true,
+          "name": "DISCORD_MCP_HTTP_TOKEN"
+        },
+        {
+          "default": "127.0.0.1",
+          "description": "Address the HTTP server listens on when DISCORD_MCP_TRANSPORT is http. Keep 127.0.0.1 unless the server runs in a container.",
+          "format": "string",
+          "name": "DISCORD_MCP_HTTP_HOST"
+        },
+        {
+          "default": "3000",
+          "description": "Port the HTTP server listens on when DISCORD_MCP_TRANSPORT is http.",
+          "format": "number",
+          "name": "DISCORD_MCP_HTTP_PORT"
+        },
+        {
+          "description": "Comma-separated hostnames, without port, accepted in the Host header of HTTP requests besides localhost, 127.0.0.1 and [::1], such as the public name a reverse proxy forwards.",
+          "format": "string",
+          "name": "DISCORD_MCP_HTTP_ALLOWED_HOSTS",
+          "placeholder": "discord-mcp.example.com"
+        }
+      ],
+      "identifier": "docker.io/pasympa/discord-mcp:2.4.0",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "e3544d3b1c",
+    "published_at": "2026-11-15T18:42:45.387913Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.PaSympa/discord-mcp",
+    "server_version": "2.4.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-15T18:42:45.387913Z"
+  },
+  "title": "discord-mcp",
+  "type": "mcp_server",
+  "version": "2.4.0"
+}

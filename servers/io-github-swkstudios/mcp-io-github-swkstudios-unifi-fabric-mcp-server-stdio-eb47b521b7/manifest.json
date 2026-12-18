@@ -1,0 +1,119 @@
+{
+  "description": "MCP server for UniFi Fabric: Network, Protect, Site Manager, InnerSpace, Carrier Fabric, Mobility.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:08+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-swkstudios-unifi-fabric-mcp-server.stdio.eb47b521b7",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/swkstudios/unifi-fabric-mcp-server",
+    "homepage": "https://github.com/swkstudios/unifi-fabric-mcp-server",
+    "repository": "https://github.com/swkstudios/unifi-fabric-mcp-server"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/swkstudios/unifi-fabric-mcp-server:0.7.3"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.swkstudios/unifi-fabric-mcp-server",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "UniFi Site Manager API key (unifi.ui.com > API Keys).",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "UNIFI_API_KEY"
+        },
+        {
+          "choices": [
+            "bearer",
+            "oauth",
+            "none"
+          ],
+          "description": "Recommended: bearer requires MCP_BEARER_TOKEN on every request. When unset, the server uses bearer if MCP_BEARER_TOKEN is set and none otherwise.",
+          "name": "MCP_AUTH_MODE"
+        },
+        {
+          "description": "Shared bearer token; generate it with: openssl rand -hex 32",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "MCP_BEARER_TOKEN"
+        },
+        {
+          "choices": [
+            "allow",
+            "dry-run",
+            "deny"
+          ],
+          "default": "allow",
+          "description": "Write control: allow (default) sends writes, dry-run previews every write without sending it, deny refuses every write.",
+          "name": "UNIFI_WRITE_POLICY"
+        },
+        {
+          "choices": [
+            "discovery",
+            "full",
+            "codemode"
+          ],
+          "default": "discovery",
+          "description": "Discovery meta-tools by default; full retains the complete catalog (recommended for gateways); codemode is experimental and read-only.",
+          "name": "UNIFI_TOOL_MODE"
+        },
+        {
+          "description": "Per-installation audit key, canonical unpadded base64url of exactly 32 bytes. Required only when UNIFI_TOOL_MODE is codemode; leave unset otherwise.",
+          "isSecret": true,
+          "name": "UNIFI_AUDIT_HMAC_KEY"
+        },
+        {
+          "description": "Comma-separated exclusions applied at startup, for example unofficial,source:relay for the published-API-only profile. Leave unset for none; a blank value stops the server.",
+          "name": "UNIFI_EXCLUDE"
+        }
+      ],
+      "identifier": "ghcr.io/swkstudios/unifi-fabric-mcp-server:0.7.3",
+      "registryType": "oci",
+      "transport": {
+        "headers": [
+          {
+            "description": "The MCP_BEARER_TOKEN the server was started with.",
+            "isRequired": true,
+            "isSecret": true,
+            "name": "Authorization",
+            "value": "Bearer {MCP_BEARER_TOKEN}",
+            "variables": {
+              "MCP_BEARER_TOKEN": {
+                "description": "The shared bearer token configured on the server.",
+                "isRequired": true,
+                "isSecret": true
+              }
+            }
+          }
+        ],
+        "type": "streamable-http",
+        "url": "http://localhost:3000/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "eb47b521b7",
+    "published_at": "2026-12-14T20:45:38.557517Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.swkstudios/unifi-fabric-mcp-server",
+    "server_version": "0.7.3",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-14T20:45:38.557517Z"
+  },
+  "title": "UniFi Fabric MCP Server",
+  "type": "mcp_server",
+  "version": "0.7.3"
+}

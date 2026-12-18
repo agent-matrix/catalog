@@ -1,0 +1,171 @@
+{
+  "description": "Official documents, pipeline health, RAG search, company data, market prices and skills.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:40+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-MyOpenFund-myopenfund-mcp.stdio.e4792210ad",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/MyOpenFund/myopenfund-mcp",
+    "homepage": "https://github.com/MyOpenFund/myopenfund-mcp",
+    "repository": "https://github.com/MyOpenFund/myopenfund-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          {
+            "description": "Installs every toolset's extra in the server's environment; a toolset mounts only once its variables are set.",
+            "name": "--with",
+            "type": "named",
+            "value": "myopenfund-mcp[vault,companies,rag,filings,market]"
+          },
+          "myopenfund-mcp==0.5.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.MyOpenFund/myopenfund-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Your name and e-mail, sent to sec.gov in the User-Agent as SEC's fair-access rules ask. Turns on the company tools over SEC's public data (no store needed). Never logged or shown.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "MOF_SEC_CONTACT",
+          "placeholder": "Your Name your.email@example.com"
+        },
+        {
+          "choices": [
+            "auto",
+            "store",
+            "sec"
+          ],
+          "default": "auto",
+          "description": "Where the company tools read each company: auto (the store when configured and holding it, else SEC), store or sec.",
+          "name": "MOF_COMPANIES_SOURCE"
+        },
+        {
+          "description": "Absolute path of the cache folder (fetched SEC data, the local filings index, the embedding model). Unset: the platform's cache folder.",
+          "format": "filepath",
+          "name": "MOF_CACHE_DIR"
+        },
+        {
+          "description": "Hours a cached SEC filing list is reused before it is fetched again (the freshness of the latest filings). Unset: the server's default.",
+          "format": "number",
+          "name": "MOF_CACHE_TTL_SUBMISSIONS_H"
+        },
+        {
+          "description": "Seconds a failed SEC fetch of a company is remembered before it is tried again. Unset: the server's default.",
+          "format": "number",
+          "name": "MOF_SEC_FAILURE_TTL_S"
+        },
+        {
+          "description": "Your own Tiingo API key, for live daily prices (market_prices). Never a tool argument, never shown.",
+          "isSecret": true,
+          "name": "TIINGO_API_KEY"
+        },
+        {
+          "description": "Your own Massive API key, for live daily prices from Massive (market_prices source massive). Never shown.",
+          "isSecret": true,
+          "name": "MASSIVE_API_KEY"
+        },
+        {
+          "choices": [
+            "auto",
+            "store",
+            "live"
+          ],
+          "default": "auto",
+          "description": "Where market_prices reads when a call gives no mode: auto (the store when it holds the rows, else live), store or live.",
+          "name": "MOF_MARKET_SOURCE"
+        },
+        {
+          "description": "open-data-store catalogue connection string, read-only role. Turns on the store-backed companies and datasets tools; needs MOF_COMPANIES_DATA_ROOT.",
+          "isSecret": true,
+          "name": "MOF_COMPANIES_CATALOG"
+        },
+        {
+          "description": "Folder holding the store's lake/ as this host sees it (read-only is enough); needs MOF_COMPANIES_CATALOG.",
+          "format": "filepath",
+          "name": "MOF_COMPANIES_DATA_ROOT"
+        },
+        {
+          "description": "Vault Postgres URL with a read-only role. Turns on the vault tools (official documents, pipeline health).",
+          "isSecret": true,
+          "name": "MOF_VAULT_DATABASE_URL"
+        },
+        {
+          "description": "Qdrant host name or address, alone (no scheme or port). Turns on rag_search; needs MOF_RAG_COLLECTION and MOF_RAG_MODEL_CACHE.",
+          "name": "MOF_RAG_QDRANT_HOST"
+        },
+        {
+          "default": "6333",
+          "description": "Qdrant HTTP port (1-65535).",
+          "format": "number",
+          "name": "MOF_RAG_QDRANT_PORT"
+        },
+        {
+          "description": "Qdrant API key; a read-only key is enough. Never logged or shown.",
+          "isSecret": true,
+          "name": "MOF_RAG_QDRANT_API_KEY"
+        },
+        {
+          "default": "false",
+          "description": "Connect to Qdrant over TLS (true or false).",
+          "format": "boolean",
+          "name": "MOF_RAG_QDRANT_HTTPS"
+        },
+        {
+          "description": "Qdrant collection searched by rag_search; needs MOF_RAG_QDRANT_HOST.",
+          "name": "MOF_RAG_COLLECTION"
+        },
+        {
+          "description": "Absolute path of the folder holding the embedding model files (about 1.1 GB) for rag_search.",
+          "format": "filepath",
+          "name": "MOF_RAG_MODEL_CACHE"
+        },
+        {
+          "default": "true",
+          "description": "Serve the packaged Agent Skills (skill:// resources): true or false.",
+          "format": "boolean",
+          "name": "MOF_SKILLS_ENABLED"
+        }
+      ],
+      "identifier": "myopenfund-mcp",
+      "registryType": "pypi",
+      "runtimeArguments": [
+        {
+          "description": "Installs every toolset's extra in the server's environment; a toolset mounts only once its variables are set.",
+          "name": "--with",
+          "type": "named",
+          "value": "myopenfund-mcp[vault,companies,rag,filings,market]"
+        }
+      ],
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.5.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "e4792210ad",
+    "published_at": "2026-12-09T16:47:53.017522Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.MyOpenFund/myopenfund-mcp",
+    "server_version": "0.5.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-09T16:47:53.017522Z"
+  },
+  "title": "MyOpenFund MCP",
+  "type": "mcp_server",
+  "version": "0.5.0"
+}

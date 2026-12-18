@@ -1,0 +1,99 @@
+{
+  "description": "Every KnowBe4 KMSAT reporting feature plus a local SQLite store that answers the cross-client",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:57+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Servosity-knowbe4-mcp.stdio.f2e785b936",
+  "lifecycle": {
+    "reason": "Missing required package metadata (runtimeHint not provided and registryType='mcpb' not in the inference table)",
+    "status": "disabled"
+  },
+  "links": {
+    "documentation": "https://github.com/servosity/msp-skills",
+    "homepage": "https://github.com/servosity/msp-skills",
+    "repository": "https://github.com/servosity/msp-skills"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Servosity/knowbe4-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Set the KNOWBE4_API_KEY credential for the KnowBe4 MCP server.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "KNOWBE4_API_KEY"
+        },
+        {
+          "description": "Full API base URL. Leave blank: the CLI builds it from KNOWBE4_REGION. Set it only to point at a different host.",
+          "name": "KNOWBE4_BASE_URL"
+        },
+        {
+          "default": "us",
+          "description": "Your tenant's KnowBe4 server: us, eu, ca, uk or de. Builds the API base URL; default us.",
+          "name": "KNOWBE4_REGION"
+        },
+        {
+          "description": "Optional. The separate User Event API key (KnowBe4 User Event API Management Console > API key), used only by the events commands to push custom risk events. Sent only to the User Event API host for your region.",
+          "isSecret": true,
+          "name": "KNOWBE4_USER_EVENT_API_KEY"
+        },
+        {
+          "description": "Optional. Overrides the User Event API host the events commands use. Leave blank to use the host for your KNOWBE4_REGION.",
+          "name": "KNOWBE4_USER_EVENT_BASE_URL"
+        },
+        {
+          "description": "Optional: binds the MCP server to an existing tenant-gated Printing Press client profile. Leave unset for a single-tenant install.",
+          "isSecret": true,
+          "name": "PRINTING_PRESS_CLIENT_PROFILE"
+        },
+        {
+          "default": "1",
+          "description": "Optional. Set to exactly 1 to expose only read-only tools and refuse any non-GET execute call. Preset to 1; clear it only when you want the agent to run the tools this switch hides.",
+          "name": "KNOWBE4_MCP_READ_ONLY"
+        },
+        {
+          "description": "Optional. Set to 1 to keep no local copy of API responses: reads go to the API, the response cache is off, and sync refuses to run. Leave blank to keep the local store.",
+          "name": "KNOWBE4_NO_LOCAL_DATA"
+        },
+        {
+          "description": "Required only when running the MCP server with --transport http. Not needed for the default local stdio transport.",
+          "isSecret": true,
+          "name": "KNOWBE4_MCP_HTTP_TOKEN"
+        },
+        {
+          "description": "Overrides the User-Agent the CLI sends on KnowBe4 requests.",
+          "name": "KNOWBE4_USER_AGENT"
+        }
+      ],
+      "fileSha256": "63c4fd4247f592763fc8af20e2e34056f0ce2f915fd31eea81e92814e620e006",
+      "identifier": "https://github.com/Servosity/msp-skills/releases/download/knowbe4-v0.1.13/knowbe4-mcp.mcpb",
+      "registryType": "mcpb",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.13"
+    }
+  ],
+  "provenance": {
+    "identity_key": "f2e785b936",
+    "published_at": "2026-11-14T09:25:40.283098Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Servosity/knowbe4-mcp",
+    "server_version": "0.1.13",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-14T09:25:40.283098Z"
+  },
+  "title": "KnowBe4 MCP",
+  "type": "mcp_server",
+  "version": "0.1.13"
+}

@@ -1,0 +1,86 @@
+{
+  "description": "Every Backup Radar v3 and v2 endpoint plus a local store that finds the backups nobody is watching.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:56+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Servosity-backup-radar-mcp.stdio.f26fe09d91",
+  "lifecycle": {
+    "reason": "Missing required package metadata (runtimeHint not provided and registryType='mcpb' not in the inference table)",
+    "status": "disabled"
+  },
+  "links": {
+    "documentation": "https://github.com/servosity/msp-skills",
+    "homepage": "https://github.com/servosity/msp-skills",
+    "repository": "https://github.com/servosity/msp-skills"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Servosity/backup-radar-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Optional. ScalePad API key for the v3 commands (health, devices, backups ingest, backups retire, push) and the check, unwatched, scorecard, timeline and stale answers that depend on them. Create one in ScalePad: API tab, New API key (requires an active Administrator user). https://developer.scalepad.com/docs/getting-started",
+          "isSecret": true,
+          "name": "BACKUP_RADAR_API_KEY"
+        },
+        {
+          "description": "Optional. Backup Radar API key for the read-only v2 commands (backups list, get, results, filters, inactive, retired, overview). Set it if you use the Backup Radar API v2; either key alone powers its own commands.",
+          "isSecret": true,
+          "name": "BACKUP_RADAR_V2_API_KEY"
+        },
+        {
+          "default": "https://api.scalepad.com/backup-radar/v3",
+          "description": "Optional. The ScalePad Backup Radar v3 API root. Leave blank for the US default https://api.scalepad.com/backup-radar/v3; set https://eu.api.scalepad.com/backup-radar/v3 for EU data residency. The v2 API always uses https://api.backupradar.com.",
+          "name": "BACKUP_RADAR_BASE_URL"
+        },
+        {
+          "default": "1",
+          "description": "Optional. Set to 1, true or yes to hide the backups_ingest and backups_retire tools and the sync, export, learnings_forget, learnings_reject and workflow_archive mirrors. Read tools still write local state: the response cache and learning entries.",
+          "name": "BACKUP_RADAR_MCP_READ_ONLY"
+        },
+        {
+          "description": "Required only when running the MCP server with --transport http (a remote/hosted deployment); callers must send a matching Authorization: Bearer header. Leave blank for Claude Desktop.",
+          "isSecret": true,
+          "name": "BACKUP_RADAR_MCP_HTTP_TOKEN"
+        },
+        {
+          "description": "Optional. Overrides the User-Agent the CLI sends to ScalePad and Backup Radar. Leave blank to use the built-in one.",
+          "name": "BACKUP_RADAR_USER_AGENT"
+        },
+        {
+          "description": "Only used when the MCP server is bound to a tenant-gated client profile. This connector registers no tenant-gated source, so leave it blank.",
+          "isSecret": true,
+          "name": "PRINTING_PRESS_CLIENT_PROFILE"
+        }
+      ],
+      "fileSha256": "1eb01c98add635e1ff98b336517659a1ca496f89792e6937f586655709cb0886",
+      "identifier": "https://github.com/Servosity/msp-skills/releases/download/backup-radar-v0.1.2/backup-radar-mcp.mcpb",
+      "registryType": "mcpb",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.2"
+    }
+  ],
+  "provenance": {
+    "identity_key": "f26fe09d91",
+    "published_at": "2026-10-23T13:25:12.62713Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Servosity/backup-radar-mcp",
+    "server_version": "0.1.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-23T13:25:12.62713Z"
+  },
+  "title": "Backup Radar MCP",
+  "type": "mcp_server",
+  "version": "0.1.2"
+}

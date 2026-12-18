@@ -1,0 +1,87 @@
+{
+  "description": "Lets any MCP client pay x402 tools in USDC on Avalanche, with per-call and 24 h caps.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:21+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-usainbluntmx-sekisho-mcp.stdio.56a79e019c",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/usainbluntmx/sekisho",
+    "homepage": "https://github.com/usainbluntmx/sekisho",
+    "repository": "https://github.com/usainbluntmx/sekisho"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@zero-two-labs/sekisho-mcp@0.1.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.usainbluntmx/sekisho-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Remote paid MCP server (Streamable HTTP), e.g. https://sekisho-api.zerotwolabs.xyz/mcp",
+          "format": "string",
+          "isRequired": true,
+          "name": "SEKISHO_MCP_URL"
+        },
+        {
+          "choices": [
+            "avalancheFuji",
+            "avalanche"
+          ],
+          "default": "avalancheFuji",
+          "description": "avalancheFuji (testnet) or avalanche (mainnet, real USDC)",
+          "format": "string",
+          "name": "SEKISHO_NETWORK"
+        },
+        {
+          "default": "0.01",
+          "description": "Max USDC per tool call",
+          "format": "string",
+          "name": "SEKISHO_MAX_PER_CALL"
+        },
+        {
+          "default": "0.10",
+          "description": "Max USDC in any 24 h window",
+          "format": "string",
+          "name": "SEKISHO_MAX_PER_DAY"
+        },
+        {
+          "default": "~/.config/sekisho/payer.key",
+          "description": "Path to the payer private key file (mode 600). Never put the key itself in config.",
+          "format": "filepath",
+          "name": "SEKISHO_PAYER_KEY_FILE"
+        }
+      ],
+      "identifier": "@zero-two-labs/sekisho-mcp",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "56a79e019c",
+    "published_at": "2026-11-05T07:54:18.222588Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.usainbluntmx/sekisho-mcp",
+    "server_version": "0.1.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-05T07:54:18.222588Z"
+  },
+  "title": "Sekisho MCP",
+  "type": "mcp_server",
+  "version": "0.1.1"
+}

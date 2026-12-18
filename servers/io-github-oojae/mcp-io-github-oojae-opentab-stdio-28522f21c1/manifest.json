@@ -1,0 +1,104 @@
+{
+  "description": "Use a seller agent's paid MCP tools on a credit tab: vouchers per call, one settlement per cycle.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:49+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-OoJae-opentab.stdio.28522f21c1",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/OoJae/opentab",
+    "homepage": "https://github.com/OoJae/opentab",
+    "repository": "https://github.com/OoJae/opentab"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@useopentab/cli@0.1.6"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.OoJae/opentab",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "The CIS-8004 token id of your buyer agent (opentab init --role buyer).",
+          "isRequired": true,
+          "name": "OPENTAB_BUYER_TOKEN"
+        },
+        {
+          "description": "The id of the agent's open credit line on the testnet bureau.",
+          "isRequired": true,
+          "name": "OPENTAB_LINE_ID"
+        },
+        {
+          "description": "Path to the agent wallet's key export; it sends openTab and settleTab, whose fees the facilitator sponsors.",
+          "format": "filepath",
+          "isRequired": true,
+          "name": "OPENTAB_WALLET_KEY_FILE"
+        },
+        {
+          "default": "https://pay.useopentab.com",
+          "description": "The facilitator that sponsors openTab and settleTab.",
+          "isRequired": true,
+          "name": "OPENTAB_FACILITATOR_URL"
+        },
+        {
+          "description": "keyd's socket, where the line's session key signs each voucher.",
+          "format": "filepath",
+          "name": "OPENTAB_KEYD_SOCKET",
+          "placeholder": "~/.opentab/run/keyd.sock"
+        }
+      ],
+      "identifier": "@useopentab/cli",
+      "packageArguments": [
+        {
+          "description": "The MCP proxy subcommand of the opentab CLI.",
+          "type": "positional",
+          "value": "mcp"
+        },
+        {
+          "default": "https://meter.useopentab.com",
+          "description": "The seller agent's origin; its tools are listed from <seller>/mcp. Must be https on a public host.",
+          "isRequired": true,
+          "name": "--seller",
+          "type": "named"
+        },
+        {
+          "default": "20000000",
+          "description": "The tab limit in microCCD when the proxy opens a new tab with the seller.",
+          "format": "number",
+          "name": "--open-limit",
+          "type": "named"
+        }
+      ],
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.6"
+    }
+  ],
+  "provenance": {
+    "identity_key": "28522f21c1",
+    "published_at": "2026-12-06T19:05:25.754267Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.OoJae/opentab",
+    "server_version": "0.1.6",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-06T19:05:25.754267Z"
+  },
+  "title": "OpenTab",
+  "type": "mcp_server",
+  "version": "0.1.6"
+}

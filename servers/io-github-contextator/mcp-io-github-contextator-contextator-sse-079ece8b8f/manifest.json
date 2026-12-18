@@ -1,0 +1,68 @@
+{
+  "description": "Self-hosted documentation server: each project's indexed docs as its own MCP endpoint.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:18+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Contextator-contextator.sse.079ece8b8f",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/Contextator/Contextator",
+    "homepage": "https://github.com/Contextator/Contextator",
+    "repository": "https://github.com/Contextator/Contextator"
+  },
+  "mcp_registration": {
+    "server": {
+      "transport": "SSE",
+      "url": "https://{host}/mcp/{project}"
+    }
+  },
+  "name": "io.github.Contextator/contextator",
+  "provenance": {
+    "identity_key": "079ece8b8f",
+    "published_at": "2026-11-04T14:33:27.842162Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Contextator/contextator",
+    "server_version": "1.0.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-04T14:33:27.842162Z"
+  },
+  "remotes": [
+    {
+      "headers": [
+        {
+          "description": "Only for a project in token mode: a static MCP token created on the project's page. A project in account mode signs in with OAuth instead, and an open project needs no header.",
+          "isSecret": true,
+          "name": "Authorization",
+          "value": "Bearer {token}",
+          "variables": {
+            "token": {
+              "description": "The project's static MCP token.",
+              "isRequired": true,
+              "isSecret": true
+            }
+          }
+        }
+      ],
+      "type": "streamable-http",
+      "url": "https://{host}/mcp/{project}",
+      "variables": {
+        "host": {
+          "description": "Host (and port, if not 443) of your own Contextator deployment.",
+          "isRequired": true,
+          "placeholder": "docs.example.com"
+        },
+        "project": {
+          "description": "Name of the project to connect to, as it appears in the dashboard and in its MCP URL.",
+          "isRequired": true,
+          "placeholder": "handbook"
+        }
+      }
+    }
+  ],
+  "title": "Contextator",
+  "type": "mcp_server",
+  "version": "1.0.0"
+}

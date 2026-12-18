@@ -1,0 +1,91 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "docker.io/martinlaurent/ascli:4.29.1"
+      }
+    }
+  ],
+  "description": "Operate IBM Aspera products: transfers, packages, files and administration",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:29+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/IBM/aspera-cli",
+  "id": "tool.io-github-ibm-aspera-cli.94e34caa8f",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/IBM/aspera-cli",
+    "homepage": "https://github.com/IBM/aspera-cli",
+    "repository": "https://github.com/IBM/aspera-cli"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Operate IBM Aspera products: transfers, packages, files and administration",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.IBM/aspera-cli",
+      "request_type": "POST",
+      "url": "https://github.com/IBM/aspera-cli"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Configuration folder of ascli (presets, vault), mounted in the container",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={config_folder},dst=/home/cliuser/.aspera/ascli",
+            "variables": {
+              "config_folder": {
+                "description": "Configuration folder of ascli on the host, e.g. $HOME/.aspera/ascli",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "docker.io/martinlaurent/ascli:4.29.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.IBM/aspera-cli",
+  "provenance": {
+    "identity_key": "00b6bac0b9",
+    "promoted_from": "mcp.io-github-IBM-aspera-cli.stdio.00b6bac0b9",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.IBM/aspera-cli",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-IBM-aspera-cli.stdio.00b6bac0b9",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/IBM/aspera-cli",
+  "summary": "Operate IBM Aspera products: transfers, packages, files and administration",
+  "tags": [
+    "administration",
+    "aspera",
+    "cli",
+    "files",
+    "operate",
+    "packages",
+    "products",
+    "transfers"
+  ],
+  "title": "IBM Aspera CLI",
+  "type": "tool",
+  "version": "4.29.1"
+}

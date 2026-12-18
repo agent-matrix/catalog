@@ -1,0 +1,91 @@
+{
+  "description": "Permission-gated superuser (sysadmin) MCP agent with enterprise guardrails and audit.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:09+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-fitzyracing1-superuser.stdio.ad146d3c9e",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/fitzyracing1/Super",
+    "homepage": "https://github.com/fitzyracing1/Super",
+    "repository": "https://github.com/fitzyracing1/Super"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "superuser==0.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.fitzyracing1/superuser",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Human accountable for the agent's actions (recorded in every audit entry).",
+          "format": "string",
+          "name": "SUPERUSER_HUMAN_OWNER"
+        },
+        {
+          "description": "Minimum risk level that triggers the human-approval gate: LOW, MEDIUM, HIGH, or CRITICAL.",
+          "format": "string",
+          "name": "SUPERUSER_APPROVAL_AT"
+        },
+        {
+          "description": "Cisco AI Defense Inspection API key for runtime tool-call/response inspection.",
+          "format": "string",
+          "isSecret": true,
+          "name": "AI_DEFENSE_INSPECTION_API_KEY"
+        },
+        {
+          "description": "Cisco Duo OAuth 2.1 token endpoint (client-credentials) for per-tool-call authorization.",
+          "format": "string",
+          "name": "DUO_TOKEN_URL"
+        },
+        {
+          "description": "Cisco Duo OAuth client ID for the agent's non-human identity.",
+          "format": "string",
+          "name": "DUO_CLIENT_ID"
+        },
+        {
+          "description": "Cisco Duo OAuth client secret.",
+          "format": "string",
+          "isSecret": true,
+          "name": "DUO_CLIENT_SECRET"
+        },
+        {
+          "description": "Stripe secret API key for usage-based (metered) billing.",
+          "format": "string",
+          "isSecret": true,
+          "name": "STRIPE_API_KEY"
+        }
+      ],
+      "identifier": "superuser",
+      "registryType": "pypi",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "ad146d3c9e",
+    "published_at": "2026-10-22T21:34:11.990379Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.fitzyracing1/superuser",
+    "server_version": "0.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-22T21:34:11.990379Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "0.1.0"
+}

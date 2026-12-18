@@ -1,0 +1,90 @@
+{
+  "description": "Governed MCP for teams on GKE/EKS/AKS: SSO roles, guardrails, evals and scans gate deploys, audit.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:27+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-bkraad47-ramen.sse.9462874c16",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/bkraad47/ramen",
+    "homepage": "https://github.com/bkraad47/ramen",
+    "repository": "https://github.com/bkraad47/ramen"
+  },
+  "mcp_registration": {
+    "server": {
+      "transport": "SSE",
+      "url": "https://{ramen_edge}/mcp"
+    }
+  },
+  "name": "io.github.bkraad47/ramen",
+  "provenance": {
+    "identity_key": "9462874c16",
+    "published_at": "2026-11-18T05:34:30.982309Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.bkraad47/ramen",
+    "server_version": "1.0.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-18T05:34:30.982309Z"
+  },
+  "remotes": [
+    {
+      "headers": [
+        {
+          "description": "Group MCP key, or use OAuth sign-in instead",
+          "isSecret": true,
+          "name": "Authorization",
+          "value": "Bearer {key}",
+          "variables": {
+            "key": {
+              "description": "Group MCP key (rmk_...)",
+              "format": "string",
+              "isRequired": true,
+              "isSecret": true
+            }
+          }
+        },
+        {
+          "description": "Ramen group to route to",
+          "isRequired": true,
+          "name": "ramen-group",
+          "value": "{group}",
+          "variables": {
+            "group": {
+              "description": "Group name",
+              "format": "string",
+              "isRequired": true
+            }
+          }
+        },
+        {
+          "description": "Ramen zone to route to",
+          "isRequired": true,
+          "name": "ramen-zone",
+          "value": "{zone}",
+          "variables": {
+            "zone": {
+              "description": "Zone name",
+              "format": "string",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "type": "streamable-http",
+      "url": "https://{ramen_edge}/mcp",
+      "variables": {
+        "ramen_edge": {
+          "description": "Your Ramen deployment's edge host (and path prefix if a base URI is set), e.g. mcp.example.com",
+          "format": "string",
+          "isRequired": true
+        }
+      }
+    }
+  ],
+  "title": "Ramen: self-hosted MCP for teams",
+  "type": "mcp_server",
+  "version": "1.0.1"
+}

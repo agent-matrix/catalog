@@ -1,0 +1,109 @@
+{
+  "description": "Open-source MCP server for AI agents: web search, content extraction, and library docs.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:08+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-n24q02m-wet.stdio.cc36c6a52b",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/n24q02m/wet.git",
+    "homepage": "https://github.com/n24q02m/wet.git",
+    "repository": "https://github.com/n24q02m/wet.git"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          {
+            "description": "Python interpreter version for uvx",
+            "name": "--python",
+            "type": "named",
+            "value": "3.13"
+          },
+          "n24q02m-wet==3.26.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.n24q02m/wet",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "OpenRouter API key \u2014 the single default credential for the [models.embed|rerank|chat|jev_score] provider cells and the openrouter search backend. Per-task overrides live in ~/.wet/config.toml; keys may also be injected via HULL_EMBED_API_KEY / HULL_RERANK_API_KEY / HULL_CHAT_API_KEY / HULL_JEV_SCORE_API_KEY. Empty cells fall back to local ONNX models.",
+          "isSecret": true,
+          "name": "OPENROUTER_API_KEY"
+        },
+        {
+          "description": "GitHub personal access token for higher rate limits on library discovery",
+          "isSecret": true,
+          "name": "GITHUB_TOKEN"
+        }
+      ],
+      "identifier": "n24q02m-wet",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "server"
+        },
+        {
+          "type": "positional",
+          "value": "start"
+        },
+        {
+          "description": "Run the HTTP server in this process instead of detaching",
+          "isRequired": true,
+          "name": "--foreground",
+          "type": "named"
+        },
+        {
+          "default": "8000",
+          "description": "Bind port for the wet HTTP server (loopback bind; MCP endpoint at /mcp)",
+          "format": "number",
+          "name": "--port",
+          "type": "named"
+        }
+      ],
+      "registryType": "pypi",
+      "runtimeArguments": [
+        {
+          "description": "Python interpreter version for uvx",
+          "name": "--python",
+          "type": "named",
+          "value": "3.13"
+        }
+      ],
+      "runtimeHint": "uvx",
+      "transport": {
+        "headers": [
+          {
+            "description": "Bearer token; only needed when [server] auth is 'token' or 'multi' in ~/.wet/config.toml (no-auth loopback needs none)",
+            "isSecret": true,
+            "name": "Authorization"
+          }
+        ],
+        "type": "streamable-http",
+        "url": "http://127.0.0.1:{--port}/mcp"
+      },
+      "version": "3.26.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "cc36c6a52b",
+    "published_at": "2026-12-01T23:55:08.571595Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.n24q02m/wet",
+    "server_version": "3.26.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-01T23:55:08.571595Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "3.26.0"
+}

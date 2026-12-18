@@ -1,0 +1,159 @@
+{
+  "description": "Juniper Junos/SRX MCP server: scoped, audited, two-person change control. Rust.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:55+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-mechubsec-rustjunosmcp.stdio.7eb59686e4",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/mechubsec/rustjunosmcp",
+    "homepage": "https://github.com/mechubsec/rustjunosmcp",
+    "repository": "https://github.com/mechubsec/rustjunosmcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "isRequired": true,
+            "type": "positional",
+            "value": "--rm"
+          },
+          {
+            "isRequired": true,
+            "type": "positional",
+            "value": "-i"
+          },
+          {
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{devices_file}:/etc/jmcp/devices.json:ro",
+            "variables": {
+              "devices_file": {
+                "description": "Absolute host path to devices.json (Juniper/junos-mcp-server inventory format)",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{keys_dir}:/etc/jmcp/keys:ro",
+            "variables": {
+              "keys_dir": {
+                "description": "Absolute host directory holding SSH private keys referenced by devices.json",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{state_dir}:/var/lib/jmcp",
+            "variables": {
+              "state_dir": {
+                "description": "Absolute host directory for persistent state (known_hosts, leases, staging); must be owned by UID 65532",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/mechubsec/rustjunosmcp:3.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.mechubsec/rustjunosmcp",
+  "packages": [
+    {
+      "identifier": "ghcr.io/mechubsec/rustjunosmcp:3.1.0",
+      "packageArguments": [
+        {
+          "isRequired": true,
+          "name": "--transport",
+          "type": "named",
+          "value": "stdio"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "isRequired": true,
+          "type": "positional",
+          "value": "--rm"
+        },
+        {
+          "isRequired": true,
+          "type": "positional",
+          "value": "-i"
+        },
+        {
+          "isRequired": true,
+          "name": "-v",
+          "type": "named",
+          "value": "{devices_file}:/etc/jmcp/devices.json:ro",
+          "variables": {
+            "devices_file": {
+              "description": "Absolute host path to devices.json (Juniper/junos-mcp-server inventory format)",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        },
+        {
+          "isRequired": true,
+          "name": "-v",
+          "type": "named",
+          "value": "{keys_dir}:/etc/jmcp/keys:ro",
+          "variables": {
+            "keys_dir": {
+              "description": "Absolute host directory holding SSH private keys referenced by devices.json",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        },
+        {
+          "isRequired": true,
+          "name": "-v",
+          "type": "named",
+          "value": "{state_dir}:/var/lib/jmcp",
+          "variables": {
+            "state_dir": {
+              "description": "Absolute host directory for persistent state (known_hosts, leases, staging); must be owned by UID 65532",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "7eb59686e4",
+    "published_at": "2026-12-08T00:03:51.646033Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.mechubsec/rustjunosmcp",
+    "server_version": "3.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-08T00:03:51.646033Z"
+  },
+  "title": "rust-junosmcp",
+  "type": "mcp_server",
+  "version": "3.1.0"
+}

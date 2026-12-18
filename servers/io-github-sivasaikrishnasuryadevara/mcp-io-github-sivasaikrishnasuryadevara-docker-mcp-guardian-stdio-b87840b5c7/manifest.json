@@ -1,0 +1,96 @@
+{
+  "description": "Read-only-by-default Docker MCP server: inspect, logs and gated restarts with secret redaction.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:58+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-SivaSaiKrishnaSuryadevara-docker-mcp-guardian.stdio.b87840b5c7",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/SivaSaiKrishnaSuryadevara/docker-mcp-guardian",
+    "homepage": "https://github.com/SivaSaiKrishnaSuryadevara/docker-mcp-guardian",
+    "repository": "https://github.com/SivaSaiKrishnaSuryadevara/docker-mcp-guardian"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "name": "--rm",
+            "type": "named"
+          },
+          {
+            "name": "-i",
+            "type": "named"
+          },
+          {
+            "name": "-v",
+            "type": "named",
+            "value": "/var/run/docker.sock:/var/run/docker.sock"
+          },
+          "ghcr.io/sivasaikrishnasuryadevara/docker-mcp-guardian:0.3.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.SivaSaiKrishnaSuryadevara/docker-mcp-guardian",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "unix:///var/run/docker.sock",
+          "description": "Docker endpoint inside the container",
+          "name": "DOCKER_HOST"
+        },
+        {
+          "default": "false",
+          "description": "Set to true to enable safe_restart_container (read-only by default)",
+          "name": "GUARDIAN_ALLOW_WRITE"
+        },
+        {
+          "default": "5",
+          "description": "Seconds before any Docker API call times out",
+          "name": "GUARDIAN_DOCKER_TIMEOUT"
+        }
+      ],
+      "identifier": "ghcr.io/sivasaikrishnasuryadevara/docker-mcp-guardian:0.3.0",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "name": "--rm",
+          "type": "named"
+        },
+        {
+          "name": "-i",
+          "type": "named"
+        },
+        {
+          "name": "-v",
+          "type": "named",
+          "value": "/var/run/docker.sock:/var/run/docker.sock"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "b87840b5c7",
+    "published_at": "2026-12-04T00:42:01.664739Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.SivaSaiKrishnaSuryadevara/docker-mcp-guardian",
+    "server_version": "0.3.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-04T00:42:01.664739Z"
+  },
+  "title": "Docker MCP Guardian",
+  "type": "mcp_server",
+  "version": "0.3.0"
+}

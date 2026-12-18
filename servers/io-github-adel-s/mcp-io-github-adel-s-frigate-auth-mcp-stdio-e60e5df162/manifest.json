@@ -1,0 +1,80 @@
+{
+  "description": "MCP server with authentication for Frigate NVR (authenticated port, viewer role)",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:11+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-adel-s-frigate-auth-mcp.stdio.e60e5df162",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/adel-s/frigate-auth-mcp",
+    "homepage": "https://github.com/adel-s/frigate-auth-mcp",
+    "repository": "https://github.com/adel-s/frigate-auth-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "frigate-auth-mcp==0.1.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.adel-s/frigate-auth-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "http://localhost:8971",
+          "description": "Base URL of the authenticated Frigate port",
+          "name": "FRIGATE_URL"
+        },
+        {
+          "description": "Frigate username with the viewer role",
+          "isRequired": true,
+          "name": "FRIGATE_USER"
+        },
+        {
+          "description": "Password of the Frigate user",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "FRIGATE_PASSWD"
+        },
+        {
+          "description": "Cameras allowed to return images, comma-separated; default all",
+          "name": "FRIGATE_IMAGE_CAMERAS"
+        },
+        {
+          "default": "30",
+          "description": "Seconds per request",
+          "name": "FRIGATE_TIMEOUT"
+        }
+      ],
+      "identifier": "frigate-auth-mcp",
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "e60e5df162",
+    "published_at": "2026-10-29T21:43:24.620762Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.adel-s/frigate-auth-mcp",
+    "server_version": "0.1.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-29T21:43:24.620762Z"
+  },
+  "title": "Frigate Auth",
+  "type": "mcp_server",
+  "version": "0.1.1"
+}

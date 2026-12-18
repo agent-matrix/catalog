@@ -1,0 +1,119 @@
+{
+  "description": "Safety-first TestRail access: read runs, cases and results, add results. Never deletes anything.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:41+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-poyrazemun-pestrail.stdio.c28805bd3c",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/poyrazemun/pestrail",
+    "homepage": "https://github.com/poyrazemun/pestrail",
+    "repository": "https://github.com/poyrazemun/pestrail"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "pestrail==1.3.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.poyrazemun/pestrail",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Your TestRail address, https only, e.g. https://your-company.testrail.io",
+          "format": "string",
+          "isRequired": true,
+          "name": "TESTRAIL_URL",
+          "placeholder": "https://your-company.testrail.io"
+        },
+        {
+          "description": "The email address you log in to TestRail with",
+          "format": "string",
+          "isRequired": true,
+          "name": "TESTRAIL_USERNAME"
+        },
+        {
+          "description": "TestRail API key (My Settings > API Keys). Never logged or returned",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "TESTRAIL_API_KEY"
+        },
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "default": "true",
+          "description": "true: only read tools. false: also add results and attachments (then set TESTRAIL_ATTACHMENT_ROOTS)",
+          "format": "boolean",
+          "name": "TESTRAIL_READ_ONLY"
+        },
+        {
+          "description": "Required when read-only is off: folders uploads may come from (';' between folders on Windows, ':' elsewhere)",
+          "format": "string",
+          "name": "TESTRAIL_ATTACHMENT_ROOTS"
+        },
+        {
+          "description": "Optional: writes only in these projects, comma-separated, e.g. 3,P7",
+          "format": "string",
+          "name": "TESTRAIL_ALLOWED_PROJECT_IDS"
+        },
+        {
+          "description": "Optional: writes only in these runs, comma-separated, e.g. R56,78",
+          "format": "string",
+          "name": "TESTRAIL_ALLOWED_RUN_IDS"
+        },
+        {
+          "description": "Optional: tool groups to offer besides the core tools: attachments, history, fields, milestones, users (core = none). Default: all",
+          "format": "string",
+          "name": "PESTRAIL_TOOLSETS"
+        },
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "default": "false",
+          "description": "true: in write mode, also create new test cases (max 5 per call) in TESTRAIL_ALLOWED_PROJECT_IDS (required). Existing cases are never changed",
+          "format": "boolean",
+          "name": "TESTRAIL_ALLOW_CASE_CREATION"
+        },
+        {
+          "description": "Only this configuration counts: no personal .env file is read",
+          "name": "PESTRAIL_ENV_FILE",
+          "value": "none"
+        }
+      ],
+      "identifier": "pestrail",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.3.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "c28805bd3c",
+    "published_at": "2026-12-03T13:08:38.941563Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.poyrazemun/pestrail",
+    "server_version": "1.3.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-03T13:08:38.941563Z"
+  },
+  "title": "pestrail (TestRail)",
+  "type": "mcp_server",
+  "version": "1.3.0"
+}

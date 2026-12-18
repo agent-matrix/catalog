@@ -1,0 +1,60 @@
+{
+  "description": "Email for AI agents: send, receive, threads, templates, domains and mailboxes on your own server.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:18:47+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.com-emailplane-mail.sse.4d4680538d",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {},
+  "mcp_registration": {
+    "server": {
+      "transport": "SSE",
+      "url": "https://{emailplane_host}/mcp"
+    }
+  },
+  "name": "com.emailplane/mail",
+  "provenance": {
+    "identity_key": "4d4680538d",
+    "published_at": "2026-10-03T06:57:10.292644Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "com.emailplane/mail",
+    "server_version": "0.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-03T06:57:10.292644Z"
+  },
+  "remotes": [
+    {
+      "headers": [
+        {
+          "description": "An eMailPlane token from your server, scoped to what this agent may do.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "Authorization",
+          "value": "Bearer {token}",
+          "variables": {
+            "token": {
+              "description": "Your eMailPlane token. Never share it.",
+              "isRequired": true,
+              "isSecret": true
+            }
+          }
+        }
+      ],
+      "type": "streamable-http",
+      "url": "https://{emailplane_host}/mcp",
+      "variables": {
+        "emailplane_host": {
+          "description": "Your eMailPlane server\u2019s address, the one your installer set up (for example mail.example.com). The MCP endpoint is served by your own server.",
+          "isRequired": true,
+          "placeholder": "mail.example.com"
+        }
+      }
+    }
+  ],
+  "title": "eMailPlane Mail",
+  "type": "mcp_server",
+  "version": "0.1.0"
+}

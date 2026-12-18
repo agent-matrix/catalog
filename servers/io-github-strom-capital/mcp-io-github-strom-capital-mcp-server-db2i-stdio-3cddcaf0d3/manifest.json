@@ -1,0 +1,101 @@
+{
+  "description": "Read-only SQL queries and schema inspection for IBM Db2 for i over ODBC, JT400 or Mapepire (SSH).",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:59+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Strom-Capital-mcp-server-db2i.stdio.3cddcaf0d3",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/Strom-Capital/mcp-server-db2i",
+    "homepage": "https://github.com/Strom-Capital/mcp-server-db2i",
+    "repository": "https://github.com/Strom-Capital/mcp-server-db2i"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "mcp-server-db2i@3.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Strom-Capital/mcp-server-db2i",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "IBM i hostname or IPv4 address",
+          "isRequired": true,
+          "name": "DB2I_HOSTNAME",
+          "placeholder": "ibmi.example.com"
+        },
+        {
+          "description": "IBM i user profile",
+          "isRequired": true,
+          "name": "DB2I_USERNAME"
+        },
+        {
+          "description": "IBM i password",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "DB2I_PASSWORD"
+        },
+        {
+          "description": "Default schema (library)",
+          "name": "DB2I_SCHEMA",
+          "placeholder": "MYLIB"
+        },
+        {
+          "description": "Path to a YAML file of IBM i systems. When set, it replaces the DB2I_* connection variables",
+          "name": "DB2I_PROFILES"
+        },
+        {
+          "description": "Comma-separated schemas the server may read. Empty disables the check.",
+          "name": "QUERY_ALLOWED_SCHEMAS",
+          "placeholder": "MYLIB,OTHERLIB"
+        },
+        {
+          "default": "odbc",
+          "description": "Database driver: odbc (default, IBM i Access ODBC driver, no Java), jt400 (install node-jt400 next to the server; needs a JDK at install and a JRE at runtime) or mapepire (install @ibm/mapepire-js and ssh2; Mapepire over SSH, needs Java on the IBM i only)",
+          "name": "DB2I_DRIVER"
+        },
+        {
+          "description": "Extra JT400 JDBC properties, semicolon-separated (jt400 and mapepire drivers)",
+          "name": "DB2I_JDBC_OPTIONS"
+        },
+        {
+          "description": "Extra IBM i Access ODBC connection keywords, semicolon-separated (odbc driver)",
+          "name": "DB2I_ODBC_OPTIONS"
+        },
+        {
+          "description": "SSH and Mapepire settings, semicolon-separated, e.g. hostKey=SHA256:...;maxJobs=2 (mapepire driver)",
+          "name": "DB2I_MAPEPIRE_OPTIONS"
+        }
+      ],
+      "identifier": "mcp-server-db2i",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "3.1.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "3cddcaf0d3",
+    "published_at": "2026-09-29T19:35:36.628362Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Strom-Capital/mcp-server-db2i",
+    "server_version": "3.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-09-29T19:35:36.628362Z"
+  },
+  "title": "IBM Db2 for i",
+  "type": "mcp_server",
+  "version": "3.1.0"
+}

@@ -1,0 +1,117 @@
+{
+  "description": "Let AI agents see and interact with SAP GUI, Web GUI and Fiori screens, or read them only.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:20+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-DidroAI-sap-ui-automation.stdio.c675ba949c",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/DidroAI/sap-ui-mcp",
+    "homepage": "https://github.com/DidroAI/sap-ui-mcp",
+    "repository": "https://github.com/DidroAI/sap-ui-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Publish the SAP logon DevTools port on localhost only (for chrome://inspect).",
+            "name": "-p",
+            "type": "named",
+            "value": "127.0.0.1:{inspect_port}:9222",
+            "variables": {
+              "inspect_port": {
+                "default": "9222",
+                "description": "Localhost port for chrome://inspect.",
+                "format": "number"
+              }
+            }
+          },
+          "ghcr.io/didroai/sap-ui-mcp:0.7.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.DidroAI/sap-ui-automation",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "0.0.0.0:9222",
+          "description": "DevTools relay address and port inside the container, for chrome://inspect.",
+          "format": "string",
+          "name": "SAP_CHROME_INSPECT"
+        },
+        {
+          "description": "SAP Web GUI or Fiori launchpad URL to open in the container's browser.",
+          "format": "string",
+          "name": "SAP_START_URL"
+        },
+        {
+          "choices": [
+            "on",
+            "off"
+          ],
+          "default": "on",
+          "description": "Actions that may save, post or delete: on (default) runs them, off refuses them.",
+          "format": "string",
+          "name": "SAP_WRITE"
+        },
+        {
+          "description": "The only systems the server may touch, e.g. QAS or QAS/100, comma-separated; a cloud launchpad without a system: origin:https://host. Empty: every system.",
+          "format": "string",
+          "name": "SAP_ALLOW_SYSTEMS"
+        },
+        {
+          "description": "The only transactions and Fiori apps the agent may open, comma-separated (VA03, SalesOrder-manage). Empty: all but the blocked ones.",
+          "format": "string",
+          "name": "SAP_ALLOW_TCODES"
+        },
+        {
+          "description": "Transactions and Fiori apps the agent may never open, comma-separated (SE38, SM30).",
+          "format": "string",
+          "name": "SAP_BLOCK_TCODES"
+        }
+      ],
+      "identifier": "ghcr.io/didroai/sap-ui-mcp:0.7.1",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Publish the SAP logon DevTools port on localhost only (for chrome://inspect).",
+          "name": "-p",
+          "type": "named",
+          "value": "127.0.0.1:{inspect_port}:9222",
+          "variables": {
+            "inspect_port": {
+              "default": "9222",
+              "description": "Localhost port for chrome://inspect.",
+              "format": "number"
+            }
+          }
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "c675ba949c",
+    "published_at": "2026-12-12T16:26:26.372574Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.DidroAI/sap-ui-automation",
+    "server_version": "0.7.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-12T16:26:26.372574Z"
+  },
+  "title": "SAP UI MCP",
+  "type": "mcp_server",
+  "version": "0.7.1"
+}

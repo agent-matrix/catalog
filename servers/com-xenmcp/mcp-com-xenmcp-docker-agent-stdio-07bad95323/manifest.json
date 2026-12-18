@@ -1,0 +1,72 @@
+{
+  "description": "Read-only MCP server for one Docker host: containers, inspect, logs, stats, events. No exec.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:19:33+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.com-xenmcp-docker-agent.stdio.07bad95323",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/xenMCP/docker-agent",
+    "homepage": "https://github.com/xenMCP/docker-agent",
+    "repository": "https://github.com/xenMCP/docker-agent"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/xenmcp/docker-agent:1.0.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "com.xenmcp/docker-agent",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Key callers must send as Authorization: Bearer (at least 32 characters)",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "XENMCP_AGENT_KEY"
+        },
+        {
+          "description": "Addresses or CIDRs allowed to call the agent, comma-separated (default: XenMCP's address)",
+          "name": "XENMCP_ALLOW_IPS"
+        }
+      ],
+      "identifier": "ghcr.io/xenmcp/docker-agent:1.0.1",
+      "registryType": "oci",
+      "runtimeHint": "docker",
+      "transport": {
+        "headers": [
+          {
+            "description": "Bearer and the key set in XENMCP_AGENT_KEY",
+            "isRequired": true,
+            "isSecret": true,
+            "name": "Authorization"
+          }
+        ],
+        "type": "streamable-http",
+        "url": "http://localhost:8080/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "07bad95323",
+    "published_at": "2026-11-09T23:44:50.352593Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "com.xenmcp/docker-agent",
+    "server_version": "1.0.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-09T23:44:50.352593Z"
+  },
+  "title": "XenMCP Docker agent",
+  "type": "mcp_server",
+  "version": "1.0.1"
+}

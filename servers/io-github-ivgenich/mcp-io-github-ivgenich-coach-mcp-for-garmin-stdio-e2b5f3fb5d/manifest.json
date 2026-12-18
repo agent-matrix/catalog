@@ -1,0 +1,105 @@
+{
+  "description": "Self-hosted MCP server: your Garmin Connect data and a rule-based training coach",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:29+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-ivgenich-coach-mcp-for-garmin.stdio.e2b5f3fb5d",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/ivgenich/coach-mcp-for-garmin",
+    "homepage": "https://github.com/ivgenich/coach-mcp-for-garmin",
+    "repository": "https://github.com/ivgenich/coach-mcp-for-garmin"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "The server listens on port 8080",
+            "name": "-p",
+            "type": "named",
+            "value": "127.0.0.1:8080:8080"
+          },
+          {
+            "description": "All the server keeps (the Garmin login and the sign-ins) lives on the /data volume",
+            "name": "-v",
+            "type": "named",
+            "value": "coach-data:/data"
+          },
+          "ghcr.io/ivgenich/coach-mcp-for-garmin:1.2.7"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.ivgenich/coach-mcp-for-garmin",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "choices": [
+            "full",
+            "key"
+          ],
+          "description": "How the server reads Garmin; no default. full: log in to Garmin once on the server's setup page, every tool. key: a Garmin Personal API key, fewer tools",
+          "isRequired": true,
+          "name": "GARMIN_AUTH"
+        },
+        {
+          "description": "Your IANA time zone, e.g. Europe/London; no default",
+          "isRequired": true,
+          "name": "REPORT_TZ"
+        },
+        {
+          "description": "The owner secret you type on the server's sign-in page when Claude connects",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "OWNER_SECRET"
+        },
+        {
+          "default": "http://localhost:8080",
+          "description": "This server's public origin, https://<your host>; http://localhost:8080 only when it runs on this computer for your own use",
+          "isRequired": true,
+          "name": "PUBLIC_URL"
+        }
+      ],
+      "identifier": "ghcr.io/ivgenich/coach-mcp-for-garmin:1.2.7",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "The server listens on port 8080",
+          "name": "-p",
+          "type": "named",
+          "value": "127.0.0.1:8080:8080"
+        },
+        {
+          "description": "All the server keeps (the Garmin login and the sign-ins) lives on the /data volume",
+          "name": "-v",
+          "type": "named",
+          "value": "coach-data:/data"
+        }
+      ],
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:8080/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "e2b5f3fb5d",
+    "published_at": "2026-12-07T10:23:29.758237Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.ivgenich/coach-mcp-for-garmin",
+    "server_version": "1.2.7",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-07T10:23:29.758237Z"
+  },
+  "title": "Coach MCP for Garmin",
+  "type": "mcp_server",
+  "version": "1.2.7"
+}

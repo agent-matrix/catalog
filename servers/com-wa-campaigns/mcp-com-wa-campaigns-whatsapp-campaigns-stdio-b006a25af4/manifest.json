@@ -1,0 +1,73 @@
+{
+  "description": "Send WhatsApp campaigns: templates, audiences, surveys, inbox replies, delivery webhooks.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:19:31+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.com-wa-campaigns-whatsapp-campaigns.stdio.b006a25af4",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/RethinkLedgers/rcs-templates",
+    "homepage": "https://github.com/RethinkLedgers/rcs-templates",
+    "repository": "https://github.com/RethinkLedgers/rcs-templates"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@wa-campaigns/agent-toolkit@0.1.10"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "com.wa-campaigns/whatsapp-campaigns",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Optional. Base URL of the WhatsApp Campaigns agent gateway; defaults to the hosted production gateway. Set it only to target dev or a local gateway \u2014 a key is tied to the environment it was minted in, so it must match the environment that issued WA_AGENT_KEY.",
+          "name": "WA_GATEWAY_URL"
+        },
+        {
+          "description": "Scoped agent key (rcsk_live_\u2026) created in Settings \u2192 API keys. The rcsk_ prefix is not a mistake: one key shape serves both channels, and the channel is chosen per call.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "WA_AGENT_KEY"
+        }
+      ],
+      "identifier": "@wa-campaigns/agent-toolkit",
+      "packageArguments": [
+        {
+          "description": "Run the stdio MCP server entrypoint (bin: wa-mcp). Launched under this name the server defaults the channel to WhatsApp.",
+          "type": "positional",
+          "value": "wa-mcp",
+          "valueHint": "binary"
+        }
+      ],
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.10"
+    }
+  ],
+  "provenance": {
+    "identity_key": "b006a25af4",
+    "published_at": "2026-09-29T21:02:51.014468Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "com.wa-campaigns/whatsapp-campaigns",
+    "server_version": "0.1.10",
+    "source": "mcp-registry",
+    "updated_at": "2026-09-29T21:02:51.014468Z"
+  },
+  "title": "WhatsApp Campaigns",
+  "type": "mcp_server",
+  "version": "0.1.10"
+}

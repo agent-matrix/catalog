@@ -1,0 +1,107 @@
+{
+  "description": "Kibana MCP Server with dynamic API discovery and comprehensive Elastic Stack integration",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:01+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-TocharianOU-kibana.stdio.3b7cd2fc77",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/TocharianOU/mcp-server-kibana",
+    "homepage": "https://github.com/TocharianOU/mcp-server-kibana",
+    "repository": "https://github.com/TocharianOU/mcp-server-kibana"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@tocharianou/mcp-server-kibana@0.12.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.TocharianOU/kibana",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "choices": [
+            "stdio",
+            "http"
+          ],
+          "default": "http",
+          "description": "Transport mode selection",
+          "format": "string",
+          "isRequired": true,
+          "name": "MCP_TRANSPORT"
+        },
+        {
+          "default": "3000",
+          "description": "HTTP server port",
+          "format": "number",
+          "name": "MCP_HTTP_PORT"
+        },
+        {
+          "description": "Bearer token required on /mcp requests (recommended for any non-localhost bind)",
+          "format": "string",
+          "isSecret": true,
+          "name": "MCP_BEARER_TOKEN"
+        },
+        {
+          "description": "Your Kibana instance URL",
+          "format": "string",
+          "isRequired": true,
+          "name": "KIBANA_URL"
+        },
+        {
+          "description": "Kibana API key for authentication",
+          "format": "string",
+          "isSecret": true,
+          "name": "KIBANA_API_KEY"
+        },
+        {
+          "description": "Kibana username",
+          "format": "string",
+          "name": "KIBANA_USERNAME"
+        },
+        {
+          "description": "Kibana password",
+          "format": "string",
+          "isSecret": true,
+          "name": "KIBANA_PASSWORD"
+        },
+        {
+          "description": "Optional proxy for all Kibana requests: http://, https://, socks5:// or socks5h:// (e.g. socks5h://127.0.0.1:1080)",
+          "format": "string",
+          "isSecret": true,
+          "name": "KIBANA_PROXY"
+        }
+      ],
+      "identifier": "@tocharianou/mcp-server-kibana",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:{MCP_HTTP_PORT}/mcp"
+      },
+      "version": "0.12.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "3b7cd2fc77",
+    "published_at": "2026-11-22T19:31:47.222561Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.TocharianOU/kibana",
+    "server_version": "0.12.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-22T19:31:47.222561Z"
+  },
+  "title": "Kibana",
+  "type": "mcp_server",
+  "version": "0.12.0"
+}

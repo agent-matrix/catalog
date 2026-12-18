@@ -1,0 +1,66 @@
+{
+  "description": "Run your VoVo website from your AI agent: pages, blog, shop, events, members and more.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:18:53+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.com-getvovo-vovo.sse.7b8e4b08fd",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {},
+  "mcp_registration": {
+    "server": {
+      "transport": "SSE",
+      "url": "https://{website_address}/mcp/v1"
+    }
+  },
+  "name": "com.getvovo/vovo",
+  "provenance": {
+    "identity_key": "7b8e4b08fd",
+    "published_at": "2026-11-29T16:28:26.903011Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "com.getvovo/vovo",
+    "server_version": "1.2.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-29T16:28:26.903011Z"
+  },
+  "remotes": [
+    {
+      "headers": [
+        {
+          "description": "An MCP token from your website's admin: Settings and Help > API & Developer Tools > Credentials > MCP tokens.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "Authorization",
+          "value": "Bearer {mcp_token}",
+          "variables": {
+            "mcp_token": {
+              "description": "Your MCP token, starting rfg_mcp_. VoVo shows it once.",
+              "isRequired": true,
+              "isSecret": true
+            }
+          }
+        },
+        {
+          "description": "The website ID shown on Developer home > MCP Dashboard in your website's admin.",
+          "format": "number",
+          "isRequired": true,
+          "name": "X-VoVo-Site-Id"
+        }
+      ],
+      "type": "streamable-http",
+      "url": "https://{website_address}/mcp/v1",
+      "variables": {
+        "website_address": {
+          "description": "Your VoVo website's address, such as your-account.vovosite.com or a custom domain you verified in VoVo. getvovo.com does not work.",
+          "isRequired": true,
+          "placeholder": "your-account.vovosite.com"
+        }
+      }
+    }
+  ],
+  "title": "VoVo",
+  "type": "mcp_server",
+  "version": "1.2.0"
+}

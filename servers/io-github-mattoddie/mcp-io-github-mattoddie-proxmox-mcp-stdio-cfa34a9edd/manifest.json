@@ -1,0 +1,122 @@
+{
+  "description": "Monitor and manage Proxmox VE clusters: VMs, containers, storage and backups. Read-only by default.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:50+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-mattoddie-proxmox-mcp.stdio.cfa34a9edd",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/mattoddie/proxmox-mcp",
+    "homepage": "https://github.com/mattoddie/proxmox-mcp",
+    "repository": "https://github.com/mattoddie/proxmox-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/mattoddie/proxmox-mcp:0.7.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.mattoddie/proxmox-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Runs the server over stdio. The image defaults to HTTP.",
+          "name": "MCP_TRANSPORT",
+          "value": "stdio"
+        },
+        {
+          "description": "Address of any node in the cluster, with the port.",
+          "isRequired": true,
+          "name": "PROXMOX_URL",
+          "placeholder": "https://pve.example.lan:8006"
+        },
+        {
+          "description": "Recommended. The whole API token as user@realm!tokenid=secret. Leave empty to use a username and password.",
+          "isSecret": true,
+          "name": "PROXMOX_API_TOKEN"
+        },
+        {
+          "description": "Used instead of an API token, as user@realm (e.g. mcp@pve).",
+          "name": "PROXMOX_USERNAME"
+        },
+        {
+          "description": "The user's password, used with the username.",
+          "isSecret": true,
+          "name": "PROXMOX_PASSWORD"
+        },
+        {
+          "description": "Recommended for Proxmox's self-signed certificate: its SHA-256 fingerprint. An https URL needs this or PROXMOX_VERIFY_SSL.",
+          "name": "PROXMOX_TLS_FINGERPRINT",
+          "placeholder": "AA:BB:CC:\u2026"
+        },
+        {
+          "description": "Leave empty when you set a fingerprint. true: the certificate is publicly trusted. false: skip the check (insecure).",
+          "name": "PROXMOX_VERIFY_SSL"
+        },
+        {
+          "description": "Node used when a request doesn't name one. Not needed on a single-node install.",
+          "name": "PROXMOX_NODE"
+        },
+        {
+          "default": "false",
+          "description": "Allow changes: start and stop guests, edit configuration, create VMs, snapshots and backups.",
+          "format": "boolean",
+          "name": "PROXMOX_ALLOW_WRITES"
+        },
+        {
+          "default": "false",
+          "description": "Also allow deleting guests, volumes, snapshots, backups and configuration. Needs writes.",
+          "format": "boolean",
+          "name": "PROXMOX_ALLOW_DELETES"
+        },
+        {
+          "default": "false",
+          "description": "Also allow commands and file access inside VMs through the guest agent. Needs writes.",
+          "format": "boolean",
+          "name": "PROXMOX_ALLOW_EXEC"
+        },
+        {
+          "description": "Optional comma-separated toolsets, to expose fewer tools. Empty means all (except raw).",
+          "name": "PROXMOX_TOOLSETS",
+          "placeholder": "cluster,nodes,vms,containers,backup"
+        },
+        {
+          "description": "Optional comma-separated tool names never to offer. An unknown name stops the server from starting.",
+          "name": "PROXMOX_DENY_TOOLS",
+          "placeholder": "proxmox_delete_vm,proxmox_control_vm_power"
+        },
+        {
+          "description": "Optional. stderr, or a file path inside the container, to log every change as a JSON line.",
+          "name": "PROXMOX_AUDIT_LOG"
+        }
+      ],
+      "identifier": "ghcr.io/mattoddie/proxmox-mcp:0.7.0",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "cfa34a9edd",
+    "published_at": "2026-11-17T12:34:02.344729Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.mattoddie/proxmox-mcp",
+    "server_version": "0.7.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-17T12:34:02.344729Z"
+  },
+  "title": "Proxmox VE",
+  "type": "mcp_server",
+  "version": "0.7.0"
+}

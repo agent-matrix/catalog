@@ -1,0 +1,86 @@
+{
+  "description": "Guardrail for AI agents on SQL Server: statement blocking, optional read-only mode and an audit log.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:32+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-caiderek-logcarverguard.stdio.05728f62cc",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/caiderek/LogCarverGuard",
+    "homepage": "https://github.com/caiderek/LogCarverGuard",
+    "repository": "https://github.com/caiderek/LogCarverGuard"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "dnx",
+          "LogCarverGuard.Local==0.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.caiderek/logcarverguard",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "SQL Server connection string the statements run as. Example: Server=localhost;Database=MyDb;Integrated Security=true;TrustServerCertificate=true",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "LOGCARVERGUARD_CONNECTION_STRING"
+        },
+        {
+          "description": "Set to true to allow queries only (SELECT without INTO; remote sources such as OPENQUERY are blocked). Leave unset for the default guard rules.",
+          "format": "string",
+          "name": "LOGCARVERGUARD_READ_ONLY"
+        },
+        {
+          "description": "Path of the audit log SQLite file. Defaults to LogCarverGuard/audit.db under the local application data folder.",
+          "format": "string",
+          "name": "LOGCARVERGUARD_AUDIT_DB_PATH"
+        },
+        {
+          "description": "Comma-separated schema.table entries where TRUNCATE TABLE is allowed. Empty means all TRUNCATE is blocked.",
+          "format": "string",
+          "name": "LOGCARVERGUARD_TRUNCATE_ALLOWLIST"
+        },
+        {
+          "description": "Comma-separated schema.procedure entries that may be run with EXEC. Empty means all EXEC is blocked.",
+          "format": "string",
+          "name": "LOGCARVERGUARD_EXEC_WHITELIST"
+        },
+        {
+          "description": "Comma-separated schema.table entries where ALTER TABLE ... DROP COLUMN is allowed. Empty means it is blocked.",
+          "format": "string",
+          "name": "LOGCARVERGUARD_ALTER_DROP_COLUMN_ALLOWLIST"
+        }
+      ],
+      "identifier": "LogCarverGuard.Local",
+      "registryType": "nuget",
+      "runtimeHint": "dnx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "05728f62cc",
+    "published_at": "2026-10-12T10:06:58.907443Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.caiderek/logcarverguard",
+    "server_version": "0.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-12T10:06:58.907443Z"
+  },
+  "title": "LogCarverGuard",
+  "type": "mcp_server",
+  "version": "0.1.0"
+}

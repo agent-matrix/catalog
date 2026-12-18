@@ -1,0 +1,71 @@
+{
+  "description": "async/await for LLM agents: spawn and await sub-agents scheduled on your own GPUs",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:24+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-vmedvedovskiy-luftpause.stdio.5c94758148",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/luftpause/luftpause",
+    "homepage": "https://github.com/luftpause/luftpause",
+    "repository": "https://github.com/luftpause/luftpause"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/luftpause/runtime:v0.1.4"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.vmedvedovskiy/luftpause",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Model the sub-agents run on, as served by an engine behind the luftpause dataplane",
+          "format": "string",
+          "isRequired": true,
+          "name": "Runtime__Model"
+        },
+        {
+          "default": "http://dataplane:8080/",
+          "description": "URL of the luftpause dataplane that places each turn on the engine pool",
+          "format": "string",
+          "name": "DataPlane__Url"
+        },
+        {
+          "description": "Bearer token required on the MCP endpoint and sent to the dataplane; unset leaves both open",
+          "format": "string",
+          "isSecret": true,
+          "name": "LUFTPAUSE_TOKEN"
+        }
+      ],
+      "identifier": "ghcr.io/luftpause/runtime:v0.1.4",
+      "registryType": "oci",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:7000/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "5c94758148",
+    "published_at": "2026-10-24T10:59:25.284841Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.vmedvedovskiy/luftpause",
+    "server_version": "0.1.4",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-24T10:59:25.284841Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "0.1.4"
+}

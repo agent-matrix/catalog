@@ -1,0 +1,67 @@
+{
+  "description": "Check an EVM address on Base before sending funds: safe/caution/danger. Pays per call via x402.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:19:31+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.com-verdixapi-verdix.stdio.fc21914a4a",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/verdixapi/verdix-mcp",
+    "homepage": "https://github.com/verdixapi/verdix-mcp",
+    "repository": "https://github.com/verdixapi/verdix-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "verdix-mcp@0.1.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "com.verdixapi/verdix",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Private key of YOUR Base wallet holding a little USDC. Used only locally to sign each x402 payment; never sent anywhere. Needed for check_address_risk, not for get_pricing.",
+          "format": "string",
+          "isSecret": true,
+          "name": "VERDIX_PRIVATE_KEY"
+        },
+        {
+          "default": "0.10",
+          "description": "Most this server will pay for one call, in USD. Calls above it are refused before signing. quick=$0.02, standard=$0.10, deep=$0.50.",
+          "format": "string",
+          "name": "VERDIX_MAX_PRICE_USD"
+        }
+      ],
+      "identifier": "verdix-mcp",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "fc21914a4a",
+    "published_at": "2026-09-26T21:13:49.37911Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "com.verdixapi/verdix",
+    "server_version": "0.1.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-09-26T21:13:49.37911Z"
+  },
+  "title": "Verdix address risk",
+  "type": "mcp_server",
+  "version": "0.1.1"
+}

@@ -1,0 +1,75 @@
+{
+  "description": "Translates HTML, Blazor, and XAML into a local HTML preview.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:18:46+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.com-eacpartners-layout.stdio.32cf5b5f2e",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {},
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@eacpartners/layout-mcp@0.3.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "com.eacpartners/layout",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Absolute local folder for preview HTML and PNG files. Network paths and device paths are rejected. When unset, the server uses the local cache folder on this computer.",
+          "name": "EAC_LAYOUT_PREVIEW_DIR"
+        },
+        {
+          "description": "Absolute path of an installed browser used for PNG previews. When unset, the server checks fixed Microsoft Edge and Google Chrome locations.",
+          "name": "EAC_LAYOUT_BROWSER"
+        },
+        {
+          "description": "Set to 0, false, or off to skip PNG previews and bounds measurement. When unset, a PNG is attempted. Bounds use the same installed browser and a log file that is deleted afterwards. They do not open a TCP or UDP debugging port.",
+          "name": "EAC_LAYOUT_SCREENSHOT"
+        },
+        {
+          "description": "Seconds to wait for one PNG. The default is 30. Values are clamped from 5 to 180. One width uses that wait and may be tried once more. Several widths share an overall wait of at most 150 seconds, or the per-width wait times the number of widths plus 5 seconds for each width when that sum is smaller. Three widths at the default 30 second wait share 105 seconds. Six widths stay within 150 seconds. The result keeps the widths that finished and warns when later widths were not captured.",
+          "name": "EAC_LAYOUT_SCREENSHOT_TIMEOUT"
+        },
+        {
+          "description": "On Linux, 1 or true turns browser sandboxing off, 0 or false leaves it on, and unset chooses automatically for root or a known container runtime.",
+          "name": "EAC_LAYOUT_NO_SANDBOX"
+        },
+        {
+          "description": "Absolute directory for a reused browser profile outside the preview folder. It must be new or empty, or a profile this server already created. Interactive browser profile folders are rejected. The marker file only records that this server created the folder. It is not a security boundary, and the value in it is not a secret. When unset, each PNG uses a fresh profile that is deleted afterwards.",
+          "name": "EAC_LAYOUT_BROWSER_PROFILE"
+        }
+      ],
+      "identifier": "@eacpartners/layout-mcp",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.3.2"
+    }
+  ],
+  "provenance": {
+    "identity_key": "32cf5b5f2e",
+    "published_at": "2026-11-26T12:47:59.686563Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "com.eacpartners/layout",
+    "server_version": "0.3.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-26T12:47:59.686563Z"
+  },
+  "title": "EAC Layout",
+  "type": "mcp_server",
+  "version": "0.3.2"
+}

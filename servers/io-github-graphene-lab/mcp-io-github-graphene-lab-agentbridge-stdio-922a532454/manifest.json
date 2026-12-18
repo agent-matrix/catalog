@@ -1,0 +1,92 @@
+{
+  "description": "Self-hosted AI agent for office work: run agents, office tools and documents from any MCP client.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:27+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Graphene-Lab-agentbridge.stdio.922a532454",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/Graphene-Lab/AgentBridge",
+    "homepage": "https://github.com/Graphene-Lab/AgentBridge",
+    "repository": "https://github.com/Graphene-Lab/AgentBridge"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "name": "--publish",
+            "type": "named",
+            "value": "127.0.0.1:{PORT}:5290"
+          },
+          {
+            "name": "--volume",
+            "type": "named",
+            "value": "agentbridge-data:/app/PersistentData"
+          },
+          {
+            "name": "--volume",
+            "type": "named",
+            "value": "agentbridge-documents:/documents"
+          },
+          "ghcr.io/graphene-lab/agentbridge:26.11.3"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Graphene-Lab/agentbridge",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "5290",
+          "description": "Host port to publish for the container. Must match the port in the transport URL.",
+          "format": "string",
+          "name": "PORT"
+        }
+      ],
+      "identifier": "ghcr.io/graphene-lab/agentbridge:26.11.3",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "name": "--publish",
+          "type": "named",
+          "value": "127.0.0.1:{PORT}:5290"
+        },
+        {
+          "name": "--volume",
+          "type": "named",
+          "value": "agentbridge-data:/app/PersistentData"
+        },
+        {
+          "name": "--volume",
+          "type": "named",
+          "value": "agentbridge-documents:/documents"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:{PORT}/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "922a532454",
+    "published_at": "2026-11-03T09:27:58.178416Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Graphene-Lab/agentbridge",
+    "server_version": "26.11.3",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-03T09:27:58.178416Z"
+  },
+  "title": "AgentBridge",
+  "type": "mcp_server",
+  "version": "26.11.3"
+}

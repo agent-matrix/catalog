@@ -1,0 +1,107 @@
+{
+  "description": "Query ClickHouse databases from AI assistants, read-only by default with opt-in writes.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:30+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-burakdirin-clickhouse-mcp-server.stdio.900d086156",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/burakdirin/clickhouse-mcp-server",
+    "homepage": "https://github.com/burakdirin/clickhouse-mcp-server",
+    "repository": "https://github.com/burakdirin/clickhouse-mcp-server"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "clickhouse-mcp-server==0.2.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.burakdirin/clickhouse-mcp-server",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "ClickHouse host name or IP address, without scheme or port.",
+          "isRequired": true,
+          "name": "CLICKHOUSE_HOST"
+        },
+        {
+          "description": "HTTP(S) port; 8123, or 8443 when CLICKHOUSE_SECURE is true.",
+          "format": "number",
+          "name": "CLICKHOUSE_PORT"
+        },
+        {
+          "default": "default",
+          "description": "User name; use a dedicated user with SELECT grants only.",
+          "name": "CLICKHOUSE_USER"
+        },
+        {
+          "description": "Password of the ClickHouse user.",
+          "isSecret": true,
+          "name": "CLICKHOUSE_PASSWORD"
+        },
+        {
+          "description": "Default database for unqualified table names.",
+          "name": "CLICKHOUSE_DATABASE"
+        },
+        {
+          "default": "false",
+          "description": "Connect over HTTPS.",
+          "format": "boolean",
+          "name": "CLICKHOUSE_SECURE"
+        },
+        {
+          "default": "true",
+          "description": "Verify the server's TLS certificate.",
+          "format": "boolean",
+          "name": "CLICKHOUSE_VERIFY"
+        },
+        {
+          "default": "false",
+          "description": "Offer the clickhouse_execute tool, which can change data and schema.",
+          "format": "boolean",
+          "name": "CLICKHOUSE_ALLOW_WRITE"
+        },
+        {
+          "default": "30",
+          "description": "Seconds before ClickHouse stops a statement.",
+          "format": "number",
+          "name": "CLICKHOUSE_QUERY_TIMEOUT"
+        },
+        {
+          "default": "1000",
+          "description": "Most rows clickhouse_query returns.",
+          "format": "number",
+          "name": "CLICKHOUSE_MAX_ROWS"
+        }
+      ],
+      "identifier": "clickhouse-mcp-server",
+      "registryType": "pypi",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.2.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "900d086156",
+    "published_at": "2026-12-03T22:21:16.111183Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.burakdirin/clickhouse-mcp-server",
+    "server_version": "0.2.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-03T22:21:16.111183Z"
+  },
+  "title": "ClickHouse",
+  "type": "mcp_server",
+  "version": "0.2.0"
+}

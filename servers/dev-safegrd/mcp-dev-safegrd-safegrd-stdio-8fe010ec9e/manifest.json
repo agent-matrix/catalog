@@ -1,0 +1,84 @@
+{
+  "description": "Read backups and Fire Drills, and ask for a backup or a drill. No tool deletes a backup.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:19:44+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.dev-safegrd-safegrd.stdio.8fe010ec9e",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/safegrd/cli",
+    "homepage": "https://github.com/safegrd/cli",
+    "repository": "https://github.com/safegrd/cli"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "The host's SafeGrd config and key, as written by `safegrd enroll` in this image",
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{safegrd_home}:/home/safegrd/.safegrd",
+            "variables": {
+              "safegrd_home": {
+                "description": "Docker volume or directory holding config.yaml and the key, for example safegrd-home",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/safegrd/cli:0.0.29"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "dev.safegrd/safegrd",
+  "packages": [
+    {
+      "identifier": "ghcr.io/safegrd/cli:0.0.29",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "The host's SafeGrd config and key, as written by `safegrd enroll` in this image",
+          "isRequired": true,
+          "name": "-v",
+          "type": "named",
+          "value": "{safegrd_home}:/home/safegrd/.safegrd",
+          "variables": {
+            "safegrd_home": {
+              "description": "Docker volume or directory holding config.yaml and the key, for example safegrd-home",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "8fe010ec9e",
+    "published_at": "2026-10-05T14:30:46.712443Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "dev.safegrd/safegrd",
+    "server_version": "0.0.29",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-05T14:30:46.712443Z"
+  },
+  "title": "SafeGrd",
+  "type": "mcp_server",
+  "version": "0.0.29"
+}

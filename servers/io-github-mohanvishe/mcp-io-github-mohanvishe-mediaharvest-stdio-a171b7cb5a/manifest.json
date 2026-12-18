@@ -1,0 +1,91 @@
+{
+  "description": "Read video transcripts, see every format, and download video or audio from YouTube and more.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:39+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-MohanVishe-mediaharvest.stdio.a171b7cb5a",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/MohanVishe/mediaharvest",
+    "homepage": "https://github.com/MohanVishe/mediaharvest",
+    "repository": "https://github.com/MohanVishe/mediaharvest"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Serve the web page and the MCP endpoint on this computer only",
+            "name": "-p",
+            "type": "named",
+            "value": "127.0.0.1:8081:8081"
+          },
+          {
+            "description": "Folder on this computer for the downloaded files",
+            "name": "-v",
+            "type": "named",
+            "value": "{downloads}:/downloads",
+            "variables": {
+              "downloads": {
+                "description": "Folder on this computer for the downloaded files",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/mohanvishe/mediaharvest:1.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.MohanVishe/mediaharvest",
+  "packages": [
+    {
+      "identifier": "ghcr.io/mohanvishe/mediaharvest:1.1.0",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Serve the web page and the MCP endpoint on this computer only",
+          "name": "-p",
+          "type": "named",
+          "value": "127.0.0.1:8081:8081"
+        },
+        {
+          "description": "Folder on this computer for the downloaded files",
+          "name": "-v",
+          "type": "named",
+          "value": "{downloads}:/downloads",
+          "variables": {
+            "downloads": {
+              "description": "Folder on this computer for the downloaded files",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:8081/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "a171b7cb5a",
+    "published_at": "2026-11-15T15:59:49.013709Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.MohanVishe/mediaharvest",
+    "server_version": "1.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-15T15:59:49.013709Z"
+  },
+  "title": "MediaHarvest",
+  "type": "mcp_server",
+  "version": "1.1.0"
+}

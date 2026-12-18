@@ -1,0 +1,110 @@
+{
+  "description": "Diagnostics and owner-approved changes for one UniFi Network console, over its local API.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:27+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Graf3x-unifi-mcp.stdio.4c7f5fce82",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/Graf3x/unifi-mcp",
+    "homepage": "https://github.com/Graf3x/unifi-mcp",
+    "repository": "https://github.com/Graf3x/unifi-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Publishes the token-only listener on this machine's loopback address only.",
+            "name": "-p",
+            "type": "named",
+            "value": "127.0.0.1:7420:7420"
+          },
+          "ghcr.io/graf3x/unifi-mcp:0.15.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Graf3x/unifi-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "The console's address as the container reaches it, e.g. https://192.168.1.1.",
+          "isRequired": true,
+          "name": "UNIFI_URL"
+        },
+        {
+          "description": "An API key from UniFi Network, Settings, Control Plane, Integrations. It is console-wide.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "UNIFI_API_KEY"
+        },
+        {
+          "description": "The console's public key SHA-256: empty at first, then the value the README's Before you start shows how to confirm.",
+          "name": "UNIFI_CERT_SHA256"
+        },
+        {
+          "description": "The token-only listener inside the container. The -p argument decides who reaches it.",
+          "name": "MCP_LAN_LISTEN",
+          "value": "http://0.0.0.0:7420"
+        },
+        {
+          "description": "The listener's token, at least 32 characters, e.g. from openssl rand -hex 32.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "MCP_LAN_ACCESS_TOKEN"
+        }
+      ],
+      "identifier": "ghcr.io/graf3x/unifi-mcp:0.15.0",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Publishes the token-only listener on this machine's loopback address only.",
+          "name": "-p",
+          "type": "named",
+          "value": "127.0.0.1:7420:7420"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "headers": [
+          {
+            "description": "Bearer and the MCP_LAN_ACCESS_TOKEN value.",
+            "isRequired": true,
+            "isSecret": true,
+            "name": "Authorization",
+            "value": "Bearer {MCP_LAN_ACCESS_TOKEN}",
+            "variables": {
+              "MCP_LAN_ACCESS_TOKEN": {
+                "description": "The same token as the MCP_LAN_ACCESS_TOKEN setting.",
+                "isRequired": true,
+                "isSecret": true
+              }
+            }
+          }
+        ],
+        "type": "streamable-http",
+        "url": "http://localhost:7420/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "4c7f5fce82",
+    "published_at": "2026-12-18T08:33:36.348896Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Graf3x/unifi-mcp",
+    "server_version": "0.15.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-18T08:33:36.348896Z"
+  },
+  "title": "UniFi Network",
+  "type": "mcp_server",
+  "version": "0.15.0"
+}

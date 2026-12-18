@@ -1,0 +1,77 @@
+{
+  "description": "Offline read-only search over a checksum-verified, optionally signed memory pack, with exact quotes",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:43+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-python1-verified-memory.stdio.d5f11187ca",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/python1/data-lore-hive",
+    "homepage": "https://github.com/python1/data-lore-hive",
+    "repository": "https://github.com/python1/data-lore-hive"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@python1/verified-memory-mcp@0.2.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.python1/verified-memory",
+  "packages": [
+    {
+      "identifier": "@python1/verified-memory-mcp",
+      "packageArguments": [
+        {
+          "description": "Absolute path to a pack directory containing exactly MEMORY.md, README.md, records.jsonl and SHA256SUMS, plus an optional SHA256SUMS.sig. The whole pack is verified at startup; the server refuses to start if any check fails.",
+          "format": "filepath",
+          "isRequired": true,
+          "name": "--pack",
+          "type": "named",
+          "valueHint": "pack_dir"
+        },
+        {
+          "description": "Absolute path to a file of public keys you trust to sign packs, one per line: name ssh-ed25519 AAAA\u2026 [comment]. A pack signed by a listed key reports that signer; a valid signature by any other key is reported as untrusted.",
+          "format": "filepath",
+          "name": "--trusted-keys",
+          "type": "named",
+          "valueHint": "trusted_keys_file"
+        },
+        {
+          "default": "false",
+          "description": "Set to true to refuse to start unless the pack is signed by a key in --trusted-keys. When false or omitted, unsigned packs load as before.",
+          "format": "boolean",
+          "name": "--require-signature",
+          "type": "named"
+        }
+      ],
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.2.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "d5f11187ca",
+    "published_at": "2026-10-13T01:45:58.541051Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.python1/verified-memory",
+    "server_version": "0.2.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-13T01:45:58.541051Z"
+  },
+  "title": "Verified Memory",
+  "type": "mcp_server",
+  "version": "0.2.0"
+}

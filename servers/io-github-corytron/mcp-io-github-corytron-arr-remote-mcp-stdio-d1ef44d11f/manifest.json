@@ -1,0 +1,80 @@
+{
+  "description": "Remote MCP for Sonarr: TV library, health, queue, stuck-import triage, add series, searches.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:43+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-corytron-arr-remote-mcp.stdio.d1ef44d11f",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/corytron/arr-remote-mcp",
+    "homepage": "https://github.com/corytron/arr-remote-mcp",
+    "repository": "https://github.com/corytron/arr-remote-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/corytron/arr-remote-mcp:v2.0-beta.4"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.corytron/arr-remote-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Public https origin of this server; the MCP URL is this plus /mcp",
+          "isRequired": true,
+          "name": "ARR_MCP_PUBLIC_URL"
+        },
+        {
+          "description": "Sonarr's URL as this container reaches it, http://<host>:8989 (plus any URL base). At least one app (Sonarr or Radarr) is needed",
+          "name": "ARR_MCP_SONARR_URL"
+        },
+        {
+          "description": "Sonarr API key (Settings > General); required with ARR_MCP_SONARR_URL",
+          "isSecret": true,
+          "name": "ARR_MCP_SONARR_API_KEY"
+        },
+        {
+          "description": "Optional: Radarr's URL as this container reaches it, http://<host>:7878 (plus any URL base)",
+          "name": "ARR_MCP_RADARR_URL"
+        },
+        {
+          "description": "Radarr API key (Settings > General); required with ARR_MCP_RADARR_URL",
+          "isSecret": true,
+          "name": "ARR_MCP_RADARR_API_KEY"
+        },
+        {
+          "description": "true turns on delete_series (off by default)",
+          "name": "ARR_MCP_ENABLE_DELETE"
+        }
+      ],
+      "identifier": "ghcr.io/corytron/arr-remote-mcp:v2.0-beta.4",
+      "registryType": "oci",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:8080/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "d1ef44d11f",
+    "published_at": "2026-12-18T07:21:27.637783Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.corytron/arr-remote-mcp",
+    "server_version": "2.0-beta.4",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-18T07:21:27.637783Z"
+  },
+  "title": "Arr Remote MCP",
+  "type": "mcp_server",
+  "version": "2.0-beta.4"
+}

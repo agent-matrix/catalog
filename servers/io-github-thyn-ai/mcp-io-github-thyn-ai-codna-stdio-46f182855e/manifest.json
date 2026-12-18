@@ -1,0 +1,85 @@
+{
+  "description": "Repo intelligence: triage, fix PRs, SARIF reachability, recall. Free codna login to execute.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:17+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-thyn-ai-codna.stdio.46f182855e",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/thyn-ai/codna-cli",
+    "homepage": "https://github.com/thyn-ai/codna-cli",
+    "repository": "https://github.com/thyn-ai/codna-cli"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "codna==0.2.101"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.thyn-ai/codna",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Provider key for codna_fix's planner \u2014 any one of ANTHROPIC_API_KEY (Anthropic), OPENAI_API_KEY (OpenAI/ChatGPT), or GEMINI_API_KEY (Gemini) works (or store one with `codna key set <provider>`). Every tool also requires the one-time free `codna login` device authorization before executing; introspection (initialize/tools/list) needs no credentials.",
+          "isSecret": true,
+          "name": "ANTHROPIC_API_KEY"
+        },
+        {
+          "description": "Alternative provider key (OpenAI/ChatGPT) for codna_fix's planner \u2014 see ANTHROPIC_API_KEY.",
+          "isSecret": true,
+          "name": "OPENAI_API_KEY"
+        },
+        {
+          "description": "Alternative provider key (Gemini) for codna_fix's planner \u2014 see ANTHROPIC_API_KEY.",
+          "isSecret": true,
+          "name": "GEMINI_API_KEY"
+        },
+        {
+          "description": "Write token, only for codna_fix with open_pr=true (opens a pull request) and codna_report_bug (files an issue).",
+          "isSecret": true,
+          "name": "GITHUB_TOKEN"
+        },
+        {
+          "description": "Codna key from the one-time free `codna login` (device authorization, free community license). Required to execute any of the five tools; introspection (initialize/tools/list) needs none.",
+          "isSecret": true,
+          "name": "CODNA_API_KEY"
+        }
+      ],
+      "identifier": "codna",
+      "packageArguments": [
+        {
+          "description": "Run the Codna MCP stdio server (`codna mcp`).",
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "registryType": "pypi",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.2.101"
+    }
+  ],
+  "provenance": {
+    "identity_key": "46f182855e",
+    "published_at": "2026-11-05T16:30:37.341068Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.thyn-ai/codna",
+    "server_version": "0.2.101",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-05T16:30:37.341068Z"
+  },
+  "title": "Codna \u2014 repository intelligence",
+  "type": "mcp_server",
+  "version": "0.2.101"
+}

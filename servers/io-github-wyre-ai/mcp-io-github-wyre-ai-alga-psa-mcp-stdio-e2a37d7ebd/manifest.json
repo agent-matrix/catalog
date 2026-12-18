@@ -1,0 +1,76 @@
+{
+  "description": "Read-only Alga PSA MCP server: 42 curated GET tools for tickets, clients, time and billing.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:05+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-WYRE-AI-alga-psa-mcp.stdio.e2a37d7ebd",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/WYRE-AI/alga-psa-mcp",
+    "homepage": "https://github.com/WYRE-AI/alga-psa-mcp",
+    "repository": "https://github.com/WYRE-AI/alga-psa-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/wyre-ai/alga-psa-mcp:v1.0.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.WYRE-AI/alga-psa-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "The https:// address you use to sign in to Alga, for example https://psa.example.com. A trailing / or /api/v1 is fine; leave off any other path. Works for Nine Minds\u2013hosted and self-hosted instances. Self-hosted instances must be reachable from the internet over HTTPS with a valid certificate.",
+          "format": "string",
+          "isRequired": true,
+          "name": "ALGA_INSTANCE_URL"
+        },
+        {
+          "description": "API key for the Alga user this connection acts as. Create it in Alga under Profile \u2192 API Keys. The key gets that user's permissions, so use a dedicated user with a limited role.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "ALGA_API_KEY"
+        },
+        {
+          "description": "Optional. Leave blank unless Alga support asks for it. A wrong value makes every request fail.",
+          "format": "string",
+          "name": "ALGA_TENANT_ID"
+        },
+        {
+          "default": "read",
+          "description": "Comma-separated tool tiers. Every tool is read-only, so the only valid value is read (the default). The X-Conduit-Tool-Tiers request header can only narrow this set.",
+          "format": "string",
+          "name": "ALGA_TOOL_TIERS"
+        }
+      ],
+      "identifier": "ghcr.io/wyre-ai/alga-psa-mcp:v1.0.0",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "e2a37d7ebd",
+    "published_at": "2026-11-09T19:46:43.692652Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.WYRE-AI/alga-psa-mcp",
+    "server_version": "1.0.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-09T19:46:43.692652Z"
+  },
+  "title": "Alga PSA",
+  "type": "mcp_server",
+  "version": "1.0.0"
+}

@@ -1,0 +1,113 @@
+{
+  "description": "Self-hosted agent memory as a markdown vault: semantic and keyword search, wikilink graph, OAuth",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:51+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-maxkuminov-obsidian-mcp.stdio.5e8f7dc4f7",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/maxkuminov/obsidian-mcp",
+    "homepage": "https://github.com/maxkuminov/obsidian-mcp",
+    "repository": "https://github.com/maxkuminov/obsidian-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/maxkuminov/obsidian-mcp:v1.4.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.maxkuminov/obsidian-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "PostgreSQL 16 + pgvector (0.8.0+) connection URL for the app's NON-superuser role, e.g. postgresql+asyncpg://obsidian_mcp:<password>@postgres:5432/obsidian_mcp. A superuser role or a CHANGE_ME password is refused at startup.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "DATABASE_URL"
+        },
+        {
+          "default": "/obsidian",
+          "description": "Path of the Obsidian vault inside the container (mount your vault read-write there).",
+          "format": "filepath",
+          "isRequired": true,
+          "name": "VAULT_PATH"
+        },
+        {
+          "description": "itsdangerous signer for cookies/sessions. Generate with `openssl rand -hex 32`; the app refuses to start on a placeholder.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "SECRET_KEY"
+        },
+        {
+          "description": "Public hostname your reverse proxy routes to. Also derives BASE_URL, ALLOWED_ORIGINS and ALLOWED_HOSTS as https://<MCP_HOSTNAME> unless those are set explicitly.",
+          "isRequired": true,
+          "name": "MCP_HOSTNAME",
+          "placeholder": "obsidian-mcp.example.com"
+        },
+        {
+          "choices": [
+            "ollama",
+            "openai",
+            "tei"
+          ],
+          "default": "ollama",
+          "description": "Embedding provider: `ollama` (self-hosted, default), `openai` (bring your own key) or `tei` (Hugging Face Text Embeddings Inference, native /embed). Switching after deploy requires `make reset-embeddings`.",
+          "name": "EMBEDDING_PROVIDER"
+        },
+        {
+          "default": "http://ollama:11434",
+          "description": "Ollama endpoint serving bge-m3 (used when EMBEDDING_PROVIDER=ollama). Must be https or loopback unless EMBEDDING_ALLOW_PLAINTEXT is set.",
+          "name": "OLLAMA_URL"
+        },
+        {
+          "description": "OpenAI (or OpenAI-compatible) API key for text-embedding-3-* (required when EMBEDDING_PROVIDER=openai; the server refuses to start without it).",
+          "isSecret": true,
+          "name": "OPENAI_API_KEY"
+        },
+        {
+          "default": "http://tei:80",
+          "description": "TEI endpoint (used when EMBEDDING_PROVIDER=tei). Must be https or loopback unless EMBEDDING_ALLOW_PLAINTEXT is set.",
+          "name": "TEI_URL"
+        },
+        {
+          "default": "BAAI/bge-m3",
+          "description": "Must equal the model_id the TEI server reports at GET /info, exactly (a local path included); a different value refuses startup. A change needs `make reset-embeddings`.",
+          "name": "TEI_EMBEDDING_MODEL"
+        },
+        {
+          "default": "16",
+          "description": "Inputs per TEI /embed request (1-256). A value above the server's max_client_batch_size refuses startup.",
+          "name": "TEI_EMBED_BATCH_SIZE"
+        }
+      ],
+      "identifier": "ghcr.io/maxkuminov/obsidian-mcp:v1.4.0",
+      "registryType": "oci",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:8000/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "5e8f7dc4f7",
+    "published_at": "2026-11-11T03:08:27.360842Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.maxkuminov/obsidian-mcp",
+    "server_version": "1.4.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-11T03:08:27.360842Z"
+  },
+  "title": "Obsidian MCP Server",
+  "type": "mcp_server",
+  "version": "1.4.0"
+}

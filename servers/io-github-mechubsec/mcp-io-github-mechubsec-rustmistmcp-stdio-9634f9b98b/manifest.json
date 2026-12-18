@@ -1,0 +1,177 @@
+{
+  "description": "HPE Juniper Mist MCP server: scoped, audited, two-person change control. Rust.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:55+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-mechubsec-rustmistmcp.stdio.9634f9b98b",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/mechubsec/rustmistmcp",
+    "homepage": "https://github.com/mechubsec/rustmistmcp",
+    "repository": "https://github.com/mechubsec/rustmistmcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "isRequired": true,
+            "type": "positional",
+            "value": "--rm"
+          },
+          {
+            "isRequired": true,
+            "type": "positional",
+            "value": "-i"
+          },
+          {
+            "isRequired": true,
+            "name": "--user",
+            "type": "named",
+            "value": "65532:65532"
+          },
+          {
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{config_file}:/etc/rustmistmcp/mist.json:ro",
+            "variables": {
+              "config_file": {
+                "description": "Absolute host path to mist.json. The API token is a separate file, not a value in this manifest.",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{credential_file}:/etc/rustmistmcp/mist-api-token:ro",
+            "variables": {
+              "credential_file": {
+                "description": "Absolute host path of the API token file named by mist.json. Supply the path only; the token stays in that file.",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{state_dir}:/var/lib/rustmistmcp",
+            "variables": {
+              "state_dir": {
+                "description": "Absolute host directory for change-set state and the audit HMAC key (audit-hmac.key). Must be writable by UID 65532. The image creates the key on first start when the file is absent.",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/mechubsec/rustmistmcp:0.5.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.mechubsec/rustmistmcp",
+  "packages": [
+    {
+      "identifier": "ghcr.io/mechubsec/rustmistmcp:0.5.2",
+      "packageArguments": [
+        {
+          "isRequired": true,
+          "name": "--transport",
+          "type": "named",
+          "value": "stdio"
+        },
+        {
+          "isRequired": true,
+          "name": "--state-file",
+          "type": "named",
+          "value": "/var/lib/rustmistmcp/changeset-state.json"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "isRequired": true,
+          "type": "positional",
+          "value": "--rm"
+        },
+        {
+          "isRequired": true,
+          "type": "positional",
+          "value": "-i"
+        },
+        {
+          "isRequired": true,
+          "name": "--user",
+          "type": "named",
+          "value": "65532:65532"
+        },
+        {
+          "isRequired": true,
+          "name": "-v",
+          "type": "named",
+          "value": "{config_file}:/etc/rustmistmcp/mist.json:ro",
+          "variables": {
+            "config_file": {
+              "description": "Absolute host path to mist.json. The API token is a separate file, not a value in this manifest.",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        },
+        {
+          "isRequired": true,
+          "name": "-v",
+          "type": "named",
+          "value": "{credential_file}:/etc/rustmistmcp/mist-api-token:ro",
+          "variables": {
+            "credential_file": {
+              "description": "Absolute host path of the API token file named by mist.json. Supply the path only; the token stays in that file.",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        },
+        {
+          "isRequired": true,
+          "name": "-v",
+          "type": "named",
+          "value": "{state_dir}:/var/lib/rustmistmcp",
+          "variables": {
+            "state_dir": {
+              "description": "Absolute host directory for change-set state and the audit HMAC key (audit-hmac.key). Must be writable by UID 65532. The image creates the key on first start when the file is absent.",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "9634f9b98b",
+    "published_at": "2026-11-13T22:58:31.401914Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.mechubsec/rustmistmcp",
+    "server_version": "0.5.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-13T22:58:31.401914Z"
+  },
+  "title": "rustmistmcp",
+  "type": "mcp_server",
+  "version": "0.5.2"
+}

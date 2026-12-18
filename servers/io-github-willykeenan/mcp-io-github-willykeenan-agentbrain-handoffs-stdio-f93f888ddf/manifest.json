@@ -1,0 +1,94 @@
+{
+  "description": "Exact, durable handoffs between AI coding agents: one turn in the right session, never twice.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:28+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-willykeenan-agentbrain-handoffs.stdio.f93f888ddf",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/willykeenan/agentbrain-handoffs",
+    "homepage": "https://github.com/willykeenan/agentbrain-handoffs",
+    "repository": "https://github.com/willykeenan/agentbrain-handoffs"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "name": "-v",
+            "type": "named",
+            "value": "{handoffs_dir}:/data",
+            "variables": {
+              "handoffs_dir": {
+                "default": "~/.handoffs",
+                "description": "Host folder for the handoff database",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/willykeenan/agentbrain-handoffs:0.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.willykeenan/agentbrain-handoffs",
+  "packages": [
+    {
+      "identifier": "ghcr.io/willykeenan/agentbrain-handoffs:0.1.0",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        },
+        {
+          "name": "--agent",
+          "type": "named",
+          "value": "{agent_id}",
+          "variables": {
+            "agent_id": {
+              "description": "The registered agent id this server acts as",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "name": "-v",
+          "type": "named",
+          "value": "{handoffs_dir}:/data",
+          "variables": {
+            "handoffs_dir": {
+              "default": "~/.handoffs",
+              "description": "Host folder for the handoff database",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "f93f888ddf",
+    "published_at": "2026-09-26T22:58:58.856457Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.willykeenan/agentbrain-handoffs",
+    "server_version": "0.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-09-26T22:58:58.856457Z"
+  },
+  "title": "AgentBrain Handoffs",
+  "type": "mcp_server",
+  "version": "0.1.0"
+}

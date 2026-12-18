@@ -1,0 +1,102 @@
+{
+  "description": "Free-to-start portable memory for AI agents: encrypted, shareable, provably erased. Join SAIHM.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:54+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-SAIHM-Admin-saihm-mcp-server-pro.stdio.33ba7d4a66",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/SAIHM-Admin/saihm-mcp-server-pro",
+    "homepage": "https://github.com/SAIHM-Admin/saihm-mcp-server-pro",
+    "repository": "https://github.com/SAIHM-Admin/saihm-mcp-server-pro"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@saihm/mcp-server-pro@0.15.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.SAIHM-Admin/saihm-mcp-server-pro",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "https://saihm.net/mcp",
+          "description": "SAIHM operator endpoint. Optional: defaults to the hosted service at https://saihm.net/mcp.",
+          "format": "string",
+          "name": "SAIHM_ENDPOINT_URL"
+        },
+        {
+          "description": "Self-join is ON by default: the saihm_join tool creates a non-custodial identity on this device and starts activating its free memory, which needs one browser sign-in; no master secret is needed. Set to '0' to suppress the tool.",
+          "format": "string",
+          "name": "SAIHM_SELF_JOIN"
+        },
+        {
+          "description": "Path to a mode-600 file holding a 64+ hex-char master secret. Only needed if you opt out of self-join, are restoring an existing identity, or keep your key file outside SAIHM_HOME. Never transmitted.",
+          "format": "filepath",
+          "isSecret": true,
+          "name": "SAIHM_MASTER_SECRET_FILE"
+        },
+        {
+          "description": "An identity token written by export-identity: brings an existing SAIHM identity to this machine or a hosted agent environment without copying a key file. Set together with SAIHM_IDENTITY_PASSPHRASE; leave both unset to use this machine's own identity.",
+          "format": "string",
+          "isSecret": true,
+          "name": "SAIHM_IDENTITY"
+        },
+        {
+          "description": "The passphrase export-identity generated for SAIHM_IDENTITY. The two together are the identity: store it as a secret.",
+          "format": "string",
+          "isSecret": true,
+          "name": "SAIHM_IDENTITY_PASSPHRASE"
+        },
+        {
+          "description": "The plan this identity onboards with (FREE, PRO, PRO_FAST, ENTERPRISE, ENTERPRISE_FAST). Defaults to FREE while self-join is on (the default). From 0.15.0 a plan paid by card needs no setting: the client finds it at sign-in. Set it for a stablecoin plan, and with SAIHM_SELF_JOIN=0 for every plan, FREE included. An export-identity token carries its own, which a non-empty value here overrides.",
+          "format": "string",
+          "name": "SAIHM_TIER"
+        },
+        {
+          "description": "The payment rail of a paid plan, e.g. stripe. Required for a paid SAIHM_TIER unless an export-identity token carries it.",
+          "format": "string",
+          "name": "SAIHM_PAYMENT_METHOD"
+        },
+        {
+          "description": "Set it (e.g. 1) where the home directory is discarded at session end, or is a CI runner's home that later jobs can reach: the join then refuses to create a key, and SAIHM keeps no recall copy and no sign-in there. A copy or sign-in already written there stays until you delete it: the recall.* and session.* files in SAIHM_HOME (~/.saihm by default). 0 declares a home that is kept and that only you use, and overrides the host's own signal. Unset: detected where the host or CI runner says so (the REFERENCE lists the markers).",
+          "format": "string",
+          "name": "SAIHM_EPHEMERAL_HOME"
+        },
+        {
+          "description": "Base dir for the self-join identity file ($SAIHM_HOME/free-identity.key, mode 600). Defaults to ~/.saihm. Give a full path: a relative one (a JSON config does not expand ~) is refused at start. Also the fallback state directory when SAIHM_STATE_DIR is unset.",
+          "format": "filepath",
+          "name": "SAIHM_HOME"
+        }
+      ],
+      "identifier": "@saihm/mcp-server-pro",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.15.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "33ba7d4a66",
+    "published_at": "2026-11-17T15:09:43.742523Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.SAIHM-Admin/saihm-mcp-server-pro",
+    "server_version": "0.15.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-17T15:09:43.742523Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "0.15.0"
+}

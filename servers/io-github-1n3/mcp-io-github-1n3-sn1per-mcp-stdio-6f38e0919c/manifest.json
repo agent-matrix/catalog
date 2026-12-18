@@ -1,0 +1,126 @@
+{
+  "description": "Run scoped, authorized Sn1per pentest, recon and attack surface scans from AI agents; read findings.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:19:56+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-1N3-sn1per-mcp.stdio.6f38e0919c",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/1N3/sn1per-mcp",
+    "homepage": "https://github.com/1N3/sn1per-mcp",
+    "repository": "https://github.com/1N3/sn1per-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "sn1per-mcp==0.9.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.1N3/sn1per-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Comma-separated domains, IPs and CIDR ranges you are authorized to test (prefix ! to exclude). Scans outside it are refused.",
+          "format": "string",
+          "name": "SNIPER_MCP_SCOPE",
+          "placeholder": "app.example,192.0.2.0/24"
+        },
+        {
+          "description": "Optional absolute path to a scope file with one or more entries per line and # comments.",
+          "format": "filepath",
+          "name": "SNIPER_MCP_SCOPE_FILE"
+        },
+        {
+          "description": "Optional authorization reference, such as a statement-of-work or ticket id, recorded in the audit log.",
+          "format": "string",
+          "name": "SNIPER_MCP_AUTHORIZATION_REF"
+        },
+        {
+          "default": "false",
+          "description": "Set to true to offer scan modes that run brute force, exploitation or injection testing. Off by default.",
+          "format": "boolean",
+          "name": "SNIPER_MCP_ALLOW_INTRUSIVE"
+        },
+        {
+          "default": "false",
+          "description": "Set to true to add the workspace delete and export tools; they ask the human to confirm. Off by default.",
+          "format": "boolean",
+          "name": "SNIPER_MCP_ENABLE_DESTRUCTIVE"
+        },
+        {
+          "default": "true",
+          "description": "Redaction of secrets in results. On by default; turn off only with a local model when raw values are required.",
+          "format": "boolean",
+          "name": "SNIPER_MCP_REDACT"
+        },
+        {
+          "choices": [
+            "auto",
+            "ce",
+            "se",
+            "pro",
+            "enterprise"
+          ],
+          "default": "auto",
+          "description": "Optional override of the auto-detected Sn1per edition.",
+          "format": "string",
+          "name": "SNIPER_EDITION"
+        },
+        {
+          "description": "Optional absolute path to the sniper CLI. Detected automatically on standard installs.",
+          "format": "filepath",
+          "name": "SNIPER_BIN",
+          "placeholder": "/usr/share/sniper/sniper"
+        },
+        {
+          "description": "Optional Sn1per install directory. Read from the CLI or /usr/share/sniper by default.",
+          "format": "filepath",
+          "name": "SNIPER_INSTALL_DIR",
+          "placeholder": "/usr/share/sniper"
+        },
+        {
+          "description": "Optional directory that contains the loot workspace tree. Defaults to the install directory's loot folder.",
+          "format": "filepath",
+          "name": "SNIPER_LOOT_BASE",
+          "placeholder": "/usr/share/sniper/loot"
+        },
+        {
+          "default": "true",
+          "description": "Set to false for a read-only deployment that never launches scans.",
+          "format": "boolean",
+          "name": "SNIPER_SCAN_ENABLED"
+        }
+      ],
+      "identifier": "sn1per-mcp",
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.9.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "6f38e0919c",
+    "published_at": "2026-10-17T21:08:34.386458Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.1N3/sn1per-mcp",
+    "server_version": "0.9.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-17T21:08:34.386458Z"
+  },
+  "title": "Sn1per MCP Server: pentest, recon and attack surface scanning",
+  "type": "mcp_server",
+  "version": "0.9.0"
+}

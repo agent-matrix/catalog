@@ -1,0 +1,84 @@
+{
+  "description": "MCP server giving AI agents your mailboxes via benethos-mailbox-service, within its token's rights.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:26+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-benethos-hub-benethos-mailbox-mcp.stdio.e93062bf33",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/benethos-hub/mailbox",
+    "homepage": "https://github.com/benethos-hub/mailbox",
+    "repository": "https://github.com/benethos-hub/mailbox"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "benethos-mailbox-mcp==0.14.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.benethos-hub/benethos-mailbox-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "An API token of benethos-mailbox-service, made on a user's page in its UI. The server acts with that user's rights.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "MAILBOX_SERVICE_TOKEN"
+        },
+        {
+          "default": "http://127.0.0.1:8080",
+          "description": "The address of benethos-mailbox-service.",
+          "format": "string",
+          "name": "MAILBOX_SERVICE_URL"
+        },
+        {
+          "default": "false",
+          "description": "Set to true to send the token over plain http to a service on another machine. Not needed for localhost or https.",
+          "format": "boolean",
+          "name": "MAILBOX_SERVICE_ALLOW_HTTP"
+        },
+        {
+          "description": "Comma-separated folders the server may attach a file from by its path, a folder with a comma in its name in double quotes. Folders of their own with only what may leave, never the home folder: anything in them can be sent. Not set: no path is read.",
+          "format": "string",
+          "name": "MAILBOX_MCP_ATTACH_DIRS"
+        },
+        {
+          "description": "Comma-separated addresses the server may fetch a file to attach from, such as https://files.example.org/shared/ or http://127.0.0.1:8080/v1/links/. The port counts: without one, 80 for http and 443 for https. https, or http to this machine. Not set: no URL is fetched.",
+          "format": "string",
+          "name": "MAILBOX_MCP_ATTACH_URLS"
+        }
+      ],
+      "identifier": "benethos-mailbox-mcp",
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.14.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "e93062bf33",
+    "published_at": "2026-12-06T00:44:31.919551Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.benethos-hub/benethos-mailbox-mcp",
+    "server_version": "0.14.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-06T00:44:31.919551Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "0.14.0"
+}

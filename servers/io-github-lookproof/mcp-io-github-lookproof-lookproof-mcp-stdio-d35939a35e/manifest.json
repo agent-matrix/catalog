@@ -1,0 +1,77 @@
+{
+  "description": "SPF, DKIM, DMARC, MTA-STS, DNSSEC, TLS and DNS checks for domains, paid per call in USDC (x402)",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:44+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-lookproof-lookproof-mcp.stdio.d35939a35e",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/lookproof/x402-examples",
+    "homepage": "https://github.com/lookproof/x402-examples",
+    "repository": "https://github.com/lookproof/x402-examples"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "lookproof-mcp==0.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.lookproof/lookproof-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Set to 1 to pay for calls. Without it every tool is a dry run that only reports the price.",
+          "name": "X402_PAY"
+        },
+        {
+          "description": "Path to a file (chmod 600) with the private key of a dedicated wallet holding a few dollars of USDC on Base",
+          "name": "PRIVATE_KEY_FILE"
+        },
+        {
+          "description": "Private key of a dedicated wallet (alternative to PRIVATE_KEY_FILE)",
+          "isSecret": true,
+          "name": "PRIVATE_KEY"
+        },
+        {
+          "default": "0.10",
+          "description": "Spending cap per session (one server process) in USD",
+          "name": "MAX_SPEND_USD"
+        },
+        {
+          "description": "Optional comma-separated addresses the server may pay; a 402 asking for any other payTo is refused",
+          "name": "PAYTO_ALLOWLIST"
+        }
+      ],
+      "identifier": "lookproof-mcp",
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "d35939a35e",
+    "published_at": "2026-11-05T15:49:31.287422Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.lookproof/lookproof-mcp",
+    "server_version": "0.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-05T15:49:31.287422Z"
+  },
+  "title": "Lookproof DNS and mail security checks",
+  "type": "mcp_server",
+  "version": "0.1.0"
+}

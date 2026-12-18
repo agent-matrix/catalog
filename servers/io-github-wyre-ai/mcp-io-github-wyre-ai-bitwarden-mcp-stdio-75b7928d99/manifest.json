@@ -1,0 +1,95 @@
+{
+  "description": "Read-only MCP server for the Bitwarden Public API: members, groups, collections, policies, events.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:05+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-WYRE-AI-bitwarden-mcp.stdio.75b7928d99",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/WYRE-AI/bitwarden-mcp",
+    "homepage": "https://github.com/WYRE-AI/bitwarden-mcp",
+    "repository": "https://github.com/WYRE-AI/bitwarden-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/wyre-ai/bitwarden-mcp:v1.0.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.WYRE-AI/bitwarden-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Organization API key client_id (starts with organization.; Admin Console > Settings > Organization info > View API key). Personal user. keys are rejected.",
+          "format": "string",
+          "isRequired": true,
+          "name": "BITWARDEN_CLIENT_ID"
+        },
+        {
+          "description": "Organization API key client_secret.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "BITWARDEN_CLIENT_SECRET"
+        },
+        {
+          "default": "us",
+          "description": "Bitwarden cloud region: us (default) or eu. Self-hosted is not supported.",
+          "format": "string",
+          "name": "BITWARDEN_REGION"
+        },
+        {
+          "default": "read",
+          "description": "Comma-separated tool tiers. Every tool is read-only, so the only valid value is read (the default). The X-Conduit-Tool-Tiers request header can only narrow this set.",
+          "format": "string",
+          "name": "BITWARDEN_TOOL_TIERS"
+        },
+        {
+          "default": "stdio",
+          "description": "Set to 'stdio' for local CLI use; the image defaults to 'http' for gateway hosting.",
+          "format": "string",
+          "name": "MCP_TRANSPORT"
+        },
+        {
+          "default": "env",
+          "description": "Credential source: 'env' reads BITWARDEN_* locally; 'gateway' expects the X-Bitwarden-Client-Id / X-Bitwarden-Client-Secret / X-Bitwarden-Region headers from the WYRE MCP Gateway and never reads env.",
+          "format": "string",
+          "name": "AUTH_MODE"
+        },
+        {
+          "default": "info",
+          "description": "Log verbosity: debug, info, warn, error",
+          "format": "string",
+          "name": "LOG_LEVEL"
+        }
+      ],
+      "identifier": "ghcr.io/wyre-ai/bitwarden-mcp:v1.0.2",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "75b7928d99",
+    "published_at": "2026-12-17T01:33:36.002453Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.WYRE-AI/bitwarden-mcp",
+    "server_version": "1.0.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-17T01:33:36.002453Z"
+  },
+  "title": "Bitwarden",
+  "type": "mcp_server",
+  "version": "1.0.2"
+}

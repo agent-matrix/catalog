@@ -1,0 +1,165 @@
+{
+  "description": "Send, manage, and replay ntfy push notifications via MCP.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:51+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-cyanheads-ntfy-mcp-server.stdio.d44ec95a6b",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/cyanheads/ntfy-mcp-server",
+    "homepage": "https://github.com/cyanheads/ntfy-mcp-server",
+    "repository": "https://github.com/cyanheads/ntfy-mcp-server"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "ntfy-mcp-server@2.3.6"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.cyanheads/ntfy-mcp-server",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Selects the HTTP transport.",
+          "format": "string",
+          "name": "MCP_TRANSPORT_TYPE",
+          "value": "http"
+        },
+        {
+          "description": "JSON array of `{ baseUrl, authToken? | authUsername?+authPassword? }` entries \u2014 one per ntfy server. First entry is the default base. Auth is scoped to the entry's `baseUrl`; per-call `base_url` overrides that match a registered base forward that server's auth. Takes precedence over the single-server NTFY_BASE_URL / NTFY_AUTH_* shorthand.",
+          "format": "string",
+          "name": "NTFY_SERVERS"
+        },
+        {
+          "default": "https://ntfy.sh",
+          "description": "Single-server shorthand \u2014 base URL of the ntfy server (no trailing slash). Used when NTFY_SERVERS is unset.",
+          "format": "string",
+          "name": "NTFY_BASE_URL"
+        },
+        {
+          "description": "Topic used when a tool call omits `topic`. Treat the topic name as a secret \u2014 anyone who knows it can publish or subscribe.",
+          "format": "string",
+          "name": "NTFY_DEFAULT_TOPIC"
+        },
+        {
+          "description": "Bearer access token (`tk_\u2026`) for the single-server shorthand. Mutually exclusive with NTFY_AUTH_USERNAME / NTFY_AUTH_PASSWORD.",
+          "format": "string",
+          "name": "NTFY_AUTH_TOKEN"
+        },
+        {
+          "description": "Basic-auth username for the single-server shorthand \u2014 must be set together with NTFY_AUTH_PASSWORD.",
+          "format": "string",
+          "name": "NTFY_AUTH_USERNAME"
+        },
+        {
+          "description": "Basic-auth password for the single-server shorthand \u2014 must be set together with NTFY_AUTH_USERNAME.",
+          "format": "string",
+          "name": "NTFY_AUTH_PASSWORD"
+        },
+        {
+          "default": "15000",
+          "description": "Per-request HTTP timeout in milliseconds.",
+          "format": "string",
+          "name": "NTFY_REQUEST_TIMEOUT_MS"
+        },
+        {
+          "default": "3",
+          "description": "Max retry attempts for transient upstream failures (5xx, network, 429).",
+          "format": "string",
+          "name": "NTFY_MAX_RETRIES"
+        },
+        {
+          "default": "false",
+          "description": "When true, a per-call `base_url` override must resolve to a public address and its redirects are not followed. Servers registered under NTFY_SERVERS / NTFY_BASE_URL are exempt. Turn it on where callers you do not control can reach the server.",
+          "format": "string",
+          "name": "NTFY_BLOCK_PRIVATE_HOSTS"
+        },
+        {
+          "default": "stateful",
+          "description": "HTTP session model: 'auto', 'stateful', or 'stateless'. This server requires 'stateful' over HTTP \u2014 the consent prompt on destructive and outbound calls is a multi-round-trip request that a 2025-era HTTP client can only complete over a live session \u2014 so an HTTP start with 'stateless' is refused. 'auto' resolves to 'stateful'; stdio ignores the setting.",
+          "format": "string",
+          "name": "MCP_SESSION_MODE"
+        },
+        {
+          "default": "127.0.0.1",
+          "description": "The hostname for the HTTP server.",
+          "format": "string",
+          "name": "MCP_HTTP_HOST"
+        },
+        {
+          "default": "3010",
+          "description": "The port to run the HTTP server on.",
+          "format": "string",
+          "name": "MCP_HTTP_PORT"
+        },
+        {
+          "default": "/mcp",
+          "description": "The endpoint path for the MCP server.",
+          "format": "string",
+          "name": "MCP_HTTP_ENDPOINT_PATH"
+        },
+        {
+          "default": "none",
+          "description": "Authentication mode to use: 'none', 'jwt', or 'oauth'.",
+          "format": "string",
+          "name": "MCP_AUTH_MODE"
+        },
+        {
+          "description": "Recommended for HTTP. Key (>= 32 bytes, the same on every instance) that seals the requestState carrying the consent-record id of a confirmation prompt, bound to the caller for 900 s; a forged, tampered, or expired state is rejected before the handler runs.",
+          "format": "string",
+          "isSecret": true,
+          "name": "MCP_REQUEST_STATE_KEY"
+        },
+        {
+          "default": "info",
+          "description": "Sets the minimum log level for output (e.g., 'debug', 'info', 'warn').",
+          "format": "string",
+          "name": "MCP_LOG_LEVEL"
+        },
+        {
+          "default": "./logs",
+          "description": "Directory for file-based logs (Node only; ignored on Workers).",
+          "format": "string",
+          "name": "LOGS_DIR"
+        },
+        {
+          "default": "false",
+          "description": "Enable OpenTelemetry instrumentation (spans, metrics, completion logs).",
+          "format": "string",
+          "name": "OTEL_ENABLED"
+        }
+      ],
+      "identifier": "ntfy-mcp-server",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://127.0.0.1:3010/mcp"
+      },
+      "version": "2.3.6"
+    }
+  ],
+  "provenance": {
+    "identity_key": "d44ec95a6b",
+    "published_at": "2026-10-07T12:36:59.567551Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.cyanheads/ntfy-mcp-server",
+    "server_version": "2.3.6",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-07T12:36:59.567551Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "2.3.6"
+}

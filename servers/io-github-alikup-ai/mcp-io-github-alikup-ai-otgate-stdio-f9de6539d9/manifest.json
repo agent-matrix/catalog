@@ -1,0 +1,80 @@
+{
+  "description": "Gates an LLM agent's writes to an OPC UA server on ranges, rate of change and live interlocks.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:15+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-alikup-ai-otgate.stdio.f9de6539d9",
+  "lifecycle": {
+    "status": "deprecated"
+  },
+  "links": {
+    "documentation": "https://github.com/alikup-ai/otgate",
+    "homepage": "https://github.com/alikup-ai/otgate",
+    "repository": "https://github.com/alikup-ai/otgate"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "otgate==0.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.alikup-ai/otgate",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "fake",
+          "description": "Backend to gate: 'fake' for the bundled in-memory reactor simulator, 'asyncua' for a real OPC UA server. Start with 'fake' \u2014 it needs no plant and no extra dependency.",
+          "name": "OTGATE_BACKEND"
+        },
+        {
+          "default": "examples/reactor_policy.yaml",
+          "description": "Path to the policy YAML. Any tag not listed in it is denied by default.",
+          "name": "OTGATE_POLICY"
+        },
+        {
+          "default": "audit.jsonl",
+          "description": "Path to the append-only JSONL audit log. Every call, allowed or not, produces exactly one line.",
+          "name": "OTGATE_AUDIT"
+        },
+        {
+          "description": "Set to 1 to run in shadow mode: allowed writes are recorded as 'WOULD execute' and never reach the backend. Use this to watch an agent for a while before letting it touch anything.",
+          "name": "OTGATE_SHADOW"
+        },
+        {
+          "description": "Path to a JSONL file that keeps the rate-of-change time base across restarts. Without it a restart loses the time base, and rate limits fall back to a one-interval allowance.",
+          "name": "OTGATE_RATE_HISTORY"
+        },
+        {
+          "description": "OPC UA endpoint, e.g. opc.tcp://localhost:4840. Required when OTGATE_BACKEND=asyncua.",
+          "name": "OTGATE_OPCUA_ENDPOINT"
+        }
+      ],
+      "identifier": "otgate",
+      "registryType": "pypi",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "f9de6539d9",
+    "published_at": "2026-11-07T15:05:25.054713Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.alikup-ai/otgate",
+    "server_version": "0.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-07T15:17:22.170207Z"
+  },
+  "title": "otgate \u2014 OT policy gateway",
+  "type": "mcp_server",
+  "version": "0.1.0"
+}

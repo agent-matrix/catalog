@@ -1,0 +1,99 @@
+{
+  "description": "Open, local revenue-intelligence CLI for Maxio Advanced Billing  -  MRR waterfalls",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:57+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Servosity-maxio-mcp.stdio.3a0d220dcc",
+  "lifecycle": {
+    "reason": "Missing required package metadata (runtimeHint not provided and registryType='mcpb' not in the inference table)",
+    "status": "disabled"
+  },
+  "links": {
+    "documentation": "https://github.com/servosity/msp-skills",
+    "homepage": "https://github.com/servosity/msp-skills",
+    "repository": "https://github.com/servosity/msp-skills"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Servosity/maxio-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Single-secret Maxio credential, sent as the HTTP Basic username with the constant 'x' as the password. Use this or the MAXIO_USERNAME + MAXIO_PASSWORD pair.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "MAXIO_API_KEY"
+        },
+        {
+          "description": "Full API base URL. Leave blank: the CLI builds it from MAXIO_SITE. Set it only to point at a different host.",
+          "name": "MAXIO_BASE_URL"
+        },
+        {
+          "description": "Set the MAXIO_PASSWORD credential for the Maxio MCP server.",
+          "isSecret": true,
+          "name": "MAXIO_PASSWORD"
+        },
+        {
+          "description": "Set the MAXIO_SITE credential for the Maxio MCP server.",
+          "isRequired": true,
+          "name": "MAXIO_SITE"
+        },
+        {
+          "description": "Set the MAXIO_USERNAME credential for the Maxio MCP server.",
+          "isSecret": true,
+          "name": "MAXIO_USERNAME"
+        },
+        {
+          "description": "Optional. Set to exactly 1 to expose only read-only tools and refuse any non-GET execute call. Leave blank to expose every tool; a call that changes Maxio still needs confirm set to true.",
+          "name": "MAXIO_MCP_READ_ONLY"
+        },
+        {
+          "description": "Optional. Set to 1 to keep no local copy of API responses: reads go to the API, nothing is written to the local store, and sync and the revenue commands that read it refuse to run. Leave blank to keep the local store.",
+          "name": "MAXIO_NO_LOCAL_DATA"
+        },
+        {
+          "description": "Required only when running the MCP server with --transport http. Callers must send a matching Authorization: Bearer header. Not needed for the default stdio transport.",
+          "isSecret": true,
+          "name": "MAXIO_MCP_HTTP_TOKEN"
+        },
+        {
+          "description": "Overrides the User-Agent the CLI sends on Maxio requests. Leave blank to use the CLI's own built-in User-Agent.",
+          "name": "MAXIO_USER_AGENT"
+        },
+        {
+          "description": "Only for tenant-gated multi-client deployments: binds the MCP server to an existing Printing Press client profile. Leave blank for a single-tenant install.",
+          "isSecret": true,
+          "name": "PRINTING_PRESS_CLIENT_PROFILE"
+        }
+      ],
+      "fileSha256": "3fa78fc593f9096341ce21eb81693843f240da1f6c4ba9a70ca698f8c337e531",
+      "identifier": "https://github.com/Servosity/msp-skills/releases/download/maxio-v0.1.8/maxio-mcp.mcpb",
+      "registryType": "mcpb",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.8"
+    }
+  ],
+  "provenance": {
+    "identity_key": "3a0d220dcc",
+    "published_at": "2026-11-06T03:09:37.663995Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Servosity/maxio-mcp",
+    "server_version": "0.1.8",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-06T03:09:37.663995Z"
+  },
+  "title": "Maxio MCP",
+  "type": "mcp_server",
+  "version": "0.1.8"
+}

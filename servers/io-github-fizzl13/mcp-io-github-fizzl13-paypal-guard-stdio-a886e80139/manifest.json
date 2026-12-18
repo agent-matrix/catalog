@@ -1,0 +1,110 @@
+{
+  "description": "PayPal's Agent Toolkit with limits on refunds and the owner's Approve/Deny above them.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:25+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Fizzl13-paypal-guard.stdio.a886e80139",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/Fizzl13/x402-examples",
+    "homepage": "https://github.com/Fizzl13/x402-examples",
+    "repository": "https://github.com/Fizzl13/x402-examples"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "fizzl-paypal-guard-mcp@0.2.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Fizzl13/paypal-guard",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Client ID of your PayPal REST app (developer.paypal.com)",
+          "isRequired": true,
+          "name": "PAYPAL_CLIENT_ID"
+        },
+        {
+          "description": "Secret of your PayPal REST app",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "PAYPAL_CLIENT_SECRET"
+        },
+        {
+          "description": "SANDBOX (default) or PRODUCTION",
+          "name": "PAYPAL_ENVIRONMENT"
+        },
+        {
+          "description": "Most per refund without asking you (default 25.00)",
+          "name": "LIMIT_REFUND"
+        },
+        {
+          "description": "Refunds a day in total (default 100.00)",
+          "name": "LIMIT_REFUND_PER_DAY"
+        },
+        {
+          "description": "Number of refunds a day (default 10)",
+          "name": "LIMIT_REFUNDS_PER_DAY"
+        },
+        {
+          "description": "Currency of the limits (default USD)",
+          "name": "LIMIT_CURRENCY"
+        },
+        {
+          "description": "Other rules as JSON, e.g. {\"dispute\":\"deny\",\"stop\":\"ask\"}",
+          "name": "GUARD_POLICY"
+        },
+        {
+          "description": "Approvals in the Fizzl Agent Wallet (Telegram + dashboard): an agent key awk_\u2026 from wallet.fizzl.eu",
+          "isSecret": true,
+          "name": "FIZZL_AGENT_KEY"
+        },
+        {
+          "description": "Approvals through your own Telegram bot",
+          "isSecret": true,
+          "name": "TELEGRAM_BOT_TOKEN"
+        },
+        {
+          "description": "Your Telegram chat id (approvals go only there)",
+          "name": "TELEGRAM_CHAT_ID"
+        },
+        {
+          "description": "off to never ask in the chat app (MCP elicitation)",
+          "name": "APPROVAL_IN_CHAT"
+        },
+        {
+          "description": "How long you have to answer (default 10)",
+          "name": "APPROVAL_MINUTES"
+        }
+      ],
+      "identifier": "fizzl-paypal-guard-mcp",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.2.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "a886e80139",
+    "published_at": "2026-10-22T08:55:10.549081Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Fizzl13/paypal-guard",
+    "server_version": "0.2.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-22T08:55:10.549081Z"
+  },
+  "title": "PayPal, guarded",
+  "type": "mcp_server",
+  "version": "0.2.0"
+}

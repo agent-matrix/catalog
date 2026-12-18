@@ -1,0 +1,62 @@
+{
+  "description": "Self-hosted file manager with a built-in MCP server for local disks, S3, SFTP, WebDAV, FTP and SMB",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:25:39+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.sh-filex-filex.sse.c9de9e29df",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/BRF-Tech/filex",
+    "homepage": "https://github.com/BRF-Tech/filex",
+    "repository": "https://github.com/BRF-Tech/filex"
+  },
+  "mcp_registration": {
+    "server": {
+      "transport": "SSE",
+      "url": "https://{host}/api/ai/mcp"
+    }
+  },
+  "name": "sh.filex/filex",
+  "provenance": {
+    "identity_key": "c9de9e29df",
+    "published_at": "2026-12-17T21:10:29.31571Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "sh.filex/filex",
+    "server_version": "0.70.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-17T21:10:29.31571Z"
+  },
+  "remotes": [
+    {
+      "headers": [
+        {
+          "description": "A filex API key (Admin > API / MCP, or API keys in the explorer) with the mcp permission plus the verbs the agent needs (read, write, delete). Not needed by a client that connects with OAuth: it signs in to filex in the browser instead.",
+          "isSecret": true,
+          "name": "Authorization",
+          "value": "Bearer {api_key}",
+          "variables": {
+            "api_key": {
+              "description": "The 64-character API key, shown once when it is created",
+              "isSecret": true
+            }
+          }
+        }
+      ],
+      "type": "streamable-http",
+      "url": "https://{host}/api/ai/mcp",
+      "variables": {
+        "host": {
+          "description": "Address of your own filex server, without https:// (add :port when it is not 443), e.g. files.example.com",
+          "isRequired": true,
+          "placeholder": "files.example.com"
+        }
+      }
+    }
+  ],
+  "title": "filex",
+  "type": "mcp_server",
+  "version": "0.70.1"
+}

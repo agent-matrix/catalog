@@ -1,0 +1,75 @@
+{
+  "description": "Plain-English security checks for AI-built apps (Trivy + Opengrep), with fix requests for agents",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:25:31+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.net-appledger-appledger.stdio.e7c2b4918a",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/contentasoftware/appledger",
+    "homepage": "https://github.com/contentasoftware/appledger",
+    "repository": "https://github.com/contentasoftware/appledger"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "appledger==0.2.4"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "net.appledger/appledger",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "choices": [
+            "hosted",
+            "local"
+          ],
+          "default": "hosted",
+          "description": "hosted (default): files Git would commit are sent to appledger.net, scanned and deleted. local: Trivy and Opengrep run on this machine.",
+          "name": "APPLEDGER_MODE"
+        },
+        {
+          "description": "Optional dashboard connection key (al_...). Without it, nothing goes to a dashboard; a hosted check returns a link that saves its result to a free account (the summary is kept up to 24 hours).",
+          "isSecret": true,
+          "name": "APPLEDGER_KEY"
+        }
+      ],
+      "identifier": "appledger",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.2.4"
+    }
+  ],
+  "provenance": {
+    "identity_key": "e7c2b4918a",
+    "published_at": "2026-10-14T10:11:56.89815Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "net.appledger/appledger",
+    "server_version": "0.2.4",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-14T10:11:56.89815Z"
+  },
+  "title": "AppLedger",
+  "type": "mcp_server",
+  "version": "0.2.4"
+}

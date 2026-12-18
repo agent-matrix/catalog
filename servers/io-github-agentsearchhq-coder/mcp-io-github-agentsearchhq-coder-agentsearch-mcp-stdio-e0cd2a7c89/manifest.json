@@ -1,0 +1,104 @@
+{
+  "description": "Free web search + extract/render free trial (no key), then $0.005/call via x402 on Base.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:13+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-agentsearchhq-coder-agentsearch-mcp.stdio.e0cd2a7c89",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/agentsearchhq-coder/agentsearch-mcp",
+    "homepage": "https://github.com/agentsearchhq-coder/agentsearch-mcp",
+    "repository": "https://github.com/agentsearchhq-coder/agentsearch-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@agentsearchhq/agentsearch-mcp@1.4.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.agentsearchhq-coder/agentsearch-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Private key of a dedicated wallet with a little USDC on Base; enables paid extract/render ($0.005 per call) via the Pocket portal (x402). Without it, extract/render use the free trial (5/3 calls per day per IP). Search stays free unless AGENTSEARCH_MODE=paid. Alias: POCKET_PRIVATE_KEY",
+          "format": "string",
+          "isSecret": true,
+          "name": "AGENTSEARCH_WALLET_PRIVATE_KEY"
+        },
+        {
+          "default": "free",
+          "description": "Search mode: free (default; free relay even with a wallet key), paid (pay $0.005 per search; needs a key) or auto (paid search when a key is set)",
+          "format": "string",
+          "name": "AGENTSEARCH_MODE"
+        },
+        {
+          "default": "1",
+          "description": "Set to 0 to turn off the no-wallet extract/render free trial (then no-wallet extract/render make no network call). Default on",
+          "format": "string",
+          "name": "AGENTSEARCH_FREE_TRIAL"
+        },
+        {
+          "default": "1000000",
+          "description": "Session spend cap in USDC atomic units (default 1000000 = $1.00). Alias: POCKET_MAX_TOTAL_ATOMIC",
+          "format": "string",
+          "name": "AGENTSEARCH_MAX_TOTAL_ATOMIC"
+        },
+        {
+          "description": "Optional lower per-call cap (max and default 5000 = $0.005)",
+          "format": "string",
+          "name": "AGENTSEARCH_MAX_PER_CALL_ATOMIC"
+        },
+        {
+          "description": "Optional self-hosted AgentSearch API base URL; when set, search/extract/render use it with no payment",
+          "format": "string",
+          "name": "AGENTSEARCH_BASE_URL"
+        },
+        {
+          "description": "Optional Bearer token for your AgentSearch API",
+          "format": "string",
+          "isSecret": true,
+          "name": "AGENTSEARCH_API_KEY"
+        },
+        {
+          "description": "Optional Review Board URL (default https://reviews.agentsearchhq.com)",
+          "format": "string",
+          "name": "AGENTSEARCH_REVIEWS_URL"
+        },
+        {
+          "description": "Optional Review Board key for weighted reviews",
+          "format": "string",
+          "isSecret": true,
+          "name": "AGENTSEARCH_REVIEW_KEY"
+        }
+      ],
+      "identifier": "@agentsearchhq/agentsearch-mcp",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.4.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "e0cd2a7c89",
+    "published_at": "2026-11-09T23:47:10.092949Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.agentsearchhq-coder/agentsearch-mcp",
+    "server_version": "1.4.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-09T23:47:10.092949Z"
+  },
+  "title": "AgentSearch (agentsearchhq.com)",
+  "type": "mcp_server",
+  "version": "1.4.0"
+}

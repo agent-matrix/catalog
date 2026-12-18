@@ -1,0 +1,91 @@
+{
+  "description": "Agents find x402 data APIs for Robinhood Chain and Base and pay per call. Local or hosted by URL.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:22+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-autonomodotfun-autonomo.stdio.f958e9fb0d",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {},
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "autonomo-mcp@0.1.6"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.autonomodotfun/autonomo",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Private key of a new wallet just for your agent, with a small balance. Only needed for paid calls.",
+          "format": "string",
+          "isSecret": true,
+          "name": "AUTONOMO_WALLET_KEY"
+        },
+        {
+          "choices": [
+            "auto",
+            "usdg",
+            "autonomo",
+            "usdc"
+          ],
+          "default": "auto",
+          "description": "Token used when the agent doesn't say. auto pays with the first the wallet can afford: USDG, then $AUTONOMO, then USDC on Base.",
+          "format": "string",
+          "name": "AUTONOMO_PAY_WITH"
+        },
+        {
+          "default": "0.5",
+          "description": "Most one call may cost in USDG or USDC.",
+          "format": "string",
+          "name": "AUTONOMO_MAX_USDG_PER_CALL"
+        },
+        {
+          "default": "5000",
+          "description": "Most one call may cost in $AUTONOMO.",
+          "format": "string",
+          "name": "AUTONOMO_MAX_AUTONOMO_PER_CALL"
+        },
+        {
+          "default": "5",
+          "description": "Most dollars the server will spend per UTC day, in USDG and USDC on Base together.",
+          "format": "string",
+          "name": "AUTONOMO_DAILY_USDG"
+        },
+        {
+          "default": "10000",
+          "description": "Most $AUTONOMO the server will spend per UTC day.",
+          "format": "string",
+          "name": "AUTONOMO_DAILY_AUTONOMO"
+        }
+      ],
+      "identifier": "autonomo-mcp",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.6"
+    }
+  ],
+  "provenance": {
+    "identity_key": "f958e9fb0d",
+    "published_at": "2026-12-13T16:29:33.442579Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.autonomodotfun/autonomo",
+    "server_version": "0.1.7",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-13T16:29:33.442579Z"
+  },
+  "title": "Autonomo, x402 data for Robinhood",
+  "type": "mcp_server",
+  "version": "0.1.7"
+}

@@ -1,0 +1,84 @@
+{
+  "description": "IP, domain, URL, hash, email, phone reputation; CVEs; YARA/Sigma rules; injection and email scans",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:18:57+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.com-ismalicious-mcp-server.stdio.49ee6ff38e",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/hexablob/ismalicious-mcp-server",
+    "homepage": "https://github.com/hexablob/ismalicious-mcp-server",
+    "repository": "https://github.com/hexablob/ismalicious-mcp-server"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@ismalicious/mcp-server@0.11.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "com.ismalicious/mcp-server",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "API key from https://ismalicious.com/app/account?utm_source=mcp-registry&utm_medium=registry&utm_campaign=mcp-server. Optional: without it the server starts in bootstrap mode and offers bootstrap_key.",
+          "isSecret": true,
+          "name": "ISMALICIOUS_API_KEY"
+        },
+        {
+          "description": "API secret paired with the key",
+          "isSecret": true,
+          "name": "ISMALICIOUS_API_SECRET"
+        },
+        {
+          "description": "API base URL (defaults to https://ismalicious.com/api; https://api.ismalicious.com reaches the API host directly)",
+          "name": "ISMALICIOUS_API_BASE"
+        },
+        {
+          "description": "Replaces every tool's timeout, in milliseconds (defaults: gate 15000, check_indicator 25000, CVE and exploited_cves 10000, search_indicators 20000, check_indicators 60000, check_password_exposure 10000, scan_email 20000, watch_domain 30000, watch_dependencies 45000, ack_finding 10000, list_alerts 10000, ack_alert 10000, detection_rules 10000, check_package 30000). ISMALICIOUS_TIMEOUT_<TOOL>_MS, e.g. ISMALICIOUS_TIMEOUT_CHECK_INDICATOR_MS, sets one tool's timeout and wins over it",
+          "name": "ISMALICIOUS_TIMEOUT_MS"
+        },
+        {
+          "description": "Base URL for bootstrap_key and check_package, routes only https://ismalicious.com/api serves (defaults to ISMALICIOUS_API_BASE, or https://ismalicious.com/api when that is api.ismalicious.com)",
+          "name": "ISMALICIOUS_WEB_BASE"
+        },
+        {
+          "description": "Result cache: 0 turns it off; N caps every tool's cache lifetime at N seconds (never raises one)",
+          "name": "ISMALICIOUS_CACHE_TTL_S"
+        },
+        {
+          "description": "0 (or false, off, no) skips the one unauthenticated GET /health sent after initialize to open the connection",
+          "name": "ISMALICIOUS_PREWARM"
+        }
+      ],
+      "identifier": "@ismalicious/mcp-server",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.11.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "49ee6ff38e",
+    "published_at": "2026-12-16T13:05:19.003079Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "com.ismalicious/mcp-server",
+    "server_version": "0.11.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-16T13:05:19.003079Z"
+  },
+  "title": "isMalicious threat intelligence for AI agents",
+  "type": "mcp_server",
+  "version": "0.11.0"
+}

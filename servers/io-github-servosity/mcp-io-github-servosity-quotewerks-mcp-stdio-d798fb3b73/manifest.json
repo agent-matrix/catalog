@@ -1,0 +1,80 @@
+{
+  "description": "Find, build and reprice QuoteWerks Web quotes with previews, plus margin and win-rate reports.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:57+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Servosity-quotewerks-mcp.stdio.d798fb3b73",
+  "lifecycle": {
+    "reason": "Missing required package metadata (runtimeHint not provided and registryType='mcpb' not in the inference table)",
+    "status": "disabled"
+  },
+  "links": {
+    "documentation": "https://github.com/servosity/msp-skills",
+    "homepage": "https://github.com/servosity/msp-skills",
+    "repository": "https://github.com/servosity/msp-skills"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Servosity/quotewerks-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "QuoteWerks Web API key, sent as the X-API-Key header. Create it in QuoteWerks Web under Setup > Options > Zapier and API (the API requires a user with MasterRights). Tick Allow write access only if the agent should create or change documents.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "QUOTEWERKS_API_KEY"
+        },
+        {
+          "description": "Overrides the API base URL. Leave blank for the default https://qwwapi.quotewerks.com.",
+          "name": "QUOTEWERKS_BASE_URL"
+        },
+        {
+          "description": "Overrides the User-Agent the CLI sends to QuoteWerks Web. Leave blank to use the CLI's built-in User-Agent.",
+          "name": "QUOTEWERKS_USER_AGENT"
+        },
+        {
+          "default": "1",
+          "description": "Set to exactly 1 (no other value) for a read-only MCP server: it drops sync, workflow archive, export, reports run, agent ask, agent report-draft, learnings forget and learnings reject, and refuses --confirm on docs create, items add, items reprice and requote, which can still preview. Local-only tools such as mirror and teach stay. The raw tables insert, update and delete tools are never offered over MCP. Leave blank for the full tool set.",
+          "name": "QUOTEWERKS_MCP_READ_ONLY"
+        },
+        {
+          "description": "Required only when running the MCP server with --transport http (a remote or hosted deployment); callers must send a matching Authorization: Bearer header. Not needed for the default local stdio transport that Claude Desktop uses.",
+          "isSecret": true,
+          "name": "QUOTEWERKS_MCP_HTTP_TOKEN"
+        },
+        {
+          "description": "Not used by this connector: QuoteWerks Web has no tenant-gated client profiles, so a value here limits nothing. Leave blank. To limit what an agent can do, give it a key without Allow write access.",
+          "name": "PRINTING_PRESS_CLIENT_PROFILE"
+        }
+      ],
+      "fileSha256": "941e40c0e6064a17b8064ae46c354cad8b158254150fe3097990b5b1fea8d09b",
+      "identifier": "https://github.com/Servosity/msp-skills/releases/download/quotewerks-v0.1.3/quotewerks-mcp.mcpb",
+      "registryType": "mcpb",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.3"
+    }
+  ],
+  "provenance": {
+    "identity_key": "d798fb3b73",
+    "published_at": "2026-10-23T15:13:42.687007Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Servosity/quotewerks-mcp",
+    "server_version": "0.1.3",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-23T15:13:42.687007Z"
+  },
+  "title": "QuoteWerks MCP",
+  "type": "mcp_server",
+  "version": "0.1.3"
+}

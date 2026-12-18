@@ -1,0 +1,87 @@
+{
+  "description": "Read-only mail for AI agents: on-premises Exchange and any IMAP mailbox, with attachment search",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:27+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-igorolv-mail-mcp-server.stdio.3728055b67",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/igorolv/mail-mcp-server",
+    "homepage": "https://github.com/igorolv/mail-mcp-server",
+    "repository": "https://github.com/igorolv/mail-mcp-server"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Host directory holding connections.json; the server also keeps the local mail copy, index and logs there.",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={data_dir},dst=/data",
+            "variables": {
+              "data_dir": {
+                "description": "Host directory containing connections.json (for example ~/.mail-mcp-server)",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/igorolv/mail-mcp-server:0.1.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.igorolv/mail-mcp-server",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "false",
+          "description": "Replace recognized passwords, codes and tokens in tool responses",
+          "name": "MAIL_MCP_REDACT_SECRETS"
+        }
+      ],
+      "identifier": "ghcr.io/igorolv/mail-mcp-server:0.1.1",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Host directory holding connections.json; the server also keeps the local mail copy, index and logs there.",
+          "isRequired": true,
+          "name": "--mount",
+          "type": "named",
+          "value": "type=bind,src={data_dir},dst=/data",
+          "variables": {
+            "data_dir": {
+              "description": "Host directory containing connections.json (for example ~/.mail-mcp-server)",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "3728055b67",
+    "published_at": "2026-11-14T08:07:07.605735Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.igorolv/mail-mcp-server",
+    "server_version": "0.1.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-14T08:07:07.605735Z"
+  },
+  "title": "Mail MCP Server",
+  "type": "mcp_server",
+  "version": "0.1.1"
+}

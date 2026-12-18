@@ -1,0 +1,89 @@
+{
+  "description": "Self-hosted remote MCP server for Docmost CE: members read and edit the wiki as themselves",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:25+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-bbik52-docmost-mcp-remote.stdio.cf20149ff4",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/bbik52/docmost-mcp-remote",
+    "homepage": "https://github.com/bbik52/docmost-mcp-remote",
+    "repository": "https://github.com/bbik52/docmost-mcp-remote"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "name": "-p",
+            "type": "named",
+            "value": "127.0.0.1:8000:8000"
+          },
+          "ghcr.io/bbik52/docmost-mcp-remote:1.2.5"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.bbik52/docmost-mcp-remote",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "http://localhost:8000",
+          "description": "Public URL of this server: http://localhost:8000 locally, or the https URL of your reverse proxy",
+          "isRequired": true,
+          "name": "PUBLIC_URL"
+        },
+        {
+          "description": "Base URL of your Docmost, Community Edition 0.80.1 or newer",
+          "isRequired": true,
+          "name": "DOCMOST_URL"
+        },
+        {
+          "description": "Postgres URL for the server's own data, e.g. postgresql://user:password@host/db",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "DATABASE_URL"
+        },
+        {
+          "description": "Random value of at least 32 characters; encrypts stored Docmost sessions",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "SECRET_KEY"
+        }
+      ],
+      "identifier": "ghcr.io/bbik52/docmost-mcp-remote:1.2.5",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "name": "-p",
+          "type": "named",
+          "value": "127.0.0.1:8000:8000"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:8000/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "cf20149ff4",
+    "published_at": "2026-11-16T16:44:36.870972Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.bbik52/docmost-mcp-remote",
+    "server_version": "1.2.5",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-16T16:44:36.870972Z"
+  },
+  "title": "Docmost (self-hosted)",
+  "type": "mcp_server",
+  "version": "1.2.5"
+}

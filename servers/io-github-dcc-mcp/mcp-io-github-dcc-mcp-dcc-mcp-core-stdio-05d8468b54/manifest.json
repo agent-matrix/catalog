@@ -1,0 +1,61 @@
+{
+  "description": "Agent control plane for DCC and engine hosts: one MCP endpoint, one tool contract.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:58+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-dcc-mcp-dcc-mcp-core.stdio.05d8468b54",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/dcc-mcp/dcc-mcp-core",
+    "homepage": "https://github.com/dcc-mcp/dcc-mcp-core",
+    "repository": "https://github.com/dcc-mcp/dcc-mcp-core"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "dcc-mcp-server==0.20.47"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.dcc-mcp/dcc-mcp-core",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "9765",
+          "description": "Port the machine-wide gateway binds. One agent endpoint fronts every live DCC backend, so the port in the transport URL has to match this value.",
+          "name": "DCC_MCP_GATEWAY_PORT"
+        }
+      ],
+      "identifier": "dcc-mcp-server",
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://127.0.0.1:{DCC_MCP_GATEWAY_PORT}/mcp"
+      },
+      "version": "0.20.47"
+    }
+  ],
+  "provenance": {
+    "identity_key": "05d8468b54",
+    "published_at": "2026-10-24T02:07:18.093917Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.dcc-mcp/dcc-mcp-core",
+    "server_version": "0.20.47",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-24T02:07:18.093917Z"
+  },
+  "title": "DCC-MCP Core",
+  "type": "mcp_server",
+  "version": "0.20.47"
+}

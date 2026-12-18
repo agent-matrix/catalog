@@ -1,0 +1,159 @@
+{
+  "description": "Generate images (Nano Banana), video (Veo, Gemini Omni), speech and music (Lyria) with Google models",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:01+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-mordor-forge-gemini-media-mcp.stdio.8c37685cf4",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/mordor-forge/gemini-media-mcp",
+    "homepage": "https://github.com/mordor-forge/gemini-media-mcp",
+    "repository": "https://github.com/mordor-forge/gemini-media-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Host directory that receives generated media, mounted at /output in the container.",
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{host_output_dir}:/output",
+            "variables": {
+              "host_output_dir": {
+                "description": "Absolute path of a host directory for generated media (for example /home/you/generated_media).",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "description": "Named volume that keeps the spend ledger, budgets and video jobs across container runs, mounted at /state.",
+            "name": "-v",
+            "type": "named",
+            "value": "gemini-media-state:/state"
+          },
+          {
+            "description": "Save generated media to the mounted /output volume.",
+            "name": "-e",
+            "type": "named",
+            "value": "MEDIA_OUTPUT_DIR=/output"
+          },
+          {
+            "description": "Gemini API key from https://aistudio.google.com/apikey.",
+            "isRequired": true,
+            "name": "-e",
+            "type": "named",
+            "value": "GEMINI_API_KEY={api_key}",
+            "variables": {
+              "api_key": {
+                "description": "Gemini API key.",
+                "isRequired": true,
+                "isSecret": true
+              }
+            }
+          },
+          {
+            "description": "Optional daily spend cap in US dollars (0 = no cap).",
+            "name": "-e",
+            "type": "named",
+            "value": "GEMINI_MEDIA_BUDGET_DAILY_USD={daily_budget_usd}",
+            "variables": {
+              "daily_budget_usd": {
+                "default": "0",
+                "description": "Daily budget in USD.",
+                "format": "number"
+              }
+            }
+          },
+          "ghcr.io/mordor-forge/gemini-media-mcp:1.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.mordor-forge/gemini-media-mcp",
+  "packages": [
+    {
+      "identifier": "ghcr.io/mordor-forge/gemini-media-mcp:1.1.0",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Host directory that receives generated media, mounted at /output in the container.",
+          "isRequired": true,
+          "name": "-v",
+          "type": "named",
+          "value": "{host_output_dir}:/output",
+          "variables": {
+            "host_output_dir": {
+              "description": "Absolute path of a host directory for generated media (for example /home/you/generated_media).",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        },
+        {
+          "description": "Named volume that keeps the spend ledger, budgets and video jobs across container runs, mounted at /state.",
+          "name": "-v",
+          "type": "named",
+          "value": "gemini-media-state:/state"
+        },
+        {
+          "description": "Save generated media to the mounted /output volume.",
+          "name": "-e",
+          "type": "named",
+          "value": "MEDIA_OUTPUT_DIR=/output"
+        },
+        {
+          "description": "Gemini API key from https://aistudio.google.com/apikey.",
+          "isRequired": true,
+          "name": "-e",
+          "type": "named",
+          "value": "GEMINI_API_KEY={api_key}",
+          "variables": {
+            "api_key": {
+              "description": "Gemini API key.",
+              "isRequired": true,
+              "isSecret": true
+            }
+          }
+        },
+        {
+          "description": "Optional daily spend cap in US dollars (0 = no cap).",
+          "name": "-e",
+          "type": "named",
+          "value": "GEMINI_MEDIA_BUDGET_DAILY_USD={daily_budget_usd}",
+          "variables": {
+            "daily_budget_usd": {
+              "default": "0",
+              "description": "Daily budget in USD.",
+              "format": "number"
+            }
+          }
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "8c37685cf4",
+    "published_at": "2026-10-12T16:43:47.379457Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.mordor-forge/gemini-media-mcp",
+    "server_version": "1.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-12T16:43:47.379457Z"
+  },
+  "title": "Gemini Media",
+  "type": "mcp_server",
+  "version": "1.1.0"
+}

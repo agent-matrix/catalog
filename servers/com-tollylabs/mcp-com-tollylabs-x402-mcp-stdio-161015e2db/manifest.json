@@ -1,0 +1,79 @@
+{
+  "description": "Pay-per-call agent services in USDC on Arc via x402: TOLLY data plus routed third-party agents.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:19:28+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.com-tollylabs-x402-mcp.stdio.161015e2db",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/TollyLabs/x402-mcp",
+    "homepage": "https://github.com/TollyLabs/x402-mcp",
+    "repository": "https://github.com/TollyLabs/x402-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@tollylabs/x402-mcp@0.4.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "com.tollylabs/x402-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Payment network for paid tools: eip155:5042 (Arc mainnet). Leave unset for free tools only.",
+          "format": "string",
+          "name": "TOLLY_X402_NETWORK"
+        },
+        {
+          "description": "Key of a small dedicated wallet that signs USDC payments. Leave unset for free tools only.",
+          "format": "string",
+          "isSecret": true,
+          "name": "BUYER_PRIVATE_KEY"
+        },
+        {
+          "description": "Most USDC one call may cost (default 0.30).",
+          "format": "string",
+          "name": "TOLLY_X402_MAX_PER_CALL"
+        },
+        {
+          "description": "Most USDC spent per day (default 1.00).",
+          "format": "string",
+          "name": "TOLLY_X402_BUDGET"
+        },
+        {
+          "description": "Recommended: only ever pay this TOLLY address (0x4caf61991132b7a55d25b85583b203c807407e84).",
+          "format": "string",
+          "name": "TOLLY_X402_PAY_TO"
+        }
+      ],
+      "identifier": "@tollylabs/x402-mcp",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.4.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "161015e2db",
+    "published_at": "2026-10-21T10:45:09.283229Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "com.tollylabs/x402-mcp",
+    "server_version": "0.4.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-21T10:45:09.283229Z"
+  },
+  "title": "TOLLY x402: paid agent services on Arc",
+  "type": "mcp_server",
+  "version": "0.4.1"
+}

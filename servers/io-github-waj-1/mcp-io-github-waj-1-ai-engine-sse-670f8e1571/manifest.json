@@ -1,0 +1,65 @@
+{
+  "description": "Admin MCP server of a self-hosted AI agent platform: build, test and publish agents on your install.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:26+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-waj-1-ai-engine.sse.670f8e1571",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/waj-1/ai-engine",
+    "homepage": "https://github.com/waj-1/ai-engine",
+    "repository": "https://github.com/waj-1/ai-engine"
+  },
+  "mcp_registration": {
+    "server": {
+      "transport": "SSE",
+      "url": "https://{engine_host}/mcp"
+    }
+  },
+  "name": "io.github.waj-1/ai-engine",
+  "provenance": {
+    "identity_key": "670f8e1571",
+    "published_at": "2026-11-25T11:06:24.327387Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.waj-1/ai-engine",
+    "server_version": "0.1.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-25T11:06:24.327387Z"
+  },
+  "remotes": [
+    {
+      "headers": [
+        {
+          "description": "An engine API key with Full access, created in the portal under Settings > API keys. A Chat only key is refused.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "Authorization",
+          "value": "Bearer {api_key}",
+          "variables": {
+            "api_key": {
+              "description": "The API key (starts with wae_).",
+              "isRequired": true,
+              "isSecret": true,
+              "placeholder": "wae_..."
+            }
+          }
+        }
+      ],
+      "type": "streamable-http",
+      "url": "https://{engine_host}/mcp",
+      "variables": {
+        "engine_host": {
+          "description": "Host name (and port, if any) of your own WAJ AI Engine install, served over HTTPS, without the scheme. There is no shared hosted endpoint: run the engine first (docker compose up). For an install on http://localhost:8000, add http://localhost:8000/mcp to your MCP client by hand, as the README shows.",
+          "isRequired": true,
+          "placeholder": "engine.example.com"
+        }
+      }
+    }
+  ],
+  "title": "WAJ AI Engine",
+  "type": "mcp_server",
+  "version": "0.1.2"
+}

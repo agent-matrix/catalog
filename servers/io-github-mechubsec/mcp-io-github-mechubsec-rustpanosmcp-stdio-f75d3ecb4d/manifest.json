@@ -1,0 +1,169 @@
+{
+  "description": "PAN-OS firewall MCP server: scoped, audited, two-person change control. Rust.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:55+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-mechubsec-rustpanosmcp.stdio.f75d3ecb4d",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/mechubsec/rustpanosmcp",
+    "homepage": "https://github.com/mechubsec/rustpanosmcp",
+    "repository": "https://github.com/mechubsec/rustpanosmcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "isRequired": true,
+            "type": "positional",
+            "value": "--rm"
+          },
+          {
+            "isRequired": true,
+            "type": "positional",
+            "value": "-i"
+          },
+          {
+            "isRequired": true,
+            "name": "--user",
+            "type": "named",
+            "value": "65532:65532"
+          },
+          {
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{devices_file}:/etc/rust-panosmcp/devices.json:ro",
+            "variables": {
+              "devices_file": {
+                "description": "Absolute host path to devices.json. Credential material stays in environment variables or separate files named by that inventory, not in this manifest.",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{state_dir}:/var/lib/rust-panosmcp",
+            "variables": {
+              "state_dir": {
+                "description": "Absolute host directory for persistent state (change sets, audit HMAC key); must be writable by UID 65532",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "isRepeated": true,
+            "name": "-e",
+            "type": "named",
+            "value": "{credential_env}",
+            "variables": {
+              "credential_env": {
+                "description": "Environment variable name referenced by devices.json (api_key type env). Pass the name only, as in docker -e NAME, so the value is not written into this argument.",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/mechubsec/rustpanosmcp:0.17.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.mechubsec/rustpanosmcp",
+  "packages": [
+    {
+      "identifier": "ghcr.io/mechubsec/rustpanosmcp:0.17.1",
+      "packageArguments": [
+        {
+          "isRequired": true,
+          "name": "--transport",
+          "type": "named",
+          "value": "stdio"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "isRequired": true,
+          "type": "positional",
+          "value": "--rm"
+        },
+        {
+          "isRequired": true,
+          "type": "positional",
+          "value": "-i"
+        },
+        {
+          "isRequired": true,
+          "name": "--user",
+          "type": "named",
+          "value": "65532:65532"
+        },
+        {
+          "isRequired": true,
+          "name": "-v",
+          "type": "named",
+          "value": "{devices_file}:/etc/rust-panosmcp/devices.json:ro",
+          "variables": {
+            "devices_file": {
+              "description": "Absolute host path to devices.json. Credential material stays in environment variables or separate files named by that inventory, not in this manifest.",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        },
+        {
+          "isRequired": true,
+          "name": "-v",
+          "type": "named",
+          "value": "{state_dir}:/var/lib/rust-panosmcp",
+          "variables": {
+            "state_dir": {
+              "description": "Absolute host directory for persistent state (change sets, audit HMAC key); must be writable by UID 65532",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        },
+        {
+          "isRepeated": true,
+          "name": "-e",
+          "type": "named",
+          "value": "{credential_env}",
+          "variables": {
+            "credential_env": {
+              "description": "Environment variable name referenced by devices.json (api_key type env). Pass the name only, as in docker -e NAME, so the value is not written into this argument.",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "f75d3ecb4d",
+    "published_at": "2026-11-10T15:09:38.472371Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.mechubsec/rustpanosmcp",
+    "server_version": "0.17.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-10T15:09:38.472371Z"
+  },
+  "title": "rust-panosmcp",
+  "type": "mcp_server",
+  "version": "0.17.1"
+}

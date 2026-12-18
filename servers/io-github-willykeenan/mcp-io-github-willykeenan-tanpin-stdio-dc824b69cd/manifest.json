@@ -1,0 +1,91 @@
+{
+  "description": "Item-by-item inventory that reorders itself: per-SKU forecasts, purchase orders and ETAs.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:28+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-willykeenan-tanpin.stdio.dc824b69cd",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/willykeenan/tanpin",
+    "homepage": "https://github.com/willykeenan/tanpin",
+    "repository": "https://github.com/willykeenan/tanpin"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "name": "-v",
+            "type": "named",
+            "value": "{data_volume}:/app/data",
+            "variables": {
+              "data_volume": {
+                "default": "tanpin-data",
+                "description": "Docker volume or host folder for inventory data",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/willykeenan/tanpin:0.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.willykeenan/tanpin",
+  "packages": [
+    {
+      "identifier": "ghcr.io/willykeenan/tanpin:0.1.0",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "node"
+        },
+        {
+          "type": "positional",
+          "value": "bin/tanpin"
+        },
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "name": "-v",
+          "type": "named",
+          "value": "{data_volume}:/app/data",
+          "variables": {
+            "data_volume": {
+              "default": "tanpin-data",
+              "description": "Docker volume or host folder for inventory data",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "dc824b69cd",
+    "published_at": "2026-09-26T22:58:30.662614Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.willykeenan/tanpin",
+    "server_version": "0.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-09-26T22:58:30.662614Z"
+  },
+  "title": "Tanpin",
+  "type": "mcp_server",
+  "version": "0.1.0"
+}

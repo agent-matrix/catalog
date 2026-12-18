@@ -1,0 +1,103 @@
+{
+  "description": "Discover, drive, observe, and test Meshtastic devices and companion apps over serial and TCP.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:55+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-meshtastic-meshtastic-mcp.stdio.671a62543f",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/meshtastic/meshtastic-mcp",
+    "homepage": "https://github.com/meshtastic/meshtastic-mcp",
+    "repository": "https://github.com/meshtastic/meshtastic-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "meshtastic-mcp==0.3.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.meshtastic/meshtastic-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Path to a Meshtastic firmware checkout. Optional \u2014 enables the firmware capability (build/flash/boards/userprefs). Core device/admin/recorder tools work without it.",
+          "name": "MESHTASTIC_FIRMWARE_ROOT"
+        },
+        {
+          "description": "host[:port] of a meshtasticd TCP node to surface in list_devices (default port 4403).",
+          "name": "MESHTASTIC_MCP_TCP_HOST"
+        },
+        {
+          "description": "Comma-separated tool groups to expose: core, firmware, hardware, android, discord, replay, rf, local-model. Unset or 'all' exposes every group; a hidden tool cannot be called.",
+          "name": "MESHTASTIC_MCP_TOOLSETS"
+        },
+        {
+          "description": "Set to 1 to hide every tool that can change device or host state.",
+          "format": "boolean",
+          "name": "MESHTASTIC_MCP_READ_ONLY"
+        },
+        {
+          "choices": [
+            "agent",
+            "human"
+          ],
+          "default": "agent",
+          "description": "Confirmation policy for destructive tools. 'agent' runs a tool called with confirm=True; 'human' asks the user through elicitation before an irreversible tool (factory_reset, erase_and_flash, nrf52_factory_erase, vanity_apply, destructive esptool/nrfutil/picotool calls) even when confirm=True is passed.",
+          "name": "MESHTASTIC_MCP_CONFIRM"
+        },
+        {
+          "description": "Directory for recorder JSONL logs and persistent data. Defaults to platformdirs user-data-dir, then cwd. Set this to keep recorder data in a known location.",
+          "name": "MESHTASTIC_MCP_DATA_DIR"
+        },
+        {
+          "description": "Camera device index or path for capture_screen (default: 0). Role-specific overrides: MESHTASTIC_UI_CAMERA_DEVICE_TESTER, _DUT, etc.",
+          "name": "MESHTASTIC_UI_CAMERA_DEVICE"
+        },
+        {
+          "description": "uhubctl USB hub location for the TESTER role port (e.g. '1-1'). Enables uhubctl_power/uhubctl_cycle against that role. Suffix varies by role: _DUT, _RELAY, etc.",
+          "name": "MESHTASTIC_UHUBCTL_LOCATION_TESTER"
+        },
+        {
+          "description": "Path to the PlatformIO CLI binary. Searched in order: this env var, ~/.platformio/penv/bin/pio, then PATH. Only needed if PlatformIO is not on PATH.",
+          "name": "MESHTASTIC_PIO_BIN"
+        },
+        {
+          "description": "Path to a Meshtastic-Android source checkout (directory containing gradlew). Optional \u2014 enables building the APK from source via scripts/build_android_apk.sh. If unset, scripts default to cloning fresh or using a release APK.",
+          "name": "MESHTASTIC_ANDROID_ROOT"
+        },
+        {
+          "description": "Path to a Meshtastic-Apple source checkout (directory containing Meshtastic.xcworkspace). Optional \u2014 enables building the iOS Simulator .app from source via scripts/build_apple.sh. If unset, scripts clone fresh.",
+          "name": "MESHTASTIC_APPLE_ROOT"
+        }
+      ],
+      "identifier": "meshtastic-mcp",
+      "registryType": "pypi",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.3.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "671a62543f",
+    "published_at": "2026-11-17T12:08:26.293266Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.meshtastic/meshtastic-mcp",
+    "server_version": "0.3.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-17T12:08:26.293266Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "0.3.0"
+}

@@ -1,0 +1,100 @@
+{
+  "description": "Read-only, tenant-scoped access to Tracelane agent traces and guardrail verdicts",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:19+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-tracelane-tracelane-mcp.stdio.6d44eef785",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/tracelane/tracelane",
+    "homepage": "https://github.com/tracelane/tracelane",
+    "repository": "https://github.com/tracelane/tracelane"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@tracelanedev/mcp@0.4.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.tracelane/tracelane-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Tracelane API key (tlane_\u2026). Resolved to a tenant once at startup via the gateway's /v1/auth/whoami; the server refuses to start if the key is rejected. Also the credential used to read trace data through the gateway when CLICKHOUSE_URL is unset.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "TRACELANE_API_KEY"
+        },
+        {
+          "default": "https://gateway.tracelane.dev",
+          "description": "Base URL of the Tracelane gateway. Validates TRACELANE_API_KEY, and \u2014 when CLICKHOUSE_URL is unset \u2014 is where every trace read goes. Must be https://\u2026tracelane.dev outside development.",
+          "format": "string",
+          "isRequired": true,
+          "name": "TRACELANE_GATEWAY_URL"
+        },
+        {
+          "description": "self-host only; when unset the server reads through the gateway. Set this to point the server at your own ClickHouse instead of Tracelane Cloud.",
+          "format": "string",
+          "name": "CLICKHOUSE_URL"
+        },
+        {
+          "default": "default",
+          "description": "ClickHouse username.",
+          "format": "string",
+          "name": "CLICKHOUSE_USER"
+        },
+        {
+          "description": "ClickHouse password.",
+          "isSecret": true,
+          "name": "CLICKHOUSE_PASSWORD"
+        },
+        {
+          "default": "tracelane",
+          "description": "ClickHouse database holding the spans table.",
+          "format": "string",
+          "name": "CLICKHOUSE_DB"
+        },
+        {
+          "choices": [
+            "stdio",
+            "http"
+          ],
+          "default": "stdio",
+          "description": "Transport to serve. stdio (default) for desktop clients; http for the Streamable HTTP transport.",
+          "format": "string",
+          "name": "TRACELANE_MCP_TRANSPORT"
+        }
+      ],
+      "identifier": "@tracelanedev/mcp",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.4.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "6d44eef785",
+    "published_at": "2026-10-09T17:13:20.433336Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.tracelane/tracelane-mcp",
+    "server_version": "0.4.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-09T17:13:20.433336Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "0.4.0"
+}

@@ -1,0 +1,101 @@
+{
+  "description": "MCP Server implementation for IBM Data Intelligence",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:29+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-IBM-data-intelligence-mcp-server.stdio.62f96fb261",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/IBM/data-intelligence-mcp-server",
+    "homepage": "https://github.com/IBM/data-intelligence-mcp-server",
+    "repository": "https://github.com/IBM/data-intelligence-mcp-server"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "ibm-watsonx-data-intelligence-mcp-server==1.8.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.IBM/data-intelligence-mcp-server",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "SaaS",
+          "description": "Deployment type: SaaS or CPD",
+          "format": "string",
+          "isRequired": true,
+          "name": "ENV_MODE"
+        },
+        {
+          "description": "Data Intelligence service URL (cluster URL for CPD)",
+          "format": "string",
+          "isRequired": true,
+          "name": "DI_SERVICE_URL"
+        },
+        {
+          "description": "API key for authentication (alternative to DI_AUTH_TOKEN)",
+          "format": "string",
+          "isSecret": true,
+          "name": "DI_APIKEY"
+        },
+        {
+          "description": "Username, required for CPD when using DI_APIKEY",
+          "format": "string",
+          "name": "DI_USERNAME"
+        },
+        {
+          "description": "Bearer token for authentication (alternative to DI_APIKEY)",
+          "format": "string",
+          "isSecret": true,
+          "name": "DI_AUTH_TOKEN"
+        },
+        {
+          "description": "Log file path; required in stdio mode since stdout carries the MCP protocol",
+          "format": "string",
+          "name": "LOG_FILE_PATH"
+        },
+        {
+          "description": "Declare which tool groups to enable.",
+          "format": "string",
+          "name": "TOOL_GROUPS"
+        }
+      ],
+      "identifier": "ibm-watsonx-data-intelligence-mcp-server",
+      "packageArguments": [
+        {
+          "name": "--transport",
+          "type": "named",
+          "value": "stdio"
+        }
+      ],
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.8.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "62f96fb261",
+    "published_at": "2026-12-17T14:03:28.486915Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.IBM/data-intelligence-mcp-server",
+    "server_version": "1.8.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-17T14:03:28.486915Z"
+  },
+  "title": "IBM Data Intelligence",
+  "type": "mcp_server",
+  "version": "1.8.0"
+}

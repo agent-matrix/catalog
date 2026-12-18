@@ -1,0 +1,91 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/smankoo/owlpost:0.3.0"
+      }
+    }
+  ],
+  "description": "IMAP/SMTP email for iCloud, Gmail, Proton Bridge and more: search, read, follow threads, send.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:03+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/smankoo/owlpost",
+  "id": "tool.io-github-smankoo-owlpost.37b1a8d6f8",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/smankoo/owlpost",
+    "homepage": "https://github.com/smankoo/owlpost",
+    "repository": "https://github.com/smankoo/owlpost"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "IMAP/SMTP email for iCloud, Gmail, Proton Bridge and more: search, read, follow threads, send.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.smankoo/owlpost",
+      "request_type": "POST",
+      "url": "https://github.com/smankoo/owlpost"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Mount the directory containing accounts.toml read-only at /config.",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={config_dir},dst=/config,readonly",
+            "variables": {
+              "config_dir": {
+                "description": "Host directory that contains your owlpost accounts.toml.",
+                "format": "filepath",
+                "isRequired": true,
+                "placeholder": "/home/you/.config/owlpost"
+              }
+            }
+          },
+          "ghcr.io/smankoo/owlpost:0.3.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.smankoo/owlpost",
+  "provenance": {
+    "identity_key": "66891ead27",
+    "promoted_from": "mcp.io-github-smankoo-owlpost.stdio.66891ead27",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.smankoo/owlpost",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-smankoo-owlpost.stdio.66891ead27",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/smankoo/owlpost",
+  "summary": "IMAP/SMTP email for iCloud, Gmail, Proton Bridge and more: search, read, follow threads, send.",
+  "tags": [
+    "email",
+    "gmail",
+    "icloud",
+    "imap",
+    "owlpost",
+    "proton",
+    "smtp"
+  ],
+  "title": "owlpost",
+  "type": "tool",
+  "version": "0.3.0"
+}

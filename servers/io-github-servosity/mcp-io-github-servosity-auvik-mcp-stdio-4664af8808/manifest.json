@@ -1,0 +1,94 @@
+{
+  "description": "Every Auvik endpoint as a command, plus the cross-client answers the Auvik UI and API cannot give",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:56+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Servosity-auvik-mcp.stdio.4664af8808",
+  "lifecycle": {
+    "reason": "Missing required package metadata (runtimeHint not provided and registryType='mcpb' not in the inference table)",
+    "status": "disabled"
+  },
+  "links": {
+    "documentation": "https://github.com/servosity/msp-skills",
+    "homepage": "https://github.com/servosity/msp-skills",
+    "repository": "https://github.com/servosity/msp-skills"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Servosity/auvik-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Auvik API key (Basic auth password). Auvik > Admin > Integrations > Auvik API.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "AUVIK_API_KEY"
+        },
+        {
+          "default": "https://auvikapi.us1.my.auvik.com",
+          "description": "Your Auvik regional API host with no path suffix, e.g. https://auvikapi.us1.my.auvik.com",
+          "isRequired": true,
+          "name": "AUVIK_BASE_URL"
+        },
+        {
+          "description": "Tenant ID the inventory reads and sync default to (the --tenant flag overrides it). Child tenants are included in the response. Leave blank to use your credential's own tenant.",
+          "name": "AUVIK_TENANT"
+        },
+        {
+          "description": "The Auvik user email whose API key you are using (Basic auth username).",
+          "isRequired": true,
+          "name": "AUVIK_USERNAME"
+        },
+        {
+          "description": "Overrides the User-Agent the CLI sends on Auvik requests. Leave blank to use the CLI's own built-in User-Agent.",
+          "name": "AUVIK_USER_AGENT"
+        },
+        {
+          "description": "Binds this MCP server to one tenant-gated client profile, so every call answers for that customer. Leave blank to use the profile configured as default_client_profile.",
+          "name": "PRINTING_PRESS_CLIENT_PROFILE"
+        },
+        {
+          "description": "Optional. Set to exactly 1 to expose only read-only tools and refuse any state-changing execute call.",
+          "name": "AUVIK_MCP_READ_ONLY"
+        },
+        {
+          "description": "Optional. Set to 1 to keep no local copy of API responses: reads go to the API and the response cache is off.",
+          "name": "AUVIK_NO_LOCAL_DATA"
+        },
+        {
+          "description": "Required only when running the MCP server with --transport http. Not needed for the default local stdio transport.",
+          "isSecret": true,
+          "name": "AUVIK_MCP_HTTP_TOKEN"
+        }
+      ],
+      "fileSha256": "d36cbf230888dd3a261a12b2dd7c71690acc47c75a437f38e56981090b4d7d0e",
+      "identifier": "https://github.com/Servosity/msp-skills/releases/download/auvik-v0.2.11/auvik-mcp.mcpb",
+      "registryType": "mcpb",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.2.11"
+    }
+  ],
+  "provenance": {
+    "identity_key": "4664af8808",
+    "published_at": "2026-11-10T16:11:27.803109Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Servosity/auvik-mcp",
+    "server_version": "0.2.11",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-10T16:11:27.803109Z"
+  },
+  "title": "Auvik MCP",
+  "type": "mcp_server",
+  "version": "0.2.11"
+}

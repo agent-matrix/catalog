@@ -1,0 +1,87 @@
+{
+  "description": "Experimental read-only Steward MCP: list/inspect actions, doctor, explain (stdio).",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:08+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Arenukvern-steward-mcp.stdio.46ce3aeccc",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/Arenukvern/skill_steward",
+    "homepage": "https://github.com/Arenukvern/skill_steward",
+    "repository": "https://github.com/Arenukvern/skill_steward"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "name": "-v",
+            "type": "named",
+            "value": "{repo_path}:/workspace:ro",
+            "variables": {
+              "repo_path": {
+                "description": "Absolute path to the repository root governed by steward.yaml",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "name": "-w",
+            "type": "named",
+            "value": "/workspace"
+          },
+          "ghcr.io/arenukvern/steward-mcp:0.8.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Arenukvern/steward-mcp",
+  "packages": [
+    {
+      "identifier": "ghcr.io/arenukvern/steward-mcp:0.8.0",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "name": "-v",
+          "type": "named",
+          "value": "{repo_path}:/workspace:ro",
+          "variables": {
+            "repo_path": {
+              "description": "Absolute path to the repository root governed by steward.yaml",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        },
+        {
+          "name": "-w",
+          "type": "named",
+          "value": "/workspace"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "46ce3aeccc",
+    "published_at": "2026-11-26T00:56:15.107794Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Arenukvern/steward-mcp",
+    "server_version": "0.8.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-26T00:56:15.107794Z"
+  },
+  "title": "Skill Steward MCP",
+  "type": "mcp_server",
+  "version": "0.8.0"
+}

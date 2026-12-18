@@ -1,0 +1,137 @@
+{
+  "description": "Check your Hyundai or Kia's charge, range, locks and location, pre-heat it and manage charging.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:50+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-mattoddie-bluelink-mcp.stdio.894d7bfb0b",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/mattoddie/bluelink-mcp",
+    "homepage": "https://github.com/mattoddie/bluelink-mcp",
+    "repository": "https://github.com/mattoddie/bluelink-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "A named volume for the login token cache, so each session doesn't log in from scratch.",
+            "name": "-v",
+            "type": "named",
+            "value": "bluelink-data:/data"
+          },
+          "ghcr.io/mattoddie/bluelink-mcp:0.6.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.mattoddie/bluelink-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Run over stdio. The image defaults to HTTP.",
+          "name": "MCP_TRANSPORT",
+          "value": "stdio"
+        },
+        {
+          "description": "The email address you log in to the Bluelink, Kia Connect or Genesis Connect app with.",
+          "isRequired": true,
+          "name": "BLUELINK_USERNAME"
+        },
+        {
+          "description": "Your app password.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "BLUELINK_PASSWORD"
+        },
+        {
+          "description": "Your 4-digit app PIN. Europe and Canada need it for commands; reads work without it.",
+          "isSecret": true,
+          "name": "BLUELINK_PIN"
+        },
+        {
+          "choices": [
+            "europe",
+            "europe-cci",
+            "usa",
+            "canada",
+            "australia",
+            "nz",
+            "india",
+            "china",
+            "brazil"
+          ],
+          "default": "europe",
+          "description": "Where your account was created. europe includes the UK; try europe-cci if europe fails.",
+          "name": "BLUELINK_REGION"
+        },
+        {
+          "choices": [
+            "hyundai",
+            "kia",
+            "genesis"
+          ],
+          "default": "hyundai",
+          "description": "hyundai (Bluelink), kia (Kia Connect, formerly UVO) or genesis (Genesis Connect).",
+          "name": "BLUELINK_BRAND"
+        },
+        {
+          "default": "false",
+          "description": "Allow commands to the car, such as locking, climate, charging, the horn and lights. Unlock has its own setting.",
+          "format": "boolean",
+          "name": "BLUELINK_ALLOW_WRITES"
+        },
+        {
+          "default": "false",
+          "description": "Also allow unlocking, after you confirm each time. Needs BLUELINK_ALLOW_WRITES.",
+          "format": "boolean",
+          "name": "BLUELINK_ALLOW_UNLOCK"
+        },
+        {
+          "default": "false",
+          "description": "Share where the car is parked. This reveals where you live, work and park.",
+          "format": "boolean",
+          "name": "BLUELINK_ALLOW_LOCATION"
+        },
+        {
+          "description": "Record every command as JSON lines: stderr, or a path in the container such as /data/audit.jsonl.",
+          "name": "BLUELINK_AUDIT_LOG",
+          "placeholder": "stderr"
+        }
+      ],
+      "identifier": "ghcr.io/mattoddie/bluelink-mcp:0.6.2",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "A named volume for the login token cache, so each session doesn't log in from scratch.",
+          "name": "-v",
+          "type": "named",
+          "value": "bluelink-data:/data"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "894d7bfb0b",
+    "published_at": "2026-12-06T20:54:41.159285Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.mattoddie/bluelink-mcp",
+    "server_version": "0.6.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-06T20:54:41.159285Z"
+  },
+  "title": "Hyundai Bluelink / Kia Connect",
+  "type": "mcp_server",
+  "version": "0.6.2"
+}

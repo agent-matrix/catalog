@@ -1,0 +1,83 @@
+{
+  "description": "Wallet for AI agents with on-chain spending limits and owner approval over the limit",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:13+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-ahmad-codex-purser.stdio.f45373e07f",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/ahmad-codex/purser",
+    "homepage": "https://github.com/ahmad-codex/purser",
+    "repository": "https://github.com/ahmad-codex/purser"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/ahmad-codex/purser:0.1.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.ahmad-codex/purser",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "JSON-RPC URL of the chain the account is on",
+          "isRequired": true,
+          "name": "PURSER_RPC_URL"
+        },
+        {
+          "description": "Address of the Purser smart account",
+          "isRequired": true,
+          "name": "PURSER_ACCOUNT"
+        },
+        {
+          "description": "The agent's session key. The server never needs the owner key.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "PURSER_AGENT_PRIVATE_KEY"
+        },
+        {
+          "description": "ERC-4337 bundler URL. Without one, the relayer key submits handleOps itself.",
+          "name": "PURSER_BUNDLER_URL"
+        },
+        {
+          "description": "Pays for handleOps when there is no bundler. Defaults to the agent key.",
+          "isSecret": true,
+          "name": "PURSER_RELAYER_PRIVATE_KEY"
+        },
+        {
+          "description": "Bearer token for the approvals API and console",
+          "isSecret": true,
+          "name": "PURSER_API_TOKEN"
+        }
+      ],
+      "identifier": "ghcr.io/ahmad-codex/purser:0.1.2",
+      "registryType": "oci",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:8787/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "f45373e07f",
+    "published_at": "2026-11-01T20:39:47.312155Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.ahmad-codex/purser",
+    "server_version": "0.1.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-01T20:39:47.312155Z"
+  },
+  "title": "Purser",
+  "type": "mcp_server",
+  "version": "0.1.2"
+}

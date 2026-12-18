@@ -1,0 +1,80 @@
+{
+  "description": "Governed MCP gateway: policy gate on every tool call, hash-chained DSSE receipt on every result.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:09+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-szl-holdings-hatun-mcp.stdio.e59ea2c347",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/szl-holdings/hatun-mcp",
+    "homepage": "https://github.com/szl-holdings/hatun-mcp",
+    "repository": "https://github.com/szl-holdings/hatun-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/szl-holdings/hatun-mcp:1.0.4"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.szl-holdings/hatun-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "false",
+          "description": "Set to true to skip live organ discovery at startup (hermetic local mode; 37 static tools).",
+          "name": "HATUN_MCP_DISABLE_DYNAMIC"
+        },
+        {
+          "description": "PEM contents of the ECDSA-P256 DSSE signing key. If absent, receipts are emitted UNSIGNED and say so.",
+          "isSecret": true,
+          "name": "HATUN_MCP_SIGNING_KEY"
+        }
+      ],
+      "identifier": "ghcr.io/szl-holdings/hatun-mcp:1.0.4",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "python",
+          "valueHint": "python"
+        },
+        {
+          "type": "positional",
+          "value": "-m",
+          "valueHint": "-m"
+        },
+        {
+          "type": "positional",
+          "value": "hatun_mcp.server",
+          "valueHint": "hatun_mcp.server"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "e59ea2c347",
+    "published_at": "2026-11-15T08:57:05.173004Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.szl-holdings/hatun-mcp",
+    "server_version": "1.0.4",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-15T08:57:05.173004Z"
+  },
+  "title": "Hatun MCP - Governed Agent Gateway",
+  "type": "mcp_server",
+  "version": "1.0.4"
+}

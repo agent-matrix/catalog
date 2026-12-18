@@ -1,0 +1,103 @@
+{
+  "description": "Every Action1 endpoint, plus fleet-wide patch and vulnerability views across all your organizations.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:56+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Servosity-action1-mcp.stdio.114c9f936b",
+  "lifecycle": {
+    "reason": "Missing required package metadata (runtimeHint not provided and registryType='mcpb' not in the inference table)",
+    "status": "disabled"
+  },
+  "links": {
+    "documentation": "https://github.com/servosity/msp-skills",
+    "homepage": "https://github.com/servosity/msp-skills",
+    "repository": "https://github.com/servosity/msp-skills"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Servosity/action1-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "https://app.action1.com/api/3.0",
+          "description": "Base URL for the Action1 API. Leave the prefilled default unless your account uses a different regional or self-hosted host.",
+          "name": "ACTION1_BASE_URL"
+        },
+        {
+          "description": "Set the ACTION1_CLIENT_ID credential for the Action1 MCP server.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "ACTION1_CLIENT_ID"
+        },
+        {
+          "description": "Set the ACTION1_CLIENT_SECRET credential for the Action1 MCP server.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "ACTION1_CLIENT_SECRET"
+        },
+        {
+          "description": "Pre-minted Action1 bearer token, used instead of ACTION1_CLIENT_ID + ACTION1_CLIENT_SECRET. Leave blank when you set the client ID and secret; the CLI mints and refreshes the token itself.",
+          "isSecret": true,
+          "name": "ACTION1_OAUTH2"
+        },
+        {
+          "description": "Organization ID the fleet commands scope to by default (the --org flag overrides it). Leave blank to span every organization your credentials can see.",
+          "name": "ACTION1_ORG_ID"
+        },
+        {
+          "description": "Set to 1 to keep credentials off disk. The token cache becomes a no-op, so the connector mints a fresh token each run instead of writing one to credentials.toml. Leave blank for the default cached behaviour.",
+          "name": "ACTION1_NO_CONFIG_WRITE"
+        },
+        {
+          "description": "Set to 1 to make the MCP server refuse every write: only read tools are callable. Leave blank to allow writes (each MCP write still previews first and sends only when called again with confirm set to true).",
+          "name": "ACTION1_MCP_READ_ONLY"
+        },
+        {
+          "description": "Optional. Set to 1 to keep no local copy of API responses: reads go to the API and sync refuses to run. Leave blank to keep the local store.",
+          "name": "ACTION1_NO_LOCAL_DATA"
+        },
+        {
+          "description": "Overrides the User-Agent the CLI sends on Action1 requests. Leave blank to use the CLI's built-in User-Agent.",
+          "name": "ACTION1_USER_AGENT"
+        },
+        {
+          "description": "Required only when running the MCP server with --transport http (a remote or hosted deployment); at least 32 characters. Callers must send a matching Authorization: Bearer header. Not needed for the default local stdio transport that Claude Desktop uses.",
+          "isSecret": true,
+          "name": "ACTION1_MCP_HTTP_TOKEN"
+        },
+        {
+          "description": "Binds this MCP server to one tenant-gated client profile. Leave blank to use the profile configured as default_client_profile.",
+          "name": "PRINTING_PRESS_CLIENT_PROFILE"
+        }
+      ],
+      "fileSha256": "f449f150714afb69f76ac0c7f1fa9bd0a6e74fb8a04f7b518c47af617c06ec75",
+      "identifier": "https://github.com/Servosity/msp-skills/releases/download/action1-v0.1.17/action1-mcp.mcpb",
+      "registryType": "mcpb",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.17"
+    }
+  ],
+  "provenance": {
+    "identity_key": "114c9f936b",
+    "published_at": "2026-11-16T18:42:28.771447Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Servosity/action1-mcp",
+    "server_version": "0.1.17",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-16T18:42:28.771447Z"
+  },
+  "title": "Action1 MCP",
+  "type": "mcp_server",
+  "version": "0.1.17"
+}

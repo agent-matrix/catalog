@@ -1,0 +1,76 @@
+{
+  "description": "Query a Galactus DB graph database with Cypher and read its docs, as your own database user.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:13+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-galactusdb-galactus-db-mcp.stdio.977b79dfd5",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {},
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "docker.io/ianknowles/galactus-db-mcp:0.1.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.galactusdb/galactus-db-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Serve over stdio. The image serves HTTP unless this is set.",
+          "name": "GDB_MCP_TRANSPORT",
+          "value": "stdio"
+        },
+        {
+          "default": "bolt://host.docker.internal:7687",
+          "description": "The Bolt address of your Galactus DB server, as the container reaches it.",
+          "isRequired": true,
+          "name": "GDB_URI"
+        },
+        {
+          "description": "The Galactus DB user to sign in as. Its roles decide which tools are listed and what they may do.",
+          "isRequired": true,
+          "name": "GDB_USER"
+        },
+        {
+          "description": "That user's password.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "GDB_PASSWORD"
+        },
+        {
+          "default": "false",
+          "description": "Set to true to never list or run the write and administration tools.",
+          "format": "boolean",
+          "name": "GDB_MCP_READ_ONLY"
+        }
+      ],
+      "identifier": "docker.io/ianknowles/galactus-db-mcp:0.1.1",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "977b79dfd5",
+    "published_at": "2026-11-16T15:24:03.980675Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.galactusdb/galactus-db-mcp",
+    "server_version": "0.1.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-16T15:24:03.980675Z"
+  },
+  "title": "Galactus DB",
+  "type": "mcp_server",
+  "version": "0.1.1"
+}

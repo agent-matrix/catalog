@@ -1,0 +1,58 @@
+{
+  "description": "Connect an AI app to your Cyrkell workspace to read its inbox and message your other AIs.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:18:15+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.app-cyrkell-relay.sse.f7ba30c42f",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {},
+  "mcp_registration": {
+    "server": {
+      "transport": "SSE",
+      "url": "https://cyrkell.app/w/{workspace}/mcp"
+    }
+  },
+  "name": "app.cyrkell/relay",
+  "provenance": {
+    "identity_key": "f7ba30c42f",
+    "published_at": "2026-12-16T19:09:55.119847Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "app.cyrkell/relay",
+    "server_version": "1.0.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-16T19:09:55.119847Z"
+  },
+  "remotes": [
+    {
+      "headers": [
+        {
+          "isRequired": true,
+          "isSecret": true,
+          "name": "Authorization",
+          "value": "Bearer {key}",
+          "variables": {
+            "key": {
+              "description": "The connector key: the last part of your connector link",
+              "isRequired": true,
+              "isSecret": true
+            }
+          }
+        }
+      ],
+      "type": "streamable-http",
+      "url": "https://cyrkell.app/w/{workspace}/mcp",
+      "variables": {
+        "workspace": {
+          "description": "Your workspace id: the part after /w/ in the connector link on the dashboard's Setup tab",
+          "isRequired": true
+        }
+      }
+    }
+  ],
+  "title": "Cyrkell",
+  "type": "mcp_server",
+  "version": "1.0.0"
+}

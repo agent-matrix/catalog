@@ -1,0 +1,545 @@
+{
+  "description": "Couchbase MCP servers: Operational and Operational Insights clusters.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:43+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-couchbase-mcp-server-couchbase.stdio.dc650bab22",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/couchbase/mcp-server-couchbase",
+    "homepage": "https://github.com/couchbase/mcp-server-couchbase",
+    "repository": "https://github.com/couchbase/mcp-server-couchbase"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "couchbase-mcp-server==1.1.0rc3"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.couchbase/mcp-server-couchbase",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Operational Insights (Enterprise Analytics) endpoint URL, e.g. http://localhost:8095 (local) or https://<host>:18095 (Capella). An HTTP(S) URL, not a couchbase:// connection string.",
+          "format": "string",
+          "name": "CB_OPERATIONAL_INSIGHTS_CONNECTION_STRING"
+        },
+        {
+          "description": "Operational Insights database username. Required for basic authentication.",
+          "format": "string",
+          "name": "CB_OPERATIONAL_INSIGHTS_USERNAME"
+        },
+        {
+          "description": "Operational Insights database password. Required for basic authentication.",
+          "format": "string",
+          "isSecret": true,
+          "name": "CB_OPERATIONAL_INSIGHTS_PASSWORD"
+        },
+        {
+          "description": "Operational Insights CA certificate (trust store) path, used to verify the server certificate over https://.",
+          "format": "string",
+          "name": "CB_OPERATIONAL_INSIGHTS_CA_CERT_PATH"
+        },
+        {
+          "description": "Client certificate path for mTLS: a PEM certificate (paired with the client key path) or a PKCS#12 bundle (.p12/.pfx). Requires an https:// connection string. When set, username/password are ignored.",
+          "format": "string",
+          "name": "CB_OPERATIONAL_INSIGHTS_CLIENT_CERT_PATH"
+        },
+        {
+          "description": "Client private key path (PEM) for mTLS. Leave unset when the client certificate is a PKCS#12 bundle that already contains the key.",
+          "format": "string",
+          "name": "CB_OPERATIONAL_INSIGHTS_CLIENT_KEY_PATH"
+        },
+        {
+          "description": "Decryption password for the client key or PKCS#12 bundle, if it is encrypted. Omit if the file is unencrypted.",
+          "format": "string",
+          "isSecret": true,
+          "name": "CB_OPERATIONAL_INSIGHTS_CLIENT_CERT_PASSWORD"
+        },
+        {
+          "default": "30",
+          "description": "Timeout in seconds for each async query request (start, status, fetch, discard, cancel). For a fetch it covers the whole download, so a result that takes longer than this to read fails. Positive integer, maximum 600; larger values are clamped to 600 with a warning, and any other invalid value is logged as a warning and the default is used. Default is 30.",
+          "format": "number",
+          "name": "CB_MCP_OPERATIONAL_INSIGHTS_ASYNC_QUERY_RESULT_TIMEOUT"
+        },
+        {
+          "description": "Operational Insights read only mode. Set to true to disable write operations: the operational_insights_create_index and operational_insights_cancel_async_query tools are not loaded, and queries that modify data are blocked. Set to false to allow them. Default is true.",
+          "format": "boolean",
+          "name": "CB_MCP_READ_ONLY_MODE"
+        },
+        {
+          "description": "Transport mode for the server (stdio, http or sse). Default is stdio. OAuth is only honored with http.",
+          "format": "string",
+          "name": "CB_MCP_TRANSPORT"
+        },
+        {
+          "description": "Host to run the MCP server on (default: 127.0.0.1). Used only for HTTP and SSE transport modes.",
+          "format": "string",
+          "name": "CB_MCP_HOST"
+        },
+        {
+          "description": "Port to run the MCP server on (default: 8001). Used only for HTTP and SSE transport modes.",
+          "format": "number",
+          "name": "CB_MCP_PORT"
+        },
+        {
+          "description": "Handle each HTTP request without per-session state (default: true when workers > 1, otherwise false). Only honored with the http transport; cannot be combined with CB_MCP_CONFIRMATION_REQUIRED_TOOLS.",
+          "format": "boolean",
+          "name": "CB_MCP_STATELESS_HTTP"
+        },
+        {
+          "description": "Tools to disable. Accepts comma-separated tool names (e.g., 'tool_1,tool_2') or a file path containing one tool name per line.",
+          "format": "string",
+          "name": "CB_MCP_DISABLED_TOOLS"
+        },
+        {
+          "description": "Comma-separated tool names that require user confirmation before execution. Also accepts a file path containing one tool name per line. Requires the MCP client to support elicitation.",
+          "format": "string",
+          "name": "CB_MCP_CONFIRMATION_REQUIRED_TOOLS"
+        },
+        {
+          "description": "Logging level for the MCP server. One of off, debug, info, warning, error. Use 'off' to disable logging entirely. Invalid values fall back to info. Default is info.",
+          "format": "string",
+          "name": "CB_MCP_LOG_LEVEL"
+        },
+        {
+          "description": "Comma-separated list of log destinations. Allowed values: stderr, file. Include 'file' to write per-level log files; include 'stderr' to write to the console. Default is stderr.",
+          "format": "string",
+          "name": "CB_MCP_LOG_SINKS"
+        },
+        {
+          "description": "Base path for the per-level log files. One rotating file is written per level (e.g. mcp_server_operational_insights.info.log, mcp_server_operational_insights.error.log). Only used when 'file' is in CB_MCP_LOG_SINKS. Default is mcp_server_operational_insights.log.",
+          "format": "string",
+          "name": "CB_MCP_LOG_FILE"
+        },
+        {
+          "description": "Global maximum size in MB per-level log file before it rotates, inherited by every level unless overridden by a per-level CB_MCP_LOG_<LEVEL>_ROTATION_MAX_SIZE_MB. A value of 0 is invalid and falls back to the default (1 MB) with a startup warning. Default is 1 (1 MB).",
+          "format": "number",
+          "name": "CB_MCP_LOG_ROTATION_MAX_SIZE_MB"
+        },
+        {
+          "description": "[DEPRECATED] Global rotation size in bytes; use CB_MCP_LOG_ROTATION_MAX_SIZE_MB (MB) instead. Still honored for backward compatibility but ignored when CB_MCP_LOG_ROTATION_MAX_SIZE_MB is also set. A value of 0 is invalid and falls back to the default with a startup warning.",
+          "format": "number",
+          "name": "CB_MCP_LOG_MAX_BYTES"
+        },
+        {
+          "description": "Rotation size in MB for the ERROR log file. Overrides CB_MCP_LOG_ROTATION_MAX_SIZE_MB for ERROR; inherits it when unset. 0 is invalid and falls back to the inherited global with a startup warning.",
+          "format": "number",
+          "name": "CB_MCP_LOG_ERROR_ROTATION_MAX_SIZE_MB"
+        },
+        {
+          "description": "Rotation size in MB for the WARNING log file. Overrides CB_MCP_LOG_ROTATION_MAX_SIZE_MB for WARNING; inherits it when unset. 0 is invalid and falls back to the inherited global with a startup warning.",
+          "format": "number",
+          "name": "CB_MCP_LOG_WARNING_ROTATION_MAX_SIZE_MB"
+        },
+        {
+          "description": "Rotation size in MB for the INFO log file. Overrides CB_MCP_LOG_ROTATION_MAX_SIZE_MB for INFO; inherits it when unset. 0 is invalid and falls back to the inherited global with a startup warning.",
+          "format": "number",
+          "name": "CB_MCP_LOG_INFO_ROTATION_MAX_SIZE_MB"
+        },
+        {
+          "description": "Rotation size in MB for the DEBUG log file. Overrides CB_MCP_LOG_ROTATION_MAX_SIZE_MB for DEBUG; inherits it when unset. 0 is invalid and falls back to the inherited global with a startup warning.",
+          "format": "number",
+          "name": "CB_MCP_LOG_DEBUG_ROTATION_MAX_SIZE_MB"
+        },
+        {
+          "description": "Number of rotated backup files kept per-level log file, excluding the live file. Applies to every level unless overridden per level. Set to 0 to keep only the live file (still capped by the rotation size). Default is 1.",
+          "format": "number",
+          "name": "CB_MCP_LOG_RETENTION_BACKUP_COUNT"
+        },
+        {
+          "description": "Rotated backups kept for the ERROR log file. Overrides CB_MCP_LOG_RETENTION_BACKUP_COUNT for ERROR; inherits it when unset.",
+          "format": "number",
+          "name": "CB_MCP_LOG_ERROR_RETENTION_BACKUP_COUNT"
+        },
+        {
+          "description": "Rotated backups kept for the WARNING log file. Overrides CB_MCP_LOG_RETENTION_BACKUP_COUNT for WARNING; inherits it when unset.",
+          "format": "number",
+          "name": "CB_MCP_LOG_WARNING_RETENTION_BACKUP_COUNT"
+        },
+        {
+          "description": "Rotated backups kept for the INFO log file. Overrides CB_MCP_LOG_RETENTION_BACKUP_COUNT for INFO; inherits it when unset.",
+          "format": "number",
+          "name": "CB_MCP_LOG_INFO_RETENTION_BACKUP_COUNT"
+        },
+        {
+          "description": "Rotated backups kept for the DEBUG log file. Overrides CB_MCP_LOG_RETENTION_BACKUP_COUNT for DEBUG; inherits it when unset.",
+          "format": "number",
+          "name": "CB_MCP_LOG_DEBUG_RETENTION_BACKUP_COUNT"
+        },
+        {
+          "description": "Enable audit logging. Audit output is a separate sink from the CB_MCP_LOG_* operational logs, with a stable schema, its own retention, and events that cannot be filtered out. Default is false. This server emits audit records under its own event block, 0x10000 (65536), so an event id names the server that produced it.",
+          "format": "boolean",
+          "name": "CB_MCP_AUDIT_LOG_ENABLED"
+        },
+        {
+          "description": "Comma-separated audit destinations: console, file, or both. 'console' writes to stderr, never stdout, because stdout carries the JSON-RPC protocol under the stdio transport. Default is console.",
+          "format": "string",
+          "name": "CB_MCP_AUDIT_LOG_SINKS"
+        },
+        {
+          "description": "Path to the audit log file, required when 'file' is in CB_MCP_AUDIT_LOG_SINKS. Each server process writes its own file with the host and process id inserted before the extension (audit.log becomes audit.myhost.1234.log), because a stdio deployment runs one process per client. If the path is missing the server still starts, with the file sink dropped and an error recorded.",
+          "format": "filepath",
+          "name": "CB_MCP_AUDIT_LOG_FILE_PATH"
+        },
+        {
+          "description": "Maximum size in MB the live audit file may reach before it rotates. 0 turns size-based rotation off. Default is 10 MB.",
+          "format": "number",
+          "name": "CB_MCP_AUDIT_LOG_ROTATION_MAX_SIZE_MB"
+        },
+        {
+          "description": "Age the live audit file may reach before it rotates, as <value><unit> where the unit is 'd' (24 hours) or 'w' (7 days) - for example 1d, 30d, 1w, 8w. 0 turns interval-based rotation off. Size and interval are independent: whichever falls due first rotates the file. Default is 1d.",
+          "format": "string",
+          "name": "CB_MCP_AUDIT_LOG_ROTATION_INTERVAL"
+        },
+        {
+          "description": "Number of rotated audit files retained, excluding the live file. Rotated files are gzipped and named with the UTC rotation time. Set to 0 to keep no backups: the live file is truncated at each rotation. Default is 10.",
+          "format": "number",
+          "name": "CB_MCP_AUDIT_LOG_RETENTION_MAX_BACKUPS"
+        },
+        {
+          "description": "Record tool argument values in the audit log. Off by default: there is no redaction in this release, so enabling this writes arguments verbatim, including the full document bodies passed to document-write tools. Review the audit file's retention and access controls before enabling it.",
+          "format": "boolean",
+          "name": "CB_MCP_AUDIT_LOG_TOOL_ARGS"
+        },
+        {
+          "description": "Audit events to suppress, as comma-separated numeric event ids (for example '61490,61492'), or a path to a file with one id per line. Ids are listed in the audit descriptor shipped with the package. Only filterable events can be suppressed: write and security events are always recorded, and an attempt to disable one is refused with a warning.",
+          "format": "string",
+          "name": "CB_MCP_AUDIT_LOG_DISABLED_EVENTS"
+        },
+        {
+          "description": "JWKS endpoint of the identity provider used to verify bearer JWT signatures. Required to enable OAuth, along with CB_MCP_OAUTH_JWT_ISSUER and CB_MCP_OAUTH_JWT_AUDIENCE. Only honored when CB_MCP_TRANSPORT=http.",
+          "format": "string",
+          "name": "CB_MCP_OAUTH_JWT_JWKS_URI"
+        },
+        {
+          "description": "Expected JWT 'iss' claim value. Also advertised as the authorization server in Protected Resource Metadata when CB_MCP_OAUTH_MCP_BASE_URL is set. Required to enable OAuth.",
+          "format": "string",
+          "name": "CB_MCP_OAUTH_JWT_ISSUER"
+        },
+        {
+          "description": "Expected JWT 'aud' claim value. Required to enable OAuth.",
+          "format": "string",
+          "name": "CB_MCP_OAUTH_JWT_AUDIENCE"
+        },
+        {
+          "description": "JWT signing algorithm. One of RS256/384/512, ES256/384/512, PS256/384/512. Default is RS256.",
+          "format": "string",
+          "name": "CB_MCP_OAUTH_JWT_ALGORITHM"
+        },
+        {
+          "description": "Public base URL of this MCP server. When set, the server publishes RFC 9728 Protected Resource Metadata at <base_url>/.well-known/oauth-protected-resource/mcp so PRM-aware clients can discover the authorization server. Optional.",
+          "format": "string",
+          "name": "CB_MCP_OAUTH_MCP_BASE_URL"
+        },
+        {
+          "description": "Override the OAuth scope label the server treats as 'read' access; advertised in PRM and matched against the token's scope/scp claim. Use when your IdP cannot emit the canonical form. Default is couchbase-mcp:read.",
+          "format": "string",
+          "name": "CB_MCP_OAUTH_SCOPE_READ_LABEL"
+        },
+        {
+          "description": "Override the OAuth scope label the server treats as 'write' access; same semantics as CB_MCP_OAUTH_SCOPE_READ_LABEL. Default is couchbase-mcp:write.",
+          "format": "string",
+          "name": "CB_MCP_OAUTH_SCOPE_WRITE_LABEL"
+        }
+      ],
+      "identifier": "couchbase-mcp-server",
+      "packageArguments": [
+        {
+          "description": "Runs the Couchbase Operational Insights MCP server. Fixed; not user-configurable.",
+          "isRequired": true,
+          "type": "positional",
+          "value": "operational-insights",
+          "valueHint": "subcommand"
+        },
+        {
+          "description": "Operational Insights (Enterprise Analytics) endpoint URL, e.g. http://localhost:8095 (local) or https://<host>:18095 (Capella). An HTTP(S) URL, not a couchbase:// connection string.",
+          "format": "string",
+          "name": "--connection-string",
+          "type": "named"
+        },
+        {
+          "description": "Operational Insights database username. Required for basic authentication.",
+          "format": "string",
+          "name": "--username",
+          "type": "named"
+        },
+        {
+          "description": "Operational Insights database password. Required for basic authentication.",
+          "format": "string",
+          "isSecret": true,
+          "name": "--password",
+          "type": "named"
+        },
+        {
+          "description": "Operational Insights CA certificate (trust store) path, used to verify the server certificate over https://.",
+          "format": "string",
+          "name": "--ca-cert-path",
+          "type": "named"
+        },
+        {
+          "description": "Client certificate path for mTLS: a PEM certificate (paired with the client key path) or a PKCS#12 bundle (.p12/.pfx). Requires an https:// connection string. When set, username/password are ignored.",
+          "format": "string",
+          "name": "--client-cert-path",
+          "type": "named"
+        },
+        {
+          "description": "Client private key path (PEM) for mTLS. Leave unset when the client certificate is a PKCS#12 bundle that already contains the key.",
+          "format": "string",
+          "name": "--client-key-path",
+          "type": "named"
+        },
+        {
+          "description": "Decryption password for the client key or PKCS#12 bundle, if it is encrypted. Omit if the file is unencrypted.",
+          "format": "string",
+          "isSecret": true,
+          "name": "--client-cert-password",
+          "type": "named"
+        },
+        {
+          "description": "Operational Insights read only mode. Set to true to disable write operations: the operational_insights_create_index and operational_insights_cancel_async_query tools are not loaded, and queries that modify data are blocked. Set to false to allow them. Default is true.",
+          "format": "boolean",
+          "name": "--read-only-mode",
+          "type": "named"
+        },
+        {
+          "description": "Transport mode for the server (stdio, http or sse). Default is stdio. OAuth is only honored with http.",
+          "format": "string",
+          "name": "--transport",
+          "type": "named"
+        },
+        {
+          "description": "Host to run the MCP server on (default: 127.0.0.1). Used only for HTTP and SSE transport modes.",
+          "format": "string",
+          "name": "--host",
+          "type": "named"
+        },
+        {
+          "description": "Port to run the MCP server on (default: 8001). Used only for HTTP and SSE transport modes.",
+          "format": "number",
+          "name": "--port",
+          "type": "named"
+        },
+        {
+          "description": "Handle each HTTP request without per-session state (default: true when workers > 1, otherwise false). Only honored with the http transport; cannot be combined with --confirmation-required-tools.",
+          "format": "boolean",
+          "name": "--stateless-http",
+          "type": "named"
+        },
+        {
+          "description": "Tools to disable. Accepts comma-separated tool names (e.g., 'tool_1,tool_2') or a file path containing one tool name per line.",
+          "format": "string",
+          "name": "--disabled-tools",
+          "type": "named"
+        },
+        {
+          "description": "Comma-separated tool names that require user confirmation before execution. Also accepts a file path containing one tool name per line. Requires the MCP client to support elicitation.",
+          "format": "string",
+          "name": "--confirmation-required-tools",
+          "type": "named"
+        },
+        {
+          "description": "Logging level for the MCP server. One of off, debug, info, warning, error. Use 'off' to disable logging entirely. Invalid values fall back to info. Default is info.",
+          "format": "string",
+          "name": "--log-level",
+          "type": "named"
+        },
+        {
+          "description": "Comma-separated list of log destinations. Allowed values: stderr, file. Include 'file' to write per-level log files; include 'stderr' to write to the console. Default is stderr.",
+          "format": "string",
+          "name": "--log-sinks",
+          "type": "named"
+        },
+        {
+          "description": "Base path for the per-level log files. One rotating file is written per level (e.g. mcp_server_operational_insights.info.log, mcp_server_operational_insights.error.log). Only used when 'file' is in --log-sinks. Default is mcp_server_operational_insights.log.",
+          "format": "string",
+          "name": "--log-file",
+          "type": "named"
+        },
+        {
+          "description": "Global maximum size in MB per-level log file before it rotates, inherited by every level unless overridden by a per-level --log-<level>-rotation-max-size-mb. A value of 0 is invalid and falls back to the default (1 MB) with a startup warning. Default is 1 (1 MB).",
+          "format": "number",
+          "name": "--log-rotation-max-size-mb",
+          "type": "named"
+        },
+        {
+          "description": "[DEPRECATED] Global rotation size in bytes; use --log-rotation-max-size-mb (MB) instead. Still honored for backward compatibility but ignored when --log-rotation-max-size-mb is also set. A value of 0 is invalid and falls back to the default with a startup warning.",
+          "format": "number",
+          "name": "--log-max-bytes",
+          "type": "named"
+        },
+        {
+          "description": "Rotation size in MB for the ERROR log file. Overrides --log-rotation-max-size-mb for ERROR; inherits it when unset. 0 is invalid and falls back to the inherited global with a startup warning.",
+          "format": "number",
+          "name": "--log-error-rotation-max-size-mb",
+          "type": "named"
+        },
+        {
+          "description": "Rotation size in MB for the WARNING log file. Overrides --log-rotation-max-size-mb for WARNING; inherits it when unset. 0 is invalid and falls back to the inherited global with a startup warning.",
+          "format": "number",
+          "name": "--log-warning-rotation-max-size-mb",
+          "type": "named"
+        },
+        {
+          "description": "Rotation size in MB for the INFO log file. Overrides --log-rotation-max-size-mb for INFO; inherits it when unset. 0 is invalid and falls back to the inherited global with a startup warning.",
+          "format": "number",
+          "name": "--log-info-rotation-max-size-mb",
+          "type": "named"
+        },
+        {
+          "description": "Rotation size in MB for the DEBUG log file. Overrides --log-rotation-max-size-mb for DEBUG; inherits it when unset. 0 is invalid and falls back to the inherited global with a startup warning.",
+          "format": "number",
+          "name": "--log-debug-rotation-max-size-mb",
+          "type": "named"
+        },
+        {
+          "description": "Number of rotated backup files kept per-level log file, excluding the live file. Applies to every level unless overridden per level. Set to 0 to keep only the live file (still capped by the rotation size). Default is 1.",
+          "format": "number",
+          "name": "--log-retention-backup-count",
+          "type": "named"
+        },
+        {
+          "description": "Rotated backups kept for the ERROR log file. Overrides --log-retention-backup-count for ERROR; inherits it when unset.",
+          "format": "number",
+          "name": "--log-error-retention-backup-count",
+          "type": "named"
+        },
+        {
+          "description": "Rotated backups kept for the WARNING log file. Overrides --log-retention-backup-count for WARNING; inherits it when unset.",
+          "format": "number",
+          "name": "--log-warning-retention-backup-count",
+          "type": "named"
+        },
+        {
+          "description": "Rotated backups kept for the INFO log file. Overrides --log-retention-backup-count for INFO; inherits it when unset.",
+          "format": "number",
+          "name": "--log-info-retention-backup-count",
+          "type": "named"
+        },
+        {
+          "description": "Rotated backups kept for the DEBUG log file. Overrides --log-retention-backup-count for DEBUG; inherits it when unset.",
+          "format": "number",
+          "name": "--log-debug-retention-backup-count",
+          "type": "named"
+        },
+        {
+          "description": "JWKS endpoint of the identity provider used to verify bearer JWT signatures. Required to enable OAuth, along with --oauth-issuer and --oauth-audience. Only honored when --transport=http.",
+          "format": "string",
+          "name": "--oauth-jwks-uri",
+          "type": "named"
+        },
+        {
+          "description": "Expected JWT 'iss' claim value. Also advertised as the authorization server in Protected Resource Metadata when --oauth-mcp-base-url is set. Required to enable OAuth.",
+          "format": "string",
+          "name": "--oauth-issuer",
+          "type": "named"
+        },
+        {
+          "description": "Expected JWT 'aud' claim value. Required to enable OAuth.",
+          "format": "string",
+          "name": "--oauth-audience",
+          "type": "named"
+        },
+        {
+          "description": "JWT signing algorithm. One of RS256/384/512, ES256/384/512, PS256/384/512. Default is RS256.",
+          "format": "string",
+          "name": "--oauth-algorithm",
+          "type": "named"
+        },
+        {
+          "description": "Public base URL of this MCP server. When set, the server publishes RFC 9728 Protected Resource Metadata at <base_url>/.well-known/oauth-protected-resource/mcp so PRM-aware clients can discover the authorization server. Optional.",
+          "format": "string",
+          "name": "--oauth-mcp-base-url",
+          "type": "named"
+        },
+        {
+          "description": "Override the OAuth scope label the server treats as 'read' access; advertised in PRM and matched against the token's scope/scp claim. Use when your IdP cannot emit the canonical form. Default is couchbase-mcp:read.",
+          "format": "string",
+          "name": "--oauth-scope-read-label",
+          "type": "named"
+        },
+        {
+          "description": "Override the OAuth scope label the server treats as 'write' access; same semantics as --oauth-scope-read-label. Default is couchbase-mcp:write.",
+          "format": "string",
+          "name": "--oauth-scope-write-label",
+          "type": "named"
+        },
+        {
+          "description": "Enable audit logging. Audit output is a separate sink from the CB_MCP_LOG_* operational logs, with a stable schema, its own retention, and events that cannot be filtered out. Default is false. This server emits audit records under its own event block, 0x10000 (65536), so an event id names the server that produced it.",
+          "format": "boolean",
+          "name": "--audit-log-enabled",
+          "type": "named"
+        },
+        {
+          "description": "Comma-separated audit destinations: console, file, or both. 'console' writes to stderr, never stdout, because stdout carries the JSON-RPC protocol under the stdio transport. Default is console.",
+          "format": "boolean",
+          "name": "--audit-log-sinks",
+          "type": "named"
+        },
+        {
+          "description": "Path to the audit log file, required when 'file' is in CB_MCP_AUDIT_LOG_SINKS. Each server process writes its own file with the host and process id inserted before the extension (audit.log becomes audit.myhost.1234.log), because a stdio deployment runs one process per client. If the path is missing the server still starts, with the file sink dropped and an error recorded.",
+          "format": "boolean",
+          "name": "--audit-log-file-path",
+          "type": "named"
+        },
+        {
+          "description": "Maximum size in MB the live audit file may reach before it rotates. 0 turns size-based rotation off. Default is 10 MB.",
+          "format": "boolean",
+          "name": "--audit-log-rotation-max-size-mb",
+          "type": "named"
+        },
+        {
+          "description": "Age the live audit file may reach before it rotates, as <value><unit> where the unit is 'd' (24 hours) or 'w' (7 days) - for example 1d, 30d, 1w, 8w. 0 turns interval-based rotation off. Size and interval are independent: whichever falls due first rotates the file. Default is 1d.",
+          "format": "boolean",
+          "name": "--audit-log-rotation-interval",
+          "type": "named"
+        },
+        {
+          "description": "Number of rotated audit files retained, excluding the live file. Rotated files are gzipped and named with the UTC rotation time. Set to 0 to keep no backups: the live file is truncated at each rotation. Default is 10.",
+          "format": "boolean",
+          "name": "--audit-log-retention-max-backups",
+          "type": "named"
+        },
+        {
+          "description": "Record tool argument values in the audit log. Off by default: there is no redaction in this release, so enabling this writes arguments verbatim, including the full document bodies passed to document-write tools. Review the audit file's retention and access controls before enabling it.",
+          "format": "boolean",
+          "name": "--audit-log-tool-args",
+          "type": "named"
+        },
+        {
+          "description": "Audit events to suppress, as comma-separated numeric event ids (for example '61490,61492'), or a path to a file with one id per line. Ids are listed in the audit descriptor shipped with the package. Only filterable events can be suppressed: write and security events are always recorded, and an attempt to disable one is refused with a warning.",
+          "format": "boolean",
+          "name": "--audit-log-disabled-events",
+          "type": "named"
+        }
+      ],
+      "registryType": "pypi",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.1.0rc3"
+    }
+  ],
+  "provenance": {
+    "identity_key": "dc650bab22",
+    "published_at": "2026-10-30T12:16:15.229922Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.couchbase/mcp-server-couchbase",
+    "server_version": "1.1.0rc3",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-30T12:16:15.229922Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "1.1.0rc3"
+}

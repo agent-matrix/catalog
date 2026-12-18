@@ -1,0 +1,80 @@
+{
+  "description": "Thirteen culinary & astrological tools: transits, ingredients, recipes, synastry, pantry & swaps.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:17+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-gregcastro23-alchm-kitchen.stdio.34c49938c1",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/gregcastro23/WhatToEatNext",
+    "homepage": "https://github.com/gregcastro23/WhatToEatNext",
+    "repository": "https://github.com/gregcastro23/WhatToEatNext"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@alchm/mcp-server@1.5.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.gregcastro23/alchm-kitchen",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Optional alchm.kitchen API key (mint at https://alchm.kitchen/profile/api-keys). Without DATABASE_URL the server forwards each call to the hosted endpoint, which validates the key and applies billing. Without a key, read tools run locally in demo mode; reflection publication requires a key.",
+          "isSecret": true,
+          "name": "MCP_USER_API_KEY"
+        },
+        {
+          "description": "Alias for MCP_USER_API_KEY, supported in sanitized Planetary Agents client environments.",
+          "isSecret": true,
+          "name": "ALCHM_MCP_USER_API_KEY"
+        },
+        {
+          "description": "Operator-only PostgreSQL connection string. Setting it runs the tools in-process and validates keys and ESMS billing locally; leave it unset to use the hosted service (with a key) or demo mode (without).",
+          "isSecret": true,
+          "name": "DATABASE_URL"
+        },
+        {
+          "description": "Optional. auto (the default): with an API key and no DATABASE_URL the server forwards to the hosted endpoint, otherwise it runs in-process. remote: always forward to the hosted endpoint, even if an unrelated DATABASE_URL is set in the environment (needs MCP_USER_API_KEY). local: always run in-process (with a key and no DATABASE_URL, tool calls still go to the hosted REST endpoint under ALCHM_MCP_BACKEND_URL).",
+          "name": "ALCHM_MCP_MODE"
+        },
+        {
+          "description": "Optional. The hosted MCP endpoint a key-only install forwards to, and the place your API key is sent: set it only to a host you trust. Defaults to https://alchm.kitchen/api/mcp; must be https (http is accepted only for localhost).",
+          "name": "ALCHM_MCP_REMOTE_URL"
+        },
+        {
+          "description": "Backend origin serving /api/astrologize. Bundled artifacts default to https://alchm.kitchen; source runs default to http://localhost:3000. It is also where the in-process server sends a keyed tool call when it has no database (ALCHM_MCP_MODE=local), so it is where your API key goes then: https, or http only for localhost, 127.0.0.1 and [::1], without credentials, a query string or a fragment.",
+          "name": "ALCHM_MCP_BACKEND_URL"
+        }
+      ],
+      "identifier": "@alchm/mcp-server",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.5.2"
+    }
+  ],
+  "provenance": {
+    "identity_key": "34c49938c1",
+    "published_at": "2026-11-10T21:50:23.50078Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.gregcastro23/alchm-kitchen",
+    "server_version": "1.5.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-10T21:50:23.50078Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "1.5.2"
+}

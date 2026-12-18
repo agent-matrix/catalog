@@ -1,0 +1,100 @@
+{
+  "description": "Debug Kafka from an agent: find messages, measure consumer lag, unblock consumers, compare clusters.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:58+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-denizgursoy-kafka-mcp.stdio.ea1dc2a851",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/denizgursoy/kafka-mcp",
+    "homepage": "https://github.com/denizgursoy/kafka-mcp",
+    "repository": "https://github.com/denizgursoy/kafka-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Mount your kafka-mcp.yaml into the container, read-only",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={config_file},dst=/config/kafka-mcp.yaml,readonly",
+            "variables": {
+              "config_file": {
+                "description": "Path to your kafka-mcp.yaml: the clusters to connect to and the endpoints to expose",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/denizgursoy/kafka-mcp:v0.2.5"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.denizgursoy/kafka-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Where the mounted configuration is read from inside the container",
+          "name": "CONFIG_FILE",
+          "value": "/config/kafka-mcp.yaml"
+        }
+      ],
+      "identifier": "ghcr.io/denizgursoy/kafka-mcp:v0.2.5",
+      "packageArguments": [
+        {
+          "description": "Serve over stdio instead of the image's default HTTP mode",
+          "type": "positional",
+          "value": "--server=false"
+        },
+        {
+          "description": "Endpoint from the file to serve. Required when the file defines more than one",
+          "name": "--endpoint",
+          "type": "named"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Mount your kafka-mcp.yaml into the container, read-only",
+          "isRequired": true,
+          "name": "--mount",
+          "type": "named",
+          "value": "type=bind,src={config_file},dst=/config/kafka-mcp.yaml,readonly",
+          "variables": {
+            "config_file": {
+              "description": "Path to your kafka-mcp.yaml: the clusters to connect to and the endpoints to expose",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "ea1dc2a851",
+    "published_at": "2026-10-23T11:45:40.391379Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.denizgursoy/kafka-mcp",
+    "server_version": "0.2.5",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-23T11:45:40.391379Z"
+  },
+  "title": "Kafka MCP",
+  "type": "mcp_server",
+  "version": "0.2.5"
+}

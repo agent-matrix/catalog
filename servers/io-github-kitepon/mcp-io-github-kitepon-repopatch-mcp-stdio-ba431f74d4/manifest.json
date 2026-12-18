@@ -1,0 +1,70 @@
+{
+  "description": "Write-scoped GitHub MCP (5 tools) for targeted diff commits on feature branches and draft PRs.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:38+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-kitepon-repopatch-mcp.stdio.ba431f74d4",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/kitepon/repopatch-mcp",
+    "homepage": "https://github.com/kitepon/repopatch-mcp",
+    "repository": "https://github.com/kitepon/repopatch-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/kitepon/repopatch-mcp:0.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.kitepon/repopatch-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Comma-separated allowlist of owner/name or owner/* repositories (empty refuses all)",
+          "isRequired": true,
+          "name": "ALLOWED_REPOS"
+        },
+        {
+          "description": "SHA-256 hex digest of the shared Bearer token",
+          "isRequired": true,
+          "name": "REPOPATCH_TOKEN_SHA256"
+        },
+        {
+          "description": "Write-scoped fine-grained PAT (Contents: R/W, Pull requests: R/W)",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "GITHUB_TOKEN"
+        }
+      ],
+      "identifier": "ghcr.io/kitepon/repopatch-mcp:0.1.0",
+      "registryType": "oci",
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://127.0.0.1:39231/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "ba431f74d4",
+    "published_at": "2026-12-06T10:07:07.409826Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.kitepon/repopatch-mcp",
+    "server_version": "0.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-06T10:07:07.409826Z"
+  },
+  "title": "RepoPatch",
+  "type": "mcp_server",
+  "version": "0.1.0"
+}

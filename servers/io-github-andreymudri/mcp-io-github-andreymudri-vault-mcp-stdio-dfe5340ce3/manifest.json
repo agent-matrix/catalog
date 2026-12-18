@@ -1,0 +1,100 @@
+{
+  "description": "Long-term memory for a coding agent: searches your Obsidian vault and cites path:line.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:17+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-andreymudri-vault-mcp.stdio.dfe5340ce3",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/andreymudri/vault-mcp",
+    "homepage": "https://github.com/andreymudri/vault-mcp",
+    "repository": "https://github.com/andreymudri/vault-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@andreymudri/vault-mcp@0.6.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.andreymudri/vault-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Absolute path to the root folder of the Obsidian vault to serve. Required; the server exits with a message on stderr without it.",
+          "format": "filepath",
+          "isRequired": true,
+          "name": "VAULT_PATH"
+        },
+        {
+          "description": "Language the server speaks in tool descriptions and errors: 'en' (default) or 'pt'. It never changes what is written into the vault \u2014 commit subjects and section names follow the vault.",
+          "format": "string",
+          "name": "VAULT_LANG"
+        },
+        {
+          "description": "Set to 1 to git push after each write's commit. Off by default: it is the only thing this server does that leaves the machine. A failed push is reported as a warning, never rolled back.",
+          "format": "string",
+          "name": "VAULT_AUTO_PUSH"
+        },
+        {
+          "description": "Set to 1 to publish only the read tools: nothing in the vault can be written, moved or deleted through this server. A value that is neither a yes nor a no is treated as 1.",
+          "format": "string",
+          "name": "VAULT_READ_ONLY"
+        },
+        {
+          "description": "Tool names not to publish, separated by commas or spaces, e.g. vault_delete,vault_move.",
+          "format": "string",
+          "name": "VAULT_DISABLED_TOOLS"
+        },
+        {
+          "description": "How much the server writes to stderr, one JSON object per line: silent, error, warn (default), info or debug. The same events reach the client through the MCP logging capability.",
+          "format": "string",
+          "name": "VAULT_LOG_LEVEL"
+        },
+        {
+          "description": "Files larger than this many bytes are left out of the index and reported as a diagnostic. Default 5242880 (5 MB).",
+          "format": "number",
+          "name": "VAULT_MAX_NOTE_BYTES"
+        },
+        {
+          "description": "How long a write waits for another process writing the same vault before it is refused. Default 30000.",
+          "format": "number",
+          "name": "VAULT_LOCK_TIMEOUT_MS"
+        },
+        {
+          "description": "How long a scan of the vault is reused before the files are looked at again, in milliseconds. Unset is adaptive: never for a small vault, up to 2000 for a large one. 0 scans on every call.",
+          "format": "number",
+          "name": "VAULT_SCAN_TTL_MS"
+        }
+      ],
+      "identifier": "@andreymudri/vault-mcp",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.6.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "dfe5340ce3",
+    "published_at": "2026-11-23T13:25:40.325536Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.andreymudri/vault-mcp",
+    "server_version": "0.6.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-23T13:25:40.325536Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "0.6.0"
+}

@@ -1,0 +1,67 @@
+{
+  "description": "Self-host your Obsidian vaults: a web UI for you, MCP for your AI agents. No Obsidian, no plugins.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:10+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-BatterWorks-hatchdoor.stdio.cc9ecc228e",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/BatterWorks/Hatchdoor",
+    "homepage": "https://github.com/BatterWorks/Hatchdoor",
+    "repository": "https://github.com/BatterWorks/Hatchdoor"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "docker.io/battermanz/hatchdoor:2.8.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.BatterWorks/hatchdoor",
+  "packages": [
+    {
+      "identifier": "docker.io/battermanz/hatchdoor:2.8.1",
+      "registryType": "oci",
+      "transport": {
+        "headers": [
+          {
+            "description": "The MCP password from Settings, Agent access (MCP). Agent access is off by default and starts read-only.",
+            "isRequired": true,
+            "isSecret": true,
+            "name": "Authorization",
+            "value": "Bearer {mcp_password}",
+            "variables": {
+              "mcp_password": {
+                "description": "Hatchdoor MCP password",
+                "isRequired": true,
+                "isSecret": true
+              }
+            }
+          }
+        ],
+        "type": "streamable-http",
+        "url": "http://localhost:42824/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "cc9ecc228e",
+    "published_at": "2026-10-12T06:26:39.910097Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.BatterWorks/hatchdoor",
+    "server_version": "2.8.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-12T06:26:39.910097Z"
+  },
+  "title": "Hatchdoor",
+  "type": "mcp_server",
+  "version": "2.8.1"
+}

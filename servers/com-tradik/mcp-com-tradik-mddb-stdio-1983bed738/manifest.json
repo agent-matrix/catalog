@@ -1,0 +1,104 @@
+{
+  "description": "Embedded knowledge base with 116 MCP tools, hybrid BM25+vector search and RAG. One Go binary.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:19:29+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.com-tradik-mddb.stdio.1983bed738",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/tradik/mddb",
+    "homepage": "https://github.com/tradik/mddb",
+    "repository": "https://github.com/tradik/mddb"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Reach an MDDB server already running on this host",
+            "name": "--network",
+            "type": "named",
+            "value": "host"
+          },
+          {
+            "description": "Where the database file lives between runs",
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{volume}:/app/data",
+            "variables": {
+              "volume": {
+                "default": "mddb-data",
+                "description": "Named Docker volume or host path for the database"
+              }
+            }
+          },
+          "docker.io/tradik/mddb:2.19.14"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "com.tradik/mddb",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Serve MCP on stdin/stdout instead of the HTTP listener",
+          "isRequired": true,
+          "name": "MDDB_MCP_STDIO",
+          "value": "true"
+        },
+        {
+          "default": "all",
+          "description": "Comma-separated toolsets to expose (search, code, documents, ingest, memory, schema, admin, geo, automation, webhooks, wordpress)",
+          "name": "MDDB_MCP_TOOLSETS"
+        }
+      ],
+      "identifier": "docker.io/tradik/mddb:2.19.14",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Reach an MDDB server already running on this host",
+          "name": "--network",
+          "type": "named",
+          "value": "host"
+        },
+        {
+          "description": "Where the database file lives between runs",
+          "isRequired": true,
+          "name": "-v",
+          "type": "named",
+          "value": "{volume}:/app/data",
+          "variables": {
+            "volume": {
+              "default": "mddb-data",
+              "description": "Named Docker volume or host path for the database"
+            }
+          }
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "1983bed738",
+    "published_at": "2026-11-30T21:43:19.900196Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "com.tradik/mddb",
+    "server_version": "2.19.14",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-30T21:43:19.900196Z"
+  },
+  "title": "MDDB",
+  "type": "mcp_server",
+  "version": "2.19.14"
+}

@@ -1,0 +1,87 @@
+{
+  "description": "Rent and manage ipvolt mobile proxies locally with an API key, or try a no-key sandbox; proxy docs.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:28+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-ipvolt-proxy-toolkit.stdio.0137399d61",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/ipvolt/proxy-toolkit-mcp",
+    "homepage": "https://github.com/ipvolt/proxy-toolkit-mcp",
+    "repository": "https://github.com/ipvolt/proxy-toolkit-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@ipvolt/proxy-toolkit-mcp@0.3.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.ipvolt/proxy-toolkit",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "choices": [
+            "0",
+            "1"
+          ],
+          "default": "0",
+          "description": "Optional local route diagnostic. Set 1 only when you want the extra tool to make a bounded request through your configured proxy.",
+          "format": "string",
+          "name": "IPVOLT_ENABLE_ROUTE_CHECK"
+        },
+        {
+          "description": "Private HTTP proxy URL, required only when the local route diagnostic is enabled. Supply through the client's local secret environment; never as a tool argument.",
+          "format": "string",
+          "isSecret": true,
+          "name": "IPVOLT_PROXY_URL"
+        },
+        {
+          "description": "Optional ipvolt API key for the seven local account tools: stock, balance, rentals and IP rotation; renting and extending spend the prepaid balance after a confirmation step. Leave unset for the four public tools only.",
+          "format": "string",
+          "isSecret": true,
+          "name": "IPVOLT_API_KEY"
+        },
+        {
+          "choices": [
+            "0",
+            "1"
+          ],
+          "default": "0",
+          "description": "Optional sandbox. Set 1, without IPVOLT_API_KEY or the route diagnostic, to try the seven account tools on a simulated account: sample stock, a pretend balance and rentals that connect to nothing. It sends no request and charges nothing.",
+          "format": "string",
+          "name": "IPVOLT_SANDBOX"
+        }
+      ],
+      "identifier": "@ipvolt/proxy-toolkit-mcp",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.3.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "0137399d61",
+    "published_at": "2026-11-23T19:01:14.426252Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.ipvolt/proxy-toolkit",
+    "server_version": "0.3.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-23T19:01:14.426252Z"
+  },
+  "title": "ipvolt Proxy Toolkit",
+  "type": "mcp_server",
+  "version": "0.3.1"
+}

@@ -1,0 +1,98 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/btsouth/toolport-gateway:v2.4.7"
+      }
+    }
+  ],
+  "description": "Check every coding agent for plaintext secrets and MCP drift. Local MCP gateway and desktop app.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:30+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/btsouth/toolport",
+  "id": "tool.io-github-btsouth-toolport.5a27db158d",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/btsouth/toolport",
+    "homepage": "https://github.com/btsouth/toolport",
+    "repository": "https://github.com/btsouth/toolport"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Check every coding agent for plaintext secrets and MCP drift. Local MCP gateway and desktop app.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.btsouth/toolport",
+      "request_type": "POST",
+      "url": "https://github.com/btsouth/toolport"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Keep stdin open for the stdio transport",
+            "name": "-i",
+            "type": "named"
+          },
+          {
+            "description": "Remove the container when the client disconnects",
+            "name": "--rm",
+            "type": "named"
+          },
+          {
+            "description": "Run the gateway on stdio instead of the image's default HTTP mode",
+            "name": "--entrypoint",
+            "type": "named",
+            "value": "toolport-gateway"
+          },
+          {
+            "description": "Volume holding registry.json, logs and gateway state. Setup: https://github.com/btsouth/toolport/blob/main/docs/headless.md#run-from-an-mcp-client-stdio",
+            "name": "-v",
+            "type": "named",
+            "value": "toolport-gateway-data:/data"
+          },
+          "ghcr.io/btsouth/toolport-gateway:v2.4.7"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.btsouth/toolport",
+  "provenance": {
+    "identity_key": "5069855787",
+    "promoted_from": "mcp.io-github-btsouth-toolport.stdio.5069855787",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.btsouth/toolport",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-btsouth-toolport.stdio.5069855787",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/btsouth/toolport",
+  "summary": "Check every coding agent for plaintext secrets and MCP drift. Local MCP gateway and desktop app.",
+  "tags": [
+    "check",
+    "coding",
+    "drift",
+    "every",
+    "plaintext",
+    "secrets",
+    "toolport"
+  ],
+  "title": "Toolport",
+  "type": "tool",
+  "version": "2.4.7"
+}

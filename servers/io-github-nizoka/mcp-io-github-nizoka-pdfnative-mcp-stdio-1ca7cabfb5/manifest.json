@@ -1,0 +1,147 @@
+{
+  "description": "PDF MCP server: PDF/A, PDF/X-4, PAdES (LTV), forms, 32 scripts, JPEG 2000, spot colours. 28 tools",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:41+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Nizoka-pdfnative-mcp.stdio.1ca7cabfb5",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/Nizoka/pdfnative-mcp",
+    "homepage": "https://github.com/Nizoka/pdfnative-mcp",
+    "repository": "https://github.com/Nizoka/pdfnative-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          {
+            "type": "positional",
+            "value": "-y",
+            "valueHint": "skip-confirm"
+          },
+          {
+            "type": "positional",
+            "value": "pdfnative-mcp",
+            "valueHint": "package"
+          },
+          "pdfnative-mcp@1.8.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Nizoka/pdfnative-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Absolute path of a sandboxed directory where outputMode='file' may write PDFs. Unset: every tool returns base64 only (file output disabled).",
+          "format": "filepath",
+          "name": "PDFNATIVE_MCP_OUTPUT_DIR"
+        },
+        {
+          "description": "Optional public base URL of PDFNATIVE_MCP_OUTPUT_DIR when the operator serves it over HTTP (e.g. https://files.example.com/pdf/). File-mode results then carry url (base + sandbox-relative path, percent-encoded) and name it instead of the host path. Absolute http(s) URL, no credentials, query or fragment; requires PDFNATIVE_MCP_OUTPUT_DIR; invalid value refuses to start. Never requested by the server.",
+          "name": "PDFNATIVE_MCP_OUTPUT_BASE_URL"
+        },
+        {
+          "description": "Opt-in content-addressed response cache directory (SHA-256 keyed, 1h TTL, 256 MiB LRU, plaintext at rest). Never caches encrypt/decrypt, sign, timestamp, add_ltv, update_metadata, encrypted builds or file output.",
+          "format": "filepath",
+          "name": "PDFNATIVE_MCP_CACHE_DIR"
+        },
+        {
+          "description": "Optional operator font sandbox: absolute path of a directory of .ttf / .otf files (at most 64, 16 MiB each), each parsed by the engine and registered at boot under the slug of its file name; tools name one with the font input (FONT_NOT_FOUND otherwise). An invalid directory or file refuses to start. Never a path from a tool argument.",
+          "format": "filepath",
+          "name": "PDFNATIVE_MCP_FONT_DIR"
+        },
+        {
+          "description": "Serve Streamable HTTP on this loopback port instead of stdio (MCP 2026-07-28, stateless). Unauthenticated unless PDFNATIVE_MCP_HTTP_TOKEN is set.",
+          "format": "number",
+          "name": "PDFNATIVE_MCP_PORT"
+        },
+        {
+          "description": "Opt-in bearer token for the HTTP transport (>= 16 chars, no whitespace). When set, /mcp requires 'Authorization: Bearer <token>' or answers 401. Never logged.",
+          "isSecret": true,
+          "name": "PDFNATIVE_MCP_HTTP_TOKEN"
+        },
+        {
+          "description": "Per-stream FlateDecode decompression cap in bytes (zip-bomb mitigation; default 104857600 = 100 MiB). Integer >= 1024; an invalid value refuses to start the server.",
+          "format": "number",
+          "name": "PDFNATIVE_MCP_MAX_INFLATE_BYTES"
+        },
+        {
+          "description": "ISO 8601 instant with a time zone (e.g. 2026-01-01T00:00:00Z) pinned as the creation date of every generated document: reproducible bytes on any host. A call's own creationDate still wins. An invalid value refuses to start the server.",
+          "name": "PDFNATIVE_MCP_CREATION_DATE"
+        },
+        {
+          "description": "reproducible-builds.org convention: integer seconds since the Unix epoch, used as the pinned creation date when PDFNATIVE_MCP_CREATION_DATE is unset. An invalid value refuses to start the server.",
+          "format": "number",
+          "name": "SOURCE_DATE_EPOCH"
+        },
+        {
+          "description": "http(s) URL of the RFC 3161 timestamp authority used by sign_pdf timestamp=true and timestamp_pdf (PAdES B-T / B-LTA). Unset: those calls fail with TSA_NOT_CONFIGURED and no network request is made. Tool arguments can never supply a URL.",
+          "name": "PDFNATIVE_MCP_TSA_URL"
+        },
+        {
+          "description": "Optional Authorization header value sent to the TSA (e.g. 'Basic ...' or 'Bearer ...'). Never logged or echoed.",
+          "isSecret": true,
+          "name": "PDFNATIVE_MCP_TSA_AUTH"
+        },
+        {
+          "choices": [
+            "ocsp",
+            "crl",
+            "ocsp,crl"
+          ],
+          "description": "'ocsp', 'crl' or 'ocsp,crl': enables online revocation collection for add_ltv mode='online' (PAdES B-LT). Unset: that mode fails with REVOCATION_NOT_CONFIGURED; mode='offline' stays fully offline. Requires PDFNATIVE_MCP_NETWORK_ALLOWED_HOSTS.",
+          "name": "PDFNATIVE_MCP_REVOCATION"
+        },
+        {
+          "description": "Comma-separated allow-list of OCSP / CRL responder hosts ('host', 'host:port' or '*.suffix'). Mandatory when PDFNATIVE_MCP_REVOCATION is set: responder URLs found in certificates are fetched only if the host matches (http(s) only, no credentials, no redirects, internal addresses rejected unless listed verbatim).",
+          "name": "PDFNATIVE_MCP_NETWORK_ALLOWED_HOSTS"
+        },
+        {
+          "description": "Per-request timeout for TSA / OCSP / CRL calls in milliseconds, 1000-120000 (default 10000).",
+          "format": "number",
+          "name": "PDFNATIVE_MCP_NETWORK_TIMEOUT_MS"
+        }
+      ],
+      "identifier": "pdfnative-mcp",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeArguments": [
+        {
+          "type": "positional",
+          "value": "-y",
+          "valueHint": "skip-confirm"
+        },
+        {
+          "type": "positional",
+          "value": "pdfnative-mcp",
+          "valueHint": "package"
+        }
+      ],
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.8.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "1ca7cabfb5",
+    "published_at": "2026-11-01T15:29:53.12679Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Nizoka/pdfnative-mcp",
+    "server_version": "1.8.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-01T15:29:53.12679Z"
+  },
+  "title": "pdfnative MCP \u2014 PDF generation, PAdES signing & introspection",
+  "type": "mcp_server",
+  "version": "1.8.0"
+}

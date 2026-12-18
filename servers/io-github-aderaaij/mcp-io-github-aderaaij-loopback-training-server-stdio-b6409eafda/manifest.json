@@ -1,0 +1,65 @@
+{
+  "description": "Self-hosted running coach: reads Apple Health history, writes plans, sends workouts to Apple Watch.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:11+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-aderaaij-loopback-training-server.stdio.b6409eafda",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/aderaaij/loopback-training-server",
+    "homepage": "https://github.com/aderaaij/loopback-training-server",
+    "repository": "https://github.com/aderaaij/loopback-training-server"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/aderaaij/loopback-training-server:0.1.46"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.aderaaij/loopback-training-server",
+  "packages": [
+    {
+      "identifier": "ghcr.io/aderaaij/loopback-training-server:0.1.46",
+      "registryType": "oci",
+      "transport": {
+        "headers": [
+          {
+            "description": "A coach token from the dashboard (Settings, AI coach, Connect). Leave it out to sign in with OAuth instead, as Claude and ChatGPT do.",
+            "isSecret": true,
+            "name": "Authorization",
+            "value": "Bearer {token}",
+            "variables": {
+              "token": {
+                "description": "Coach token from your Loopback dashboard, starting with tapi_",
+                "isSecret": true
+              }
+            }
+          }
+        ],
+        "type": "streamable-http",
+        "url": "http://localhost:8001/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "b6409eafda",
+    "published_at": "2026-12-14T11:28:00.580972Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.aderaaij/loopback-training-server",
+    "server_version": "0.1.46",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-14T11:28:00.580972Z"
+  },
+  "title": "Loopback Running Coach",
+  "type": "mcp_server",
+  "version": "0.1.46"
+}

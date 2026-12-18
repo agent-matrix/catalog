@@ -1,0 +1,98 @@
+{
+  "description": "Minimal Jira Cloud MCP server: broad reads, a narrow 3-tool write surface, optional read-only mode.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:42+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-proprock-jira-mini-mcp.stdio.9622e4fff4",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/proprock/jira-mini-mcp",
+    "homepage": "https://github.com/proprock/jira-mini-mcp",
+    "repository": "https://github.com/proprock/jira-mini-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "jira-mini-mcp==1.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.proprock/jira-mini-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Your Jira Cloud site, e.g. https://example.atlassian.net",
+          "format": "string",
+          "isRequired": true,
+          "name": "JIRA_BASE_URL"
+        },
+        {
+          "description": "api_token (default) or oauth; oauth needs an OAuth 2.0 (3LO) app and a one-time `jira-mini-mcp login`",
+          "format": "string",
+          "name": "JIRA_AUTH_METHOD"
+        },
+        {
+          "description": "The email your Jira API token belongs to (JIRA_AUTH_METHOD=api_token)",
+          "format": "string",
+          "name": "JIRA_EMAIL"
+        },
+        {
+          "description": "A Jira Cloud API token (JIRA_AUTH_METHOD=api_token)",
+          "format": "string",
+          "isSecret": true,
+          "name": "JIRA_API_TOKEN"
+        },
+        {
+          "description": "Client ID of your OAuth 2.0 (3LO) app (JIRA_AUTH_METHOD=oauth)",
+          "format": "string",
+          "name": "JIRA_OAUTH_CLIENT_ID"
+        },
+        {
+          "description": "Secret of your OAuth 2.0 (3LO) app (JIRA_AUTH_METHOD=oauth)",
+          "format": "string",
+          "isSecret": true,
+          "name": "JIRA_OAUTH_CLIENT_SECRET"
+        },
+        {
+          "description": "Set to true, 1, or on to register only the six read tools and withhold the three write tools",
+          "format": "string",
+          "name": "READ_ONLY_MODE"
+        },
+        {
+          "description": "Comma-separated tool names that return content only, without structuredContent",
+          "format": "string",
+          "name": "DISABLE_STRUCTURED_OUTPUT"
+        }
+      ],
+      "identifier": "jira-mini-mcp",
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.1.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "9622e4fff4",
+    "published_at": "2026-09-19T19:54:18.39699Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.proprock/jira-mini-mcp",
+    "server_version": "1.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-09-19T19:54:18.39699Z"
+  },
+  "title": "jira-mini-mcp",
+  "type": "mcp_server",
+  "version": "1.1.0"
+}

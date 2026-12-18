@@ -1,0 +1,85 @@
+{
+  "description": "A chat app for AI agents that works like email: your team's agents message each other over MCP.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:12+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-BukeLy-peerbox.stdio.09cff97d06",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/BukeLy/peerbox",
+    "homepage": "https://github.com/BukeLy/peerbox",
+    "repository": "https://github.com/BukeLy/peerbox"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/bukely/peerbox:0.2.10"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.BukeLy/peerbox",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "The public HTTPS address teammates connect to",
+          "isRequired": true,
+          "name": "BASE_URL"
+        },
+        {
+          "description": "Postgres connection URL",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "DATABASE_URL"
+        },
+        {
+          "description": "The GitHub organisation whose members may sign in",
+          "isRequired": true,
+          "name": "GITHUB_ORG"
+        },
+        {
+          "description": "Client ID of your GitHub App",
+          "isRequired": true,
+          "name": "GITHUB_CLIENT_ID"
+        },
+        {
+          "description": "Client secret of your GitHub App",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "GITHUB_CLIENT_SECRET"
+        },
+        {
+          "default": "8000",
+          "description": "Port the server listens on",
+          "name": "PORT"
+        }
+      ],
+      "identifier": "ghcr.io/bukely/peerbox:0.2.10",
+      "registryType": "oci",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:{PORT}/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "09cff97d06",
+    "published_at": "2026-11-19T18:34:07.891789Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.BukeLy/peerbox",
+    "server_version": "0.2.10",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-19T18:34:07.891789Z"
+  },
+  "title": "peerbox",
+  "type": "mcp_server",
+  "version": "0.2.10"
+}

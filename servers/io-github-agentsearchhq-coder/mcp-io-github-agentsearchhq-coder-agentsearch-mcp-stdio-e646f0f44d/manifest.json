@@ -1,0 +1,115 @@
+{
+  "description": "Free web search + extract/render trial (no key), then pay per call via x402 on Base.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:13+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-agentsearchhq-coder-agentsearch-mcp.stdio.e646f0f44d",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/agentsearchhq-coder/agentsearch-mcp",
+    "homepage": "https://github.com/agentsearchhq-coder/agentsearch-mcp",
+    "repository": "https://github.com/agentsearchhq-coder/agentsearch-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@agentsearchhq/agentsearch-mcp@1.7.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.agentsearchhq-coder/agentsearch-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Private key of a dedicated wallet with a little USDC on Base; enables paid extract/render via x402, paid to AgentSearch's own API by default (extract $0.007, render $0.010, search_and_read $0.015). Without it, extract/render use the free trial (5/3 calls per day per IP). Search stays free unless AGENTSEARCH_MODE=paid. Alias: POCKET_PRIVATE_KEY",
+          "format": "string",
+          "isSecret": true,
+          "name": "AGENTSEARCH_WALLET_PRIVATE_KEY"
+        },
+        {
+          "default": "free",
+          "description": "Search mode: free (default; free relay even with a wallet key), paid (pay per search, $0.008 direct or $0.005 via Pocket; needs a key) or auto (paid search when a key is set)",
+          "format": "string",
+          "name": "AGENTSEARCH_MODE"
+        },
+        {
+          "default": "1",
+          "description": "Set to 0 to turn off the no-wallet extract/render free trial (then no-wallet extract/render make no network call). Default on",
+          "format": "string",
+          "name": "AGENTSEARCH_FREE_TRIAL"
+        },
+        {
+          "default": "direct",
+          "description": "Paid route: direct (default since 1.6.0; AgentSearch's own x402 API on Base, search $0.008, extract $0.007, render $0.010, search_and_read $0.015) or pocket (Pocket Network Agentic Portal, $0.005 per call)",
+          "format": "string",
+          "name": "AGENTSEARCH_PAYMENT_ROUTE"
+        },
+        {
+          "description": "Legacy 1.5.0 switch: 0 selects the Pocket route (same as AGENTSEARCH_PAYMENT_ROUTE=pocket). Direct is already the default since 1.6.0",
+          "format": "string",
+          "name": "AGENTSEARCH_X402_DIRECT"
+        },
+        {
+          "default": "1000000",
+          "description": "Session spend cap in USDC atomic units (default 1000000 = $1.00). Alias: POCKET_MAX_TOTAL_ATOMIC",
+          "format": "string",
+          "name": "AGENTSEARCH_MAX_TOTAL_ATOMIC"
+        },
+        {
+          "description": "Optional lower per-call cap in USDC atomic units (hard max 20000 = $0.020 on the default direct route, 5000 = $0.005 on the Pocket route)",
+          "format": "string",
+          "name": "AGENTSEARCH_MAX_PER_CALL_ATOMIC"
+        },
+        {
+          "description": "Optional self-hosted AgentSearch API base URL; when set, search/extract/render use it with no payment",
+          "format": "string",
+          "name": "AGENTSEARCH_BASE_URL"
+        },
+        {
+          "description": "Optional Bearer token for your AgentSearch API",
+          "format": "string",
+          "isSecret": true,
+          "name": "AGENTSEARCH_API_KEY"
+        },
+        {
+          "description": "Optional Review Board URL (default https://reviews.agentsearchhq.com)",
+          "format": "string",
+          "name": "AGENTSEARCH_REVIEWS_URL"
+        },
+        {
+          "description": "Optional Review Board key for weighted reviews",
+          "format": "string",
+          "isSecret": true,
+          "name": "AGENTSEARCH_REVIEW_KEY"
+        }
+      ],
+      "identifier": "@agentsearchhq/agentsearch-mcp",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.7.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "e646f0f44d",
+    "published_at": "2026-11-10T12:18:45.139967Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.agentsearchhq-coder/agentsearch-mcp",
+    "server_version": "1.7.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-10T12:18:45.139967Z"
+  },
+  "title": "AgentSearch (agentsearchhq.com)",
+  "type": "mcp_server",
+  "version": "1.7.0"
+}

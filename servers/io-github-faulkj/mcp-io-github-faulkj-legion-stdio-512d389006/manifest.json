@@ -1,0 +1,126 @@
+{
+  "description": "MCP-native LLM councils for debates, juries, blind panels, refinement, and custom deliberation.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:08+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-faulkj-legion.stdio.512d389006",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/faulkj/legion-mcp",
+    "homepage": "https://github.com/faulkj/legion-mcp",
+    "repository": "https://github.com/faulkj/legion-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "legion-mcp@0.8.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.faulkj/legion",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Run the installed package over MCP stdio (the binary defaults to HTTP).",
+          "format": "string",
+          "isRequired": true,
+          "name": "MCP_TRANSPORT",
+          "value": "stdio"
+        },
+        {
+          "description": "Default OpenAI Responses-compatible API root for model files that omit baseUrl.",
+          "format": "string",
+          "name": "DEFAULT_BASE_URL",
+          "placeholder": "https://api.openai.com/v1"
+        },
+        {
+          "description": "Default provider or gateway key for model files that omit apiKey.",
+          "format": "string",
+          "isSecret": true,
+          "name": "DEFAULT_API_KEY"
+        },
+        {
+          "description": "Boot without any config/models/*.json. The package ships only key-free examples, which the scanner ignores, so this must stay true until a real model file exists beside the working directory.",
+          "format": "boolean",
+          "isRequired": true,
+          "name": "ALLOW_NO_MODELS",
+          "value": "true"
+        },
+        {
+          "description": "Optional. A model file's apiKey may be \"env:VAR\" to read the key from an environment variable named VAR at startup; name those variables here as needed. The bundled gpt example reads this one.",
+          "format": "string",
+          "isSecret": true,
+          "name": "OPENAI_API_KEY"
+        },
+        {
+          "default": "5",
+          "description": "Maximum discussion rounds accepted by a council run.",
+          "format": "number",
+          "name": "MAX_ROUNDS"
+        },
+        {
+          "description": "Optional soft cumulative token budget for a council run.",
+          "format": "number",
+          "name": "TOKEN_BUDGET"
+        },
+        {
+          "default": "true",
+          "description": "Allow callers to define ad-hoc council roles inline.",
+          "format": "boolean",
+          "name": "DYNAMIC_ROLES"
+        },
+        {
+          "choices": [
+            "debug",
+            "info",
+            "warn",
+            "error"
+          ],
+          "default": "info",
+          "description": "Logging verbosity. Logs are written to stderr for stdio safety.",
+          "format": "string",
+          "name": "LOG_LEVEL"
+        },
+        {
+          "default": "false",
+          "description": "Run councils in the background: council tools return a job handle and poll/cancel tools are exposed. Jobs live in process memory only.",
+          "format": "boolean",
+          "name": "ASYNC_TOOLS"
+        },
+        {
+          "default": "false",
+          "description": "Bind async jobs to the caller named by X-MS-CLIENT-PRINCIPAL-* headers. Only safe behind an ingress that strips client-supplied copies.",
+          "format": "boolean",
+          "name": "TRUST_PROXY_AUTH"
+        }
+      ],
+      "identifier": "legion-mcp",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.8.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "512d389006",
+    "published_at": "2026-10-06T23:12:12.030829Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.faulkj/legion",
+    "server_version": "0.8.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-06T23:12:12.030829Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "0.8.0"
+}

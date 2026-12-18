@@ -1,0 +1,91 @@
+{
+  "description": "Pre-action checks for code, packages, prompts, commands, domains and passive site scans.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:02+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-slfguardian-slf-guardian-mcp.stdio.d33e124942",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/slfguardian/slf-guardian-mcp",
+    "homepage": "https://github.com/slfguardian/slf-guardian-mcp",
+    "repository": "https://github.com/slfguardian/slf-guardian-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "slf-guardian-mcp==1.2.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.slfguardian/slf-guardian-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Recommended normal mode: SLF Guardian API key (slf_live_...). 1,000 free calls; create via POST https://slfguardian.com/v1/keys. Optional only when x402 auto-pay is explicitly enabled.",
+          "format": "string",
+          "isSecret": true,
+          "name": "SLF_API_KEY"
+        },
+        {
+          "default": "false",
+          "description": "Optional buyer-side payment mode. Must be exactly true; used only when SLF_API_KEY is absent.",
+          "format": "boolean",
+          "name": "SLF_X402_AUTO_PAY"
+        },
+        {
+          "default": "0.10",
+          "description": "Optional local daily spend reservation cap in USDC; default 0.10. Keep the state directory private and persistent.",
+          "format": "number",
+          "name": "SLF_X402_MAX_DAILY_USDC"
+        },
+        {
+          "description": "Customer's CDP API key id; required only for explicitly enabled x402 buyer mode. Store in a local secret manager.",
+          "format": "string",
+          "isSecret": true,
+          "name": "CDP_API_KEY_ID"
+        },
+        {
+          "description": "Customer's CDP API key secret; required only for explicitly enabled x402 buyer mode. Store in a local secret manager.",
+          "format": "string",
+          "isSecret": true,
+          "name": "CDP_API_KEY_SECRET"
+        },
+        {
+          "description": "Customer's CDP wallet secret; required only for explicitly enabled x402 buyer mode. Store in a local secret manager.",
+          "format": "string",
+          "isSecret": true,
+          "name": "CDP_WALLET_SECRET"
+        }
+      ],
+      "identifier": "slf-guardian-mcp",
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.2.2"
+    }
+  ],
+  "provenance": {
+    "identity_key": "d33e124942",
+    "published_at": "2026-11-21T15:40:07.313931Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.slfguardian/slf-guardian-mcp",
+    "server_version": "1.2.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-21T15:40:07.313931Z"
+  },
+  "title": "SLF Guardian MCP",
+  "type": "mcp_server",
+  "version": "1.2.2"
+}

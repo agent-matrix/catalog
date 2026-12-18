@@ -1,0 +1,79 @@
+{
+  "description": "Open-source AI text detector: 23 engines, one calibrated score. Checks texts, pages and sites.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:17+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-pablocaeg-sloptotal.stdio.1d8445d118",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/pablocaeg/sloptotal",
+    "homepage": "https://github.com/pablocaeg/sloptotal",
+    "repository": "https://github.com/pablocaeg/sloptotal"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Lets the container reach a SlopTotal server running on this machine (needed on Linux; harmless on Docker Desktop).",
+            "name": "--add-host",
+            "type": "named",
+            "value": "host.docker.internal:host-gateway"
+          },
+          "ghcr.io/pablocaeg/sloptotal-mcp:0.1.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.pablocaeg/sloptotal",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "http://host.docker.internal:8000",
+          "description": "SlopTotal server to call. Default http://host.docker.internal:8000, a self-hosted server on this machine (docker run -p 8000:8000 ghcr.io/pablocaeg/sloptotal), so the text stays local. https://api.sloptotal.com sends the text to sloptotal.com.",
+          "format": "string",
+          "name": "SLOPTOTAL_URL"
+        },
+        {
+          "default": "300",
+          "description": "Seconds to wait for a queued scan before giving up.",
+          "format": "number",
+          "name": "SLOPTOTAL_TIMEOUT"
+        }
+      ],
+      "identifier": "ghcr.io/pablocaeg/sloptotal-mcp:0.1.1",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Lets the container reach a SlopTotal server running on this machine (needed on Linux; harmless on Docker Desktop).",
+          "name": "--add-host",
+          "type": "named",
+          "value": "host.docker.internal:host-gateway"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "1d8445d118",
+    "published_at": "2026-11-27T17:01:15.944227Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.pablocaeg/sloptotal",
+    "server_version": "0.1.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-27T17:01:15.944227Z"
+  },
+  "title": "SlopTotal",
+  "type": "mcp_server",
+  "version": "0.1.1"
+}

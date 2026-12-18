@@ -1,0 +1,135 @@
+{
+  "description": "Self-hosted, Git-native Obsidian vault sync with a built-in MCP server, search, and wiki lint.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:18+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-CyberKurry-pkv-sync.stdio.73417f81cd",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/CyberKurry/pkv-sync",
+    "homepage": "https://github.com/CyberKurry/pkv-sync",
+    "repository": "https://github.com/CyberKurry/pkv-sync"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Mount the PKV Sync data directory (SQLite metadata plus the bare git vaults)",
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{data_dir}:/var/lib/pkv-sync",
+            "variables": {
+              "data_dir": {
+                "description": "Host directory that holds the PKV Sync data",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "description": "Mount the server config file read-only",
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{config_file}:/etc/pkv-sync/config.toml:ro",
+            "variables": {
+              "config_file": {
+                "description": "Host path of the config.toml the server already runs with",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/cyberkurry/pkv-sync:1.11.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.CyberKurry/pkv-sync",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "A PKV Sync device token with access to the vault this session should expose",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "PKV_TOKEN"
+        },
+        {
+          "description": "Vault id the MCP session exposes (the vault is listed in the admin panel)",
+          "isRequired": true,
+          "name": "PKV_VAULT_ID"
+        }
+      ],
+      "identifier": "ghcr.io/cyberkurry/pkv-sync:1.11.0",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "-c"
+        },
+        {
+          "type": "positional",
+          "value": "/etc/pkv-sync/config.toml"
+        },
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Mount the PKV Sync data directory (SQLite metadata plus the bare git vaults)",
+          "isRequired": true,
+          "name": "-v",
+          "type": "named",
+          "value": "{data_dir}:/var/lib/pkv-sync",
+          "variables": {
+            "data_dir": {
+              "description": "Host directory that holds the PKV Sync data",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        },
+        {
+          "description": "Mount the server config file read-only",
+          "isRequired": true,
+          "name": "-v",
+          "type": "named",
+          "value": "{config_file}:/etc/pkv-sync/config.toml:ro",
+          "variables": {
+            "config_file": {
+              "description": "Host path of the config.toml the server already runs with",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "73417f81cd",
+    "published_at": "2026-12-10T05:04:32.357564Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.CyberKurry/pkv-sync",
+    "server_version": "1.11.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-10T05:04:32.357564Z"
+  },
+  "title": "PKV Sync",
+  "type": "mcp_server",
+  "version": "1.11.0"
+}

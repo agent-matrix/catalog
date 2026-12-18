@@ -1,0 +1,96 @@
+{
+  "description": "Local MCP gateway: set up servers once and share them with every AI client",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:30+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-btsouth-toolport.stdio.ae12b232c7",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/btsouth/toolport",
+    "homepage": "https://github.com/btsouth/toolport",
+    "repository": "https://github.com/btsouth/toolport"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Keep stdin open for the stdio transport",
+            "name": "-i",
+            "type": "named"
+          },
+          {
+            "description": "Remove the container when the client disconnects",
+            "name": "--rm",
+            "type": "named"
+          },
+          {
+            "description": "Run the gateway on stdio instead of the image's default HTTP mode",
+            "name": "--entrypoint",
+            "type": "named",
+            "value": "toolport-gateway"
+          },
+          {
+            "description": "Volume holding registry.json, logs and gateway state. Setup: https://github.com/btsouth/toolport/blob/main/docs/headless.md#run-from-an-mcp-client-stdio",
+            "name": "-v",
+            "type": "named",
+            "value": "toolport-gateway-data:/data"
+          },
+          "ghcr.io/btsouth/toolport-gateway:v2.4.6"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.btsouth/toolport",
+  "packages": [
+    {
+      "identifier": "ghcr.io/btsouth/toolport-gateway:v2.4.6",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Keep stdin open for the stdio transport",
+          "name": "-i",
+          "type": "named"
+        },
+        {
+          "description": "Remove the container when the client disconnects",
+          "name": "--rm",
+          "type": "named"
+        },
+        {
+          "description": "Run the gateway on stdio instead of the image's default HTTP mode",
+          "name": "--entrypoint",
+          "type": "named",
+          "value": "toolport-gateway"
+        },
+        {
+          "description": "Volume holding registry.json, logs and gateway state. Setup: https://github.com/btsouth/toolport/blob/main/docs/headless.md#run-from-an-mcp-client-stdio",
+          "name": "-v",
+          "type": "named",
+          "value": "toolport-gateway-data:/data"
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "ae12b232c7",
+    "published_at": "2026-12-07T02:53:23.329585Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.btsouth/toolport",
+    "server_version": "2.4.6",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-07T02:53:23.329585Z"
+  },
+  "title": "Toolport",
+  "type": "mcp_server",
+  "version": "2.4.6"
+}

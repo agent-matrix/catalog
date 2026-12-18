@@ -1,0 +1,142 @@
+{
+  "description": "Make phone calls and join Zoom, Teams and Google Meet meetings from any AI agent. Self-hosted.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:36+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-kaelorlabs-smitline.stdio.3e082ec899",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/kaelorlabs/smitline",
+    "homepage": "https://github.com/kaelorlabs/smitline",
+    "repository": "https://github.com/kaelorlabs/smitline"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "isRequired": true,
+            "name": "--name",
+            "type": "named",
+            "value": "smitline"
+          },
+          {
+            "description": "Serves the console and MCP on 127.0.0.1:8095 and reaches the phone provider. On Docker Desktop, turn on host networking first.",
+            "isRequired": true,
+            "name": "--network",
+            "type": "named",
+            "value": "host"
+          },
+          {
+            "name": "--restart",
+            "type": "named",
+            "value": "unless-stopped"
+          },
+          {
+            "description": "Keeps your keys, settings, and call history in the smitline volume.",
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "smitline:/data"
+          },
+          {
+            "description": "Needed for meetings only: Smitline starts a meeting container for each meeting. This gives it control of Docker; leave it out for phone calls only.",
+            "name": "-v",
+            "type": "named",
+            "value": "/var/run/docker.sock:/var/run/docker.sock"
+          },
+          {
+            "isRequired": true,
+            "name": "-d",
+            "type": "named"
+          },
+          "ghcr.io/kaelorlabs/smitline:0.3.10"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.kaelorlabs/smitline",
+  "packages": [
+    {
+      "identifier": "ghcr.io/kaelorlabs/smitline:0.3.10",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "isRequired": true,
+          "name": "--name",
+          "type": "named",
+          "value": "smitline"
+        },
+        {
+          "description": "Serves the console and MCP on 127.0.0.1:8095 and reaches the phone provider. On Docker Desktop, turn on host networking first.",
+          "isRequired": true,
+          "name": "--network",
+          "type": "named",
+          "value": "host"
+        },
+        {
+          "name": "--restart",
+          "type": "named",
+          "value": "unless-stopped"
+        },
+        {
+          "description": "Keeps your keys, settings, and call history in the smitline volume.",
+          "isRequired": true,
+          "name": "-v",
+          "type": "named",
+          "value": "smitline:/data"
+        },
+        {
+          "description": "Needed for meetings only: Smitline starts a meeting container for each meeting. This gives it control of Docker; leave it out for phone calls only.",
+          "name": "-v",
+          "type": "named",
+          "value": "/var/run/docker.sock:/var/run/docker.sock"
+        },
+        {
+          "isRequired": true,
+          "name": "-d",
+          "type": "named"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "headers": [
+          {
+            "description": "Smitline's local MCP token. Print it with: docker exec smitline smitline setup register --json",
+            "isRequired": true,
+            "isSecret": true,
+            "name": "Authorization",
+            "value": "Bearer {smitline_token}",
+            "variables": {
+              "smitline_token": {
+                "description": "The token from docker exec smitline smitline setup register --json",
+                "isRequired": true,
+                "isSecret": true
+              }
+            }
+          }
+        ],
+        "type": "streamable-http",
+        "url": "http://127.0.0.1:8095/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "3e082ec899",
+    "published_at": "2026-11-06T00:32:09.719125Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.kaelorlabs/smitline",
+    "server_version": "0.3.10",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-06T00:32:09.719125Z"
+  },
+  "title": "Smitline",
+  "type": "mcp_server",
+  "version": "0.3.10"
+}

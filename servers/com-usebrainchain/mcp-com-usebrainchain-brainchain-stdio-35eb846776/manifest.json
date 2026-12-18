@@ -1,0 +1,107 @@
+{
+  "description": "Hire a frontier model for a task and pay in USDG or USDC only for work that meets the bar you set.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:19:30+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.com-usebrainchain-brainchain.stdio.35eb846776",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/usebrainchain/brainchain-mcp",
+    "homepage": "https://github.com/usebrainchain/brainchain-mcp",
+    "repository": "https://github.com/usebrainchain/brainchain-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "brainchain-mcp@0.6.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "com.usebrainchain/brainchain",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Private key of the wallet that pays for tasks, 64 hex characters with or without 0x. Needed to post tasks; the server starts and reads orders without it. Use a wallet that holds only what you plan to spend.",
+          "format": "string",
+          "isSecret": true,
+          "name": "BRAINCHAIN_PAYER_KEY"
+        },
+        {
+          "description": "The path of a file holding that key, in place of BRAINCHAIN_PAYER_KEY: absolute or starting with ~/, and readable only by your account.",
+          "format": "string",
+          "name": "BRAINCHAIN_PAYER_KEY_FILE"
+        },
+        {
+          "choices": [
+            "mainnet",
+            "testnet"
+          ],
+          "default": "mainnet",
+          "description": "Which BrainChain network to use: mainnet or testnet. Testnet payments use test tokens with no value.",
+          "format": "string",
+          "name": "BRAINCHAIN_NETWORK"
+        },
+        {
+          "choices": [
+            "robinhood",
+            "base"
+          ],
+          "default": "robinhood",
+          "description": "Where to pay: robinhood for USDG on Robinhood Chain (one-time Permit2 approval) or base for USDC on Base (Base Sepolia on testnet), which needs no approval.",
+          "format": "string",
+          "name": "BRAINCHAIN_PAY_ON"
+        },
+        {
+          "default": "1000000",
+          "description": "The most the server pays for one task, in the payment token's base units (6 decimals).",
+          "format": "number",
+          "name": "BRAINCHAIN_MAX_PRICE_UNITS"
+        },
+        {
+          "default": "10000000",
+          "description": "The most the server pays in total while it runs, in the payment token's base units (6 decimals). Resets when the server restarts.",
+          "format": "number",
+          "name": "BRAINCHAIN_BUDGET_UNITS"
+        },
+        {
+          "description": "The most the wallet pays per UTC day, in the payment token's base units (6 decimals). Kept on disk, so it holds across restarts. Unset means no daily limit.",
+          "format": "number",
+          "name": "BRAINCHAIN_DAILY_UNITS"
+        },
+        {
+          "description": "Folder where the daily total is kept, one file per network and wallet. Defaults to ~/.brainchain.",
+          "format": "filepath",
+          "name": "BRAINCHAIN_STATE_DIR"
+        }
+      ],
+      "identifier": "brainchain-mcp",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.6.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "35eb846776",
+    "published_at": "2026-11-04T22:48:53.294049Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "com.usebrainchain/brainchain",
+    "server_version": "0.6.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-04T22:48:53.294049Z"
+  },
+  "title": "BrainChain",
+  "type": "mcp_server",
+  "version": "0.6.1"
+}

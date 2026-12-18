@@ -1,0 +1,90 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/androsmeda/incus-mcp:v0.1.1"
+      }
+    }
+  ],
+  "description": "Reads an Incus server or cluster and changes it through a reviewed plan and one apply.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:17+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/androsmeda/incus-mcp",
+  "id": "tool.io-github-androsmeda-incus-mcp.a479a7cb21",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/androsmeda/incus-mcp",
+    "homepage": "https://github.com/androsmeda/incus-mcp",
+    "repository": "https://github.com/androsmeda/incus-mcp"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Reads an Incus server or cluster and changes it through a reviewed plan and one apply.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.androsmeda/incus-mcp",
+      "request_type": "POST",
+      "url": "https://github.com/androsmeda/incus-mcp"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Mount the certificate directory read-only at /certs",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={certs_dir},dst=/certs,readonly",
+            "variables": {
+              "certs_dir": {
+                "description": "Host directory with client.crt and client.key (a client certificate Incus trusts) and server.crt (the Incus server's certificate, pinned)",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/androsmeda/incus-mcp:v0.1.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.androsmeda/incus-mcp",
+  "provenance": {
+    "identity_key": "41eab0864f",
+    "promoted_from": "mcp.io-github-androsmeda-incus-mcp.stdio.41eab0864f",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.androsmeda/incus-mcp",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-androsmeda-incus-mcp.stdio.41eab0864f",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/androsmeda/incus-mcp",
+  "summary": "Reads an Incus server or cluster and changes it through a reviewed plan and one apply.",
+  "tags": [
+    "changes",
+    "cluster",
+    "incus",
+    "plan",
+    "reads",
+    "reviewed",
+    "through"
+  ],
+  "title": "Incus",
+  "type": "tool",
+  "version": "0.1.1"
+}

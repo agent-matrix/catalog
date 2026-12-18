@@ -1,0 +1,90 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/julianbei/arno-mcp:v0.0.14"
+      }
+    }
+  ],
+  "description": "The IDE for agents: read by symbol, edit against a revision, validate with your own build, revert.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:35+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/julianbei/arno",
+  "id": "tool.io-github-julianbei-arno.3823ac0b6a",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/julianbei/arno",
+    "homepage": "https://github.com/julianbei/arno",
+    "repository": "https://github.com/julianbei/arno"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "The IDE for agents: read by symbol, edit against a revision, validate with your own build, revert.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.julianbei/arno",
+      "request_type": "POST",
+      "url": "https://github.com/julianbei/arno"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Mount the repository ARNO should work on at /workspace",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={workspace},dst=/workspace",
+            "variables": {
+              "workspace": {
+                "description": "Absolute path of the repository on the host",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/julianbei/arno-mcp:v0.0.14"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.julianbei/arno",
+  "provenance": {
+    "identity_key": "f7d2852568",
+    "promoted_from": "mcp.io-github-julianbei-arno.stdio.f7d2852568",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.julianbei/arno",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-julianbei-arno.stdio.f7d2852568",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/julianbei/arno",
+  "summary": "The IDE for agents: read by symbol, edit against a revision, validate with your own build, revert.",
+  "tags": [
+    "against",
+    "agents",
+    "arno",
+    "edit",
+    "read",
+    "revision",
+    "symbol"
+  ],
+  "title": "ARNO",
+  "type": "tool",
+  "version": "0.0.14"
+}

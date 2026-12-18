@@ -1,0 +1,88 @@
+{
+  "description": "Test email, SMS, payments and webhooks locally: read messages, OTPs and webhook deliveries.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:00+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-shibbirweb-sendmock.stdio.499a21b85e",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/shibbirweb/sendmock",
+    "homepage": "https://github.com/shibbirweb/sendmock",
+    "repository": "https://github.com/shibbirweb/sendmock"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Lets the container reach a SendMock running on the host (needed on Linux)",
+            "name": "--add-host",
+            "type": "named",
+            "value": "host.docker.internal:host-gateway"
+          },
+          "ghcr.io/shibbirweb/sendmock:1.2.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.shibbirweb/sendmock",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "http://host.docker.internal:8025",
+          "description": "The running SendMock to talk to, as the container reaches it",
+          "name": "SENDMOCK_SERVER"
+        },
+        {
+          "description": "API token, when the server has UI auth on",
+          "isSecret": true,
+          "name": "SENDMOCK_TOKEN"
+        },
+        {
+          "default": "core,email,sms,verify,extract,webhooks",
+          "description": "Toolsets to expose, comma-separated, or all",
+          "name": "SENDMOCK_MCP_TOOLSETS"
+        }
+      ],
+      "identifier": "ghcr.io/shibbirweb/sendmock:1.2.0",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Lets the container reach a SendMock running on the host (needed on Linux)",
+          "name": "--add-host",
+          "type": "named",
+          "value": "host.docker.internal:host-gateway"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "499a21b85e",
+    "published_at": "2026-11-16T23:37:11.576938Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.shibbirweb/sendmock",
+    "server_version": "1.2.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-16T23:37:11.576938Z"
+  },
+  "title": "SendMock",
+  "type": "mcp_server",
+  "version": "1.2.0"
+}

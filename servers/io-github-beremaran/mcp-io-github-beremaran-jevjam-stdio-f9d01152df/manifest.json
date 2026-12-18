@@ -1,0 +1,107 @@
+{
+  "description": "Typed decisions (choice, score, yes/no) from Laya, Julia-1 and clef-flash on your own GPU",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:26+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-beremaran-jevjam.stdio.f9d01152df",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/beremaran/jevjam",
+    "homepage": "https://github.com/beremaran/jevjam",
+    "repository": "https://github.com/beremaran/jevjam"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Give the container the host's NVIDIA GPUs (needs the NVIDIA Container Toolkit)",
+            "name": "--gpus",
+            "type": "named",
+            "value": "all"
+          },
+          {
+            "description": "Publish the HTTP API and MCP endpoint on loopback",
+            "name": "-p",
+            "type": "named",
+            "value": "127.0.0.1:8000:8000"
+          },
+          {
+            "description": "Keep downloaded checkpoints across restarts",
+            "name": "-v",
+            "type": "named",
+            "value": "jevjam-models:/models"
+          },
+          "ghcr.io/beremaran/jevjam:0.3.3"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.beremaran/jevjam",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "When set, /mcp and /v1/systemone need 'Authorization: Bearer <key>'",
+          "isSecret": true,
+          "name": "JEVJAM_API_KEY"
+        },
+        {
+          "default": "300",
+          "description": "Seconds without inference before the resident checkpoint is freed; 0 keeps it",
+          "name": "JEVJAM_IDLE_TIMEOUT"
+        },
+        {
+          "description": "Optional Hugging Face token for higher download rate limits",
+          "isSecret": true,
+          "name": "HF_TOKEN"
+        }
+      ],
+      "identifier": "ghcr.io/beremaran/jevjam:0.3.3",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Give the container the host's NVIDIA GPUs (needs the NVIDIA Container Toolkit)",
+          "name": "--gpus",
+          "type": "named",
+          "value": "all"
+        },
+        {
+          "description": "Publish the HTTP API and MCP endpoint on loopback",
+          "name": "-p",
+          "type": "named",
+          "value": "127.0.0.1:8000:8000"
+        },
+        {
+          "description": "Keep downloaded checkpoints across restarts",
+          "name": "-v",
+          "type": "named",
+          "value": "jevjam-models:/models"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:8000/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "f9d01152df",
+    "published_at": "2026-10-04T14:32:37.177095Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.beremaran/jevjam",
+    "server_version": "0.3.3",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-04T14:32:37.177095Z"
+  },
+  "title": "jevjam",
+  "type": "mcp_server",
+  "version": "0.3.3"
+}

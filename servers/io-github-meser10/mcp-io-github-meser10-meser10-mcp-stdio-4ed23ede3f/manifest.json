@@ -1,0 +1,88 @@
+{
+  "description": "Operate the Meser 10 email and SMS platform from any MCP client. Read-only by default.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:55+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-meser10-meser10-mcp.stdio.4ed23ede3f",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/meser10/meser10-mcp",
+    "homepage": "https://github.com/meser10/meser10-mcp",
+    "repository": "https://github.com/meser10/meser10-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@meser10/mcp-server@1.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.meser10/meser10-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "API key issued in the Meser 10 UI under My Account, Advanced settings, API settings.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "MESER10_API_KEY"
+        },
+        {
+          "description": "Meser 10 account number. Not a secret. Optional: 17 of the 61 operations authenticate on the key alone, the other 44 need it.",
+          "format": "string",
+          "name": "MESER10_USER_ID"
+        },
+        {
+          "default": "read",
+          "description": "Safety gate: read (default), write, send or destructive. Each level adds tools; send delivers to real recipients and spends credit.",
+          "format": "string",
+          "name": "MESER10_MODE"
+        },
+        {
+          "default": "100",
+          "description": "Refuses any single send targeting more addresses than this cap.",
+          "format": "number",
+          "name": "MESER10_MAX_RECIPIENTS"
+        },
+        {
+          "default": "ask",
+          "description": "What a send does after the session read third-party content: ask (default, the user approves via MCP elicitation), block or allow.",
+          "format": "string",
+          "name": "MESER10_AFTER_EXTERNAL_READ"
+        },
+        {
+          "description": "mask or full. Masks email addresses, phone numbers and names in read results. Default mask in read mode, full otherwise.",
+          "format": "string",
+          "name": "MESER10_PII"
+        }
+      ],
+      "identifier": "@meser10/mcp-server",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.1.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "4ed23ede3f",
+    "published_at": "2026-11-29T08:30:54.890983Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.meser10/meser10-mcp",
+    "server_version": "1.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-29T08:30:54.890983Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "1.1.0"
+}

@@ -1,0 +1,133 @@
+{
+  "description": "Let Claude watch videos from TikTok, Instagram, YouTube, X or local files: frames and transcript.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:58+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-selim163-reel-lens-mcp.stdio.96f6408e29",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/selim163/reel-lens-mcp",
+    "homepage": "https://github.com/selim163/reel-lens-mcp",
+    "repository": "https://github.com/selim163/reel-lens-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          {
+            "description": "The Python reel-lens is tested with. Without it, uv may pick a newer Python that a dependency has no wheels for yet.",
+            "name": "--python",
+            "type": "named",
+            "value": "3.13"
+          },
+          "reel-lens-mcp==0.5.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.selim163/reel-lens-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "choices": [
+            "tiny",
+            "base",
+            "small",
+            "medium",
+            "large-v3"
+          ],
+          "default": "small",
+          "description": "Whisper model for transcripts: tiny, base, small, medium or large-v3. Bigger is more accurate but slower.",
+          "name": "REEL_LENS_WHISPER_MODEL"
+        },
+        {
+          "choices": [
+            "auto",
+            "cpu",
+            "cuda"
+          ],
+          "default": "auto",
+          "description": "auto uses an NVIDIA GPU if its CUDA 12 libraries are installed, otherwise the CPU.",
+          "name": "REEL_LENS_WHISPER_DEVICE"
+        },
+        {
+          "description": "Precision for Whisper, such as int8, float32 or auto. Empty: int8, the fastest on the CPU, or where the computer lacks it (Windows on ARM) the fastest it has.",
+          "name": "REEL_LENS_WHISPER_COMPUTE"
+        },
+        {
+          "description": "Browser to read cookies from for sites that need a login, e.g. firefox.",
+          "name": "REEL_LENS_COOKIES_FROM_BROWSER"
+        },
+        {
+          "description": "Path to a cookies.txt file instead.",
+          "format": "filepath",
+          "name": "REEL_LENS_COOKIES_FILE"
+        },
+        {
+          "default": "24",
+          "description": "Downloaded videos are deleted after this many hours (0 keeps them).",
+          "format": "number",
+          "name": "REEL_LENS_KEEP_HOURS"
+        },
+        {
+          "default": "20",
+          "description": "Longer videos are refused.",
+          "format": "number",
+          "name": "REEL_LENS_MAX_MINUTES"
+        },
+        {
+          "default": "500",
+          "description": "Larger files are not downloaded.",
+          "format": "number",
+          "name": "REEL_LENS_MAX_FILESIZE_MB"
+        },
+        {
+          "default": "1024",
+          "description": "Longest side of still frames in pixels.",
+          "format": "number",
+          "name": "REEL_LENS_FRAME_MAX_SIDE"
+        },
+        {
+          "description": "Where videos, transcripts and models are kept (default ~/.cache/reel-lens).",
+          "format": "filepath",
+          "name": "REEL_LENS_CACHE"
+        }
+      ],
+      "identifier": "reel-lens-mcp",
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "runtimeArguments": [
+        {
+          "description": "The Python reel-lens is tested with. Without it, uv may pick a newer Python that a dependency has no wheels for yet.",
+          "name": "--python",
+          "type": "named",
+          "value": "3.13"
+        }
+      ],
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.5.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "96f6408e29",
+    "published_at": "2026-12-16T18:24:03.927155Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.selim163/reel-lens-mcp",
+    "server_version": "0.5.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-16T18:24:03.927155Z"
+  },
+  "title": "reel-lens",
+  "type": "mcp_server",
+  "version": "0.5.0"
+}

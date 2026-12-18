@@ -1,0 +1,100 @@
+{
+  "description": "Alces for Jira Data Center \u2014 MCP server bridging Jira DC/JSM with AI agents",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:19:07+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.com-moosejudge-alces-mcp.stdio.88fad5c640",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://gitlab.com/moosejudge/alces-mcp",
+    "homepage": "https://gitlab.com/moosejudge/alces-mcp",
+    "repository": "https://gitlab.com/moosejudge/alces-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "alces-mcp@1.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "com.moosejudge/alces-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Base URL of the Jira Data Center instance",
+          "format": "string",
+          "isRequired": true,
+          "name": "JIRA_URL"
+        },
+        {
+          "description": "Personal Access Token for standard operations",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "JIRA_USER_TOKEN"
+        },
+        {
+          "description": "Personal Access Token for elevated/admin operations (optional)",
+          "format": "string",
+          "isSecret": true,
+          "name": "JIRA_ADMIN_TOKEN"
+        },
+        {
+          "default": "30000",
+          "description": "Timeout in milliseconds for every Jira API call. Defaults to 30000 (30s) when unset or blank; raise it if your instance is slow.",
+          "format": "string",
+          "name": "JIRA_TIMEOUT_MS"
+        },
+        {
+          "default": "core-issues",
+          "description": "Comma-separated tool domains to pre-activate at startup instead of the core-issues default (core-issues, jsm-service-desk, assets, issue-detail, agile, projects, filters-personal-settings, users-groups-permissions, admin). Unknown names are warned about on stderr and ignored.",
+          "format": "string",
+          "name": "ALCES_TOOL_GROUPS"
+        },
+        {
+          "description": "Comma-separated tool domains allowed to substitute JIRA_ADMIN_TOKEN via token escalation. Empty by default \u2014 no tool may escalate until its domain is listed here.",
+          "format": "string",
+          "name": "ALCES_TOKEN_ESCALATION_DOMAINS"
+        },
+        {
+          "description": "Optional Jira DC account username (not a PAT), paired with JIRA_SESSION_PASSWORD, enabling session-cookie auth for the legacy avatar upload/crop/finalize tools. Must be the same account as JIRA_USER_TOKEN and must not be an administrator: those tools authenticate as this account rather than the token.",
+          "format": "string",
+          "name": "JIRA_SESSION_USERNAME"
+        },
+        {
+          "description": "Password for JIRA_SESSION_USERNAME. Only used to establish a session cookie for the legacy avatar upload/crop/finalize tools.",
+          "format": "string",
+          "isSecret": true,
+          "name": "JIRA_SESSION_PASSWORD"
+        }
+      ],
+      "identifier": "alces-mcp",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.1.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "88fad5c640",
+    "published_at": "2026-09-22T19:57:36.406826Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "com.moosejudge/alces-mcp",
+    "server_version": "1.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-09-22T19:57:36.406826Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "1.1.0"
+}

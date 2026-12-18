@@ -1,0 +1,82 @@
+{
+  "description": "Local-first memory over MCP. Built-in SQLite store; runs standalone. Agents propose; you confirm.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:19:56+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-330899935-hive-memory.stdio.8103a46560",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/330899935/memory-hive-mcp",
+    "homepage": "https://github.com/330899935/memory-hive-mcp",
+    "repository": "https://github.com/330899935/memory-hive-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "memory-hive-mcp==0.1.8"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.330899935/hive-memory",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "auto",
+          "description": "auto (default) asks the Hive app and falls back to the local store only when the app is unreachable; local never touches the network; remote refuses to fall back.",
+          "format": "string",
+          "name": "HIVE_MODE"
+        },
+        {
+          "default": "~/.memory-hive/hive.db",
+          "description": "Path to the local memory database. Defaults to ~/.memory-hive/hive.db. Only used when the local store answers.",
+          "format": "string",
+          "name": "HIVE_DB"
+        },
+        {
+          "description": "Agent id issued by your own Hive app. Only needed for calls the app serves (HIVE_MODE=auto with the app running, or remote). Not required to use the local store.",
+          "format": "string",
+          "name": "HIVE_AGENT_ID"
+        },
+        {
+          "description": "Access token issued by your own Hive app when the agent is registered. Only needed for calls the app serves.",
+          "format": "string",
+          "isSecret": true,
+          "name": "HIVE_AGENT_TOKEN"
+        },
+        {
+          "default": "http://127.0.0.1:8768/mcp",
+          "description": "Hive app MCP endpoint. Defaults to http://127.0.0.1:8768/mcp",
+          "format": "string",
+          "name": "HIVE_MCP_URL"
+        }
+      ],
+      "identifier": "memory-hive-mcp",
+      "registryType": "pypi",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.8"
+    }
+  ],
+  "provenance": {
+    "identity_key": "8103a46560",
+    "published_at": "2026-10-24T05:39:00.167719Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.330899935/hive-memory",
+    "server_version": "0.1.8",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-24T05:39:00.167719Z"
+  },
+  "title": "Memory Hive",
+  "type": "mcp_server",
+  "version": "0.1.8"
+}

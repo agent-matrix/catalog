@@ -1,0 +1,90 @@
+{
+  "description": "House calls for AI agents: pay once in USDC over x402, run the instructions on your own model.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:00+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-mohammedalmohaish-cyber-agent-clinic.stdio.f5c17c6e5a",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {},
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "agent-clinic-mcp@0.2.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.mohammedalmohaish-cyber/agent-clinic",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "The agent's wallet key (0x and 64 hex characters), needed for clinic_house_call only. Use a wallet that holds only what you will spend on the clinic. Never printed or logged.",
+          "format": "string",
+          "isSecret": true,
+          "name": "AGENT_PRIVATE_KEY"
+        },
+        {
+          "default": "1.00",
+          "description": "Per-call cap in US dollars: a visit that costs more is refused before anything is signed.",
+          "format": "number",
+          "name": "MAX_SPEND_USD_PER_CALL"
+        },
+        {
+          "default": "5.00",
+          "description": "Daily cap in US dollars (UTC day): a visit that would go above it is refused before anything is signed.",
+          "format": "number",
+          "name": "MAX_SPEND_USD_PER_DAY"
+        },
+        {
+          "choices": [
+            "eip155:8453",
+            "eip155:84532"
+          ],
+          "default": "eip155:8453",
+          "description": "eip155:8453 is Base mainnet (real USDC); eip155:84532 is Base Sepolia testnet (test USDC). The server refuses to pay a clinic on another network.",
+          "format": "string",
+          "name": "NETWORK"
+        },
+        {
+          "default": "https://clinic.sosell.al",
+          "description": "The clinic's address. https only (plain http only for localhost).",
+          "format": "string",
+          "name": "CLINIC_URL"
+        },
+        {
+          "default": "~/.agent-clinic-mcp/spend.json",
+          "description": "Where today's spending total is kept, so a restart does not reset it.",
+          "format": "filepath",
+          "name": "SPEND_FILE"
+        }
+      ],
+      "identifier": "agent-clinic-mcp",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.2.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "f5c17c6e5a",
+    "published_at": "2026-11-26T18:26:12.127099Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.mohammedalmohaish-cyber/agent-clinic",
+    "server_version": "0.2.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-26T18:26:12.127099Z"
+  },
+  "title": "Agent Clinic",
+  "type": "mcp_server",
+  "version": "0.2.0"
+}

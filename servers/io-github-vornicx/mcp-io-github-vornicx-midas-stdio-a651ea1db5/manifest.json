@@ -1,7 +1,7 @@
 {
-  "description": "Local-first, source-traceable agent memory \u2014 no LLM at ingest, fully offline",
+  "description": "Local-first, source-traceable agent memory with offline capture and recall",
   "harvest": {
-    "last_seen_at": "2026-09-14T07:55:34+00:00",
+    "last_seen_at": "2026-12-18T14:24:25+00:00",
     "seen_in_latest_run": true
   },
   "id": "mcp.io-github-vornicx-midas.stdio.a651ea1db5",
@@ -18,6 +18,12 @@
       "exec": {
         "cmd": [
           "uvx",
+          {
+            "isRequired": true,
+            "name": "--with",
+            "type": "named",
+            "value": "midas-memory[mcp,local]==1.1.1"
+          },
           "midas-memory-mcp==0.0.1"
         ],
         "env": {}
@@ -30,7 +36,7 @@
     {
       "environmentVariables": [
         {
-          "description": "Path to a SQLite file to persist memory across restarts (default: in-memory)",
+          "description": "SQLite database path (default: ~/.midas/memory.sqlite3)",
           "name": "MIDAS_MCP_DB"
         },
         {
@@ -51,6 +57,14 @@
       "identifier": "midas-memory-mcp",
       "registryBaseUrl": "https://pypi.org",
       "registryType": "pypi",
+      "runtimeArguments": [
+        {
+          "isRequired": true,
+          "name": "--with",
+          "type": "named",
+          "value": "midas-memory[mcp,local]==1.1.1"
+        }
+      ],
       "runtimeHint": "uvx",
       "transport": {
         "type": "stdio"
@@ -60,14 +74,14 @@
   ],
   "provenance": {
     "identity_key": "a651ea1db5",
-    "published_at": "2026-06-07T12:56:07.644026Z",
+    "published_at": "2026-11-24T16:00:33.629713Z",
     "registry_base_url": "https://registry.modelcontextprotocol.io",
     "server_name": "io.github.vornicx/midas",
-    "server_version": "0.0.1",
+    "server_version": "1.1.1",
     "source": "mcp-registry",
-    "updated_at": "2026-06-07T12:56:07.644026Z"
+    "updated_at": "2026-11-24T16:00:33.629713Z"
   },
   "title": "Midas",
   "type": "mcp_server",
-  "version": "0.0.1"
+  "version": "1.1.1"
 }

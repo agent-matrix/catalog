@@ -1,0 +1,132 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/ermag/rowbit:0.2.2"
+      }
+    }
+  ],
+  "description": "Preview, approve and undo AI agents' writes to MariaDB and MySQL",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:22+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/Ermag/rowbit",
+  "id": "tool.io-github-ermag-rowbit.78aba535c1",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/Ermag/rowbit",
+    "homepage": "https://github.com/Ermag/rowbit",
+    "repository": "https://github.com/Ermag/rowbit"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Preview, approve and undo AI agents' writes to MariaDB and MySQL",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.Ermag/rowbit",
+      "request_type": "POST",
+      "url": "https://github.com/Ermag/rowbit"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Keep standard input open: the agent talks to Rowbit over it",
+            "name": "--interactive",
+            "type": "named",
+            "value": "true"
+          },
+          {
+            "description": "Remove the container when the agent client stops it",
+            "name": "--rm",
+            "type": "named",
+            "value": "true"
+          },
+          {
+            "description": "Rowbit writes only to /data",
+            "name": "--read-only",
+            "type": "named",
+            "value": "true"
+          },
+          {
+            "description": "Rowbit needs no Linux capabilities",
+            "name": "--cap-drop",
+            "type": "named",
+            "value": "ALL"
+          },
+          {
+            "description": "Nothing in the container gains privileges",
+            "name": "--security-opt",
+            "type": "named",
+            "value": "no-new-privileges"
+          },
+          {
+            "description": "Rowbit's files, from `rowbit setup`",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={rowbit_dir},dst=/data",
+            "variables": {
+              "rowbit_dir": {
+                "description": "The directory `rowbit setup` made, such as /home/you/.rowbit/default (a full path)",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "description": "Run as the owner of Rowbit's files, so it can read them (needed on Linux)",
+            "name": "--user",
+            "type": "named",
+            "value": "{uid_gid}",
+            "variables": {
+              "uid_gid": {
+                "description": "Your user and group ids as uid:gid, from `id -u` and `id -g`, such as 1000:1000",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/ermag/rowbit:0.2.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Ermag/rowbit",
+  "provenance": {
+    "identity_key": "b91976c6de",
+    "promoted_from": "mcp.io-github-Ermag-rowbit.stdio.b91976c6de",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Ermag/rowbit",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-Ermag-rowbit.stdio.b91976c6de",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/Ermag/rowbit",
+  "summary": "Preview, approve and undo AI agents' writes to MariaDB and MySQL",
+  "tags": [
+    "agents",
+    "approve",
+    "mariadb",
+    "preview",
+    "rowbit",
+    "undo",
+    "writes"
+  ],
+  "title": "Rowbit",
+  "type": "tool",
+  "version": "0.2.2"
+}

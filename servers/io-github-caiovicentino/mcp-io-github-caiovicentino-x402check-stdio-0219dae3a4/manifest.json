@@ -1,0 +1,83 @@
+{
+  "description": "Risk-check counterparties before an AI agent pays; pay x402 resources only after a verified allow",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:32+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-caiovicentino-x402check.stdio.0219dae3a4",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/caiovicentino/jev-risk-check-provider",
+    "homepage": "https://github.com/caiovicentino/jev-risk-check-provider",
+    "repository": "https://github.com/caiovicentino/jev-risk-check-provider"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@x402check/mcp@0.3.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.caiovicentino/x402check",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Prepaid credit token (x402c_\u2026, from POST https://x402check.xyz/v1/credits): $0.001 a check",
+          "format": "string",
+          "isSecret": true,
+          "name": "X402CHECK_CREDIT_TOKEN"
+        },
+        {
+          "description": "Private key of a dedicated low-balance wallet: pays the x402 resources x402check_pay clears, and per-call checks without credits",
+          "format": "string",
+          "isSecret": true,
+          "name": "X402CHECK_PAYER_KEY"
+        },
+        {
+          "default": "1.00",
+          "description": "Spend cap for this server process: the payer's spend (checks and resources), and separately what checks spend from prepaid credits",
+          "format": "string",
+          "name": "X402CHECK_BUDGET_USD"
+        },
+        {
+          "description": "Comma-separated RFC 7638 thumbprints of the attestation keys accepted (default: x402check's own keys, for its own issuer)",
+          "format": "string",
+          "name": "X402CHECK_PINNED_KEYS"
+        },
+        {
+          "default": "0.05",
+          "description": "The most a single payment may cost (a check or a resource)",
+          "format": "string",
+          "name": "X402CHECK_MAX_PAYMENT_USD"
+        }
+      ],
+      "identifier": "@x402check/mcp",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.3.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "0219dae3a4",
+    "published_at": "2026-10-16T20:08:30.398771Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.caiovicentino/x402check",
+    "server_version": "0.3.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-16T20:08:30.398771Z"
+  },
+  "title": "x402check",
+  "type": "mcp_server",
+  "version": "0.3.1"
+}

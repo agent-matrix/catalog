@@ -1,0 +1,91 @@
+{
+  "description": "The body an agent asks before it acts: decide, approve, and keep a signed record on your machine.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:23+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-verax-ai-verax.stdio.2decd35a18",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/verax-ai/verax",
+    "homepage": "https://github.com/verax-ai/verax",
+    "repository": "https://github.com/verax-ai/verax"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@verax-ai/body@0.2.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.verax-ai/verax",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Issuer the agent's token must carry. The body refuses to start without one; `verax doctor` names what is missing.",
+          "isRequired": true,
+          "name": "VERAX_ISSUER"
+        },
+        {
+          "description": "Where the body fetches the keys that verify that token.",
+          "isRequired": true,
+          "name": "VERAX_JWKS_URL"
+        },
+        {
+          "description": "Audience the token must name, so a token minted for something else is refused.",
+          "isRequired": true,
+          "name": "VERAX_AUDIENCE"
+        },
+        {
+          "description": "Directory the ledger, keys and approvals live in. It stays on this machine.",
+          "format": "filepath",
+          "isRequired": true,
+          "name": "VERAX_STATE_DIR"
+        },
+        {
+          "description": "Policy the gate applies. @verax-ai/proxy ships policy/default.json, which denies what it does not name.",
+          "format": "filepath",
+          "isRequired": true,
+          "name": "VERAX_POLICY_FILE"
+        },
+        {
+          "default": "127.0.0.1:8787",
+          "description": "host:port the body listens on. Anything but loopback needs VERAX_TLS_TERMINATED=1.",
+          "name": "VERAX_BIND"
+        },
+        {
+          "description": "Roster document the body serves; the format is @verax-ai/inventory.",
+          "format": "filepath",
+          "name": "VERAX_INVENTORY_FILE"
+        }
+      ],
+      "identifier": "@verax-ai/body",
+      "registryType": "npm",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://{VERAX_BIND}/mcp"
+      },
+      "version": "0.2.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "2decd35a18",
+    "published_at": "2026-09-19T18:24:04.107204Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.verax-ai/verax",
+    "server_version": "0.2.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-09-19T18:24:04.107204Z"
+  },
+  "title": "VERAX",
+  "type": "mcp_server",
+  "version": "0.2.0"
+}

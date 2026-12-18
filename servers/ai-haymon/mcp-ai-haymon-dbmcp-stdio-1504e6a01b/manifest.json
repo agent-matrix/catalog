@@ -1,0 +1,90 @@
+{
+  "description": "Database MCP server for MySQL, MariaDB, PostgreSQL & SQLite with PII redaction and write-prevention",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:18:04+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.ai-haymon-dbmcp.stdio.1504e6a01b",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/haymon-ai/dbmcp",
+    "homepage": "https://github.com/haymon-ai/dbmcp",
+    "repository": "https://github.com/haymon-ai/dbmcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/haymon-ai/dbmcp:0.18.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "ai.haymon/dbmcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "MCP transport",
+          "isRequired": true,
+          "name": "DBMCP_TRANSPORT",
+          "value": "http"
+        },
+        {
+          "default": "127.0.0.1",
+          "description": "HTTP bind host",
+          "name": "DBMCP_HTTP_HOST"
+        },
+        {
+          "default": "9001",
+          "description": "HTTP bind port",
+          "format": "number",
+          "name": "DBMCP_HTTP_PORT"
+        },
+        {
+          "description": "Allowed CORS origins (comma-separated)",
+          "name": "DBMCP_HTTP_ALLOWED_ORIGINS"
+        },
+        {
+          "description": "Allowed host names (comma-separated)",
+          "name": "DBMCP_HTTP_ALLOWED_HOSTS"
+        },
+        {
+          "description": "Bearer token required on every request; mandatory for non-loopback binds",
+          "isSecret": true,
+          "name": "DBMCP_HTTP_AUTH_TOKEN"
+        },
+        {
+          "default": "false",
+          "description": "Allow a non-loopback bind without DBMCP_HTTP_AUTH_TOKEN (only behind an authenticating reverse proxy)",
+          "format": "boolean",
+          "name": "DBMCP_HTTP_DANGEROUSLY_ALLOW_UNAUTHENTICATED"
+        }
+      ],
+      "identifier": "ghcr.io/haymon-ai/dbmcp:0.18.1",
+      "registryType": "oci",
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://{DBMCP_HTTP_HOST}:{DBMCP_HTTP_PORT}/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "1504e6a01b",
+    "published_at": "2026-11-11T17:38:09.927962Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "ai.haymon/dbmcp",
+    "server_version": "0.18.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-11T17:38:09.927962Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "0.18.1"
+}

@@ -1,0 +1,108 @@
+{
+  "description": "Manage Actual Budget accounts, transactions, budgets, rules and reports from an AI assistant.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:13+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-agigante80-actual-mcp-server.stdio.5da22e9a44",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/agigante80/actual-mcp-server",
+    "homepage": "https://github.com/agigante80/actual-mcp-server",
+    "repository": "https://github.com/agigante80/actual-mcp-server"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "name": "-p",
+            "type": "named",
+            "value": "127.0.0.1:3600:3600"
+          },
+          "docker.io/agigante80/actual-mcp-server:0.47.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.agigante80/actual-mcp-server",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "URL of the Actual Budget server; must be reachable from inside the container",
+          "isRequired": true,
+          "name": "ACTUAL_SERVER_URL"
+        },
+        {
+          "description": "Actual Budget server login password",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "ACTUAL_PASSWORD"
+        },
+        {
+          "description": "Sync ID of the budget (Actual: Settings, Advanced settings)",
+          "isRequired": true,
+          "name": "ACTUAL_BUDGET_SYNC_ID"
+        },
+        {
+          "description": "End-to-end encryption password, for an encrypted budget only. Requires an https:// ACTUAL_SERVER_URL",
+          "isSecret": true,
+          "name": "ACTUAL_BUDGET_PASSWORD"
+        },
+        {
+          "description": "Bearer token clients must send: raw token, no Bearer prefix; generate with openssl rand -hex 32",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "MCP_SSE_AUTHORIZATION"
+        }
+      ],
+      "identifier": "docker.io/agigante80/actual-mcp-server:0.47.0",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "name": "-p",
+          "type": "named",
+          "value": "127.0.0.1:3600:3600"
+        }
+      ],
+      "transport": {
+        "headers": [
+          {
+            "description": "The same raw value as MCP_SSE_AUTHORIZATION",
+            "isRequired": true,
+            "isSecret": true,
+            "name": "Authorization",
+            "value": "Bearer {token}",
+            "variables": {
+              "token": {
+                "description": "The same raw value as MCP_SSE_AUTHORIZATION: raw token, no Bearer prefix",
+                "isRequired": true,
+                "isSecret": true
+              }
+            }
+          }
+        ],
+        "type": "streamable-http",
+        "url": "http://localhost:3600/http"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "5da22e9a44",
+    "published_at": "2026-12-18T12:46:38.891585Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.agigante80/actual-mcp-server",
+    "server_version": "0.47.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-18T12:46:38.891585Z"
+  },
+  "title": "Actual Budget MCP Server",
+  "type": "mcp_server",
+  "version": "0.47.0"
+}

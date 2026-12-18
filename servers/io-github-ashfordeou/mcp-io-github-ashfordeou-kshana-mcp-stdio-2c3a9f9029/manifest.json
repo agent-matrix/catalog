@@ -1,0 +1,63 @@
+{
+  "description": "Run the validated Kshana PNT-resilience simulator (orbits, frames, GNSS, fusion) from an AI agent.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:20+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-ashfordeOU-kshana-mcp.stdio.2c3a9f9029",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/ashfordeOU/kshana",
+    "homepage": "https://github.com/ashfordeOU/kshana",
+    "repository": "https://github.com/ashfordeOU/kshana"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/ashfordeou/kshana-mcp:0.33.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.ashfordeOU/kshana-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Folder the GNSS IQ tools (iq_scene, iq_acquire, iq_track, iq_frontend, iq_info) may read and write; every IQ path argument is relative to it. Unset leaves the IQ file tools off; the other tools are unaffected. In a container, mount a volume and point this at it.",
+          "format": "filepath",
+          "name": "KSHANA_MCP_IQ_DIR"
+        },
+        {
+          "default": "50000000",
+          "description": "Most complex samples one IQ call may generate or process (default 50000000).",
+          "format": "number",
+          "name": "KSHANA_MCP_IQ_MAX_SAMPLES"
+        }
+      ],
+      "identifier": "ghcr.io/ashfordeou/kshana-mcp:0.33.1",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "2c3a9f9029",
+    "published_at": "2026-10-09T09:53:43.280138Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.ashfordeOU/kshana-mcp",
+    "server_version": "0.33.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-09T09:53:43.280138Z"
+  },
+  "title": "Kshana PNT-resilience simulator",
+  "type": "mcp_server",
+  "version": "0.33.1"
+}

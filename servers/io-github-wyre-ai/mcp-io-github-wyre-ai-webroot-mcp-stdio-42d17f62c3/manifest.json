@@ -1,0 +1,110 @@
+{
+  "description": "Read-only MCP server for the Webroot Unity API: sites, endpoints, threats, policies, and events.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:05+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-WYRE-AI-webroot-mcp.stdio.42d17f62c3",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/WYRE-AI/webroot-mcp",
+    "homepage": "https://github.com/WYRE-AI/webroot-mcp",
+    "repository": "https://github.com/WYRE-AI/webroot-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/wyre-ai/webroot-mcp:v1.0.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.WYRE-AI/webroot-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Unity API client ID (GSM console, MSP edition > Settings > API Access).",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "WEBROOT_CLIENT_ID"
+        },
+        {
+          "description": "Unity API client secret (shown once when the client is created).",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "WEBROOT_CLIENT_SECRET"
+        },
+        {
+          "description": "Email address of the GSM console user the API acts as. Use a dedicated API-only user.",
+          "format": "string",
+          "isRequired": true,
+          "name": "WEBROOT_USERNAME"
+        },
+        {
+          "description": "Password of that GSM console user.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "WEBROOT_PASSWORD"
+        },
+        {
+          "description": "GSM parent keycode. Every console call is scoped to it.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "WEBROOT_GSM_KEY"
+        },
+        {
+          "default": "read",
+          "description": "Comma-separated tool tiers. Every tool is read-only, so the only valid value is read (the default). The X-Conduit-Tool-Tiers request header can only narrow this set.",
+          "format": "string",
+          "name": "WEBROOT_TOOL_TIERS"
+        },
+        {
+          "default": "stdio",
+          "description": "Set to 'stdio' for local CLI use; the image defaults to 'http' for gateway hosting.",
+          "format": "string",
+          "name": "MCP_TRANSPORT"
+        },
+        {
+          "default": "env",
+          "description": "Credential source: 'env' reads WEBROOT_* locally; 'gateway' expects the X-Webroot-* headers from the WYRE MCP Gateway and never reads env.",
+          "format": "string",
+          "name": "AUTH_MODE"
+        },
+        {
+          "default": "info",
+          "description": "Log verbosity: debug, info, warn, error",
+          "format": "string",
+          "name": "LOG_LEVEL"
+        }
+      ],
+      "identifier": "ghcr.io/wyre-ai/webroot-mcp:v1.0.2",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "42d17f62c3",
+    "published_at": "2026-12-17T01:41:33.833274Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.WYRE-AI/webroot-mcp",
+    "server_version": "1.0.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-17T01:41:33.833274Z"
+  },
+  "title": "Webroot (OpenText)",
+  "type": "mcp_server",
+  "version": "1.0.2"
+}

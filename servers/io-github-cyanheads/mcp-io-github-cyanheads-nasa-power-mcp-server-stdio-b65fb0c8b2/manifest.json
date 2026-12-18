@@ -1,0 +1,132 @@
+{
+  "description": "Query NASA POWER solar, wind, building, and agroclimatology data via MCP.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:50+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-cyanheads-nasa-power-mcp-server.stdio.b65fb0c8b2",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/cyanheads/nasa-power-mcp-server",
+    "homepage": "https://github.com/cyanheads/nasa-power-mcp-server",
+    "repository": "https://github.com/cyanheads/nasa-power-mcp-server"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@cyanheads/nasa-power-mcp-server@0.1.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.cyanheads/nasa-power-mcp-server",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "choices": [
+            "none",
+            "duckdb"
+          ],
+          "default": "none",
+          "description": "none for inline data; duckdb enables staged datasets and SQL on supported platforms.",
+          "format": "string",
+          "name": "CANVAS_PROVIDER_TYPE"
+        },
+        {
+          "description": "Fixed per-engine memory limit in MiB, not total RSS or temporary disk.",
+          "format": "string",
+          "name": "CANVAS_DEFAULT_MEMORY_LIMIT_MB",
+          "value": "256"
+        },
+        {
+          "description": "Fixed tenant canvas limit.",
+          "format": "string",
+          "name": "CANVAS_MAX_CANVASES_PER_TENANT",
+          "value": "4"
+        },
+        {
+          "description": "Fixed sliding canvas lifetime in milliseconds.",
+          "format": "string",
+          "name": "CANVAS_TTL_MS",
+          "value": "3600000"
+        },
+        {
+          "description": "Fixed absolute canvas lifetime in milliseconds.",
+          "format": "string",
+          "name": "CANVAS_ABSOLUTE_CAP_MS",
+          "value": "21600000"
+        },
+        {
+          "default": "false",
+          "description": "Expose explicit staged-table removal.",
+          "format": "boolean",
+          "name": "NASA_POWER_DATAFRAME_DROP_ENABLED"
+        },
+        {
+          "description": "Selects the HTTP transport.",
+          "format": "string",
+          "name": "MCP_TRANSPORT_TYPE",
+          "value": "http"
+        },
+        {
+          "default": "127.0.0.1",
+          "description": "The hostname for the HTTP server.",
+          "format": "string",
+          "name": "MCP_HTTP_HOST"
+        },
+        {
+          "default": "3010",
+          "description": "The port to run the HTTP server on.",
+          "format": "string",
+          "name": "MCP_HTTP_PORT"
+        },
+        {
+          "default": "/mcp",
+          "description": "The endpoint path for the MCP server.",
+          "format": "string",
+          "name": "MCP_HTTP_ENDPOINT_PATH"
+        },
+        {
+          "default": "none",
+          "description": "Authentication mode to use: 'none', 'jwt', or 'oauth'.",
+          "format": "string",
+          "name": "MCP_AUTH_MODE"
+        },
+        {
+          "default": "info",
+          "description": "Sets the minimum log level for output (e.g., 'debug', 'info', 'warn').",
+          "format": "string",
+          "name": "MCP_LOG_LEVEL"
+        }
+      ],
+      "identifier": "@cyanheads/nasa-power-mcp-server",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:3010/mcp"
+      },
+      "version": "0.1.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "b65fb0c8b2",
+    "published_at": "2026-10-20T02:31:55.569627Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.cyanheads/nasa-power-mcp-server",
+    "server_version": "0.1.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-20T02:31:55.569627Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "0.1.1"
+}

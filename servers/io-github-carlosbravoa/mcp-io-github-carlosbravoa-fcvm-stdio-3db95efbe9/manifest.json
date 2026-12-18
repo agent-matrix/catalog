@@ -1,0 +1,91 @@
+{
+  "description": "Disposable Firecracker microVM sandboxes for agents: run code, snapshot, fork. Needs Linux with KVM.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:33+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-carlosbravoa-fcvm.stdio.3db95efbe9",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/carlosbravoa/fcvm",
+    "homepage": "https://github.com/carlosbravoa/fcvm",
+    "repository": "https://github.com/carlosbravoa/fcvm"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "fcvm-mcp==0.7.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.carlosbravoa/fcvm",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Pin the network policy for every sandbox: none, or an allowlist such as @pypi,@github",
+          "name": "FCVM_MCP_NETWORK"
+        },
+        {
+          "description": "Template used when the agent names neither an image nor a template, e.g. python-sandbox",
+          "name": "FCVM_MCP_TEMPLATE"
+        },
+        {
+          "description": "Stop sandboxes this long after boot unless the agent sets a lifetime, e.g. 4h",
+          "name": "FCVM_MCP_TTL"
+        },
+        {
+          "description": "Stop sandboxes that saw no exec or file operation for this long, e.g. 30m",
+          "name": "FCVM_MCP_IDLE_STOP"
+        },
+        {
+          "description": "Names of environment variables passed into every sandbox as secrets, e.g. GITHUB_TOKEN",
+          "name": "FCVM_MCP_SECRETS"
+        },
+        {
+          "description": "Host credentials relayed into every sandbox: ssh-agent, git",
+          "name": "FCVM_MCP_FORWARD"
+        },
+        {
+          "description": "1: restricted sandboxes fetch pip and npm packages through the host's mirror",
+          "name": "FCVM_MCP_CACHE"
+        },
+        {
+          "description": "0: don't run sandboxes under the Firecracker jailer even when it is set up",
+          "name": "FCVM_MCP_JAIL"
+        },
+        {
+          "description": "Path of the fcvm command, when it isn't on PATH, in ~/.local/bin or in /usr/local/bin",
+          "name": "FCVM_BIN"
+        }
+      ],
+      "identifier": "fcvm-mcp",
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.7.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "3db95efbe9",
+    "published_at": "2026-10-12T03:22:32.194456Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.carlosbravoa/fcvm",
+    "server_version": "0.7.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-12T03:22:32.194456Z"
+  },
+  "title": "fcvm",
+  "type": "mcp_server",
+  "version": "0.7.0"
+}

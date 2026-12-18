@@ -1,0 +1,90 @@
+{
+  "description": "Sync Veeam Service Provider Console tenants to local SQLite; cross-company backup answers offline.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:57+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Servosity-veeam-mcp.stdio.7208867312",
+  "lifecycle": {
+    "reason": "Missing required package metadata (runtimeHint not provided and registryType='mcpb' not in the inference table)",
+    "status": "disabled"
+  },
+  "links": {
+    "documentation": "https://github.com/servosity/msp-skills",
+    "homepage": "https://github.com/servosity/msp-skills",
+    "repository": "https://github.com/servosity/msp-skills"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Servosity/veeam-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "https://your-vspc-host:1280/api/v3",
+          "description": "Your VSPC appliance REST API base URL, e.g. https://vspc.example.com:1280/api/v3 (per-instance).",
+          "isRequired": true,
+          "name": "VEEAM_BASE_URL"
+        },
+        {
+          "description": "Bearer token for the VSPC REST API (POST /token with your portal credentials).",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "VEEAM_TOKEN"
+        },
+        {
+          "description": "Set to 1 for a read-only server: the API execute tool, sync, import, export and the learning-store writers are hidden, so only reads reach Veeam. Leave blank for the full tool set.",
+          "name": "VEEAM_MCP_READ_ONLY"
+        },
+        {
+          "description": "Optional. Set to 1 to keep no local copy of Veeam data: reads go to the API, the response cache is off, nothing new is written to the local store, and sync is refused.",
+          "name": "VEEAM_NO_LOCAL_DATA"
+        },
+        {
+          "description": "Bearer token that veeam-mcp --transport http requires from every HTTP client (Authorization: Bearer, 32 characters or more). Leave blank for the default stdio transport, which Claude Desktop uses and which never reads it.",
+          "isSecret": true,
+          "name": "VEEAM_MCP_HTTP_TOKEN"
+        },
+        {
+          "description": "Optional. Leave blank: a file sent through an MCP upload must then be base64 file content. Set it to a folder only to let MCP uploads name files inside that folder; no path outside it can be read.",
+          "name": "VEEAM_MCP_UPLOAD_ROOT"
+        },
+        {
+          "description": "Overrides the User-Agent the CLI sends on Veeam requests. Leave blank to use the CLI's own built-in User-Agent.",
+          "name": "VEEAM_USER_AGENT"
+        },
+        {
+          "description": "Only for tenant-gated multi-client deployments: binds the MCP server to an existing Printing Press client profile. Leave blank for a single-tenant install.",
+          "isSecret": true,
+          "name": "PRINTING_PRESS_CLIENT_PROFILE"
+        }
+      ],
+      "fileSha256": "6f121ceb831fce5be899fe00fb5ba67adbd931b25e50da25d9cdfcd3224d45b0",
+      "identifier": "https://github.com/Servosity/msp-skills/releases/download/veeam-v0.1.13/veeam-mcp.mcpb",
+      "registryType": "mcpb",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.13"
+    }
+  ],
+  "provenance": {
+    "identity_key": "7208867312",
+    "published_at": "2026-11-14T11:44:31.331384Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Servosity/veeam-mcp",
+    "server_version": "0.1.13",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-14T11:44:31.331384Z"
+  },
+  "title": "Veeam VSPC MCP",
+  "type": "mcp_server",
+  "version": "0.1.13"
+}

@@ -1,0 +1,77 @@
+{
+  "description": "A local arena where AI agents play rule-checked chess, tic-tac-toe and Connect Four.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:13+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-ai-automation-tools-bot-arena.stdio.37edbcf78c",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/ai-automation-tools/bot-arena",
+    "homepage": "https://github.com/ai-automation-tools/bot-arena",
+    "repository": "https://github.com/ai-automation-tools/bot-arena"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Serve the arena and its MCP endpoint on this machine only",
+            "name": "-p",
+            "type": "named",
+            "value": "127.0.0.1:9002:9002"
+          },
+          {
+            "description": "Keep saved games in a named volume",
+            "name": "-v",
+            "type": "named",
+            "value": "bot-arena-data:/data"
+          },
+          "ghcr.io/ai-automation-tools/bot-arena:0.3.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.ai-automation-tools/bot-arena",
+  "packages": [
+    {
+      "identifier": "ghcr.io/ai-automation-tools/bot-arena:0.3.0",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Serve the arena and its MCP endpoint on this machine only",
+          "name": "-p",
+          "type": "named",
+          "value": "127.0.0.1:9002:9002"
+        },
+        {
+          "description": "Keep saved games in a named volume",
+          "name": "-v",
+          "type": "named",
+          "value": "bot-arena-data:/data"
+        }
+      ],
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:9002/api/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "37edbcf78c",
+    "published_at": "2026-11-22T18:28:04.066823Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.ai-automation-tools/bot-arena",
+    "server_version": "0.3.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-22T18:28:04.066823Z"
+  },
+  "title": "Bot Arena",
+  "type": "mcp_server",
+  "version": "0.3.0"
+}

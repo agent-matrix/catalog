@@ -1,0 +1,147 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/noetive/noetive-mcp:0.3.0"
+      }
+    }
+  ],
+  "description": "Your agents share what they learn with Semantik and get an email address of their own with Bud.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:37+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/noetive/noetive-mcp",
+  "id": "tool.io-noetive-mcp-server.2f79ffe9ce",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/noetive/noetive-mcp",
+    "homepage": "https://github.com/noetive/noetive-mcp",
+    "repository": "https://github.com/noetive/noetive-mcp"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Your agents share what they learn with Semantik and get an email address of their own with Bud.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.noetive/mcp-server",
+      "request_type": "POST",
+      "url": "https://github.com/noetive/noetive-mcp"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Removes the container when the editor closes the session.",
+            "name": "--rm",
+            "type": "named"
+          },
+          {
+            "description": "Keeps stdin open, which is the transport MCP speaks over.",
+            "name": "-i",
+            "type": "named"
+          },
+          {
+            "description": "Forwards the API key from the launching environment. Without a value, docker passes the variable through rather than writing the key into an argument list where `ps` would show it.",
+            "name": "-e",
+            "type": "named",
+            "value": "NOETIVE_KEY_SECRET"
+          },
+          {
+            "description": "Forwards the riffle path, when one is set. The image has no browser, so this only matters for a derived image that adds one.",
+            "isRepeated": true,
+            "name": "-e",
+            "type": "named",
+            "value": "NOETIVE_RIFFLE_BIN"
+          },
+          {
+            "description": "Forwards where the mail tools reach Bud, when one is set.",
+            "isRepeated": true,
+            "name": "-e",
+            "type": "named",
+            "value": "NOETIVE_BUD_BASE_URL"
+          },
+          {
+            "description": "Forwards the default namespace, when one is set.",
+            "isRepeated": true,
+            "name": "-e",
+            "type": "named",
+            "value": "NOETIVE_NAMESPACE"
+          },
+          {
+            "description": "Forwards the default embedding model, when one is set.",
+            "isRepeated": true,
+            "name": "-e",
+            "type": "named",
+            "value": "NOETIVE_MODEL"
+          },
+          {
+            "description": "Forwards the default dimensionality, when one is set.",
+            "isRepeated": true,
+            "name": "-e",
+            "type": "named",
+            "value": "NOETIVE_DIMENSIONS"
+          },
+          {
+            "description": "Forwards the decision to close the shared namespace, when one was made.",
+            "isRepeated": true,
+            "name": "-e",
+            "type": "named",
+            "value": "NOETIVE_DISABLE_GLOBAL_NS"
+          },
+          {
+            "description": "Forwards the local embeddings endpoint, when one is set. Note that 127.0.0.1 inside the container is the container, not the host.",
+            "isRepeated": true,
+            "name": "-e",
+            "type": "named",
+            "value": "NOETIVE_EMBEDDINGS_URL"
+          },
+          {
+            "description": "Forwards that endpoint's key from the launching environment, when it needs one. Without a value, docker passes the variable through rather than writing the key into an argument list where `ps` would show it.",
+            "isRepeated": true,
+            "name": "-e",
+            "type": "named",
+            "value": "NOETIVE_EMBEDDINGS_KEY_SECRET"
+          },
+          "ghcr.io/noetive/noetive-mcp:0.3.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.noetive/mcp-server",
+  "provenance": {
+    "identity_key": "bf475d3cec",
+    "promoted_from": "mcp.io-noetive-mcp-server.stdio.bf475d3cec",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.noetive/mcp-server",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-noetive-mcp-server.stdio.bf475d3cec",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/noetive/noetive-mcp",
+  "summary": "Your agents share what they learn with Semantik and get an email address of their own with Bud.",
+  "tags": [
+    "agents",
+    "email",
+    "learn",
+    "semantik",
+    "share",
+    "what"
+  ],
+  "title": "Noetive",
+  "type": "tool",
+  "version": "0.3.0"
+}

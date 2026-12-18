@@ -1,0 +1,85 @@
+{
+  "description": "Lineage-gated agent memory tools on Postgres + pgvector, enforced by row-level security.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:55+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-sangaraju1988-amu-pgvector.stdio.b63d983424",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/sangaraju1988/amu-pgvector",
+    "homepage": "https://github.com/sangaraju1988/amu-pgvector",
+    "repository": "https://github.com/sangaraju1988/amu-pgvector"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          {
+            "description": "Installs with the [mcp] extra, required for the amu-pgvector-mcp console script's mcp SDK dependency (it's optional at the base-package level so the Python client and LangChain integration don't pull it in unnecessarily).",
+            "name": "--from",
+            "type": "named",
+            "value": "amu-pgvector[mcp]==0.1.2"
+          },
+          "amu-pgvector==0.1.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.sangaraju1988/amu-pgvector",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Postgres DSN for the role this server runs as. Results are gated by row-level security under this exact role -- use an amu_writer-member role for amu_record/amu_check_conflict, or an amu_agent_base-member role for read-only amu_search.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "AMU_PGVECTOR_DSN"
+        },
+        {
+          "description": "Embedding vector dimension, used only by the built-in deterministic fallback embedder when sentence-transformers (the amu-pgvector[st] extra) isn't installed. Must match the dimension sql/amu_pgvector.sql was installed with. Default: 1536.",
+          "name": "AMU_PGVECTOR_EMBEDDING_DIM"
+        }
+      ],
+      "identifier": "amu-pgvector",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "amu-pgvector-mcp"
+        }
+      ],
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "runtimeArguments": [
+        {
+          "description": "Installs with the [mcp] extra, required for the amu-pgvector-mcp console script's mcp SDK dependency (it's optional at the base-package level so the Python client and LangChain integration don't pull it in unnecessarily).",
+          "name": "--from",
+          "type": "named",
+          "value": "amu-pgvector[mcp]==0.1.2"
+        }
+      ],
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.2"
+    }
+  ],
+  "provenance": {
+    "identity_key": "b63d983424",
+    "published_at": "2026-09-28T20:10:29.441635Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.sangaraju1988/amu-pgvector",
+    "server_version": "0.1.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-09-28T20:10:29.441635Z"
+  },
+  "title": "amu-pgvector",
+  "type": "mcp_server",
+  "version": "0.1.2"
+}

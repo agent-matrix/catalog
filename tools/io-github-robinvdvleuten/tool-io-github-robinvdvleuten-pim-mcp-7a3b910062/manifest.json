@@ -1,0 +1,90 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/robinvdvleuten/pim-mcp:v0.1.0"
+      }
+    }
+  ],
+  "description": "Read your mail and manage your calendar on your own IMAP and CalDAV servers.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:50+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/robinvdvleuten/pim-mcp",
+  "id": "tool.io-github-robinvdvleuten-pim-mcp.7a3b910062",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/robinvdvleuten/pim-mcp",
+    "homepage": "https://github.com/robinvdvleuten/pim-mcp",
+    "repository": "https://github.com/robinvdvleuten/pim-mcp"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Read your mail and manage your calendar on your own IMAP and CalDAV servers.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.robinvdvleuten/pim-mcp",
+      "request_type": "POST",
+      "url": "https://github.com/robinvdvleuten/pim-mcp"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "The directory that holds the account settings, made with `pim-mcp account add`.",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={config_dir},dst=/home/nonroot/.config/pim-mcp",
+            "variables": {
+              "config_dir": {
+                "description": "The settings directory on the host.",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/robinvdvleuten/pim-mcp:v0.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.robinvdvleuten/pim-mcp",
+  "provenance": {
+    "identity_key": "733503ee81",
+    "promoted_from": "mcp.io-github-robinvdvleuten-pim-mcp.stdio.733503ee81",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.robinvdvleuten/pim-mcp",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-robinvdvleuten-pim-mcp.stdio.733503ee81",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/robinvdvleuten/pim-mcp",
+  "summary": "Read your mail and manage your calendar on your own IMAP and CalDAV servers.",
+  "tags": [
+    "caldav",
+    "calendar",
+    "imap",
+    "mail",
+    "manage",
+    "pim",
+    "read"
+  ],
+  "title": "pim-mcp",
+  "type": "tool",
+  "version": "0.1.0"
+}

@@ -1,0 +1,85 @@
+{
+  "description": "Every SentinelOne v2.1 management endpoint, plus an offline SQLite store and cross-entity analytics",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:57+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Servosity-sentinelone-mcp.stdio.4070cfd9fa",
+  "lifecycle": {
+    "reason": "Missing required package metadata (runtimeHint not provided and registryType='mcpb' not in the inference table)",
+    "status": "disabled"
+  },
+  "links": {
+    "documentation": "https://github.com/servosity/msp-skills",
+    "homepage": "https://github.com/servosity/msp-skills",
+    "repository": "https://github.com/servosity/msp-skills"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Servosity/sentinelone-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Set the SENTINELONE_API_TOKEN credential for the SentinelOne MCP server.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "SENTINELONE_API_TOKEN"
+        },
+        {
+          "description": "Base URL of your SentinelOne management console API, including the version path, e.g. https://usea1-partners.sentinelone.net/web/api/v2.1. The shipped default points at an example host.",
+          "isRequired": true,
+          "name": "SENTINELONE_BASE_URL"
+        },
+        {
+          "default": "1",
+          "description": "Optional. Set to exactly 1 to expose only read-only tools and refuse any non-GET execute call. Preset to 1; clear it only when you want the agent to run the tools this switch hides.",
+          "name": "SENTINELONE_MCP_READ_ONLY"
+        },
+        {
+          "description": "Optional. Set to 1 to keep no local copy of API responses: reads go to the API, the response cache is off, and sync refuses to run. Leave blank to keep the local store.",
+          "name": "SENTINELONE_NO_LOCAL_DATA"
+        },
+        {
+          "description": "Overrides the User-Agent the CLI sends on SentinelOne requests.",
+          "name": "SENTINELONE_USER_AGENT"
+        },
+        {
+          "description": "Bearer token callers must present when the server runs with --transport http; not used by the stdio transport.",
+          "isSecret": true,
+          "name": "SENTINELONE_MCP_HTTP_TOKEN"
+        },
+        {
+          "description": "Optional: bind the MCP server to one tenant-gated client profile; leave unset to use default_client_profile.",
+          "name": "PRINTING_PRESS_CLIENT_PROFILE"
+        }
+      ],
+      "fileSha256": "f71eca55c9bd3fde37fa8f5c1596cc90caa871da8afa105942327a5583ea993f",
+      "identifier": "https://github.com/Servosity/msp-skills/releases/download/sentinelone-v0.2.11/sentinelone-mcp.mcpb",
+      "registryType": "mcpb",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.2.11"
+    }
+  ],
+  "provenance": {
+    "identity_key": "4070cfd9fa",
+    "published_at": "2026-12-17T19:20:03.325173Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Servosity/sentinelone-mcp",
+    "server_version": "0.2.11",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-17T19:20:03.325173Z"
+  },
+  "title": "SentinelOne MCP",
+  "type": "mcp_server",
+  "version": "0.2.11"
+}

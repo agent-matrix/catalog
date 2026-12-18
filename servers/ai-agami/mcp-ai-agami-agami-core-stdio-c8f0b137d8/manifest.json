@@ -1,0 +1,119 @@
+{
+  "description": "Governed semantic model for AI-to-database access. Read-only SQL with a receipt. Runs locally.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:17:55+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.ai-agami-agami-core.stdio.c8f0b137d8",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/AgamiAI/agami-core",
+    "homepage": "https://github.com/AgamiAI/agami-core",
+    "repository": "https://github.com/AgamiAI/agami-core"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          {
+            "description": "Adds the semantic model and the driver for your database to the uvx environment.",
+            "isRequired": true,
+            "name": "--with",
+            "type": "named",
+            "value": "agami-core[model,{database}]",
+            "variables": {
+              "database": {
+                "choices": [
+                  "postgres",
+                  "redshift",
+                  "mysql",
+                  "snowflake",
+                  "bigquery",
+                  "duckdb",
+                  "sqlserver",
+                  "oracle",
+                  "databricks",
+                  "trino",
+                  "sqlite"
+                ],
+                "default": "postgres",
+                "description": "Your database type. It picks the driver agami-core installs.",
+                "isRequired": true
+              }
+            }
+          },
+          "agami-core==0.10.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "ai.agami/agami-core",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Which semantic-model profile to serve. Defaults to the one /agami-connect created.",
+          "name": "AGAMI_PROFILE"
+        },
+        {
+          "description": "Where the semantic model and credentials live. Defaults to the agami artifacts directory.",
+          "name": "AGAMI_ARTIFACTS_DIR"
+        }
+      ],
+      "identifier": "agami-core",
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "runtimeArguments": [
+        {
+          "description": "Adds the semantic model and the driver for your database to the uvx environment.",
+          "isRequired": true,
+          "name": "--with",
+          "type": "named",
+          "value": "agami-core[model,{database}]",
+          "variables": {
+            "database": {
+              "choices": [
+                "postgres",
+                "redshift",
+                "mysql",
+                "snowflake",
+                "bigquery",
+                "duckdb",
+                "sqlserver",
+                "oracle",
+                "databricks",
+                "trino",
+                "sqlite"
+              ],
+              "default": "postgres",
+              "description": "Your database type. It picks the driver agami-core installs.",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.10.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "c8f0b137d8",
+    "published_at": "2026-12-15T08:48:18.35739Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "ai.agami/agami-core",
+    "server_version": "0.10.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-15T08:48:18.35739Z"
+  },
+  "title": "Agami",
+  "type": "mcp_server",
+  "version": "0.10.0"
+}

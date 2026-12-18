@@ -1,0 +1,86 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/oschwald/maxminddb-mcp:0.3.1"
+      }
+    }
+  ],
+  "description": "Query IP locations and network ownership in GeoIP2, GeoLite2, and custom MMDB databases.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:16+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/oschwald/maxminddb-mcp",
+  "id": "tool.io-github-oschwald-maxminddb.724460230d",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/oschwald/maxminddb-mcp",
+    "homepage": "https://github.com/oschwald/maxminddb-mcp",
+    "repository": "https://github.com/oschwald/maxminddb-mcp"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Query IP locations and network ownership in GeoIP2, GeoLite2, and custom MMDB databases.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.oschwald/maxminddb",
+      "request_type": "POST",
+      "url": "https://github.com/oschwald/maxminddb-mcp"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "name": "--mount",
+            "type": "named",
+            "value": "type=volume,source=maxminddb-mcp-data,target=/data"
+          },
+          {
+            "name": "--env",
+            "type": "named",
+            "value": "MAXMINDDB_MCP_CONFIG="
+          },
+          "ghcr.io/oschwald/maxminddb-mcp:0.3.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.oschwald/maxminddb",
+  "provenance": {
+    "identity_key": "003b9700c9",
+    "promoted_from": "mcp.io-github-oschwald-maxminddb.stdio.003b9700c9",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.oschwald/maxminddb",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-oschwald-maxminddb.stdio.003b9700c9",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/oschwald/maxminddb-mcp",
+  "summary": "Query IP locations and network ownership in GeoIP2, GeoLite2, and custom MMDB databases.",
+  "tags": [
+    "geoip2",
+    "geolite2",
+    "locations",
+    "maxminddb",
+    "network",
+    "ownership",
+    "query"
+  ],
+  "title": "MaxMindDB",
+  "type": "tool",
+  "version": "0.3.1"
+}

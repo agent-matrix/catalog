@@ -1,0 +1,104 @@
+{
+  "description": "OurFamilyWizard co-parenting for Claude \u2014 messages, calendar, expenses, and journal",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:36+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-chrischall-ofw-mcp.stdio.3ccc345532",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/chrischall/ofw-mcp",
+    "homepage": "https://github.com/chrischall/ofw-mcp",
+    "repository": "https://github.com/chrischall/ofw-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "ofw-mcp@2.20.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.chrischall/ofw-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Your OurFamilyWizard login email address. Optional \u2014 if omitted, the server falls back to the fetchproxy browser extension (requires being signed in to ourfamilywizard.com).",
+          "format": "string",
+          "name": "OFW_USERNAME"
+        },
+        {
+          "description": "Your OurFamilyWizard password. Optional \u2014 see OFW_USERNAME.",
+          "format": "string",
+          "isSecret": true,
+          "name": "OFW_PASSWORD"
+        },
+        {
+          "description": "Write-tool gate: \"none\" registers no write tools; \"drafts\" registers draft-level writes only (save/delete drafts, upload attachments); \"all\" registers everything (default). Unrecognized values fail closed to \"none\".",
+          "format": "string",
+          "name": "OFW_WRITE_MODE"
+        },
+        {
+          "description": "Set to \"true\" to register calendar write tools (create/update/delete event) in \"drafts\" write mode. Events have no draft stage but are reversible. Never overrides \"none\".",
+          "format": "string",
+          "name": "OFW_CALENDAR_WRITES"
+        },
+        {
+          "description": "Default \"true\". Set \"false\" to forbid any tool from marking a message read on OurFamilyWizard - reading a body for the first time stamps a co-parent-visible \"First Viewed\" time that cannot be undone. A ceiling: no per-call argument can raise it.",
+          "format": "string",
+          "name": "OFW_ALLOW_MARK_READ"
+        },
+        {
+          "description": "Default \"false\". Whether ofw_sync_messages fetches unread inbox bodies by default (each fetch stamps a First Viewed time). Capped by OFW_ALLOW_MARK_READ.",
+          "format": "string",
+          "name": "OFW_FETCH_UNREAD_BODIES"
+        },
+        {
+          "description": "Set to false to disable the on-disk session cache and re-authenticate on every process start. Defaults to enabled.",
+          "format": "string",
+          "name": "OFW_SESSION_CACHE"
+        },
+        {
+          "description": "Absolute path for the session cache file. Defaults to $MCP_DATA_DIR/.ofw-mcp/session.json.",
+          "format": "string",
+          "name": "OFW_SESSION_FILE"
+        },
+        {
+          "description": "Set true to register only healthcheck plus expense tools. All profile/dashboard, message, calendar, and journal tools are structurally absent.",
+          "format": "string",
+          "name": "OFW_EXPENSE_ONLY"
+        },
+        {
+          "description": "Set true for strict reimbursement upload mode: only healthcheck, ofw_upload_expense_pdf, ofw_create_expense, and ofw_update_expense register. Implies OFW_EXPENSE_ONLY.",
+          "format": "string",
+          "name": "OFW_EXPENSE_UPLOAD_ONLY"
+        }
+      ],
+      "identifier": "ofw-mcp",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "2.20.2"
+    }
+  ],
+  "provenance": {
+    "identity_key": "3ccc345532",
+    "published_at": "2026-10-05T03:26:23.208946Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.chrischall/ofw-mcp",
+    "server_version": "2.20.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-05T03:26:23.208946Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "2.20.2"
+}

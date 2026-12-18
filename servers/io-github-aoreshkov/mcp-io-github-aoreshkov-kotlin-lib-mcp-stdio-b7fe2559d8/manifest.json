@@ -1,0 +1,81 @@
+{
+  "description": "Kotlin/Java library sources, public API and KDoc from the real Maven sources jar, for AI agents",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:18+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-aoreshkov-kotlin-lib-mcp.stdio.b7fe2559d8",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/aoreshkov/kotlin-lib-mcp",
+    "homepage": "https://github.com/aoreshkov/kotlin-lib-mcp",
+    "repository": "https://github.com/aoreshkov/kotlin-lib-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Persist the downloaded sources and parsed index across container runs. Without it every session re-downloads and re-analyzes each library, since the container is --rm.",
+            "name": "-v",
+            "type": "named",
+            "value": "kotlin-lib-mcp-cache:/home/mcp/.cache"
+          },
+          "ghcr.io/aoreshkov/kotlin-lib-mcp:0.9.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.aoreshkov/kotlin-lib-mcp",
+  "packages": [
+    {
+      "identifier": "ghcr.io/aoreshkov/kotlin-lib-mcp:0.9.2",
+      "packageArguments": [
+        {
+          "description": "Extra Maven repository to search, on top of Maven Central. Repeat it for each repository.",
+          "isRepeated": true,
+          "name": "--repo",
+          "placeholder": "https://maven.google.com",
+          "type": "named"
+        },
+        {
+          "default": "2",
+          "description": "How many libraries may download and analyze at once; further fetch_library calls queue.",
+          "format": "number",
+          "name": "--max-concurrent-fetches",
+          "type": "named"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Persist the downloaded sources and parsed index across container runs. Without it every session re-downloads and re-analyzes each library, since the container is --rm.",
+          "name": "-v",
+          "type": "named",
+          "value": "kotlin-lib-mcp-cache:/home/mcp/.cache"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "b7fe2559d8",
+    "published_at": "2026-10-27T19:12:34.952413Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.aoreshkov/kotlin-lib-mcp",
+    "server_version": "0.9.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-27T19:12:34.952413Z"
+  },
+  "title": "Kotlin & Java Library Sources",
+  "type": "mcp_server",
+  "version": "0.9.2"
+}
