@@ -36,8 +36,6 @@ jobs:
         uses: actions/github-script@v7
         with:
           script: |
-            const core = require('@actions/core');
-            const { context } = require('@actions/github');
             const body = context.payload.issue.body || '';
 
             // --- Helper Functions to parse the issue body ---
@@ -59,7 +57,7 @@ jobs:
               const re = new RegExp(`###\\s+${heading.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}\\s*\n([\\s\\S]*?)(?:\n###|$)`, 'i');
               const m = re.exec(md);
               if (!m) return null;
-              return m[1].trim();
+              return m[1].trim() === '_No response_' ? null : m[1].trim();
             }
 
             function inferFolder(md) {
@@ -138,6 +136,10 @@ jobs:
               folder = slugify(manifest?.id || manifest?.name || 'my-mcp');
             }
 
+            if (!/^[a-z0-9][a-z0-9_-]{0,99}$/.test(folder)) errs.push('Invalid folder slug.');
+            if (!Array.isArray(index?.manifests) || index.manifests.length !== 1 ||
+                index.manifests[0] !== 'manifest.json') errs.push('Expected one local manifest.json.');
+
             if (errs.length) {
               core.setFailed('Validation failed: ' + errs.join('; '));
               return;
@@ -194,7 +196,7 @@ jobs:
             const { data: ref } = await github.rest.git.getRef({
               owner: context.repo.owner,
               repo: context.repo.repo,
-              ref: 'heads/${{ steps.repo.result }}',
+              ref: 'heads/${{ steps.repo.outputs.result }}',
             });
             const branch = `add-server/${{ steps.parse.outputs.folder }}-${context.issue.number}`;
             try {
@@ -218,7 +220,7 @@ jobs:
           FOLDER: ${{ steps.parse.outputs.folder }}
           MANIFEST: ${{ steps.parse.outputs.manifest_pretty }}
           INDEX: ${{ steps.parse.outputs.index_pretty }}
-          BRANCH: ${{ steps.branch.result }}
+          BRANCH: ${{ steps.branch.outputs.result }}
         with:
           script: |
             const files = [
@@ -226,7 +228,17 @@ jobs:
               { path: `servers/${process.env.FOLDER}/index.json`, content: process.env.INDEX },
             ];
             for (const file of files) {
+              let sha;
+              try {
+                const { data } = await github.rest.repos.getContent({
+                  ...context.repo, path: file.path, ref: process.env.BRANCH,
+                });
+                sha = data.sha;
+              } catch (e) {
+                if (e.status !== 404) throw e;
+              }
               await github.rest.repos.createOrUpdateFileContents({
+                sha,
                 owner: context.repo.owner,
                 repo: context.repo.repo,
                 path: file.path,
@@ -243,7 +255,7 @@ jobs:
         uses: actions/github-script@v7
         with:
           script: |
-            const head = '${{ steps.branch.result }}';
+            const head = '${{ steps.branch.outputs.result }}';
             const { data: prs } = await github.rest.pulls.list({
               owner: context.repo.owner,
               repo: context.repo.repo,
@@ -251,8 +263,8 @@ jobs:
               state: 'open',
             });
 
-            const body = `This PR was automatically generated from issue #${context.issue.number}.\n\n**Folder**: \`servers/${{ steps.parse.outputs.folder }}\`\n\n### manifest.json\n\n\`\`\`json\n${{ steps.parse.outputs.manifest_pretty }}\n\`\`\`\n\n### index.json\n\n\`\`\`json\n${{ steps.parse.outputs.index_pretty }}\n\`\`\``;
-            
+            const body = `Submission from #${context.issue.number}. Review the manifest and index in Files changed before merging.`;
+
             let pr;
             if (prs.length > 0) {
               pr = prs[0];
@@ -261,7 +273,7 @@ jobs:
               const { data: newPr } = await github.rest.pulls.create({
                 owner: context.repo.owner,
                 repo: context.repo.repo,
-                base: '${{ steps.repo.result }}',
+                base: '${{ steps.repo.outputs.result }}',
                 head,
                 title: context.payload.issue.title.replace('Add server:', 'feat: Add server'),
                 body,
@@ -288,4 +300,5 @@ jobs:
       # Step 8: A final confirmation step.
       - name: Done
         if: steps.exists.outputs.found == 'false'
-        run: echo "Successfully created or updated PR #${{ steps.pr.result }}."
+        run: |
+          echo "Successfully created or updated PR #${{ steps.pr.outputs.result }}."

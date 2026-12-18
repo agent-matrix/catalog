@@ -1,0 +1,38 @@
+name: Notify DB of catalog changes
+
+# A merged change to index.json (for example a reviewed community submission)
+# asks agent-matrix/matrixhub-db to re-ingest instead of waiting for its
+# weekly schedule. Merges made by the sync workflows with GITHUB_TOKEN do not
+# trigger push workflows, so those workflows send the same dispatch
+# themselves after merging.
+#
+# Needs a fine-grained token that may create repository_dispatch events on
+# agent-matrix/matrixhub-db (Contents: read and write), stored as the
+# MATRIXHUB_DB_DISPATCH_TOKEN secret. Without it the job only logs a notice.
+
+on:
+  push:
+    branches: [main]
+    paths: [index.json]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: notify-db
+  cancel-in-progress: true
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dispatch catalog-updated
+        env:
+          GH_TOKEN: ${{ secrets.MATRIXHUB_DB_DISPATCH_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::notice::MATRIXHUB_DB_DISPATCH_TOKEN is not set; DB ingestion waits for its weekly schedule."
+            exit 0
+          fi
+          gh api repos/agent-matrix/matrixhub-db/dispatches -f event_type=catalog-updated \
+            -f "client_payload[sha]=${GITHUB_SHA}"
