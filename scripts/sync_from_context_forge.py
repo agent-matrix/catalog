@@ -55,6 +55,9 @@ from typing import Any, Dict, Iterable, List, Optional, Tuple
 import httpx
 import yaml
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import catalog_index  # noqa: E402
+
 OUR_SOURCE = "mcp-context-forge"
 PROVIDER_DIR = "ibm-context-forge"   # all manifests written by us live here
 DEFAULT_TIMEOUT = 30.0
@@ -277,14 +280,13 @@ def parse_repo_servers(
 # --------------------------- index merge ---------------------------
 
 def load_index(repo_root: Path) -> Dict[str, Any]:
-    p = repo_root / "index.json"
-    if not p.exists():
-        return {"manifests": [], "items": [], "counts": {}}
-    return json.loads(p.read_text())
+    """Full index (rows included), from the sharded or the old single-file form."""
+    return catalog_index.load(repo_root)
 
 
 def save_index(repo_root: Path, idx: Dict[str, Any]) -> None:
-    (repo_root / "index.json").write_text(json.dumps(idx, indent=2, sort_keys=True) + "\n")
+    """Always written sharded: index.json header + index/<type>-<hex>.json."""
+    catalog_index.save(repo_root, idx)
 
 
 def existing_source(repo_root: Path, manifest_path: str) -> Optional[str]:

@@ -387,11 +387,10 @@ def build_manifest(sub: dict[str, Any], issue: int | None = None) -> Result:
 # ------------------------------------------------------------- duplicates
 
 def _load_index(root: Path) -> dict[str, Any]:
-    p = root / "index.json"
-    if not p.exists():
-        return {"items": []}
+    sys.path.insert(0, str(Path(__file__).resolve().parent))   # also under python -I
+    import catalog_index
     try:
-        return json.loads(p.read_text())
+        return catalog_index.load(root)
     except Exception:
         return {"items": []}
 

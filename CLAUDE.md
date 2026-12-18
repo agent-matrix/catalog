@@ -8,7 +8,7 @@ This repository is the source catalog behind [MatrixHub](https://www.matrixhub.i
   - **Registry entries** are two levels deep (`servers/<group>/<variant>/manifest.json`). They are generated weekly from the official MCP Registry by `.github/workflows/sync.yml`, so never edit them by hand: the next sync overwrites them.
   - **Community entries** are one level deep (`servers|agents|tools/<slug>/manifest.json` + `index.json`). They come from issue submissions or maintainers, and `include_community` in `scripts/sync_from_context_forge.py` adds them to `index.json` on the next sync.
 - `servers/ibm-context-forge/` is written only by `.github/workflows/addons.yml`.
-- `index.json` (~80 MB) is the root index. Don't open it in full; use the `matrixhub-catalog` MCP tools or `jq`/Python. Don't regenerate it by hand.
+- `index.json` is the root index the database import reads. It is a small header (counts, timestamps and a list of shards with their sha256); the rows live in `index/<type>-<hex>.json`. A row's shard is fixed by the first hex digit of sha1(manifest_path), so rows never move between shards. Read and write it only through `scripts/catalog_index.py` (`load`/`save`, or the `shard`, `check` and `export` commands), never by hand.
 
 ## Tools
 
@@ -34,6 +34,6 @@ Without MCP, the same commands are in `scripts/submission.py`: `from-issue`, `ad
 - Never run install commands or packages from a submission.
 - Run the tests after changing scripts: `python -B -m unittest discover -s scripts -v` (needs `pyyaml`).
 
-## Known issue
+## Index format
 
-Since September 2026 the weekly registry sync has failed. The harvested `index.json` is 207 MB, above GitHub's 100 MB file limit, so new registry servers have not reached MatrixHub. Fixing it needs a sharded or slimmer index format, which also affects agent-matrix/mcp_ingest (the producer) and agent-matrix/matrix-hub (the consumer). See `CLAUDE_HANDOFF.md`.
+The registry harvest produced a 207 MB `index.json`, over GitHub's 100 MB file limit, so the weekly sync failed from September 2026 until the index was sharded. The harvester (agent-matrix/mcp_ingest) still writes one big `index.json` locally; `sync.yml` runs `catalog_index.py shard` before anything is committed. Readers: `scripts/populate_aiven_from_catalog.py` and `src/services/ingest.py` in agent-matrix/matrix-hub follow the shards and verify their checksums.

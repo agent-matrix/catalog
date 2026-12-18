@@ -85,7 +85,7 @@ jobs:
           # The merge step refuses the PR unless main is still this commit.
           echo "BASE_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
           if [ -f index.json ]; then
-            cp index.json /tmp/prev_index.json
+            python3 scripts/catalog_index.py export /tmp/prev_index.json
             echo "snapshot_active=$(jq -r '.counts.active_manifests // 0' /tmp/prev_index.json)" >> "$GITHUB_ENV"
           else
             echo "snapshot_active=0" >> "$GITHUB_ENV"
@@ -121,9 +121,12 @@ jobs:
         shell: bash
         run: |
           [ -f index.json ] || { echo "::error::index.json missing after merge"; exit 1; }
-          python <<'PY'
-          import json, sys
-          idx = json.load(open("index.json"))
+          python scripts/catalog_index.py shard   # no-op when already sharded
+          python scripts/catalog_index.py check
+          PYTHONPATH=scripts python <<'PY'
+          import sys
+          import catalog_index
+          idx = catalog_index.load(".")
           assert "manifests" in idx and isinstance(idx["manifests"], list), "manifests array missing"
           assert "items"     in idx and isinstance(idx["items"], list),     "items array missing"
           counts = idx.get("counts") or {}
@@ -199,6 +202,7 @@ jobs:
           branch: ${{ env.SYNC_BRANCH }}
           add-paths: |
             index.json
+            index/**
             servers/ibm-context-forge/**/manifest.json
           title: "chore(sync): IBM/mcp-context-forge catalog update"
           commit-message: "chore(sync): IBM/mcp-context-forge catalog update"
