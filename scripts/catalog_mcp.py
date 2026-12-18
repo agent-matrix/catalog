@@ -32,10 +32,11 @@ _INDEX: dict[str, Any] = {"mtime": None, "data": None}
 
 
 def index() -> dict[str, Any]:
+    import catalog_index
     p = ROOT / "index.json"
     mtime = p.stat().st_mtime if p.exists() else None
     if _INDEX["mtime"] != mtime:
-        _INDEX["data"] = json.loads(p.read_text()) if p.exists() else {"items": []}
+        _INDEX["data"] = catalog_index.load(ROOT)
         _INDEX["mtime"] = mtime
     return _INDEX["data"]
 

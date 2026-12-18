@@ -4,6 +4,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
+import catalog_index
 from sync_from_context_forge import (
     ContextForgeEntry, OUR_SOURCE, SyncReport, include_community, load_index,
     merge_into_index, preserve_addons,
@@ -43,7 +44,7 @@ class CatalogTests(unittest.TestCase):
         previous = self.sync("a")
         self.index.write_text(json.dumps(self.original))
         preserve_addons(self.root, previous)
-        self.assertEqual(json.loads(self.index.read_text())["items"], previous["items"])
+        self.assertEqual(catalog_index.load(self.root)["items"], previous["items"])
 
     def test_duplicate_input(self):
         with self.assertRaises(ValueError):
