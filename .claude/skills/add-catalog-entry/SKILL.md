@@ -5,6 +5,8 @@ description: Add an MCP server, agent or tool to the MatrixHub catalog as a comm
 
 # Add a catalog entry
 
+**Contributor without write access?** Don't write files: call the `submission_link` MCP tool and give the person the `submit_url` to open and press "Create". The steps below are for maintainers.
+
 1. **Collect the facts**: type (mcp_server, agent or tool), name, version, one-sentence summary, and how clients connect, either a public `https` remote URL or a package (`npx -y …`, `uvx …`, `pypi: …`, `ghcr.io/…:tag`). Also get the repository, homepage and docs links if there are any. If the user gave an issue number, read the issue with `gh api repos/agent-matrix/catalog/issues/N --jq .body` and pass the text as `issue_body`, with `issue: N`.
 2. **Dry run**: call the `check_submission` MCP tool. Act on its `status`:
    - `invalid`: tell the user exactly which fields are missing or wrong, then stop.

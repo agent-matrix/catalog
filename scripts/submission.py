@@ -20,6 +20,7 @@ optional, time-bounded lookup in the official registry.
 Usage:
   submission.py from-issue --body-file BODY.md --issue N [--title T] [--out DIR] [--root .]
   submission.py add --type mcp_server --name "My Server" --remote-url https://… [--write]
+  submission.py link --type agent --name "My Agent" --summary "…" --remote-url https://…   (pre-filled issue URL)
   submission.py validate PATH/TO/manifest.json [...]
 """
 from __future__ import annotations
@@ -102,7 +103,7 @@ def _clean(v: str | None) -> str:
     if v is None:
         return ""
     v = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]", "", str(v)).strip()
-    if v in {"_No response_", "None", "N/A", "n/a", "-"}:
+    if v in {"_No response_", "None", "N/A", "n/a", "-", "No authentication"}:
         return ""
     return v
 
@@ -428,17 +429,23 @@ def find_duplicates(r: Result, root: Path, index: dict[str, Any] | None = None) 
     index = index if index is not None else _load_index(root)
     reg_name = str(r.manifest.get("name") or "")
     keys = _identity_keys(r.manifest, r.slug)
-    seen = set()
+    strong, by_name = [], {}
     for it in index.get("items") or []:
         if it.get("type") != r.type or it.get("status", "active") != "active":
             continue
         nm = str(it.get("name") or "")
-        cands = {_norm(nm.split("/")[-1])} - GENERIC_KEYS
-        if ((keys & cands) or (reg_name and nm == reg_name)) and nm not in seen:
-            seen.add(nm)
-            dups.append(f"`{nm}` is already indexed ({it.get('manifest_path')})")
-            if len(seen) >= 3:
-                break
+        if reg_name and nm == reg_name:
+            strong.append(it)
+        elif keys & ({_norm(nm.split("/")[-1])} - GENERIC_KEYS):
+            by_name.setdefault(nm, it)
+    # A name shared by several publishers ("weather") is a common word, not
+    # proof of a duplicate; one publisher with the same name almost always is.
+    namespaces = {nm.split("/")[0] for nm in by_name if "/" in nm} | {nm for nm in by_name if "/" not in nm}
+    matches = strong[:1] or (list(by_name.values())[:1] if len(namespaces) == 1 else [])
+    for it in matches:
+        dups.append(f"`{it.get('name')}` is already indexed ({it.get('manifest_path')})")
+    if not matches and by_name:
+        r.notes.append("similar names: " + ", ".join(sorted(by_name)[:5]))
     url = (r.manifest.get("remotes") or [{}])[0].get("url")
     if url:
         for p in sorted(root.glob("*/*/manifest.json")):          # community entries only
@@ -533,6 +540,53 @@ def comment_markdown(r: Result, issue: int | None = None) -> str:
             "linked below for maintainer review.\n\n| Field | Value |\n|---|---|\n" + table)
 
 
+# ------------------------------------------------------------ submit link
+
+REPO_URL = "https://github.com/agent-matrix/catalog"
+FORM_FOR_TYPE = {"mcp_server": "add-server.yml", "agent": "add-agent.yml", "tool": "add-tool.yml"}
+TITLE_FOR_TYPE = {"mcp_server": "Add server", "agent": "Add agent", "tool": "Add tool"}
+LINK_MAX_CHARS = 7000          # GitHub answers 414 above its URL limit; stay well below
+
+
+def submission_link(r: Result, sub: dict[str, Any]) -> str:
+    """A pre-filled GitHub issue-form URL for this entry.
+
+    Lets anyone submit from a chat assistant (ChatGPT, Gemini, Claude) with
+    one click and no Git: the assistant builds the link, the person opens it,
+    checks the form and presses "Create". The bot then runs the same checks
+    as for a hand-filled form. Parameters are the form field ids (text
+    fields only: GitHub does not document pre-filling dropdowns, and the bot
+    infers the connection type from the URL or package anyway).
+    """
+    m = r.manifest
+    pkg = (sub.get("package_obj") or {})
+    package = str(sub.get("package") or "")
+    if not package and pkg.get("identifier"):
+        package = {"npm": "npx -y {i}", "pypi": "uvx {i}", "oci": "{i}"}.get(
+            pkg.get("registryType", ""), "{i}").format(i=pkg["identifier"])
+        if pkg.get("registryType") == "oci" and pkg.get("version"):
+            package += f":{pkg['version']}"
+    fields = {
+        "title": f"{TITLE_FOR_TYPE[r.type]}: {m.get('title', '')}",
+        "name": m.get("title", ""), "slug": r.slug, "version": m.get("version", ""),
+        "summary": m.get("summary", ""), "description": m.get("description", ""),
+        "remote_url": ((m.get("remotes") or [{}])[0]).get("url", ""), "package": package,
+        "repository": (m.get("links") or {}).get("repository", ""),
+        "homepage": (m.get("links") or {}).get("homepage", "") if m.get("homepage") != (m.get("links") or {}).get("repository") else "",
+        "documentation": (m.get("links") or {}).get("documentation", ""),
+        "registry_name": m.get("name", "") if "/" in str(m.get("name", "")) else "",
+        "tags": ", ".join(m.get("tags") or []), "license": m.get("license", ""),
+    }
+    if m.get("authentication"):       # dropdown in the form; the bot reads this line instead
+        fields["description"] = f"{fields['description']}\n\nAuthentication: {m['authentication']}"
+    params = {"template": FORM_FOR_TYPE[r.type], **{k: v for k, v in fields.items() if v}}
+    url = f"{REPO_URL}/issues/new?" + urllib.parse.urlencode(params, quote_via=urllib.parse.quote)
+    if len(url) > LINK_MAX_CHARS:          # long descriptions: shorten, the form can be edited
+        params["description"] = str(params.get("description", ""))[:800] + " …"
+        url = f"{REPO_URL}/issues/new?" + urllib.parse.urlencode(params, quote_via=urllib.parse.quote)
+    return url
+
+
 # --------------------------------------------------------------------- cli
 
 def _write(r: Result, out_root: Path) -> list[str]:
@@ -581,6 +635,21 @@ def cmd_add(a: argparse.Namespace) -> int:
     else:
         print("\n(dry run — add --write to create the files)\n")
         print(json.dumps(r.manifest, indent=2, ensure_ascii=False))
+    return 0
+
+
+def cmd_link(a: argparse.Namespace) -> int:
+    sub = {"type": a.type, "name": a.name, "slug": a.slug or "", "version": a.version, "summary": a.summary,
+           "description": a.description or "", "remote_url": a.remote_url or "", "transport": a.transport or "",
+           "repository": a.repository or "", "homepage": a.homepage or "", "documentation": a.documentation or "",
+           "registry_name": a.registry_name or "", "tags": a.tag or [], "license": a.license or "",
+           "auth": a.auth or "", "package": a.package or "",
+           "package_obj": _parse_package(a.package or "", a.package_registry or "")}
+    r = evaluate(sub, Path(a.root), None, check_registry=not a.no_registry)
+    if r.status != "ok" and not (a.force and r.status in {"duplicate", "in_registry"}):
+        print(comment_markdown(r).replace(BOT_MARKER + "\n", ""))
+        return 1
+    print(submission_link(r, sub))
     return 0
 
 
@@ -666,6 +735,13 @@ def main(argv: list[str] | None = None) -> int:
     d.add_argument("--force", action="store_true")
     d.add_argument("--no-registry", action="store_true")
     d.set_defaults(func=cmd_add)
+
+    k = sp.add_parser("link", parents=[], help="print a pre-filled GitHub submission link (no files written)")
+    for action in d._actions:
+        if action.dest in ("help", "write"):
+            continue
+        k._add_action(action)
+    k.set_defaults(func=cmd_link)
 
     v = sp.add_parser("validate", help="validate community manifest files")
     v.add_argument("paths", nargs="+")
