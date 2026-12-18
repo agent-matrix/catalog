@@ -29,6 +29,9 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /scripts/
+            /.github/
+            /docs/
+            /README.md
             /servers/*/manifest.json
             /servers/*/index.json
             /agents/*/manifest.json
@@ -48,6 +51,9 @@ jobs:
             exit 0
           fi
           python3 -I scripts/submission.py validate "${files[@]}"
+
+      - name: Install test dependencies
+        run: python3 -m pip install --quiet httpx pyyaml
 
       - name: Unit tests
         run: python3 -B -m unittest discover -s scripts -v
