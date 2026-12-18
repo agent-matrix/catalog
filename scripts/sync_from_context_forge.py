@@ -23,6 +23,9 @@ Production-safety invariants enforced here:
   3. Pruning of disappeared upstream entries is OPT-IN via --prune-removed.
   4. A shrink-guard in the calling workflow validates the post-merge
      active-manifest count before any commit is made.
+  5. Community submissions (servers/<slug>/manifest.json) are indexed by
+     both sync workflows, and a registry rebuild restores every row it did
+     not produce itself (see preserve_addons and include_community).
 
 The script is idempotent: re-running on an unchanged upstream produces zero
 file diffs and an empty `summary` action list.
@@ -37,6 +40,7 @@ Usage:
 
 from __future__ import annotations
 
+from collections import Counter
 import argparse
 import datetime
 import hashlib
@@ -336,16 +340,21 @@ def merge_into_index(
 
     our_existing_paths = {
         path for path, it in existing_items.items()
-        if it and it.get("manifest_path") and existing_source(repo_root, path) == OUR_SOURCE
+        if path and path.startswith(f"servers/{PROVIDER_DIR}/")
+        and existing_source(repo_root, path) == OUR_SOURCE
     }
 
     new_paths: List[str] = []
     new_items: List[Dict[str, Any]] = []
 
+    seen = set()
     for e in entries:
+        if e.manifest_path in seen:
+            raise ValueError(f"duplicate upstream path: {e.manifest_path}")
+        seen.add(e.manifest_path)
         # Collision check: never overwrite a path owned by a different source.
         owner = existing_source(repo_root, e.manifest_path)
-        if owner is not None and owner != OUR_SOURCE:
+        if (repo_root / e.manifest_path).exists() and owner != OUR_SOURCE:
             report.skipped_collisions.append(e.manifest_path)
             continue
 
@@ -385,15 +394,17 @@ def merge_into_index(
                 pass
             report.removed.append(p)
 
+    # Preserve missing upstream entries unless explicitly pruned.
+    replaced = set(new_paths) | (our_existing_paths if prune_removed else set())
     # Rebuild manifests + items: registry-sourced + (kept) IBM-sourced.
     foreign_items = [
         it for it in (idx.get("items") or [])
         if isinstance(it, dict)
-        and it.get("manifest_path") not in our_existing_paths
+        and it.get("manifest_path") not in replaced
     ]
     foreign_manifests = [
         m for m in existing_manifests
-        if m not in our_existing_paths
+        if m not in replaced
     ]
 
     merged_manifests = sorted(set(foreign_manifests) | set(new_paths))
@@ -401,27 +412,142 @@ def merge_into_index(
     # Keep items sorted by id for deterministic diffs.
     merged_items.sort(key=lambda it: (it.get("id") or ""))
 
-    counts = idx.get("counts") or {}
-    counts["active_manifests"] = len(merged_manifests)
-    # total_items reflects everything listed in items[] (active + deprecated +
-    # disabled). After our additive merge, recompute against the items array.
-    counts["total_items"] = max(len(merged_items), counts["active_manifests"])
-
-    # `sources` is informational; keep it accurate.
-    sources = counts.get("sources") if isinstance(counts.get("sources"), dict) else {}
-    sources[OUR_SOURCE] = sum(
-        1 for it in merged_items if it.get("manifest_path", "").startswith(f"servers/{PROVIDER_DIR}/")
-    )
-    sources["registry"] = len(merged_items) - sources[OUR_SOURCE]
-    counts["sources"] = sources
-
+    if not new_paths:
+        raise ValueError("no usable Context Forge entries")
+    if (merged_items == idx.get("items") and merged_manifests == existing_manifests
+            and not report.updated and not report.added):
+        return idx
     idx["manifests"] = merged_manifests
-    idx["items"]     = merged_items
-    idx["counts"]    = counts
+    idx["items"] = merged_items
+    recount(idx)
     idx["generated_at"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
-
     save_index(repo_root, idx)
     return idx
+
+
+COMMUNITY_SOURCE = "community"
+_TYPES = {"mcp_server", "tool", "agent"}
+
+
+def _is_community_path(path: str) -> bool:
+    """Issue submissions live at servers/<slug>/manifest.json (one level)."""
+    parts = (path or "").split("/")
+    return (len(parts) == 3 and parts[0] == "servers" and parts[2] == "manifest.json"
+            and parts[1] != PROVIDER_DIR)
+
+
+def _row_source(path: str) -> str:
+    if path.startswith(f"servers/{PROVIDER_DIR}/"):
+        return OUR_SOURCE
+    if _is_community_path(path):
+        return COMMUNITY_SOURCE
+    return "registry"
+
+
+def _registry_owned(root: Path, path: str) -> bool:
+    """True when the file on disk was written by the registry harvester."""
+    try:
+        m = json.loads((root / path).read_text())
+    except Exception:
+        return False
+    src = str((m.get("provenance") or {}).get("source") or "")
+    return src == "mcp-registry" or src.startswith("promotion:")
+
+
+def recount(idx):
+    active = set(idx["manifests"])
+    rows = idx["items"]
+    by_type = Counter(it["type"] for it in rows if it.get("manifest_path") in active
+                      and it.get("status", "active") == "active")
+    if sum(by_type.values()) != len(active) or len(active) != len(idx["manifests"]):
+        raise ValueError("active item and manifest counts disagree")
+    sources = Counter(_row_source(it.get("manifest_path") or "") for it in rows)
+    idx.setdefault("counts", {}).update(
+        active_manifests=len(active), total_items=len(rows), by_type=dict(by_type),
+        sources={OUR_SOURCE: sources[OUR_SOURCE], COMMUNITY_SOURCE: sources[COMMUNITY_SOURCE],
+                 "registry": sources["registry"]},
+    )
+
+
+def _store(root, idx, items, manifests):
+    items = sorted(items, key=lambda it: (it.get("id") or "", it.get("manifest_path") or ""))
+    manifests = sorted(set(manifests))
+    if items == idx.get("items") and manifests == idx.get("manifests"):
+        return idx
+    idx["items"], idx["manifests"] = items, manifests
+    recount(idx)
+    save_index(root, idx)
+    return idx
+
+
+def preserve_addons(root, previous):
+    """Carry non-registry rows forward when the registry rebuilds index.json.
+
+    The registry harvester writes index.json from scratch, so it drops every
+    row it did not produce itself: IBM context-forge entries and community
+    submissions. Rows whose manifest still exists and was not written by the
+    harvester are restored from the previous index with their status.
+    Registry-owned rows that the registry no longer lists stay dropped.
+    """
+    root = Path(root)
+    prefix = f"servers/{PROVIDER_DIR}/"
+    idx = load_index(root)
+    present = {it.get("manifest_path") for it in idx["items"]}
+    was_active = set(previous.get("manifests") or [])
+    carried = []
+    for it in previous.get("items") or []:
+        path = it.get("manifest_path") or ""
+        if not path or path in present:
+            continue
+        if path.startswith(prefix):
+            if existing_source(root, path) != OUR_SOURCE:
+                raise ValueError(f"missing or overwritten IBM manifest: {path}")
+        elif not (root / path).exists() or _registry_owned(root, path):
+            continue
+        carried.append(it)
+        present.add(path)
+    return _store(root, idx, idx["items"] + carried,
+                  idx["manifests"] + [it["manifest_path"] for it in carried
+                                      if it["manifest_path"] in was_active])
+
+
+def include_community(root, skipped=None):
+    """Index merged issue submissions (servers/<slug>/manifest.json).
+
+    A submission PR only adds the folder, so before this step an accepted
+    entry never reached the root index that MatrixHub ingests. Rows that
+    already exist keep their status, so a maintainer can still disable one.
+    A manifest whose id is already indexed under another path is skipped.
+    """
+    root = Path(root)
+    idx = load_index(root)
+    present = {it.get("manifest_path") for it in idx["items"]}
+    ids = {it.get("id") for it in idx["items"]}
+    added, items = [], list(idx["items"])
+    for p in sorted((root / "servers").glob("*/manifest.json")):
+        path = p.relative_to(root).as_posix()
+        if not _is_community_path(path) or path in present:
+            continue
+        try:
+            m = json.loads(p.read_text())
+        except Exception:
+            m = None
+        ok = (isinstance(m, dict) and m.get("type") in _TYPES
+              and all(isinstance(m.get(k), str) and m[k].strip() for k in ("id", "name", "version")))
+        if not ok or m["id"] in ids:
+            if skipped is not None:
+                skipped.append(path)
+            continue
+        server = (m.get("mcp_registration") or {}).get("server") or {}
+        items.append({
+            "id": m["id"], "manifest_path": path, "name": m["name"], "status": "active",
+            "transport": server.get("transport") or m.get("transport"),
+            "type": m["type"], "version": m["version"],
+        })
+        ids.add(m["id"])
+        added.append(path)
+    _store(root, idx, items, idx["manifests"] + added)
+    return added
 
 
 # --------------------------- main ---------------------------
@@ -461,21 +587,29 @@ def main() -> int:
             f"https://api.github.com/repos/{args.repo}/git/trees/{args.ref}?recursive=1",
             token=token,
         )
+        if tree.get("truncated"):
+            raise ValueError("truncated upstream tree")
         repo_entries = parse_repo_servers(args.repo, args.ref, tree.get("tree") or [])
         entries.extend(repo_entries)
         report.fetched_repo_servers = len(repo_entries)
         print(f"parsed {len(repo_entries)} entries from mcp-servers/")
     except Exception as exc:
-        # Don't hard-fail the whole sync if only the trees walk fails — the
-        # catalog YAML is the larger source.
-        print(f"::warning::could not walk mcp-servers/ tree: {exc}")
+        print(f"::error::could not walk mcp-servers/ tree: {exc}")
+        return 1
 
-    if not entries:
+    if not cat_entries or not repo_entries:
         print("::error::no entries parsed from upstream — refusing to mutate index")
         return 1
 
     # 3) Merge.
     merge_into_index(repo_root, entries, prune_removed=args.prune_removed, report=report)
+    # Both sync workflows apply the same overlay so they never undo each other.
+    # A bad submission is reported but does not block IBM updates.
+    community_skipped: List[str] = []
+    for path in include_community(repo_root, community_skipped):
+        print(f"indexed community submission {path}")
+    for path in community_skipped:
+        print(f"::warning::community manifest not indexed (invalid or duplicate id): {path}")
 
     summary = report.summary()
     print("summary:", json.dumps(summary, indent=2))
