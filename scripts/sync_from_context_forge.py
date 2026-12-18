@@ -429,10 +429,17 @@ COMMUNITY_SOURCE = "community"
 _TYPES = {"mcp_server", "tool", "agent"}
 
 
+_COMMUNITY_DIRS = {"servers": "mcp_server", "agents": "agent", "tools": "tool"}
+
+
 def _is_community_path(path: str) -> bool:
-    """Issue submissions live at servers/<slug>/manifest.json (one level)."""
+    """Submissions live one level deep: servers|agents|tools/<slug>/manifest.json.
+
+    Registry and IBM entries are always two levels deep (<group>/<variant>/),
+    so the depth alone tells them apart.
+    """
     parts = (path or "").split("/")
-    return (len(parts) == 3 and parts[0] == "servers" and parts[2] == "manifest.json"
+    return (len(parts) == 3 and parts[0] in _COMMUNITY_DIRS and parts[2] == "manifest.json"
             and parts[1] != PROVIDER_DIR)
 
 
@@ -512,7 +519,7 @@ def preserve_addons(root, previous):
 
 
 def include_community(root, skipped=None):
-    """Index merged issue submissions (servers/<slug>/manifest.json).
+    """Index merged submissions (servers|agents|tools/<slug>/manifest.json).
 
     A submission PR only adds the folder, so before this step an accepted
     entry never reached the root index that MatrixHub ingests. Rows that
@@ -524,7 +531,8 @@ def include_community(root, skipped=None):
     present = {it.get("manifest_path") for it in idx["items"]}
     ids = {it.get("id") for it in idx["items"]}
     added, items = [], list(idx["items"])
-    for p in sorted((root / "servers").glob("*/manifest.json")):
+    candidates = sorted(p for d in _COMMUNITY_DIRS for p in (root / d).glob("*/manifest.json"))
+    for p in candidates:
         path = p.relative_to(root).as_posix()
         if not _is_community_path(path) or path in present:
             continue
@@ -532,7 +540,7 @@ def include_community(root, skipped=None):
             m = json.loads(p.read_text())
         except Exception:
             m = None
-        ok = (isinstance(m, dict) and m.get("type") in _TYPES
+        ok = (isinstance(m, dict) and m.get("type") == _COMMUNITY_DIRS[path.split("/")[0]]
               and all(isinstance(m.get(k), str) and m[k].strip() for k in ("id", "name", "version")))
         if not ok or m["id"] in ids:
             if skipped is not None:
