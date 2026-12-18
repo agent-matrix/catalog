@@ -95,7 +95,8 @@ jobs:
           # The merge step refuses the PR unless main is still this commit.
           echo "BASE_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
           if [ -f index.json ]; then
-            cp index.json /tmp/prev_index.json
+            # Full rows (index.json is only the header of a sharded index).
+            python3 scripts/catalog_index.py export /tmp/prev_index.json
             echo "Snapshotted previous index ($(jq -r '.counts.active_manifests // 0' /tmp/prev_index.json) active items)."
           else
             echo "No prior index.json — first sync, shrink-guard disabled for this run."
@@ -196,6 +197,14 @@ jobs:
               print(f"::warning::community manifest not indexed (invalid or duplicate id): {path}")
           PYTHON
 
+      # The harvester writes one index.json (207 MB in Dec 2026, over GitHub's
+      # 100 MB file limit). Split it into index/<type>-<hex>.json shards with a
+      # small index.json header before anything is committed.
+      - name: Shard the catalog index
+        run: |
+          python scripts/catalog_index.py shard
+          python scripts/catalog_index.py check
+
       - name: Validate catalog index
         shell: bash
         run: |
@@ -203,10 +212,11 @@ jobs:
             echo "::error::index.json missing after harvest — refusing to continue."
             exit 1
           fi
-          python <<'PY'
-          import json, sys
-          idx = json.load(open("index.json"))
-          assert "manifests" in idx or "items" in idx, "index.json has neither 'manifests' nor 'items'"
+          PYTHONPATH=scripts python <<'PY'
+          import sys
+          import catalog_index
+          idx = catalog_index.load(".")
+          assert idx.get("manifests") or idx.get("items"), "index has neither 'manifests' nor 'items'"
           counts = idx.get("counts", {})
           active = int(counts.get("active_manifests", 0))
           total  = int(counts.get("total_items", 0))
@@ -314,6 +324,7 @@ jobs:
           branch: ${{ env.SYNC_BRANCH }}
           add-paths: |
             index.json
+            index/**
             servers/**
             tools/**
             agents/**
