@@ -32,7 +32,7 @@ class McpProtocol(unittest.TestCase):
         self.assertEqual(r["serverInfo"]["name"], "matrixhub-catalog")
         names = [t["name"] for t in call("tools/list")["result"]["tools"]]
         self.assertEqual(names, ["catalog_stats", "search_catalog", "check_submission", "add_entry",
-                                 "validate_entries", "list_community"])
+                                 "submission_link", "validate_entries", "list_community"])
 
     def test_notification_gets_no_reply(self):
         self.assertIsNone(M.handle({"jsonrpc": "2.0", "method": "notifications/initialized"}))
@@ -56,6 +56,17 @@ class McpProtocol(unittest.TestCase):
         self.assertEqual(out["status"], "ok")
         self.assertIn("Dry run", out["note"])
         self.assertFalse((M.ROOT / "tools" / "dry-run-tool").exists())
+
+    def test_submission_link(self):
+        err, text = tool("submission_link", type="agent", name="Research Agent", summary="Writes cited summaries.",
+                         remote_url="https://agent.example.com/mcp", check_registry=False)
+        out = json.loads(text)
+        self.assertEqual(out["status"], "ok")
+        self.assertTrue(out["submit_url"].startswith(
+            "https://github.com/agent-matrix/catalog/issues/new?template=add-agent.yml&"))
+        err, text = tool("submission_link", name="Weather", summary="Forecasts.",
+                         remote_url="https://weather.example.com/mcp", check_registry=False)
+        self.assertNotIn("submit_url", json.loads(text))          # duplicate of the indexed entry
 
     def test_tool_error_is_a_result(self):
         err, text = tool("search_catalog")
