@@ -1,0 +1,90 @@
+{
+  "description": "Unofficial MCP server for the Hetzner Cloud API: one typed tool per operation, read and write.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:56+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-mguttmann-the-real-hetzner-mcp.stdio.05e076c929",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/mguttmann/the-real-hetzner-mcp",
+    "homepage": "https://github.com/mguttmann/the-real-hetzner-mcp",
+    "repository": "https://github.com/mguttmann/the-real-hetzner-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@mguttmann/hetzner-cloud-mcp@0.2.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.mguttmann/the-real-hetzner-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Hetzner Cloud API token from the Cloud Console (project > Security > API tokens). The server can do exactly what this token allows; use a Read token if the client only needs to read.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "HETZNER_API_TOKEN"
+        },
+        {
+          "default": "false",
+          "description": "true: every tool that is not read-only, and hcloud_raw_request with a method other than GET, returns an error without sending a request. Any value other than true, 1, yes, false, 0, no or empty stops the server at startup.",
+          "format": "boolean",
+          "name": "HETZNER_READ_ONLY"
+        },
+        {
+          "default": "false",
+          "description": "true: every tool that is not read-only returns a preview unless the call carries confirm \"YES\". Friction against mistakes, not a security boundary.",
+          "format": "boolean",
+          "name": "HETZNER_CONFIRM_WRITES"
+        },
+        {
+          "description": "Comma-separated tool name globs (for example hcloud_delete_*,hcloud_raw_request) that always return an error. Deny hcloud_raw_request as well, otherwise denied endpoints stay reachable through it. A pattern that matches no tool stops the server at startup.",
+          "format": "string",
+          "name": "HETZNER_DENY_TOOLS"
+        },
+        {
+          "choices": [
+            "debug",
+            "info",
+            "warn",
+            "error"
+          ],
+          "default": "warn",
+          "description": "Log level of the JSON logs on stderr.",
+          "format": "string",
+          "name": "LOG_LEVEL"
+        }
+      ],
+      "identifier": "@mguttmann/hetzner-cloud-mcp",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.2.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "05e076c929",
+    "published_at": "2026-10-27T15:02:25.587197Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.mguttmann/the-real-hetzner-mcp",
+    "server_version": "0.2.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-27T15:02:25.587197Z"
+  },
+  "title": "Hetzner Cloud (unofficial)",
+  "type": "mcp_server",
+  "version": "0.2.0"
+}

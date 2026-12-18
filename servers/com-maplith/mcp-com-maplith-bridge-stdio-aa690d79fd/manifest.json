@@ -1,0 +1,101 @@
+{
+  "description": "Share a folder of data files read-only over MCP, and fill it from PostgreSQL under a read-only role.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:19:04+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.com-maplith-bridge.stdio.aa690d79fd",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/Maplith/agents",
+    "homepage": "https://github.com/Maplith/agents",
+    "repository": "https://github.com/Maplith/agents"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "maplith@1.2.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "com.maplith/bridge",
+  "packages": [
+    {
+      "identifier": "maplith",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "bridge"
+        },
+        {
+          "type": "positional",
+          "value": "serve"
+        },
+        {
+          "description": "The folder of data files to share, read-only.",
+          "format": "filepath",
+          "isRequired": true,
+          "name": "--dir",
+          "type": "named"
+        },
+        {
+          "default": "maplith-bridge.token",
+          "description": "The token file that maplith bridge rotate-token wrote, readable by its owner only.",
+          "format": "filepath",
+          "name": "--token-file",
+          "type": "named"
+        },
+        {
+          "default": "8787",
+          "description": "The port on 127.0.0.1 to listen on.",
+          "format": "number",
+          "name": "--port",
+          "type": "named"
+        }
+      ],
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "headers": [
+          {
+            "description": "Bearer, then the token from the token file.",
+            "isRequired": true,
+            "isSecret": true,
+            "name": "Authorization",
+            "value": "Bearer {token}",
+            "variables": {
+              "token": {
+                "description": "The token from the token file: 64 hexadecimal characters.",
+                "isRequired": true,
+                "isSecret": true
+              }
+            }
+          }
+        ],
+        "type": "streamable-http",
+        "url": "http://127.0.0.1:{--port}/mcp"
+      },
+      "version": "1.2.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "aa690d79fd",
+    "published_at": "2026-11-08T07:31:52.561934Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "com.maplith/bridge",
+    "server_version": "1.2.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-08T07:31:52.561934Z"
+  },
+  "title": "Maplith Bridge",
+  "type": "mcp_server",
+  "version": "1.2.0"
+}

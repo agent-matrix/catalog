@@ -1,7 +1,7 @@
 {
-  "description": "Generate text, images, speech, music, and video with any AI model, from one credit balance.",
+  "description": "Generate images, video, speech, music and text with 450+ AI models, one API key and one balance.",
   "harvest": {
-    "last_seen_at": "2026-09-14T07:55:38+00:00",
+    "last_seen_at": "2026-12-18T14:24:33+00:00",
     "seen_in_latest_run": true
   },
   "id": "mcp.io-github-yumaheymans-genmagic.sse.421d7e9332",
@@ -22,21 +22,34 @@
   "name": "io.github.yumaheymans/genmagic",
   "provenance": {
     "identity_key": "421d7e9332",
-    "published_at": "2026-09-01T05:39:08.50558Z",
+    "published_at": "2026-10-10T01:47:01.515856Z",
     "registry_base_url": "https://registry.modelcontextprotocol.io",
     "server_name": "io.github.yumaheymans/genmagic",
-    "server_version": "1.0.0",
+    "server_version": "1.1.1",
     "source": "mcp-registry",
-    "updated_at": "2026-09-01T05:39:08.50558Z"
+    "updated_at": "2026-10-10T01:47:01.515856Z"
   },
   "remotes": [
     {
       "headers": [
         {
-          "description": "GenMagic API key as a Bearer token (gm_live_...), created at https://genmagic.co/app/settings",
+          "description": "GenMagic API key as a Bearer token, created at https://genmagic.co/get-api-key",
           "isRequired": true,
           "isSecret": true,
-          "name": "Authorization"
+          "name": "Authorization",
+          "value": "Bearer {api_key}",
+          "variables": {
+            "api_key": {
+              "description": "Your GenMagic API key (gm_live_...), created at https://genmagic.co/get-api-key",
+              "format": "string",
+              "isRequired": true,
+              "isSecret": true
+            }
+          }
+        },
+        {
+          "name": "X-GenMagic-Client",
+          "value": "mcp-registry/1.1.1"
         }
       ],
       "type": "streamable-http",
@@ -45,5 +58,5 @@
   ],
   "title": "GenMagic",
   "type": "mcp_server",
-  "version": "1.0.0"
+  "version": "1.1.1"
 }

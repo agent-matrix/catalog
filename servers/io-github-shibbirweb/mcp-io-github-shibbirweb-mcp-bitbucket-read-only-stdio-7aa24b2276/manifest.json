@@ -1,0 +1,99 @@
+{
+  "description": "Read-only Bitbucket Cloud: pull requests, code, pipelines, deployments and code search.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:00+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-shibbirweb-mcp-bitbucket-read-only.stdio.7aa24b2276",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/shibbirweb/mcp-bitbucket-read-only",
+    "homepage": "https://github.com/shibbirweb/mcp-bitbucket-read-only",
+    "repository": "https://github.com/shibbirweb/mcp-bitbucket-read-only"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "docker.io/shibbirweb/mcp-bitbucket-read-only:1.0.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.shibbirweb/mcp-bitbucket-read-only",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Atlassian account email that owns BITBUCKET_API_TOKEN",
+          "format": "string",
+          "name": "BITBUCKET_EMAIL"
+        },
+        {
+          "description": "Atlassian API token with read-only Bitbucket scopes, sent as Basic auth with the email",
+          "format": "string",
+          "isSecret": true,
+          "name": "BITBUCKET_API_TOKEN"
+        },
+        {
+          "description": "Repository, project or workspace access token (Bearer), instead of an API token",
+          "format": "string",
+          "isSecret": true,
+          "name": "BITBUCKET_ACCESS_TOKEN"
+        },
+        {
+          "description": "Optional allowlist: workspace/slug, workspace/* or bitbucket.org URLs, comma separated. Unset allows anything the token can read",
+          "format": "string",
+          "name": "BITBUCKET_REPOS"
+        },
+        {
+          "description": "Largest diff returned before it is cut. Defaults to 100000",
+          "format": "number",
+          "name": "BITBUCKET_MAX_DIFF_BYTES"
+        },
+        {
+          "description": "Largest file content returned. Defaults to 200000",
+          "format": "number",
+          "name": "BITBUCKET_MAX_FILE_BYTES"
+        },
+        {
+          "description": "Largest pipeline log tail returned. Defaults to 100000",
+          "format": "number",
+          "name": "BITBUCKET_MAX_LOG_BYTES"
+        },
+        {
+          "description": "Most pages fetched for one list. Defaults to 10",
+          "format": "number",
+          "name": "BITBUCKET_MAX_PAGES"
+        },
+        {
+          "description": "Per-request timeout in milliseconds. Defaults to 30000",
+          "format": "number",
+          "name": "BITBUCKET_TIMEOUT_MS"
+        }
+      ],
+      "identifier": "docker.io/shibbirweb/mcp-bitbucket-read-only:1.0.1",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "7aa24b2276",
+    "published_at": "2026-12-18T12:25:55.056145Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.shibbirweb/mcp-bitbucket-read-only",
+    "server_version": "1.0.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-18T12:25:55.056145Z"
+  },
+  "title": "Bitbucket (read-only)",
+  "type": "mcp_server",
+  "version": "1.0.1"
+}

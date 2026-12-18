@@ -1,0 +1,94 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/werbot/werbot:v1.2.0"
+      }
+    }
+  ],
+  "description": "Authorized SSH for AI agents: policy per command, approvals, transcript",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:27+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/werbot/werbot",
+  "id": "tool.io-github-werbot-werbot.308d7045cc",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/werbot/werbot",
+    "homepage": "https://github.com/werbot/werbot",
+    "repository": "https://github.com/werbot/werbot"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Authorized SSH for AI agents: policy per command, approvals, transcript",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.werbot/werbot",
+      "request_type": "POST",
+      "url": "https://github.com/werbot/werbot"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "name": "--entrypoint",
+            "type": "named",
+            "value": "/werbot"
+          },
+          {
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={werbot_home},dst=/var/lib/werbot/.werbot",
+            "variables": {
+              "werbot_home": {
+                "description": "Local werbot profile directory (from werbot login)",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/werbot/werbot:v1.2.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.werbot/werbot",
+  "provenance": {
+    "identity_key": "949bdf6bee",
+    "promoted_from": "mcp.io-github-werbot-werbot.stdio.949bdf6bee",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.werbot/werbot",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-werbot-werbot.stdio.949bdf6bee",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/werbot/werbot",
+  "summary": "Authorized SSH for AI agents: policy per command, approvals, transcript",
+  "tags": [
+    "agents",
+    "approvals",
+    "authorized",
+    "command",
+    "policy",
+    "transcript",
+    "werbot"
+  ],
+  "title": "Werbot",
+  "type": "tool",
+  "version": "1.2.0"
+}

@@ -1,0 +1,93 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/jrapakko/scree:0.3.6"
+      }
+    }
+  ],
+  "description": "Local semantic and keyword search over the markdown in a repo or notes folder.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:34+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/jrapakko/scree",
+  "id": "tool.io-github-jrapakko-scree.7902385467",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/jrapakko/scree",
+    "homepage": "https://github.com/jrapakko/scree",
+    "repository": "https://github.com/jrapakko/scree"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Local semantic and keyword search over the markdown in a repo or notes folder.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.jrapakko/scree",
+      "request_type": "POST",
+      "url": "https://github.com/jrapakko/scree"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "name": "-v",
+            "type": "named",
+            "value": "{notes_dir}:/notes:ro",
+            "variables": {
+              "notes_dir": {
+                "description": "Absolute path of the folder to search, mounted read-only. On SELinux hosts the mount needs :z, which relabels the folder; see the README.",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "name": "-v",
+            "type": "named",
+            "value": "scree-data:/data"
+          },
+          "ghcr.io/jrapakko/scree:0.3.6"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.jrapakko/scree",
+  "provenance": {
+    "identity_key": "cbab43c278",
+    "promoted_from": "mcp.io-github-jrapakko-scree.stdio.cbab43c278",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.jrapakko/scree",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-jrapakko-scree.stdio.cbab43c278",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/jrapakko/scree",
+  "summary": "Local semantic and keyword search over the markdown in a repo or notes folder.",
+  "tags": [
+    "keyword",
+    "local",
+    "markdown",
+    "over",
+    "scree",
+    "search",
+    "semantic"
+  ],
+  "title": "scree",
+  "type": "tool",
+  "version": "0.3.6"
+}

@@ -1,0 +1,105 @@
+{
+  "description": "Every Cisco Umbrella v2 API call, plus MSP child-org switching, domain verdicts, list diffs, and",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:56+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Servosity-cisco-umbrella-mcp.stdio.3fe7f3cb45",
+  "lifecycle": {
+    "reason": "Missing required package metadata (runtimeHint not provided and registryType='mcpb' not in the inference table)",
+    "status": "disabled"
+  },
+  "links": {
+    "documentation": "https://github.com/servosity/msp-skills",
+    "homepage": "https://github.com/servosity/msp-skills",
+    "repository": "https://github.com/servosity/msp-skills"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Servosity/cisco-umbrella-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Set the CISCO_UMBRELLA_API_KEY credential for the Cisco Umbrella MCP server.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "CISCO_UMBRELLA_API_KEY"
+        },
+        {
+          "description": "Set the CISCO_UMBRELLA_API_SECRET credential for the Cisco Umbrella MCP server.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "CISCO_UMBRELLA_API_SECRET"
+        },
+        {
+          "description": "Optional. Child org ID to act on from an MSP or Multi-org parent key (the same as --org). Leave blank to act on the key's own organization.",
+          "name": "CISCO_UMBRELLA_ORG_ID"
+        },
+        {
+          "description": "Optional. Leave blank to use https://api.umbrella.com. Set it only to point at a different host, such as a test server; credentials then go to that host.",
+          "name": "CISCO_UMBRELLA_BASE_URL"
+        },
+        {
+          "description": "Optional. Leave blank to use https://api.umbrella.com/auth/v2/token. It must be on the API host; a token URL on any other host is refused.",
+          "name": "CISCO_UMBRELLA_TOKEN_URL"
+        },
+        {
+          "description": "Optional. Scope sent with the token request. Leave blank: an Umbrella key already carries the scopes it was created with.",
+          "name": "CISCO_UMBRELLA_OAUTH_SCOPE"
+        },
+        {
+          "description": "Optional. Set to exactly 1 to expose only read-only tools and refuse any state-changing execute call.",
+          "name": "CISCO_UMBRELLA_MCP_READ_ONLY"
+        },
+        {
+          "description": "Optional. Set to 1 to keep no local copy of API responses: reads go to the API and the response cache is off.",
+          "name": "CISCO_UMBRELLA_NO_LOCAL_DATA"
+        },
+        {
+          "description": "Required only when running the MCP server with --transport http (a remote/hosted deployment). Callers must send a matching Authorization: Bearer header. Not needed for the default local stdio transport that Claude Desktop uses.",
+          "isSecret": true,
+          "name": "CISCO_UMBRELLA_MCP_HTTP_TOKEN"
+        },
+        {
+          "description": "Optional. Leave blank. Reserved for MCP file uploads: no Cisco Umbrella MCP tool in this release takes a file, so the server never opens a local path and this setting has no effect.",
+          "name": "CISCO_UMBRELLA_MCP_UPLOAD_ROOT"
+        },
+        {
+          "description": "Optional. Overrides the User-Agent the CLI sends on Umbrella requests. Leave blank to use the CLI's own built-in User-Agent.",
+          "name": "CISCO_UMBRELLA_USER_AGENT"
+        },
+        {
+          "description": "Only used when the MCP server is bound to a tenant-gated client profile. This connector registers no tenant-gated source, so leave it blank; pick a customer with CISCO_UMBRELLA_ORG_ID instead.",
+          "name": "PRINTING_PRESS_CLIENT_PROFILE"
+        }
+      ],
+      "fileSha256": "22339cfd580c831f5dff1e9a82c192e7d4ce7735adefa7f0ce95193cb9327980",
+      "identifier": "https://github.com/Servosity/msp-skills/releases/download/cisco-umbrella-v0.1.1/cisco-umbrella-mcp.mcpb",
+      "registryType": "mcpb",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "3fe7f3cb45",
+    "published_at": "2026-11-05T14:20:31.724985Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Servosity/cisco-umbrella-mcp",
+    "server_version": "0.1.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-05T14:20:31.724985Z"
+  },
+  "title": "Cisco Umbrella MCP",
+  "type": "mcp_server",
+  "version": "0.1.1"
+}

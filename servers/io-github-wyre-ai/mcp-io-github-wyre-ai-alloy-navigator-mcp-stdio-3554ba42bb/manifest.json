@@ -1,0 +1,90 @@
+{
+  "description": "MCP server for Alloy Navigator's REST API - IT asset management and ITSM data for MSPs.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:05+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-WYRE-AI-alloy-navigator-mcp.stdio.3554ba42bb",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/WYRE-AI/alloy-navigator-mcp",
+    "homepage": "https://github.com/WYRE-AI/alloy-navigator-mcp",
+    "repository": "https://github.com/WYRE-AI/alloy-navigator-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/wyre-ai/alloy-navigator-mcp:v1.0.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.WYRE-AI/alloy-navigator-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Base URL of the Alloy Navigator server this connector talks to, e.g. https://alloy.example.com. Every Alloy Navigator instance is self-hosted (on-prem or self-hosted-cloud); there is no shared hosted endpoint.",
+          "format": "string",
+          "isRequired": true,
+          "name": "ALLOY_BASE_URL"
+        },
+        {
+          "description": "Application account client ID, registered in Alloy Navigator's Settings App under Services > API > Applications.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "ALLOY_CLIENT_ID"
+        },
+        {
+          "description": "Application account client secret, issued alongside the client ID.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "ALLOY_CLIENT_SECRET"
+        },
+        {
+          "default": "stdio",
+          "description": "Transport mode for the server. Set to 'stdio' for local CLI use; the image defaults to 'http' for gateway hosting.",
+          "format": "string",
+          "name": "MCP_TRANSPORT"
+        },
+        {
+          "default": "env",
+          "description": "Credential source: 'env' reads vars locally, 'gateway' expects header injection from the WYRE MCP Gateway.",
+          "format": "string",
+          "name": "AUTH_MODE"
+        },
+        {
+          "default": "info",
+          "description": "Log verbosity: debug, info, warn, error",
+          "format": "string",
+          "name": "LOG_LEVEL"
+        }
+      ],
+      "identifier": "ghcr.io/wyre-ai/alloy-navigator-mcp:v1.0.1",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "3554ba42bb",
+    "published_at": "2026-10-17T01:05:20.391935Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.WYRE-AI/alloy-navigator-mcp",
+    "server_version": "1.0.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-17T01:05:20.391935Z"
+  },
+  "title": "Alloy Navigator",
+  "type": "mcp_server",
+  "version": "1.0.1"
+}

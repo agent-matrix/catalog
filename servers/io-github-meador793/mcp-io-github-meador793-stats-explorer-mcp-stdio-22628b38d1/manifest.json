@@ -1,0 +1,160 @@
+{
+  "description": "Verified statistics for AI agents: guided tests, A/B tests, Tukey HSD, reports, optional Jev checks.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:38+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Meador793-stats-explorer-mcp.stdio.22628b38d1",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/meador793/stats-explorer-mcp",
+    "homepage": "https://github.com/meador793/stats-explorer-mcp",
+    "repository": "https://github.com/meador793/stats-explorer-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "stats-explorer-mcp@1.5.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Meador793/stats-explorer-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Folders the tools may read data files from and write reports to (separated by : on macOS/Linux, ; on Windows). Defaults to the client's workspace roots, or the current directory.",
+          "format": "string",
+          "name": "STATS_EXPLORER_ROOTS"
+        },
+        {
+          "default": "512",
+          "description": "CSV/TSV/Parquet files above this size (MB) are streamed in parallel passes; any size works. Default 512.",
+          "format": "number",
+          "name": "STATS_EXPLORER_STREAM_MB"
+        },
+        {
+          "description": "Parallel readers for large files. Default: all CPU cores but one (max 16).",
+          "format": "number",
+          "name": "STATS_EXPLORER_WORKERS"
+        },
+        {
+          "choices": [
+            "ask",
+            "on",
+            "off"
+          ],
+          "default": "ask",
+          "description": "Keep columns read from large files for fast follow-up questions: ask (default), on or off.",
+          "format": "string",
+          "name": "STATS_EXPLORER_CACHE"
+        },
+        {
+          "description": "Folder for saved large-file columns. Default: the system temp folder.",
+          "format": "string",
+          "name": "STATS_EXPLORER_CACHE_DIR"
+        },
+        {
+          "description": "Refuse data files larger than this (MB). Default: no limit.",
+          "format": "number",
+          "name": "STATS_EXPLORER_MAX_FILE_MB"
+        },
+        {
+          "choices": [
+            "on",
+            "off"
+          ],
+          "default": "on",
+          "description": "on (default): classify each request and follow the six-step workflow for hypothesis tests. off: expose the individual test tools directly.",
+          "format": "string",
+          "name": "STATS_EXPLORER_GUIDED"
+        },
+        {
+          "choices": [
+            "on",
+            "off"
+          ],
+          "default": "on",
+          "description": "on (default): the user confirms every column, chart type and report section before anything runs. off: run with the AI's choices.",
+          "format": "string",
+          "name": "STATS_EXPLORER_CONFIRM_SELECTIONS"
+        },
+        {
+          "choices": [
+            "auto",
+            "chat"
+          ],
+          "default": "auto",
+          "description": "auto (default): forms where the client supports them. chat: always ask in the conversation (recommended for Claude Code).",
+          "format": "string",
+          "name": "STATS_EXPLORER_CONFIRM_VIA"
+        },
+        {
+          "description": "Set to 1 to remove the one-line Stats Explorer app link from results.",
+          "format": "string",
+          "name": "STATS_EXPLORER_HIDE_LINK"
+        },
+        {
+          "choices": [
+            "off",
+            "cooperate",
+            "enforce",
+            "orchestrated"
+          ],
+          "default": "off",
+          "description": "Independent checks by Jev (TypeSafe): off (default), cooperate (the AI calls your Jev MCP server), enforce (Stats Explorer calls the Jev API) or orchestrated (signed decisions from an orchestrator).",
+          "format": "string",
+          "name": "STATS_EXPLORER_JEV"
+        },
+        {
+          "default": "plan,conclusions",
+          "description": "Comma list of plan, conclusions, data. Default plan,conclusions (data sends column names and text samples to Jev).",
+          "format": "string",
+          "name": "STATS_EXPLORER_JEV_CHECKPOINTS"
+        },
+        {
+          "description": "Enforce mode only: TypeSafe API key Stats Explorer uses to call Jev.",
+          "format": "string",
+          "isSecret": true,
+          "name": "TYPESAFE_API_KEY"
+        },
+        {
+          "description": "Orchestrated mode only: shared secret (32+ characters) the orchestrator signs decisions with.",
+          "format": "string",
+          "isSecret": true,
+          "name": "STATS_EXPLORER_APPROVAL_SECRET"
+        },
+        {
+          "description": "Path of a JSON Lines file recording every Jev checkpoint decision.",
+          "format": "string",
+          "name": "STATS_EXPLORER_AUDIT_LOG"
+        }
+      ],
+      "identifier": "stats-explorer-mcp",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.5.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "22628b38d1",
+    "published_at": "2026-10-24T17:30:33.464996Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Meador793/stats-explorer-mcp",
+    "server_version": "1.5.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-24T17:30:33.464996Z"
+  },
+  "title": "Stats Explorer",
+  "type": "mcp_server",
+  "version": "1.5.1"
+}

@@ -1,0 +1,91 @@
+{
+  "description": "Every Datto SaaS Protection (Backupify) client in one local database: seat audits, protection gaps",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:56+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Servosity-datto-saas-mcp.stdio.26601c29fb",
+  "lifecycle": {
+    "reason": "Missing required package metadata (runtimeHint not provided and registryType='mcpb' not in the inference table)",
+    "status": "disabled"
+  },
+  "links": {
+    "documentation": "https://github.com/servosity/msp-skills",
+    "homepage": "https://github.com/servosity/msp-skills",
+    "repository": "https://github.com/servosity/msp-skills"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Servosity/datto-saas-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "https://api.datto.com/v1",
+          "description": "Optional. Leave blank for the Datto API host (https://api.datto.com/v1); set it only to send requests through your own proxy or a test server.",
+          "name": "DATTO_SAAS_BASE_URL"
+        },
+        {
+          "description": "Set the DATTO_SAAS_PUBLIC_KEY credential for the Datto SaaS Protection MCP server.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "DATTO_SAAS_PUBLIC_KEY"
+        },
+        {
+          "description": "Set the DATTO_SAAS_SECRET_KEY credential for the Datto SaaS Protection MCP server.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "DATTO_SAAS_SECRET_KEY"
+        },
+        {
+          "description": "Optional. Set to exactly 1 to expose only read tools: datto-saas_execute refuses the seat bulk change, and sync, export and the other commands that change state are not offered. Leave blank to keep every tool available.",
+          "name": "DATTO_SAAS_MCP_READ_ONLY"
+        },
+        {
+          "description": "Optional. Set to 1 to keep no local copy of API responses: reads go to the API, the response cache is off and sync is refused. Leave blank to keep the local store.",
+          "name": "DATTO_SAAS_NO_LOCAL_DATA"
+        },
+        {
+          "description": "Optional. Overrides the User-Agent the CLI sends to the Datto API. Leave blank to use the CLI's own.",
+          "name": "DATTO_SAAS_USER_AGENT"
+        },
+        {
+          "description": "Only used when the MCP server is bound to a tenant-gated client profile. This connector registers no tenant-gated source, so leave it blank.",
+          "isSecret": true,
+          "name": "PRINTING_PRESS_CLIENT_PROFILE"
+        },
+        {
+          "description": "Required only when running the MCP server with --transport http (a remote/hosted deployment); at least 32 characters. Callers must send a matching Authorization: Bearer header. Not needed for the default local stdio transport that Claude Desktop uses.",
+          "isSecret": true,
+          "name": "DATTO_SAAS_MCP_HTTP_TOKEN"
+        }
+      ],
+      "fileSha256": "aebb98ba9a72648a538c10478102f001239b137509d374675d4f9dff6b9b0bd5",
+      "identifier": "https://github.com/Servosity/msp-skills/releases/download/datto-saas-v0.1.0/datto-saas-mcp.mcpb",
+      "registryType": "mcpb",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "26601c29fb",
+    "published_at": "2026-11-07T16:27:12.529808Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Servosity/datto-saas-mcp",
+    "server_version": "0.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-07T16:27:12.529808Z"
+  },
+  "title": "Datto SaaS Protection MCP",
+  "type": "mcp_server",
+  "version": "0.1.0"
+}

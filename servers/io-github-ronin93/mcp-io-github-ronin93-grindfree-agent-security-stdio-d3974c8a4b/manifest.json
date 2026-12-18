@@ -1,0 +1,71 @@
+{
+  "description": "Agent security + crypto wallet screening, pay-per-call x402: injection, shell/SQL, OFAC, wallets",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:50+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-ronin93-grindfree-agent-security.stdio.d3974c8a4b",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/ronin93/grindfree-agent-security",
+    "homepage": "https://github.com/ronin93/grindfree-agent-security",
+    "repository": "https://github.com/ronin93/grindfree-agent-security"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@grindfree/agent-security-mcp@0.14.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.ronin93/grindfree-agent-security",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Caller's own Base USDC EVM private key (0x\u2026), ideally a dedicated wallet holding only a few dollars. Used only by the local MCP host to settle x402 payments, and only to GrindFree's payTo at each route's list price. Never a GrindFree key; never commit this value. Optional if WARD_PASS is set.",
+          "isSecret": true,
+          "name": "X402_PRIVATE_KEY"
+        },
+        {
+          "description": "Optional prepaid Ward Pass token (wp_\u2026) from https://wardpass.grindfree.net: $1 = $1 of calls on every Ward, debited only on HTTP 200. Used instead of X402_PRIVATE_KEY when set.",
+          "isSecret": true,
+          "name": "WARD_PASS"
+        },
+        {
+          "description": "Optional. Folders (':'-separated; ';' on Windows) that docshield_scan / docread_* may read local files from. Unset = local path input disabled. Secret, hidden and key files are always refused.",
+          "name": "GRINDFREE_FILE_ROOTS"
+        },
+        {
+          "description": "Optional comma list of tools to register (wildcards allowed, e.g. promptshield_*,commandguard_*). Unset = all tools.",
+          "name": "GRINDFREE_TOOLS"
+        }
+      ],
+      "identifier": "@grindfree/agent-security-mcp",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.14.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "d3974c8a4b",
+    "published_at": "2026-12-16T14:26:06.830556Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.ronin93/grindfree-agent-security",
+    "server_version": "0.14.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-16T14:26:06.830556Z"
+  },
+  "title": "GrindFree Agent Security",
+  "type": "mcp_server",
+  "version": "0.14.0"
+}

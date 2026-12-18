@@ -1,0 +1,94 @@
+{
+  "description": "Search and read one IMAP mailbox, optionally save drafts. Never sends email.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:07+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-evox95-imap-mcp.stdio.0af2b5299b",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/evox95/imap-mcp",
+    "homepage": "https://github.com/evox95/imap-mcp",
+    "repository": "https://github.com/evox95/imap-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/evox95/imap-mcp:0.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.evox95/imap-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "IMAP server host name",
+          "isRequired": true,
+          "name": "IMAP_HOST"
+        },
+        {
+          "description": "IMAP login name",
+          "isRequired": true,
+          "name": "IMAP_USER"
+        },
+        {
+          "description": "IMAP password or app password",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "IMAP_PASSWORD"
+        },
+        {
+          "description": "implicit (IMAPS, default) or starttls",
+          "name": "IMAP_TLS_MODE"
+        },
+        {
+          "description": "IMAP port (default 993 or 143)",
+          "name": "IMAP_PORT"
+        },
+        {
+          "description": "Comma-separated folders the agent may read (default INBOX)",
+          "name": "IMAP_ALLOWED_FOLDERS"
+        },
+        {
+          "description": "readonly (default) or drafts",
+          "name": "MAIL_ACCESS_MODE"
+        },
+        {
+          "description": "Sender address for drafts (required in drafts mode)",
+          "name": "MAIL_FROM_ADDRESS"
+        }
+      ],
+      "identifier": "ghcr.io/evox95/imap-mcp:0.1.0",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "--stdio"
+        }
+      ],
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "0af2b5299b",
+    "published_at": "2026-12-08T19:46:53.887428Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.evox95/imap-mcp",
+    "server_version": "0.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-08T19:46:53.887428Z"
+  },
+  "title": "IMAP mailbox (read and drafts)",
+  "type": "mcp_server",
+  "version": "0.1.0"
+}

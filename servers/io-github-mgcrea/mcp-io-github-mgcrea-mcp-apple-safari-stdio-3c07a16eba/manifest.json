@@ -1,0 +1,83 @@
+{
+  "description": "Read and act on Safari \u2014 history, tabs and reading list, writes off by default",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:56+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-mgcrea-mcp-apple-safari.stdio.3c07a16eba",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/mgcrea/cupertino",
+    "homepage": "https://github.com/mgcrea/cupertino",
+    "repository": "https://github.com/mgcrea/cupertino"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@mgcrea/mcp-apple-safari@1.37.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.mgcrea/mcp-apple-safari",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Register the mutating tools. Off by default, and the gate decides whether the write tools exist at all rather than merely refusing \u2014 an agent with writes off cannot see them.",
+          "name": "APPLE_SAFARI_ALLOW_WRITES"
+        },
+        {
+          "description": "Return one-time codes: a one-time-code field in apple_safari_page_elements, and apple_safari_find_codes for a code a page shows as text. Its own gate rather than allowWrites, because it is a read. Credential fields stay redacted whatever this says.",
+          "name": "APPLE_SAFARI_ALLOW_CODES"
+        },
+        {
+          "description": "Register apple_safari_network_record, _list and _get, which record what a page you allowed the extension on fetches and read the responses. Its own gate rather than allowWrites, because it is a read; off means the tools do not exist. Headers named like credentials are masked, bodies are not. Reloading a tab to record and saving a body to a file still need APPLE_SAFARI_ALLOW_WRITES.",
+          "name": "APPLE_SAFARI_ALLOW_NETWORK"
+        },
+        {
+          "description": "Register apple_safari_cookies, which lists the cookies Safari would send to an open page, HttpOnly ones included, through the extension's cookies permission. Its own gate rather than allowWrites, because it is a read; off means the tool does not exist. Not enough on its own: only sites in APPLE_SAFARI_COOKIE_HOSTS are readable. Values never come back inline; saveAs writes named ones to a 0600 file and needs APPLE_SAFARI_ALLOW_WRITES.",
+          "name": "APPLE_SAFARI_ALLOW_COOKIES"
+        },
+        {
+          "description": "Comma-separated registrable domains whose cookies apple_safari_cookies may read, like \"yahoo.com\"; each covers the domain and its subdomains. Empty, the default, means no site is readable. An entry with no dot is ignored.",
+          "name": "APPLE_SAFARI_COOKIE_HOSTS"
+        },
+        {
+          "description": "Where saveAs writes a file, for apple_safari_network_get and apple_safari_cookies. Defaults to ~/Downloads. A name is kept to its basename and an existing file is never replaced unless asked.",
+          "name": "APPLE_SAFARI_DOWNLOAD_DIR"
+        },
+        {
+          "description": "Characters of a body the server asks the page for per command when it reads a large body. Defaults to 262144, which was measured to work; how far above that Safari's native-message channel goes is unmeasured.",
+          "name": "APPLE_SAFARI_NETWORK_CHUNK_CHARS"
+        }
+      ],
+      "identifier": "@mgcrea/mcp-apple-safari",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.37.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "3c07a16eba",
+    "published_at": "2026-11-06T12:48:55.699487Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.mgcrea/mcp-apple-safari",
+    "server_version": "1.37.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-06T12:48:55.699487Z"
+  },
+  "title": "Apple Safari",
+  "type": "mcp_server",
+  "version": "1.37.0"
+}

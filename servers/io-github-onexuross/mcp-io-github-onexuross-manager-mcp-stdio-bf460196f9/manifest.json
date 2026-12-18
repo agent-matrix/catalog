@@ -1,0 +1,92 @@
+{
+  "description": "MCP server for Manager.io bookkeeping: read-first with opt-in scoped task and write tools",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:15+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-onexurOSS-manager-mcp.stdio.bf460196f9",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/onexurOSS/mcp-manager.io",
+    "homepage": "https://github.com/onexurOSS/mcp-manager.io",
+    "repository": "https://github.com/onexurOSS/mcp-manager.io"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "mcp-manager.io==1.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.onexurOSS/manager-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Manager API base URL (include /api2 when required)",
+          "isRequired": true,
+          "name": "MANAGER_API_URL"
+        },
+        {
+          "description": "Access token from Manager Settings (sent as X-API-KEY)",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "MANAGER_API_KEY"
+        },
+        {
+          "description": "Comma-separated write scopes: quotes,orders,parties,items,sales,purchases,banking,payroll,ledger,raw. Recommended: banking,sales,parties",
+          "name": "MANAGER_MCP_WRITE_SCOPES"
+        },
+        {
+          "description": "Comma-separated delete scopes (never implied by write scopes)",
+          "name": "MANAGER_MCP_DELETE_SCOPES"
+        },
+        {
+          "default": "stdio",
+          "description": "stdio (default) or http. This package entry always launches over stdio via uvx; set http only when running the server yourself as a standalone process, not via this registry launch.",
+          "name": "MANAGER_MCP_TRANSPORT"
+        },
+        {
+          "description": "Bind host for HTTP transport. Defaults to loopback (127.0.0.1) when unset.",
+          "name": "MANAGER_MCP_HTTP_HOST"
+        },
+        {
+          "description": "Bind port for HTTP transport. Defaults to 8000 when unset.",
+          "name": "MANAGER_MCP_HTTP_PORT"
+        },
+        {
+          "description": "Bearer token required of every HTTP request when set. HTTP transport has no authentication at all when this is unset -- see README's Transports section.",
+          "isSecret": true,
+          "name": "MANAGER_MCP_HTTP_AUTH_TOKEN"
+        }
+      ],
+      "identifier": "mcp-manager.io",
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.1.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "bf460196f9",
+    "published_at": "2026-09-28T12:29:29.939394Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.onexurOSS/manager-mcp",
+    "server_version": "1.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-09-28T12:29:29.939394Z"
+  },
+  "title": "Onexur Manager MCP",
+  "type": "mcp_server",
+  "version": "1.1.0"
+}

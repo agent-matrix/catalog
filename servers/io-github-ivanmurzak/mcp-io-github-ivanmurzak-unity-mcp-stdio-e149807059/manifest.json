@@ -1,0 +1,107 @@
+{
+  "description": "Make games with AI: one MCP server that connects your agent to Unity, Unreal and Godot editors.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:30+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-IvanMurzak-Unity-MCP.stdio.e149807059",
+  "lifecycle": {
+    "reason": "Missing required package metadata (runtimeHint not provided and registryType='nuget' not in the inference table)",
+    "status": "disabled"
+  },
+  "links": {
+    "documentation": "https://github.com/IvanMurzak/Unity-MCP",
+    "homepage": "https://github.com/IvanMurzak/Unity-MCP",
+    "repository": "https://github.com/IvanMurzak/Unity-MCP"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.IvanMurzak/Unity-MCP",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Client -> Server <- Plugin connection port (default: 8080)",
+          "format": "number",
+          "name": "MCP_PLUGIN_PORT"
+        },
+        {
+          "description": "Plugin -> Server connection timeout (ms) (default: 10000). Tool calls use MCP_PLUGIN_TOOL_TIMEOUT instead.",
+          "format": "number",
+          "name": "MCP_PLUGIN_CLIENT_TIMEOUT"
+        },
+        {
+          "description": "How long one tool call may run in the plugin (ms). A tool call is sent once and never re-sent (default: 300000, or MCP_PLUGIN_CLIENT_TIMEOUT if larger)",
+          "format": "number",
+          "name": "MCP_PLUGIN_TOOL_TIMEOUT"
+        },
+        {
+          "choices": [
+            "streamableHttp",
+            "stdio"
+          ],
+          "default": "stdio",
+          "description": "Client -> Server transport type: stdio or streamableHttp (default: stdio)",
+          "format": "string",
+          "name": "MCP_PLUGIN_CLIENT_TRANSPORT"
+        },
+        {
+          "choices": [
+            "none",
+            "oauth"
+          ],
+          "default": "none",
+          "description": "Authentication mode: none or oauth. Default depends on transport: stdio -> none (offline/local/CI), streamableHttp -> oauth when MCP_AUTH_ISSUER + MCP_PUBLIC_URL are set, otherwise none. oauth validates ES256 JWTs (via cached JWKS) issued by MCP_AUTH_ISSUER, audienced to MCP_PUBLIC_URL.",
+          "format": "string",
+          "name": "MCP_AUTH"
+        },
+        {
+          "description": "OAuth authorization-server URL (e.g. https://ai-game.dev). Required when MCP_AUTH=oauth.",
+          "format": "string",
+          "name": "MCP_AUTH_ISSUER"
+        },
+        {
+          "description": "This server's canonical public resource URL (its token audience, e.g. https://ai-game.dev/mcp). Required when MCP_AUTH=oauth; also seeds the Origin allow-list.",
+          "format": "string",
+          "name": "MCP_PUBLIC_URL"
+        },
+        {
+          "default": "loopback",
+          "description": "Network bind address: loopback (default), any (0.0.0.0), or a specific IP. Hosted deploys reachable by a reverse proxy set MCP_BIND=0.0.0.0.",
+          "format": "string",
+          "name": "MCP_BIND"
+        },
+        {
+          "description": "Comma/semicolon-separated additional allowed Origins for browser clients (in addition to loopback + the MCP_PUBLIC_URL origin). Avoids a blanket wildcard on credentialed paths.",
+          "format": "string",
+          "name": "MCP_ALLOWED_ORIGINS"
+        }
+      ],
+      "identifier": "com.IvanMurzak.GameDev.MCP.Server",
+      "registryType": "nuget",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "9.3.2"
+    }
+  ],
+  "provenance": {
+    "identity_key": "e149807059",
+    "published_at": "2026-11-03T06:01:17.636748Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.IvanMurzak/Unity-MCP",
+    "server_version": "9.3.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-03T06:01:17.636748Z"
+  },
+  "title": "AI Game Developer: MCP for Unity, Unreal and Godot",
+  "type": "mcp_server",
+  "version": "9.3.2"
+}

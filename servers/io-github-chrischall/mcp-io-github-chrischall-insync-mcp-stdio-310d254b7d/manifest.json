@@ -1,0 +1,100 @@
+{
+  "description": "Use an InSync (Qualifacts) patient portal: reads, file transfer, messages and care requests",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:36+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-chrischall-insync-mcp.stdio.310d254b7d",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/chrischall/insync-mcp",
+    "homepage": "https://github.com/chrischall/insync-mcp",
+    "repository": "https://github.com/chrischall/insync-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@chrischall/insync-mcp@0.4.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.chrischall/insync-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Your practice's portal, scheme and host only, e.g. https://<practice>intouch.insynchcs.com.",
+          "format": "string",
+          "isRequired": true,
+          "name": "INSYNC_PORTAL"
+        },
+        {
+          "description": "Portal username. Set with INSYNC_PASSWORD to sign in server-side. Leave both empty to relay through your signed-in browser tab.",
+          "format": "string",
+          "name": "INSYNC_USERNAME"
+        },
+        {
+          "description": "Portal password. A rejected sign-in is never retried automatically, because the portal counts failures toward a lockout.",
+          "format": "string",
+          "isSecret": true,
+          "name": "INSYNC_PASSWORD"
+        },
+        {
+          "description": "server or fetchproxy. Default: server when both credentials are set, otherwise fetchproxy.",
+          "format": "string",
+          "name": "INSYNC_TRANSPORT"
+        },
+        {
+          "description": "Override the fetchproxy WebSocket port (default 37149).",
+          "format": "string",
+          "name": "INSYNC_WS_PORT"
+        },
+        {
+          "description": "Where downloaded files are written locally (a path-delimiter list; ~ expands). Default ~/Downloads and ~/Documents. A per-call dest must resolve inside one of these.",
+          "format": "string",
+          "name": "INSYNC_OUTPUT_DIR"
+        },
+        {
+          "description": "Local installs: true returns a downloaded file inline (up to 10 MiB) instead of writing it to disk; larger files are still saved. Ignored when hosted, which always delivers inline or by signed link. Default false.",
+          "format": "string",
+          "name": "INSYNC_INLINE_DOWNLOADS"
+        },
+        {
+          "description": "Bind interface for the fetchproxy concentrator, a literal IP only (default 127.0.0.1). Keep on loopback; it exists for hosted deployments that run each MCP in its own network namespace.",
+          "format": "string",
+          "name": "FETCHPROXY_WS_HOST"
+        },
+        {
+          "description": "Absolute path where the fetchproxy long-term identity keypair is stored (default ~/.fetchproxy/identity/).",
+          "format": "string",
+          "name": "FETCHPROXY_IDENTITY_DIR"
+        }
+      ],
+      "identifier": "@chrischall/insync-mcp",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.4.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "310d254b7d",
+    "published_at": "2026-11-07T12:04:00.569677Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.chrischall/insync-mcp",
+    "server_version": "0.4.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-07T12:04:00.569677Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "0.4.0"
+}

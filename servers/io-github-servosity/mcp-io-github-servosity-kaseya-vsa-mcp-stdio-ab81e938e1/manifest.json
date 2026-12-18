@@ -1,0 +1,95 @@
+{
+  "description": "Kaseya VSA 10 API, plus a local fleet mirror for patch, health and software questions across clients",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:57+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Servosity-kaseya-vsa-mcp.stdio.ab81e938e1",
+  "lifecycle": {
+    "reason": "Missing required package metadata (runtimeHint not provided and registryType='mcpb' not in the inference table)",
+    "status": "disabled"
+  },
+  "links": {
+    "documentation": "https://github.com/servosity/msp-skills",
+    "homepage": "https://github.com/servosity/msp-skills",
+    "repository": "https://github.com/servosity/msp-skills"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Servosity/kaseya-vsa-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Your VSA 10 instance host name, for example yourcompany.vsax.net (no https://).",
+          "isRequired": true,
+          "name": "KASEYA_VSA_SERVER"
+        },
+        {
+          "description": "VSA 10 API token ID (Administration > Configuration > API Access).",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "KASEYA_VSA_TOKEN_ID"
+        },
+        {
+          "description": "VSA 10 API token secret, shown once when the token is created.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "KASEYA_VSA_TOKEN_SECRET"
+        },
+        {
+          "description": "Optional. Set to exactly 1 to expose only read-only tools and refuse any state-changing execute call.",
+          "name": "KASEYA_VSA_MCP_READ_ONLY"
+        },
+        {
+          "description": "Optional. Set to 1 to keep no local copy of API responses: reads go to the API and the response cache is off.",
+          "name": "KASEYA_VSA_NO_LOCAL_DATA"
+        },
+        {
+          "description": "Required only when running the MCP server with --transport http. Not needed for the default local stdio transport.",
+          "isSecret": true,
+          "name": "KASEYA_VSA_MCP_HTTP_TOKEN"
+        },
+        {
+          "description": "Optional. The full VSA 10 API base URL, https://<server>/api/v3, instead of KASEYA_VSA_SERVER. Leave blank to build it from KASEYA_VSA_SERVER.",
+          "name": "KASEYA_VSA_BASE_URL"
+        },
+        {
+          "description": "Optional. Overrides the User-Agent the CLI sends on VSA 10 requests. Leave blank to use the CLI's own built-in User-Agent.",
+          "name": "KASEYA_VSA_USER_AGENT"
+        },
+        {
+          "description": "Optional: binds the MCP server to an existing tenant-gated Printing Press client profile. Leave unset for a single-tenant install.",
+          "isSecret": true,
+          "name": "PRINTING_PRESS_CLIENT_PROFILE"
+        }
+      ],
+      "fileSha256": "6dd3b41b17332dab115677ddc15849d8fc8c9ab4781fae8cb7d1f57217877eed",
+      "identifier": "https://github.com/Servosity/msp-skills/releases/download/kaseya-vsa-v0.1.2/kaseya-vsa-mcp.mcpb",
+      "registryType": "mcpb",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.2"
+    }
+  ],
+  "provenance": {
+    "identity_key": "ab81e938e1",
+    "published_at": "2026-11-07T03:00:01.35815Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Servosity/kaseya-vsa-mcp",
+    "server_version": "0.1.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-07T03:00:01.35815Z"
+  },
+  "title": "Kaseya VSA 10 MCP",
+  "type": "mcp_server",
+  "version": "0.1.2"
+}

@@ -1,0 +1,80 @@
+{
+  "description": "Read, search and write your encrypted Pyunto diary from Claude. Decrypts only on your own machine.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:19:14+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.com-pyunto-diary.stdio.9524fcb1a7",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/utagoeinc/pyunto-agent",
+    "homepage": "https://github.com/utagoeinc/pyunto-agent",
+    "repository": "https://github.com/utagoeinc/pyunto-agent"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "pyunto-agent==0.3.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "com.pyunto/diary",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "Claude",
+          "description": "Display name of this assistant's own Pyunto account, shown to the people in the diary",
+          "name": "PYUNTO_AGENT_NAME"
+        },
+        {
+          "description": "Optional: sign in as a registered Pyunto account instead of creating the assistant's own",
+          "name": "PYUNTO_EMAIL"
+        },
+        {
+          "description": "Password for PYUNTO_EMAIL",
+          "isSecret": true,
+          "name": "PYUNTO_PASSWORD"
+        },
+        {
+          "default": "~/.pyunto-agent",
+          "description": "Where the account's identity key, space keys and decrypted attachments are kept",
+          "name": "PYUNTO_AGENT_DIR"
+        }
+      ],
+      "identifier": "pyunto-agent",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.3.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "9524fcb1a7",
+    "published_at": "2026-09-29T12:24:56.105121Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "com.pyunto/diary",
+    "server_version": "0.3.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-09-29T12:24:56.105121Z"
+  },
+  "title": "Pyunto Diary",
+  "type": "mcp_server",
+  "version": "0.3.0"
+}

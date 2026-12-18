@@ -1,0 +1,85 @@
+{
+  "description": "All 94 LearnWorlds LMS API endpoints as safety-categorized MCP tools (read/write/destructive).",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:14+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-ohneben-learnworlds-mcp.stdio.766a2d74d4",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/ohneben/Learnworlds-MCP",
+    "homepage": "https://github.com/ohneben/Learnworlds-MCP",
+    "repository": "https://github.com/ohneben/Learnworlds-MCP"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/ohneben/learnworlds-mcp:1.1.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.ohneben/learnworlds-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "choices": [
+            "stdio",
+            "http"
+          ],
+          "default": "stdio",
+          "description": "Server transport. Set to 'stdio' for local MCP clients; the image otherwise starts the Streamable HTTP transport.",
+          "isRequired": true,
+          "name": "MCP_TRANSPORT"
+        },
+        {
+          "description": "Base URL of your LearnWorlds school's API, e.g. https://<your-school>.learnworlds.com/admin/api",
+          "isRequired": true,
+          "name": "LEARNWORLDS_BASE_URL"
+        },
+        {
+          "description": "Bearer access token (LearnWorlds admin -> Settings -> Integrations -> Developers).",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "LEARNWORLDS_API_TOKEN"
+        },
+        {
+          "description": "Your school's Client ID, sent as the Lw-Client header.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "LEARNWORLDS_CLIENT_ID"
+        },
+        {
+          "description": "Only for MCP_TRANSPORT=http: bearer token required on /mcp. Without it a non-loopback bind refuses to start.",
+          "isSecret": true,
+          "name": "MCP_AUTH_TOKEN"
+        }
+      ],
+      "identifier": "ghcr.io/ohneben/learnworlds-mcp:1.1.2",
+      "registryType": "oci",
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "766a2d74d4",
+    "published_at": "2026-09-15T12:00:29.374994Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.ohneben/learnworlds-mcp",
+    "server_version": "1.1.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-09-15T12:00:29.374994Z"
+  },
+  "title": "LearnWorlds",
+  "type": "mcp_server",
+  "version": "1.1.2"
+}

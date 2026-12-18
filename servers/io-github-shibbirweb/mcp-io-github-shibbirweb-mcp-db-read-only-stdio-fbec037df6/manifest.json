@@ -1,0 +1,105 @@
+{
+  "description": "Read-only SQL, MongoDB, Redis and Elasticsearch access, switchable mid-conversation.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:00+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-shibbirweb-mcp-db-read-only.stdio.fbec037df6",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/shibbirweb/mcp-db-read-only",
+    "homepage": "https://github.com/shibbirweb/mcp-db-read-only",
+    "repository": "https://github.com/shibbirweb/mcp-db-read-only"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "docker.io/shibbirweb/mcp-db-read-only:0.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.shibbirweb/mcp-db-read-only",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Connection URL to open at startup, e.g. postgres://user@host:5432/db, mongodb://user@host/db, redis://host:6379/0 or sqlite:///data/app.db. Use host.docker.internal to reach the host",
+          "format": "string",
+          "name": "DB_URL"
+        },
+        {
+          "description": "Password for DB_URL, so it need not be percent-encoded inside the URL",
+          "format": "string",
+          "isSecret": true,
+          "name": "DB_PASSWORD"
+        },
+        {
+          "description": "JSON object of named connections to switch between, each a URL or {\"url\", \"password\"}",
+          "format": "string",
+          "isSecret": true,
+          "name": "DB_PROFILES"
+        },
+        {
+          "description": "Which DB_PROFILES entry to start on",
+          "format": "string",
+          "name": "DB_DEFAULT_PROFILE"
+        },
+        {
+          "description": "Connection timeout in milliseconds. Defaults to 10000",
+          "format": "number",
+          "name": "DB_CONNECT_TIMEOUT_MS"
+        },
+        {
+          "description": "Server-side query timeout in milliseconds. Defaults to 30000",
+          "format": "number",
+          "name": "DB_QUERY_TIMEOUT_MS"
+        },
+        {
+          "description": "Legacy MySQL-only form, kept for drop-in compatibility. Prefer DB_URL",
+          "format": "string",
+          "name": "MYSQL_HOST"
+        },
+        {
+          "description": "Legacy MySQL-only form. Prefer DB_URL",
+          "format": "string",
+          "name": "MYSQL_USER"
+        },
+        {
+          "description": "Legacy MySQL-only form. Prefer DB_URL with DB_PASSWORD",
+          "format": "string",
+          "isSecret": true,
+          "name": "MYSQL_PASSWORD"
+        },
+        {
+          "description": "Legacy MySQL-only form. Prefer DB_URL",
+          "format": "string",
+          "name": "MYSQL_DATABASE"
+        }
+      ],
+      "identifier": "docker.io/shibbirweb/mcp-db-read-only:0.1.0",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "fbec037df6",
+    "published_at": "2026-09-24T17:53:59.068139Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.shibbirweb/mcp-db-read-only",
+    "server_version": "0.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-09-24T17:53:59.068139Z"
+  },
+  "title": "Databases (read-only, switchable)",
+  "type": "mcp_server",
+  "version": "0.1.0"
+}

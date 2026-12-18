@@ -1,0 +1,94 @@
+{
+  "description": "Cross-account Blumira findings, detections, and agents in one offline-searchable store.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:56+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Servosity-blumira-mcp.stdio.75cead8a2e",
+  "lifecycle": {
+    "reason": "Missing required package metadata (runtimeHint not provided and registryType='mcpb' not in the inference table)",
+    "status": "disabled"
+  },
+  "links": {
+    "documentation": "https://github.com/servosity/msp-skills",
+    "homepage": "https://github.com/servosity/msp-skills",
+    "repository": "https://github.com/servosity/msp-skills"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Servosity/blumira-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Pre-minted Blumira JWT. An alternative to BLUMIRA_CLIENT_ID + BLUMIRA_CLIENT_SECRET: set this OR the Client ID/Secret pair.",
+          "isSecret": true,
+          "name": "BLUMIRA_API_TOKEN"
+        },
+        {
+          "default": "https://api.blumira.com/public-api/v1",
+          "description": "Base URL for the Blumira API. Leave the prefilled default unless your account uses a different regional or self-hosted host.",
+          "name": "BLUMIRA_BASE_URL"
+        },
+        {
+          "description": "Blumira API Client ID (Settings > Organization > Generate API Credentials). With BLUMIRA_CLIENT_SECRET, the server mints and auto-refreshes a JWT.",
+          "isSecret": true,
+          "name": "BLUMIRA_CLIENT_ID"
+        },
+        {
+          "description": "Blumira API Client Secret, paired with BLUMIRA_CLIENT_ID to mint a JWT (OAuth2 client_credentials, audience public-api).",
+          "isSecret": true,
+          "name": "BLUMIRA_CLIENT_SECRET"
+        },
+        {
+          "default": "1",
+          "description": "Set to 1 to refuse every write from the MCP server (read tools only).",
+          "name": "BLUMIRA_MCP_READ_ONLY"
+        },
+        {
+          "description": "Set to 1 to keep no local copy of API responses (reads go to the API; the response cache is off).",
+          "name": "BLUMIRA_NO_LOCAL_DATA"
+        },
+        {
+          "description": "Overrides the User-Agent the CLI sends on Blumira requests.",
+          "name": "BLUMIRA_USER_AGENT"
+        },
+        {
+          "description": "Required only when running the MCP server with --transport http (at least 32 characters). Not needed for the default local stdio transport.",
+          "isSecret": true,
+          "name": "BLUMIRA_MCP_HTTP_TOKEN"
+        },
+        {
+          "description": "Binds this MCP server to one tenant-gated client profile. Leave blank to use the default client profile.",
+          "name": "PRINTING_PRESS_CLIENT_PROFILE"
+        }
+      ],
+      "fileSha256": "72ac039de0bb472456d2a1a513c9248e4d034a74d63f75eea549fe18d487a3b3",
+      "identifier": "https://github.com/Servosity/msp-skills/releases/download/blumira-v0.1.11/blumira-mcp.mcpb",
+      "registryType": "mcpb",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.11"
+    }
+  ],
+  "provenance": {
+    "identity_key": "75cead8a2e",
+    "published_at": "2026-11-12T03:55:32.745833Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Servosity/blumira-mcp",
+    "server_version": "0.1.11",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-12T03:55:32.745833Z"
+  },
+  "title": "Blumira MCP",
+  "type": "mcp_server",
+  "version": "0.1.11"
+}

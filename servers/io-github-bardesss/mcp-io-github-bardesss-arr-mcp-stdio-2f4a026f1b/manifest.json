@@ -1,0 +1,126 @@
+{
+  "description": "One server, 39 tools, the whole media stack: the *arrs, Jellyfin, Plex, Seerr and download clients",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:24+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-bardesss-arr-mcp.stdio.2f4a026f1b",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/bardesss/arr-mcp",
+    "homepage": "https://github.com/bardesss/arr-mcp",
+    "repository": "https://github.com/bardesss/arr-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Publish the MCP and config-UI port",
+            "name": "-p",
+            "type": "named",
+            "value": "6060:6060"
+          },
+          {
+            "description": "Host directory holding config.yaml, the write audit and the log ring buffer",
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{config_dir}:/config",
+            "variables": {
+              "config_dir": {
+                "description": "Directory on the host to keep arr-mcp's configuration in",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/bardesss/arr-mcp:1.41.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.bardesss/arr-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "1000",
+          "description": "User id owning the files in /config",
+          "name": "PUID"
+        },
+        {
+          "default": "1000",
+          "description": "Group id owning the files in /config",
+          "name": "PGID"
+        },
+        {
+          "description": "Timezone used for timestamps, e.g. Europe/Amsterdam",
+          "name": "TZ"
+        }
+      ],
+      "identifier": "ghcr.io/bardesss/arr-mcp:1.41.1",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Publish the MCP and config-UI port",
+          "name": "-p",
+          "type": "named",
+          "value": "6060:6060"
+        },
+        {
+          "description": "Host directory holding config.yaml, the write audit and the log ring buffer",
+          "isRequired": true,
+          "name": "-v",
+          "type": "named",
+          "value": "{config_dir}:/config",
+          "variables": {
+            "config_dir": {
+              "description": "Directory on the host to keep arr-mcp's configuration in",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "headers": [
+          {
+            "description": "An MCP token, created on the arr-mcp config page (shown once)",
+            "isRequired": true,
+            "isSecret": true,
+            "name": "Authorization",
+            "value": "Bearer {token}",
+            "variables": {
+              "token": {
+                "description": "An MCP token, created on the arr-mcp config page at http://<host>:6060 (shown once)",
+                "isRequired": true,
+                "isSecret": true
+              }
+            }
+          }
+        ],
+        "type": "streamable-http",
+        "url": "http://localhost:6060/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "2f4a026f1b",
+    "published_at": "2026-10-08T16:15:50.961277Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.bardesss/arr-mcp",
+    "server_version": "1.41.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-08T16:15:50.961277Z"
+  },
+  "title": "arr-mcp",
+  "type": "mcp_server",
+  "version": "1.41.1"
+}

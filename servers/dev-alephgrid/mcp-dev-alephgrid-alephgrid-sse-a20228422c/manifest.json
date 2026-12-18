@@ -1,0 +1,64 @@
+{
+  "description": "Read-only MCP access to Alephgrid workbooks: schema cards, reads, SQL, saved queries, receipts.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:19:36+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.dev-alephgrid-alephgrid.sse.a20228422c",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/alephgrid/alephgrid",
+    "homepage": "https://github.com/alephgrid/alephgrid",
+    "repository": "https://github.com/alephgrid/alephgrid"
+  },
+  "mcp_registration": {
+    "server": {
+      "transport": "SSE",
+      "url": "https://{alephgrid_host}/mcp"
+    }
+  },
+  "name": "dev.alephgrid/alephgrid",
+  "provenance": {
+    "identity_key": "a20228422c",
+    "published_at": "2026-11-01T17:03:50.76147Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "dev.alephgrid/alephgrid",
+    "server_version": "0.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-01T17:03:50.76147Z"
+  },
+  "remotes": [
+    {
+      "headers": [
+        {
+          "description": "Bearer token for an agent connection, created in Alephgrid under a space or workbook (shown once, prefixed agc_)",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "Authorization",
+          "value": "Bearer {agent_token}"
+        }
+      ],
+      "type": "streamable-http",
+      "url": "https://{alephgrid_host}/mcp",
+      "variables": {
+        "agent_token": {
+          "description": "Agent connection token from your Alephgrid server (Agent connections, shown once, prefixed agc_)",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true
+        },
+        "alephgrid_host": {
+          "description": "Hostname of your self-hosted Alephgrid server, e.g. grid.example.com \u2014 there is no hosted endpoint at alephgrid.dev",
+          "format": "string",
+          "isRequired": true,
+          "placeholder": "grid.example.com"
+        }
+      }
+    }
+  ],
+  "title": null,
+  "type": "mcp_server",
+  "version": "0.1.0"
+}

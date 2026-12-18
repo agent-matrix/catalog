@@ -1,0 +1,96 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/ultrafastmov/ultrafast:0.2.3"
+      }
+    }
+  ],
+  "description": "Video shot on the GPU: shaders, 3D, motion type and camera optics, written by your agent.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:20+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/ultrafastmov/ultrafast",
+  "id": "tool.io-github-ultrafastmov-ultrafast.169975675a",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/ultrafastmov/ultrafast",
+    "homepage": "https://github.com/ultrafastmov/ultrafast",
+    "repository": "https://github.com/ultrafastmov/ultrafast"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Video shot on the GPU: shaders, 3D, motion type and camera optics, written by your agent.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.ultrafastmov/ultrafast",
+      "request_type": "POST",
+      "url": "https://github.com/ultrafastmov/ultrafast"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "The folder documents and videos are read from and written to",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={folder},dst=/work",
+            "variables": {
+              "folder": {
+                "description": "Folder on this computer for documents and videos",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "description": "GPUs to render on (needs the NVIDIA Container Toolkit; without it the image renders on the CPU)",
+            "name": "--gpus",
+            "type": "named",
+            "value": "all"
+          },
+          "ghcr.io/ultrafastmov/ultrafast:0.2.3"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.ultrafastmov/ultrafast",
+  "provenance": {
+    "identity_key": "4679899402",
+    "promoted_from": "mcp.io-github-ultrafastmov-ultrafast.stdio.4679899402",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.ultrafastmov/ultrafast",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-ultrafastmov-ultrafast.stdio.4679899402",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/ultrafastmov/ultrafast",
+  "summary": "Video shot on the GPU: shaders, 3D, motion type and camera optics, written by your agent.",
+  "tags": [
+    "camera",
+    "motion",
+    "shaders",
+    "shot",
+    "type",
+    "ultrafast",
+    "video"
+  ],
+  "title": "ultrafast",
+  "type": "tool",
+  "version": "0.2.3"
+}

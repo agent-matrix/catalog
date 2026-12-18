@@ -1,0 +1,262 @@
+{
+  "description": "Fail-closed privacy layer that pseudonymises enterprise API data for LLM agents and MCP clients.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:06+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-AindriuB-data-prism.stdio.d040e9737e",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/AindriuB/data-prism",
+    "homepage": "https://github.com/AindriuB/data-prism",
+    "repository": "https://github.com/AindriuB/data-prism"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Bind-mount at least one reviewed DataSourceAdapter/IdentityResolver jar into the loader path (LOADER_PATH=/app/adapters) for every dataprism.sources entry; absent this, DataPrismContractValidator refuses startup with MISSING_SOURCE_ADAPTER.",
+            "isRepeated": true,
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{adapter_jar_host_path}:/app/adapters/{adapter_jar_name}",
+            "variables": {
+              "adapter_jar_host_path": {
+                "description": "Absolute host path to a reviewed DataSourceAdapter/IdentityResolver jar you built and reviewed yourself",
+                "format": "filepath",
+                "isRequired": true
+              },
+              "adapter_jar_name": {
+                "description": "File name to expose for that jar inside /app/adapters",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "description": "Bind-mount a deployment configuration YAML satisfying every required dataprism.* key in docs/configuration.md to the path Spring Boot auto-loads on startup; equivalent to, and combinable with, the DATAPRISM_* environment variables below. Absent both, DataPrismProperties.validate() refuses startup.",
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{config_host_path}:/app/config/application.yaml",
+            "variables": {
+              "config_host_path": {
+                "description": "Absolute host path to your dataprism.* application.yaml",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/aindriub/data-prism-server:0.7.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.AindriuB/data-prism",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "/app/adapters",
+          "description": "Directory Spring Boot's PropertiesLauncher scans for extension jars; already set to /app/adapters by the image, but startup still fails with MISSING_SOURCE_ADAPTER until you bind-mount a reviewed DataSourceAdapter/IdentityResolver jar there (see the -v arguments above)",
+          "isRequired": true,
+          "name": "LOADER_PATH"
+        },
+        {
+          "description": "OAuth2/OIDC issuer that mints the caller's JWT; required for every protected deployment",
+          "isRequired": true,
+          "name": "DATAPRISM_SECURITY_JWT_ISSUER"
+        },
+        {
+          "description": "Expected JWT audience claim for this deployment; required for every protected deployment",
+          "isRequired": true,
+          "name": "DATAPRISM_SECURITY_JWT_AUDIENCE"
+        },
+        {
+          "description": "HTTPS JWKS location used to verify caller JWTs; exactly one of this or DATAPRISM_SECURITY_JWT_ISSUER_DISCOVERY_URI is required, never both",
+          "isRequired": true,
+          "name": "DATAPRISM_SECURITY_JWT_JWK_SET_URI"
+        },
+        {
+          "description": "Alternative HTTPS OIDC issuer-discovery location; set this instead of DATAPRISM_SECURITY_JWT_JWK_SET_URI, never both",
+          "name": "DATAPRISM_SECURITY_JWT_ISSUER_DISCOVERY_URI"
+        },
+        {
+          "description": "JWT claim name that carries the caller's principal identifier; required, must differ from the roles and investigation claims",
+          "isRequired": true,
+          "name": "DATAPRISM_SECURITY_CALLER_CLAIMS_PRINCIPAL"
+        },
+        {
+          "description": "JWT claim name that carries the caller's roles; required, must differ from the principal and investigation claims",
+          "isRequired": true,
+          "name": "DATAPRISM_SECURITY_CALLER_CLAIMS_ROLES"
+        },
+        {
+          "description": "JWT claim name that carries the trusted investigation/case identifier; required, must differ from the principal and roles claims",
+          "isRequired": true,
+          "name": "DATAPRISM_SECURITY_CALLER_CLAIMS_INVESTIGATION"
+        },
+        {
+          "description": "Comma-separated list of permitted purposes; at least one is required",
+          "isRequired": true,
+          "name": "DATAPRISM_SECURITY_POLICY_PURPOSES"
+        },
+        {
+          "description": "Example only \u2014 declare DATAPRISM_SECURITYPOLICY_ROLES_<ROLE> per operator-defined role (no underscore between SECURITY and POLICY: Spring Boot's map-key enumeration under a hyphenated dataprism.security-policy.roles.<role> segment only binds the concatenated prefix, verified by binding this property directly against Spring Boot 4.1.1), a comma-separated list of known MCP tool capabilities; at least one role-to-capability mapping is required",
+          "isRequired": true,
+          "name": "DATAPRISM_SECURITYPOLICY_ROLES_INVESTIGATOR"
+        },
+        {
+          "description": "Name of the reviewed privacy profile implementation to apply; required",
+          "isRequired": true,
+          "name": "DATAPRISM_PRIVACY_PROFILE"
+        },
+        {
+          "description": "Positive duration (e.g. 8h) a privacy scope's synthetic identities remain valid; required",
+          "isRequired": true,
+          "name": "DATAPRISM_PRIVACY_SCOPE_LIFETIME"
+        },
+        {
+          "description": "Identifier of the pinned HMAC key used to derive synthetic identities; required",
+          "isRequired": true,
+          "name": "DATAPRISM_PRIVACY_HMAC_KEY_KEY_ID"
+        },
+        {
+          "description": "Name of the environment variable holding the HMAC key material; exactly one of this or DATAPRISM_PRIVACY_HMAC_KEY_PROVIDER_REFERENCE is required, never both, and never a literal key value",
+          "isRequired": true,
+          "name": "DATAPRISM_PRIVACY_HMAC_KEY_ENVIRONMENT_VARIABLE"
+        },
+        {
+          "description": "Reference to an approved secret provider holding the HMAC key material; set this instead of DATAPRISM_PRIVACY_HMAC_KEY_ENVIRONMENT_VARIABLE, never both",
+          "name": "DATAPRISM_PRIVACY_HMAC_KEY_PROVIDER_REFERENCE"
+        },
+        {
+          "description": "Audit sink implementation: one of approved-sink, slf4j, hash-chained; required, never downgraded to no-op",
+          "isRequired": true,
+          "name": "DATAPRISM_AUDIT_SINK"
+        },
+        {
+          "description": "Writer/instance identity recorded on every audit entry; required",
+          "isRequired": true,
+          "name": "DATAPRISM_AUDIT_WRITER_ID"
+        },
+        {
+          "description": "Path to the durable, hash-chained audit log; required when DATAPRISM_AUDIT_SINK=hash-chained, refused as MISSING_AUDIT_FILE_PATH if absent for that sink, ignored otherwise",
+          "name": "DATAPRISM_AUDIT_FILE_PATH"
+        },
+        {
+          "description": "Metrics sink binding, currently only micrometer; required in production, never the framework no-op",
+          "isRequired": true,
+          "name": "DATAPRISM_METRICS_SINK"
+        },
+        {
+          "description": "Cluster read-budget topology: embedded (shared across members that have joined one cluster; set cluster name and join mode) or single-node (enforced per process); required, never defaulted",
+          "isRequired": true,
+          "name": "DATAPRISM_HAZELCAST_TOPOLOGY"
+        },
+        {
+          "description": "Hazelcast cluster name; required when DATAPRISM_HAZELCAST_TOPOLOGY=embedded, never dev, refused if set with single-node",
+          "name": "DATAPRISM_HAZELCAST_CLUSTERNAME"
+        },
+        {
+          "description": "How cluster members find each other: tcp-ip, kubernetes or none; required when DATAPRISM_HAZELCAST_TOPOLOGY=embedded (none is an explicit single member bound to 127.0.0.1), refused if set with single-node",
+          "name": "DATAPRISM_HAZELCAST_JOIN_MODE"
+        },
+        {
+          "description": "Comma-separated member addresses (host or host:port); required when DATAPRISM_HAZELCAST_JOIN_MODE=tcp-ip, otherwise unused",
+          "name": "DATAPRISM_HAZELCAST_JOIN_MEMBERS"
+        },
+        {
+          "description": "Hazelcast member port, default 5701, never auto-incremented; must differ from the server, management and operator ports. Member traffic is unencrypted, so keep it on a private network. Optional",
+          "name": "DATAPRISM_HAZELCAST_MEMBER_PORT"
+        },
+        {
+          "description": "Enables the operator surface; optional, off by default",
+          "name": "DATAPRISM_OPERATOR_ENABLED"
+        },
+        {
+          "description": "Port of the operator listener; required when DATAPRISM_OPERATOR_ENABLED=true, must differ from the server, management (OPERATOR_PORT_SHARED otherwise) and member ports, and has no fixed default (publish it explicitly)",
+          "name": "DATAPRISM_OPERATOR_PORT"
+        },
+        {
+          "description": "JWT audience an operator token must carry; required when DATAPRISM_OPERATOR_ENABLED=true",
+          "name": "DATAPRISM_OPERATOR_REQUIREDAUDIENCE"
+        },
+        {
+          "description": "JWT scope an operator token must carry; required when DATAPRISM_OPERATOR_ENABLED=true",
+          "name": "DATAPRISM_OPERATOR_REQUIREDSCOPE"
+        },
+        {
+          "description": "Example only \u2014 declare DATAPRISM_SOURCES_<NAME>_BASE_URL (HTTPS) per configured source; at least one source, each with its own reviewed DataSourceAdapter bean, is required",
+          "isRequired": true,
+          "name": "DATAPRISM_SOURCES_CUSTOMER_BASE_URL"
+        },
+        {
+          "description": "Example only \u2014 declare DATAPRISM_SOURCES_<NAME>_TIMEOUT (positive duration) per configured source; required alongside its base URL",
+          "isRequired": true,
+          "name": "DATAPRISM_SOURCES_CUSTOMER_TIMEOUT"
+        }
+      ],
+      "identifier": "ghcr.io/aindriub/data-prism-server:0.7.0",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Bind-mount at least one reviewed DataSourceAdapter/IdentityResolver jar into the loader path (LOADER_PATH=/app/adapters) for every dataprism.sources entry; absent this, DataPrismContractValidator refuses startup with MISSING_SOURCE_ADAPTER.",
+          "isRepeated": true,
+          "isRequired": true,
+          "name": "-v",
+          "type": "named",
+          "value": "{adapter_jar_host_path}:/app/adapters/{adapter_jar_name}",
+          "variables": {
+            "adapter_jar_host_path": {
+              "description": "Absolute host path to a reviewed DataSourceAdapter/IdentityResolver jar you built and reviewed yourself",
+              "format": "filepath",
+              "isRequired": true
+            },
+            "adapter_jar_name": {
+              "description": "File name to expose for that jar inside /app/adapters",
+              "isRequired": true
+            }
+          }
+        },
+        {
+          "description": "Bind-mount a deployment configuration YAML satisfying every required dataprism.* key in docs/configuration.md to the path Spring Boot auto-loads on startup; equivalent to, and combinable with, the DATAPRISM_* environment variables below. Absent both, DataPrismProperties.validate() refuses startup.",
+          "isRequired": true,
+          "name": "-v",
+          "type": "named",
+          "value": "{config_host_path}:/app/config/application.yaml",
+          "variables": {
+            "config_host_path": {
+              "description": "Absolute host path to your dataprism.* application.yaml",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:8080/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "d040e9737e",
+    "published_at": "2026-10-20T18:35:30.718291Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.AindriuB/data-prism",
+    "server_version": "0.7.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-20T18:35:30.718291Z"
+  },
+  "title": "Data Prism",
+  "type": "mcp_server",
+  "version": "0.7.0"
+}

@@ -1,0 +1,95 @@
+{
+  "description": "Heap histograms, Go profiles, crash logs and core dumps from Kubernetes pods before they died.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:09+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Arvo-AI-lastwords.stdio.658ed4499b",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/Arvo-AI/lastwords",
+    "homepage": "https://github.com/Arvo-AI/lastwords",
+    "repository": "https://github.com/Arvo-AI/lastwords"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{kube_dir}:/kube:ro",
+            "variables": {
+              "kube_dir": {
+                "description": "Directory holding your kubeconfig, e.g. ~/.kube",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "isRequired": true,
+            "name": "-e",
+            "type": "named",
+            "value": "KUBECONFIG=/kube/config"
+          },
+          "ghcr.io/arvo-ai/lastwords:v0.1.6"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Arvo-AI/lastwords",
+  "packages": [
+    {
+      "identifier": "ghcr.io/arvo-ai/lastwords:v0.1.6",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "isRequired": true,
+          "name": "-v",
+          "type": "named",
+          "value": "{kube_dir}:/kube:ro",
+          "variables": {
+            "kube_dir": {
+              "description": "Directory holding your kubeconfig, e.g. ~/.kube",
+              "isRequired": true
+            }
+          }
+        },
+        {
+          "isRequired": true,
+          "name": "-e",
+          "type": "named",
+          "value": "KUBECONFIG=/kube/config"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "658ed4499b",
+    "published_at": "2026-11-11T21:46:44.651682Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Arvo-AI/lastwords",
+    "server_version": "0.1.6",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-11T21:46:44.651682Z"
+  },
+  "title": "lastwords",
+  "type": "mcp_server",
+  "version": "0.1.6"
+}

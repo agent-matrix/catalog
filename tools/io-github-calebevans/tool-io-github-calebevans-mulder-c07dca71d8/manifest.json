@@ -1,0 +1,100 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/calebevans/mulder-mcp@sha256:f95db9cc4a75b71b34962aad5c17fa4e059853ff4c8b9ba6b94aa58b8a9155ca"
+      }
+    }
+  ],
+  "description": "Local digital forensics and incident response over MCP.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:32+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/calebevans/mulder",
+  "id": "tool.io-github-calebevans-mulder.c07dca71d8",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/calebevans/mulder",
+    "homepage": "https://github.com/calebevans/mulder",
+    "repository": "https://github.com/calebevans/mulder"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Local digital forensics and incident response over MCP.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.calebevans/mulder",
+      "request_type": "POST",
+      "url": "https://github.com/calebevans/mulder"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "isRepeated": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,source={mulder_cases_dir},target=/home/mulder/.mulder/cases",
+            "variables": {
+              "mulder_cases_dir": {
+                "description": "Absolute host path to an existing writable cases directory prepared for UID/GID 1000",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "isRepeated": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,source={mulder_evidence_dir},target=/evidence,readonly,bind-recursive=disabled",
+            "variables": {
+              "mulder_evidence_dir": {
+                "description": "Absolute host path to an existing readable evidence directory",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/calebevans/mulder-mcp@sha256:f95db9cc4a75b71b34962aad5c17fa4e059853ff4c8b9ba6b94aa58b8a9155ca"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.calebevans/mulder",
+  "provenance": {
+    "identity_key": "529684d7bd",
+    "promoted_from": "mcp.io-github-calebevans-mulder.stdio.529684d7bd",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.calebevans/mulder",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-calebevans-mulder.stdio.529684d7bd",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/calebevans/mulder",
+  "summary": "Local digital forensics and incident response over MCP.",
+  "tags": [
+    "digital",
+    "forensics",
+    "incident",
+    "local",
+    "mulder",
+    "over",
+    "response"
+  ],
+  "title": "Mulder",
+  "type": "tool",
+  "version": "1.6.7"
+}

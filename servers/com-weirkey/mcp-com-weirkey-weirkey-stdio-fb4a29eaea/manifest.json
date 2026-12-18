@@ -1,0 +1,85 @@
+{
+  "description": "Ask for infrastructure access in plain language: policy-checked, human-approved, short-lived.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:19:32+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.com-weirkey-weirkey.stdio.fb4a29eaea",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/Worked-Fine-In-Dev/weirkey",
+    "homepage": "https://github.com/Worked-Fine-In-Dev/weirkey",
+    "repository": "https://github.com/Worked-Fine-In-Dev/weirkey"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          {
+            "description": "Installs the MCP extra (weirkey[mcp])",
+            "name": "--with",
+            "type": "named",
+            "value": "mcp>=2.3,<3"
+          },
+          "weirkey==0.3.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "com.weirkey/weirkey",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "URL of your Weirkey control plane, e.g. https://weirkey.example.com",
+          "isRequired": true,
+          "name": "WEIRKEY_API_URL"
+        },
+        {
+          "description": "Agent token from `weirkey actors add <name> --kind agent`; agents can request access but never approve it",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "WEIRKEY_TOKEN"
+        }
+      ],
+      "identifier": "weirkey",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "registryType": "pypi",
+      "runtimeArguments": [
+        {
+          "description": "Installs the MCP extra (weirkey[mcp])",
+          "name": "--with",
+          "type": "named",
+          "value": "mcp>=2.3,<3"
+        }
+      ],
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.3.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "fb4a29eaea",
+    "published_at": "2026-12-15T00:13:56.36842Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "com.weirkey/weirkey",
+    "server_version": "0.3.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-15T00:13:56.36842Z"
+  },
+  "title": "Weirkey",
+  "type": "mcp_server",
+  "version": "0.3.0"
+}

@@ -1,0 +1,74 @@
+{
+  "description": "Cited answers from Tenable's product documentation, in every product, version, and language",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:41+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-lanz-tenable-docs-mcp.stdio.c048906738",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/lanz/tenable-docs-mcp",
+    "homepage": "https://github.com/lanz/tenable-docs-mcp",
+    "repository": "https://github.com/lanz/tenable-docs-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Keeps the documentation index between runs, so it isn't downloaded and built again each time",
+            "name": "--mount",
+            "type": "named",
+            "value": "type=volume,src=tenable-docs-mcp,dst=/data"
+          },
+          "ghcr.io/lanz/tenable-docs-mcp:1.0.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.lanz/tenable-docs-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Only download these sites' docs, such as en,jp (default: all eight)",
+          "name": "TDM_SITES"
+        },
+        {
+          "description": "off turns automatic downloads and updates of the index off",
+          "name": "TDM_INDEX_URL"
+        }
+      ],
+      "identifier": "ghcr.io/lanz/tenable-docs-mcp:1.0.0",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Keeps the documentation index between runs, so it isn't downloaded and built again each time",
+          "name": "--mount",
+          "type": "named",
+          "value": "type=volume,src=tenable-docs-mcp,dst=/data"
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "c048906738",
+    "published_at": "2026-11-13T18:19:24.100657Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.lanz/tenable-docs-mcp",
+    "server_version": "1.0.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-13T18:19:24.100657Z"
+  },
+  "title": "Tenable Docs MCP",
+  "type": "mcp_server",
+  "version": "1.0.0"
+}

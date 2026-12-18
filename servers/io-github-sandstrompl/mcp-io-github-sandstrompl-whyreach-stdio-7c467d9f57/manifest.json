@@ -1,0 +1,99 @@
+{
+  "description": "Read-only Docker network diagnosis: why one container can't reach another, with evidence.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:55+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-SandstromPL-whyreach.stdio.7c467d9f57",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/SandstromPL/whyreach",
+    "homepage": "https://github.com/SandstromPL/whyreach",
+    "repository": "https://github.com/SandstromPL/whyreach"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Puts whyreach in the host's network namespace, where it sees the host's interfaces, listening sockets and connections.",
+            "name": "--network",
+            "type": "named",
+            "value": "host"
+          },
+          {
+            "description": "Lets whyreach read the containers' listening sockets through /proc/<pid>/net, without probe containers.",
+            "name": "--pid",
+            "type": "named",
+            "value": "host"
+          },
+          {
+            "description": "The Docker API: whyreach reads metadata through an allowlist of endpoints and writes nothing unless you allow probe containers.",
+            "name": "-v",
+            "type": "named",
+            "value": "/var/run/docker.sock:/var/run/docker.sock"
+          },
+          "ghcr.io/sandstrompl/whyreach:0.2.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.SandstromPL/whyreach",
+  "packages": [
+    {
+      "identifier": "ghcr.io/sandstrompl/whyreach:0.2.0",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        },
+        {
+          "type": "positional",
+          "value": "serve"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Puts whyreach in the host's network namespace, where it sees the host's interfaces, listening sockets and connections.",
+          "name": "--network",
+          "type": "named",
+          "value": "host"
+        },
+        {
+          "description": "Lets whyreach read the containers' listening sockets through /proc/<pid>/net, without probe containers.",
+          "name": "--pid",
+          "type": "named",
+          "value": "host"
+        },
+        {
+          "description": "The Docker API: whyreach reads metadata through an allowlist of endpoints and writes nothing unless you allow probe containers.",
+          "name": "-v",
+          "type": "named",
+          "value": "/var/run/docker.sock:/var/run/docker.sock"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "7c467d9f57",
+    "published_at": "2026-11-21T17:18:20.105834Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.SandstromPL/whyreach",
+    "server_version": "0.2.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-21T17:18:20.105834Z"
+  },
+  "title": "whyreach",
+  "type": "mcp_server",
+  "version": "0.2.0"
+}

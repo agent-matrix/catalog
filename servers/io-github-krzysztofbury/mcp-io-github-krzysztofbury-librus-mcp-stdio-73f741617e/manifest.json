@@ -1,0 +1,84 @@
+{
+  "description": "Librus Synergia school gradebook: grades, attendance, timetable, homework, messages.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:40+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-krzysztofbury-librus-mcp.stdio.73f741617e",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/krzysztofbury/librus-mcp",
+    "homepage": "https://github.com/krzysztofbury/librus-mcp",
+    "repository": "https://github.com/krzysztofbury/librus-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Keeps the server's private state, such as notification history, between runs.",
+            "name": "--mount",
+            "type": "named",
+            "value": "type=volume,src=librus-mcp-data,dst=/data"
+          },
+          "ghcr.io/krzysztofbury/librus-mcp:2.10.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.krzysztofbury/librus-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Librus Synergia login.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "LIBRUS_USERNAME"
+        },
+        {
+          "description": "Librus Synergia password.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "LIBRUS_PASSWORD"
+        },
+        {
+          "default": "librus",
+          "description": "Short name for this login in tool calls.",
+          "name": "LIBRUS_ALIAS"
+        }
+      ],
+      "identifier": "ghcr.io/krzysztofbury/librus-mcp:2.10.2",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Keeps the server's private state, such as notification history, between runs.",
+          "name": "--mount",
+          "type": "named",
+          "value": "type=volume,src=librus-mcp-data,dst=/data"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "73f741617e",
+    "published_at": "2026-11-21T22:23:59.922948Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.krzysztofbury/librus-mcp",
+    "server_version": "2.10.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-21T22:23:59.922948Z"
+  },
+  "title": "Librus Synergia",
+  "type": "mcp_server",
+  "version": "2.10.2"
+}

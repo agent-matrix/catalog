@@ -1,0 +1,117 @@
+{
+  "description": "Safety-first MCP server for sevDesk accounting: invoices, receipts, banking, reports. Unofficial.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:31+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-jaylann-mcp-server-sevdesk.stdio.7ee882a42e",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/jaylann/mcp-server-sevdesk",
+    "homepage": "https://github.com/jaylann/mcp-server-sevdesk",
+    "repository": "https://github.com/jaylann/mcp-server-sevdesk"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "mcp-server-sevdesk@1.7.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.jaylann/mcp-server-sevdesk",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "sevDesk API token (Settings > Users > API token). It has full access to the account; ideally create it for a dedicated user. To keep it out of the client configuration, set up the server by hand with SEVDESK_API_TOKEN_KEYCHAIN (OS keychain) or SEVDESK_API_TOKEN_FILE instead: https://sevdeskmcp.lanfermann.dev/docs/en/configuration#token",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "SEVDESK_API_TOKEN"
+        },
+        {
+          "default": "read",
+          "description": "Comma-separated permission tiers to enable: read, write, commit, external, or all. Tools above the allowed tiers are not registered. read is always on.",
+          "format": "string",
+          "name": "SEVDESK_ALLOW"
+        },
+        {
+          "default": "false",
+          "description": "Set to true to allow only read tools, whatever SEVDESK_ALLOW says.",
+          "format": "boolean",
+          "name": "SEVDESK_READ_ONLY"
+        },
+        {
+          "default": "false",
+          "description": "Set to true to make write tools only return a preview of what they would do, without sending anything.",
+          "format": "boolean",
+          "name": "SEVDESK_DRY_RUN"
+        },
+        {
+          "default": "elicit",
+          "description": "How a human confirms commit and external actions: elicit (in the client), browser (local approval page) or off (also needs SEVDESK_I_UNDERSTAND_NO_CONFIRM=1).",
+          "format": "string",
+          "name": "SEVDESK_CONFIRM"
+        },
+        {
+          "description": "Path of a local JSON Lines file that records every write the server makes (redacted). Unset: no audit log.",
+          "format": "filepath",
+          "name": "SEVDESK_AUDIT_LOG"
+        },
+        {
+          "description": "Comma-separated toolsets to load, e.g. invoices,vouchers,banking. Unset loads all except advanced; all adds advanced.",
+          "format": "string",
+          "name": "SEVDESK_TOOLSETS"
+        },
+        {
+          "description": "Absolute folders (separated like PATH) that receipts and e-invoices may be read from, for voucher uploads and e-invoice import. Unset: no local file is read.",
+          "format": "string",
+          "name": "SEVDESK_FILE_DIRS"
+        },
+        {
+          "description": "Comma-separated hosts receipts and e-invoices may be downloaded from when a tool gets an https link (portal.example.com, or *.example.com for its subdomains). Unset: links are refused.",
+          "format": "string",
+          "name": "SEVDESK_FILE_URL_HOSTS"
+        },
+        {
+          "description": "Folder where PDFs, e-invoice XML, CSV and DATEV exports may be saved. Unset: the file-saving tools are not offered.",
+          "format": "string",
+          "name": "SEVDESK_OUTPUT_DIR"
+        },
+        {
+          "default": "false",
+          "description": "Set to 1 or true to let sevdesk_vat_id_check ask the European Commission's VIES service whether a VAT ID is valid; this sends the VAT ID to ec.europa.eu. Unset, 0 or false (the default): only the format is checked.",
+          "format": "boolean",
+          "name": "SEVDESK_VIES_CHECK"
+        }
+      ],
+      "identifier": "mcp-server-sevdesk",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.7.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "7ee882a42e",
+    "published_at": "2026-12-13T21:38:09.92094Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.jaylann/mcp-server-sevdesk",
+    "server_version": "1.7.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-13T21:38:09.92094Z"
+  },
+  "title": "sevDesk",
+  "type": "mcp_server",
+  "version": "1.7.0"
+}

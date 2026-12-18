@@ -1,0 +1,61 @@
+{
+  "description": "MCP gateway you deploy: a Tracekit signer decides and signs each call; agents send each run's token.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:18+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Cygnux-Labs-tracekit-mcp-gateway.sse.303863d6fa",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/Cygnux-Labs/Tracekit",
+    "homepage": "https://github.com/Cygnux-Labs/Tracekit",
+    "repository": "https://github.com/Cygnux-Labs/Tracekit"
+  },
+  "mcp_registration": {
+    "server": {
+      "transport": "SSE",
+      "url": "https://{tracekit_gateway}/mcp"
+    }
+  },
+  "name": "io.github.Cygnux-Labs/tracekit-mcp-gateway",
+  "provenance": {
+    "identity_key": "303863d6fa",
+    "published_at": "2026-11-28T15:24:37.769933Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Cygnux-Labs/tracekit-mcp-gateway",
+    "server_version": "1.8.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-28T15:24:37.769933Z"
+  },
+  "remotes": [
+    {
+      "headers": [
+        {
+          "description": "<run_id>.<run_token> of the agent's run (register_run): new for every run, so the agent framework sets it per run; one typed in once works for one run",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "X-Tracekit-Run"
+        },
+        {
+          "description": "Bearer <token>: the agent's identity, when the gateway's http.authenticators accept a bearer or Kubernetes service account token (else a client certificate)",
+          "isSecret": true,
+          "name": "Authorization"
+        }
+      ],
+      "type": "streamable-http",
+      "url": "https://{tracekit_gateway}/mcp",
+      "variables": {
+        "tracekit_gateway": {
+          "description": "host:port of the gateway you deployed (tracekit mcp-gateway serve, as its own user, with TLS)",
+          "isRequired": true,
+          "placeholder": "mcp-gateway.internal:8091"
+        }
+      }
+    }
+  ],
+  "title": "Tracekit MCP gateway",
+  "type": "mcp_server",
+  "version": "1.8.1"
+}

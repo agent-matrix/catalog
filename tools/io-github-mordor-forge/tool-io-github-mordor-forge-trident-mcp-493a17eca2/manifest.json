@@ -1,0 +1,116 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/mordor-forge/trident-mcp:0.4.0"
+      }
+    }
+  ],
+  "description": "Unofficial MCP server for the Tripo 3D API: text/image to 3D, texturing, rigging, conversion",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:01+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/mordor-forge/trident-mcp",
+  "id": "tool.io-github-mordor-forge-trident-mcp.493a17eca2",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/mordor-forge/trident-mcp",
+    "homepage": "https://github.com/mordor-forge/trident-mcp",
+    "repository": "https://github.com/mordor-forge/trident-mcp"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Unofficial MCP server for the Tripo 3D API: text/image to 3D, texturing, rigging, conversion",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.mordor-forge/trident-mcp",
+      "request_type": "POST",
+      "url": "https://github.com/mordor-forge/trident-mcp"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Host directory that receives generated meshes, images and splats (one folder per task), mounted at /output in the container. Local input files must live under a mounted directory too.",
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{host_output_dir}:/output",
+            "variables": {
+              "host_output_dir": {
+                "description": "Absolute path of a host directory for generated models (for example /home/you/generated_models).",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "description": "Tripo API key from https://platform.tripo3d.ai (starts with tsk_). Use your own key; Tripo's terms forbid sharing it.",
+            "isRequired": true,
+            "name": "-e",
+            "type": "named",
+            "value": "TRIPO_API_KEY={api_key}",
+            "variables": {
+              "api_key": {
+                "description": "Tripo API key.",
+                "isRequired": true,
+                "isSecret": true
+              }
+            }
+          },
+          {
+            "description": "Tripo API host. China-region keys need https://openapi.tripo3d.com/v3.",
+            "name": "-e",
+            "type": "named",
+            "value": "TRIPO_BASE_URL={base_url}",
+            "variables": {
+              "base_url": {
+                "default": "https://openapi.tripo3d.ai/v3",
+                "description": "Tripo API base URL."
+              }
+            }
+          },
+          "ghcr.io/mordor-forge/trident-mcp:0.4.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.mordor-forge/trident-mcp",
+  "provenance": {
+    "identity_key": "19aa0f0d37",
+    "promoted_from": "mcp.io-github-mordor-forge-trident-mcp.stdio.19aa0f0d37",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.mordor-forge/trident-mcp",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-mordor-forge-trident-mcp.stdio.19aa0f0d37",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/mordor-forge/trident-mcp",
+  "summary": "Unofficial MCP server for the Tripo 3D API: text/image to 3D, texturing, rigging, conversion",
+  "tags": [
+    "image",
+    "rigging",
+    "text",
+    "texturing",
+    "trident",
+    "tripo",
+    "unofficial"
+  ],
+  "title": "Trident (Tripo 3D)",
+  "type": "tool",
+  "version": "0.4.0"
+}

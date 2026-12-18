@@ -1,0 +1,103 @@
+{
+  "description": "Check an SBOM for actively exploited vulnerabilities, end-of-life components and SBOM quality",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:28+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-witnyx-witnyx.stdio.12050599ec",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/witnyx/witnyx",
+    "homepage": "https://github.com/witnyx/witnyx",
+    "repository": "https://github.com/witnyx/witnyx"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Mounts the repository at /work, the only folder the tools read and write.",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={repo_dir},dst=/work",
+            "variables": {
+              "repo_dir": {
+                "description": "The absolute path of the repository to check.",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "description": "Your user and group IDs, as id -u and id -g print them. On Linux, the server needs them to write .witnyx.yml.",
+            "name": "--user",
+            "placeholder": "1000:1000",
+            "type": "named"
+          },
+          "ghcr.io/witnyx/witnyx:0.4.2@sha256:e078e280a44da64cc5551300a318adc1cc7a8f1fbce32e1b877a4fab5011a58f"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.witnyx/witnyx",
+  "packages": [
+    {
+      "identifier": "ghcr.io/witnyx/witnyx:0.4.2@sha256:e078e280a44da64cc5551300a318adc1cc7a8f1fbce32e1b877a4fab5011a58f",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        },
+        {
+          "name": "--repo-dir",
+          "type": "named",
+          "value": "/work"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Mounts the repository at /work, the only folder the tools read and write.",
+          "isRequired": true,
+          "name": "--mount",
+          "type": "named",
+          "value": "type=bind,src={repo_dir},dst=/work",
+          "variables": {
+            "repo_dir": {
+              "description": "The absolute path of the repository to check.",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        },
+        {
+          "description": "Your user and group IDs, as id -u and id -g print them. On Linux, the server needs them to write .witnyx.yml.",
+          "name": "--user",
+          "placeholder": "1000:1000",
+          "type": "named"
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "12050599ec",
+    "published_at": "2026-12-04T15:35:46.286979Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.witnyx/witnyx",
+    "server_version": "0.4.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-04T15:35:46.286979Z"
+  },
+  "title": "Witnyx",
+  "type": "mcp_server",
+  "version": "0.4.2"
+}

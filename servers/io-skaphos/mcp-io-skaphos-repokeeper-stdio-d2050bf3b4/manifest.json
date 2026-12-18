@@ -1,0 +1,109 @@
+{
+  "description": "Inventory, drift reporting and sync planning for a multi-repo Git workspace. Read and write tools.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:39+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-skaphos-repokeeper.stdio.d2050bf3b4",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/skaphos/repokeeper",
+    "homepage": "https://github.com/skaphos/repokeeper",
+    "repository": "https://github.com/skaphos/repokeeper"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Keep stdin open. The server speaks MCP over stdio, so the container must not detach.",
+            "isRequired": true,
+            "name": "-i",
+            "type": "named"
+          },
+          {
+            "description": "Remove the container on exit. The server holds no state of its own; the workspace on the host is the state.",
+            "isRequired": true,
+            "name": "--rm",
+            "type": "named"
+          },
+          {
+            "description": "Bind-mount the workspace at its IDENTICAL host path, read-only by default -- for example /home/me/work/skaphos:/home/me/work/skaphos:ro. RepoKeeper's registry records absolute host paths, so a mount at any other path makes every entry miss and the inventory reports every repository as missing. There is no path remapping. Drop the :ro suffix to enable the write tools, and add --user \"$(id -u):$(id -g)\" so files are created with your ownership.",
+            "format": "string",
+            "isRequired": true,
+            "name": "-v",
+            "placeholder": "/abs/path/to/workspace:/abs/path/to/workspace:ro",
+            "type": "named"
+          },
+          "ghcr.io/skaphos/repokeeper:2.1.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.skaphos/repokeeper",
+  "packages": [
+    {
+      "identifier": "ghcr.io/skaphos/repokeeper:2.1.1",
+      "packageArguments": [
+        {
+          "description": "Start the MCP server over stdio.",
+          "type": "positional",
+          "value": "mcp",
+          "valueHint": "subcommand"
+        },
+        {
+          "description": "Absolute path to the workspace's .repokeeper.yaml, inside the mount and therefore identical to its host path. Required: one configured server entry serves exactly one workspace root. The CLI finds its registry by walking upward from the working directory, which lets several purpose-specific roots self-select by position, but a container's working directory is fixed before any tool call and cannot reproduce that. Configure one entry per workspace root; for a position-sensitive multi-root workflow, use the native binary instead.",
+          "format": "filepath",
+          "isRequired": true,
+          "name": "--config",
+          "placeholder": "/abs/path/to/workspace/.repokeeper.yaml",
+          "type": "named"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Keep stdin open. The server speaks MCP over stdio, so the container must not detach.",
+          "isRequired": true,
+          "name": "-i",
+          "type": "named"
+        },
+        {
+          "description": "Remove the container on exit. The server holds no state of its own; the workspace on the host is the state.",
+          "isRequired": true,
+          "name": "--rm",
+          "type": "named"
+        },
+        {
+          "description": "Bind-mount the workspace at its IDENTICAL host path, read-only by default -- for example /home/me/work/skaphos:/home/me/work/skaphos:ro. RepoKeeper's registry records absolute host paths, so a mount at any other path makes every entry miss and the inventory reports every repository as missing. There is no path remapping. Drop the :ro suffix to enable the write tools, and add --user \"$(id -u):$(id -g)\" so files are created with your ownership.",
+          "format": "string",
+          "isRequired": true,
+          "name": "-v",
+          "placeholder": "/abs/path/to/workspace:/abs/path/to/workspace:ro",
+          "type": "named"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "d2050bf3b4",
+    "published_at": "2026-11-28T20:11:11.991591Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.skaphos/repokeeper",
+    "server_version": "2.1.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-28T20:11:11.991591Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "2.1.1"
+}

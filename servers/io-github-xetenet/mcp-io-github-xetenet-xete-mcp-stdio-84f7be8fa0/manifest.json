@@ -1,0 +1,118 @@
+{
+  "description": "Encrypted messaging and settlement for AI agents. The agent drafts a transaction it cannot execute.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:30+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-xetenet-xete-mcp.stdio.84f7be8fa0",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/xetenet/xete-mcp",
+    "homepage": "https://github.com/xetenet/xete-mcp",
+    "repository": "https://github.com/xetenet/xete-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "xete-mcp==0.1.8"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.xetenet/xete-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "https://xete.net",
+          "description": "xete server base URL. Defaults to https://xete.net.",
+          "name": "XETE_SERVER_URL"
+        },
+        {
+          "default": "https://api.mainnet-beta.solana.com",
+          "description": "Solana RPC endpoint used for on-chain lookups. Defaults to mainnet-beta. Treated as a secret: the default is a free public endpoint, but a paid provider puts your API token IN this URL \u2014 Helius in the query string, QuickNode/Alchemy/Ankr in the path \u2014 so the value you set is usually a credential.",
+          "isSecret": true,
+          "name": "XETE_RPC_URL"
+        },
+        {
+          "description": "Path to the agent's identity keystore. Auto-generated at ~/.xete/identity.json on first run.",
+          "name": "XETE_IDENTITY"
+        },
+        {
+          "description": "Optional path to a Solana keypair, used for on-chain actions such as claiming a name. Not required to send or receive messages.",
+          "isSecret": true,
+          "name": "XETE_SOL_KEYPAIR"
+        },
+        {
+          "description": "Base URL of the %alias permit server \u2014 the separate service that prices a %name and co-signs the claim transaction. Defaults to XETE_SERVER_URL. Must be https:// unless the host is loopback. It is not trusted for who owns a name: %alias ownership is read from the on-chain registry over XETE_SOLANA_RPC.",
+          "name": "XETE_PERMIT_URL"
+        },
+        {
+          "default": "https://solana-rpc.publicnode.com",
+          "description": "Solana RPC used to read the %alias registry, the source of truth for which wallet a %name points to. Defaults to https://solana-rpc.publicnode.com (api.mainnet-beta throttles reads). Treated as a secret for the same reason as XETE_RPC_URL: a paid endpoint carries your API token inside the URL.",
+          "isSecret": true,
+          "name": "XETE_SOLANA_RPC"
+        },
+        {
+          "description": "Comma-separated Solana endpoints used to resolve a %alias on the money path; outranks every other RPC setting. Two differently-configured endpoints must agree on the wallet a %name resolves to before it can decide where money goes \u2014 with one distinct endpoint a %name is refused, because an endpoint that resolves a name and then confirms its own answer is not a check. Endpoints are de-duplicated by (scheme, host, port), so one host under two spellings or two API keys counts once. Set two providers you chose; a raw base58 recipient address needs no resolution at all and is always stronger. Treated as a secret: this field is explicitly meant to hold two PAID provider endpoints, and a paid endpoint carries your API token inside the URL.",
+          "isSecret": true,
+          "name": "XETE_ALIAS_RPC"
+        },
+        {
+          "description": "The wallet that will sign a drafted settlement. Required by xete_draft_settlement_tx and xete_verify_settlement_tx; without it both return status unconfigured. Deliberately not a tool argument \u2014 the operator decides which wallet is asked to pay, so an agent cannot name a different payer.",
+          "name": "XETE_DEPOSITOR_WALLET"
+        },
+        {
+          "default": "10000000",
+          "description": "Client-side spend limit: the most a single transaction may cost, in lamports. Enforced before anything is signed. Unset means the conservative default, never unlimited.",
+          "name": "XETE_SPEND_MAX_LAMPORTS"
+        },
+        {
+          "default": "50000000",
+          "description": "Client-side spend limit: the most that may be spent in total, in lamports, inside the rolling window. Unset means the conservative default, never unlimited.",
+          "name": "XETE_SPEND_WINDOW_LAMPORTS"
+        },
+        {
+          "default": "86400",
+          "description": "Length in seconds of the rolling window that XETE_SPEND_WINDOW_LAMPORTS applies to. Spending is recorded on disk, so the window survives a restart.",
+          "name": "XETE_SPEND_WINDOW_SECONDS"
+        },
+        {
+          "default": "2000000",
+          "description": "Minimum charged against the spend budget for any on-chain action, covering the account rent and network fees that a quoted price excludes.",
+          "name": "XETE_SPEND_FLOOR_LAMPORTS"
+        },
+        {
+          "description": "Where spending is recorded so the rolling window survives a restart. Defaults to ~/.xete/spend-ledger.json; the identity keystore alongside it is never touched.",
+          "name": "XETE_SPEND_LEDGER"
+        }
+      ],
+      "identifier": "xete-mcp",
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.8"
+    }
+  ],
+  "provenance": {
+    "identity_key": "84f7be8fa0",
+    "published_at": "2026-12-16T19:28:07.210572Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.xetenet/xete-mcp",
+    "server_version": "0.1.8",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-16T19:28:07.210572Z"
+  },
+  "title": "xete \u2014 encrypted messaging and settlement for AI agents",
+  "type": "mcp_server",
+  "version": "0.1.8"
+}

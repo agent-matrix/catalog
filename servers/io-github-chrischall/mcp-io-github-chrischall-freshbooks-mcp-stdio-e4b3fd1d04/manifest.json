@@ -1,0 +1,95 @@
+{
+  "description": "FreshBooks invoicing for Claude \u2014 invoices, clients, estimates, and payments",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:35+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-chrischall-freshbooks-mcp.stdio.e4b3fd1d04",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/chrischall/freshbooks-mcp",
+    "homepage": "https://github.com/chrischall/freshbooks-mcp",
+    "repository": "https://github.com/chrischall/freshbooks-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@chrischall/freshbooks-mcp@1.2.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.chrischall/freshbooks-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "OAuth client ID from my.freshbooks.com/#/developer",
+          "format": "string",
+          "name": "FRESHBOOKS_CLIENT_ID"
+        },
+        {
+          "description": "OAuth client secret",
+          "format": "string",
+          "isSecret": true,
+          "name": "FRESHBOOKS_CLIENT_SECRET"
+        },
+        {
+          "description": "Optional for local sign-in, which saves tokens privately. Required for hosted or legacy environment-token setup.",
+          "format": "string",
+          "isSecret": true,
+          "name": "FRESHBOOKS_REFRESH_TOKEN"
+        },
+        {
+          "description": "Registered redirect URI; required on refresh calls too (default https://localhost)",
+          "format": "string",
+          "name": "FRESHBOOKS_REDIRECT_URI"
+        },
+        {
+          "description": "Path for the rotating-refresh-token store (default ~/.freshbooks-mcp/session.json)",
+          "format": "string",
+          "name": "FRESHBOOKS_TOKEN_STORE"
+        },
+        {
+          "description": "The integer businessId to work in when the authenticated identity belongs to several businesses. Without it, reads use the first business FreshBooks lists and writes are refused rather than landing in the wrong books.",
+          "format": "string",
+          "name": "FRESHBOOKS_BUSINESS_ID"
+        },
+        {
+          "description": "Overrides the account id normally resolved from /auth/api/v1/users/me. Set it explicitly when the authenticated identity belongs to no business membership and resolution fails, or, together with FRESHBOOKS_BUSINESS_ID, when FreshBooks reports no account_id for the chosen business (accounting writes are refused until the pairing is confirmed this way).",
+          "format": "string",
+          "name": "FRESHBOOKS_ACCOUNT_ID"
+        },
+        {
+          "description": "Per-request deadline for API calls, in milliseconds (default 30000)",
+          "format": "string",
+          "name": "FRESHBOOKS_REQUEST_TIMEOUT_MS"
+        }
+      ],
+      "identifier": "@chrischall/freshbooks-mcp",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.2.2"
+    }
+  ],
+  "provenance": {
+    "identity_key": "e4b3fd1d04",
+    "published_at": "2026-10-16T10:09:57.624981Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.chrischall/freshbooks-mcp",
+    "server_version": "1.2.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-16T10:09:57.624981Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "1.2.2"
+}

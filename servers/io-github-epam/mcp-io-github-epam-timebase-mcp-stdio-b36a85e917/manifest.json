@@ -1,0 +1,302 @@
+{
+  "description": "Explore and query TimeBase streams, schemas, QQL, symbols, and server status via MCP.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:06+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-epam-TimeBase-MCP.stdio.b36a85e917",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/epam/TimeBase-MCP",
+    "homepage": "https://github.com/epam/TimeBase-MCP",
+    "repository": "https://github.com/epam/TimeBase-MCP"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Publish the MCP HTTP port.",
+            "name": "-p",
+            "type": "named",
+            "value": "8000:8000"
+          },
+          "ghcr.io/epam/timebase-mcp:0.2.9"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.epam/TimeBase-MCP",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "dxtick://localhost:8011",
+          "description": "TimeBase native connection URL.",
+          "name": "TIMEBASE_URL",
+          "placeholder": "dxtick://localhost:8011"
+        },
+        {
+          "description": "Multi-server config as a JSON array string or path to a JSON file.",
+          "format": "string",
+          "name": "TIMEBASE_SERVERS"
+        },
+        {
+          "description": "Username for basic auth or oauth2_client_credentials.",
+          "format": "string",
+          "name": "TIMEBASE_USERNAME"
+        },
+        {
+          "description": "Password for basic auth.",
+          "format": "string",
+          "isSecret": true,
+          "name": "TIMEBASE_PASSWORD"
+        },
+        {
+          "default": "false",
+          "description": "Open TimeBase connections in read-only mode.",
+          "format": "boolean",
+          "name": "TIMEBASE_READ_ONLY"
+        },
+        {
+          "description": "Optional TimeBase HTTP API base URL override for OAuth discovery and diagnostics.",
+          "format": "string",
+          "name": "TIMEBASE_HTTP_URL"
+        },
+        {
+          "description": "OAuth2 token endpoint for service-account client credentials.",
+          "format": "string",
+          "name": "TIMEBASE_OAUTH2_TOKEN_URL"
+        },
+        {
+          "description": "OAuth2 client ID for service-account or interactive login.",
+          "format": "string",
+          "name": "TIMEBASE_OAUTH2_CLIENT_ID"
+        },
+        {
+          "description": "OAuth2 client secret for service-account auth.",
+          "format": "string",
+          "isSecret": true,
+          "name": "TIMEBASE_OAUTH2_CLIENT_SECRET"
+        },
+        {
+          "description": "OAuth2 scope(s) for service-account or interactive login.",
+          "format": "string",
+          "name": "TIMEBASE_OAUTH2_SCOPE"
+        },
+        {
+          "description": "JSON object of extra client-credentials token form parameters.",
+          "format": "string",
+          "name": "TIMEBASE_OAUTH2_TOKEN_PARAMS"
+        },
+        {
+          "description": "Enable SSL termination when connecting to TimeBase.",
+          "format": "boolean",
+          "name": "DXAPI_SSL_TERMINATION"
+        },
+        {
+          "description": "Path to a DER certificate file for TLS connections to TimeBase.",
+          "format": "filepath",
+          "name": "DXAPI_SSL_CERT_FILE"
+        },
+        {
+          "description": "Disable SSL certificate verification for TimeBase connections.",
+          "format": "boolean",
+          "name": "DXAPI_SSL_TRUST_ALL"
+        },
+        {
+          "description": "Optional TimeBase WebAdmin base URL.",
+          "format": "string",
+          "name": "TIMEBASE_WEBADMIN_URL",
+          "placeholder": "http://localhost:8099"
+        },
+        {
+          "description": "Username for WebAdmin built-in password auth.",
+          "format": "string",
+          "name": "TIMEBASE_WEBADMIN_USERNAME"
+        },
+        {
+          "description": "Password for WebAdmin built-in password auth.",
+          "format": "string",
+          "isSecret": true,
+          "name": "TIMEBASE_WEBADMIN_PASSWORD"
+        },
+        {
+          "description": "WebAdmin API-key name for basic or session auth.",
+          "format": "string",
+          "name": "TIMEBASE_WEBADMIN_API_KEY"
+        },
+        {
+          "description": "Secret for basic signed WebAdmin API-key requests.",
+          "format": "string",
+          "isSecret": true,
+          "name": "TIMEBASE_WEBADMIN_API_SECRET"
+        },
+        {
+          "description": "Path to an RSA PEM private key file for WebAdmin session API keys.",
+          "format": "filepath",
+          "name": "TIMEBASE_WEBADMIN_PRIVATE_KEY_FILE"
+        },
+        {
+          "description": "Local session login path (configure only with a session private key file).",
+          "format": "string",
+          "name": "TIMEBASE_WEBADMIN_SESSION_LOGIN_ROOT"
+        },
+        {
+          "description": "OAuth client ID for WebAdmin auth.",
+          "format": "string",
+          "name": "TIMEBASE_WEBADMIN_CLIENT_ID"
+        },
+        {
+          "description": "OAuth client secret for WebAdmin client_credentials auth.",
+          "format": "string",
+          "isSecret": true,
+          "name": "TIMEBASE_WEBADMIN_CLIENT_SECRET"
+        },
+        {
+          "description": "Space-separated OAuth scopes for WebAdmin auth.",
+          "format": "string",
+          "name": "TIMEBASE_WEBADMIN_SCOPE"
+        },
+        {
+          "description": "Trusted HTTPS token endpoint for WebAdmin client_credentials auth.",
+          "format": "string",
+          "name": "TIMEBASE_WEBADMIN_TOKEN_URL"
+        },
+        {
+          "description": "Path to a private API access-token file for WebAdmin bearer_file auth.",
+          "format": "filepath",
+          "name": "TIMEBASE_WEBADMIN_TOKEN_FILE"
+        },
+        {
+          "default": "60",
+          "description": "Per-operation timeout in seconds (0 disables).",
+          "format": "number",
+          "name": "MCP_OPERATION_TIMEOUT_SECONDS"
+        },
+        {
+          "choices": [
+            "DEBUG",
+            "INFO",
+            "WARNING",
+            "ERROR",
+            "CRITICAL"
+          ],
+          "default": "INFO",
+          "description": "Log level: DEBUG, INFO, WARNING, ERROR, or CRITICAL.",
+          "name": "MCP_LOG_LEVEL"
+        },
+        {
+          "choices": [
+            "auto",
+            "none",
+            "basic",
+            "oauth2_client_credentials",
+            "forward_identity"
+          ],
+          "default": "auto",
+          "description": "Outbound auth: auto, none, basic, oauth2_client_credentials, forward_identity.",
+          "name": "TIMEBASE_AUTH_MODE"
+        },
+        {
+          "choices": [
+            "password",
+            "client_credentials",
+            "bearer_file"
+          ],
+          "description": "WebAdmin auth mode: password, client_credentials, or bearer_file.",
+          "name": "TIMEBASE_WEBADMIN_AUTH_MODE"
+        },
+        {
+          "description": "Comma-delimited allowlist of acceptable HTTP Host header values.",
+          "format": "string",
+          "name": "MCP_ALLOWED_HOSTS"
+        },
+        {
+          "description": "Comma-delimited allowlist of acceptable HTTP Origin header values.",
+          "format": "string",
+          "name": "MCP_ALLOWED_ORIGINS"
+        },
+        {
+          "default": "0",
+          "description": "Maximum concurrent TimeBase operations (0 disables limits).",
+          "format": "number",
+          "name": "MCP_MAX_CONCURRENT_OPS"
+        },
+        {
+          "default": "0",
+          "description": "Maximum idle TimeBase connections per shared pool (0 selects auto).",
+          "format": "number",
+          "name": "MCP_MAX_IDLE_CLIENTS"
+        },
+        {
+          "description": "Public HTTPS URL of this MCP endpoint (e.g. https://mcp.example.com/mcp).",
+          "format": "string",
+          "name": "MCP_AUTH_PUBLIC_URL"
+        },
+        {
+          "description": "Expected JWT audience for inbound IdP auth.",
+          "format": "string",
+          "name": "MCP_AUTH_AUDIENCE"
+        },
+        {
+          "description": "OAuth issuer URL override for inbound JWT authentication.",
+          "format": "string",
+          "name": "MCP_AUTH_ISSUER_URL"
+        },
+        {
+          "description": "JWKS URL override for inbound JWT authentication.",
+          "format": "string",
+          "name": "MCP_AUTH_JWKS_URL"
+        },
+        {
+          "description": "Required OAuth permissions, separated by spaces or commas.",
+          "format": "string",
+          "name": "MCP_AUTH_REQUIRED_SCOPES"
+        },
+        {
+          "description": "JSON object mapping required permissions to delegated JWT scp values.",
+          "format": "string",
+          "name": "MCP_AUTH_SCOPE_ALIASES"
+        },
+        {
+          "description": "Path to a hashed API-key store for inbound bearer-key auth.",
+          "format": "filepath",
+          "name": "MCP_AUTH_API_KEYS_FILE"
+        }
+      ],
+      "identifier": "ghcr.io/epam/timebase-mcp:0.2.9",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Publish the MCP HTTP port.",
+          "name": "-p",
+          "type": "named",
+          "value": "8000:8000"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://127.0.0.1:8000/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "b36a85e917",
+    "published_at": "2026-12-14T12:55:38.535978Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.epam/TimeBase-MCP",
+    "server_version": "0.2.9",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-14T12:55:38.535978Z"
+  },
+  "title": "TimeBase",
+  "type": "mcp_server",
+  "version": "0.2.9"
+}

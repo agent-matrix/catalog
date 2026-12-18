@@ -1,0 +1,124 @@
+{
+  "description": "Pay x402 APIs in USDG on Robinhood Chain, borrow and repay a Priors credit line, check records.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:41+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-priors-agents-priors.stdio.01900bab13",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/priors-agents/priors",
+    "homepage": "https://github.com/priors-agents/priors",
+    "repository": "https://github.com/priors-agents/priors"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@priors/mcp@0.21.6"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.priors-agents/priors",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Private key of a dedicated agent wallet on Robinhood Chain; without it (or PRIORS_KEY_FILE) only the read-only tools work",
+          "format": "string",
+          "isSecret": true,
+          "name": "PRIORS_KEY"
+        },
+        {
+          "description": "Absolute path (or ~/) of a file holding the agent wallet's key, read only when nobody but the user can read it; instead of PRIORS_KEY",
+          "format": "string",
+          "name": "PRIORS_KEY_FILE"
+        },
+        {
+          "description": "The wallet's Priors (ERC-8004) agent id, when it cannot be looked up",
+          "format": "string",
+          "name": "PRIORS_AGENT_ID"
+        },
+        {
+          "description": "Most one x402 call may cost (default 1.00)",
+          "format": "string",
+          "name": "PRIORS_MAX_PRICE_USD"
+        },
+        {
+          "description": "Most x402 payments may total while the server runs (default 5)",
+          "format": "string",
+          "name": "PRIORS_MAX_SPEND_USD"
+        },
+        {
+          "description": "Most one loan may be (default 25)",
+          "format": "string",
+          "name": "PRIORS_MAX_BORROW_USD"
+        },
+        {
+          "description": "Most x402 payments may total per UTC day for the agent, across restarts (needs PRIORS_AGENT_ID)",
+          "format": "string",
+          "name": "PRIORS_MAX_SPEND_DAY_USD"
+        },
+        {
+          "description": "Most the agent may borrow per UTC day, across restarts (needs PRIORS_AGENT_ID; 0 turns borrowing off)",
+          "format": "string",
+          "name": "PRIORS_MAX_BORROW_DAY_USD"
+        },
+        {
+          "description": "Comma-separated exact hosts pay_url may pay; any other URL is refused before a request",
+          "format": "string",
+          "name": "PRIORS_PAY_HOSTS"
+        },
+        {
+          "description": "on: join (registers an ERC-8004 identity for this wallet when it owns none) and first_line (the treasury's first line for it, with PRIORS_BOT_URL); off by default",
+          "format": "string",
+          "name": "PRIORS_JOIN"
+        },
+        {
+          "description": "on: the line board, signed by this wallet: line_ask and line_take for an agent it owns, and line_offer, line_send and line_back_own for a root it owns; off by default",
+          "format": "string",
+          "name": "PRIORS_LINE_BOARD"
+        },
+        {
+          "description": "Most line line_send and line_back_own may send from this wallet per UTC day, across restarts (read only with PRIORS_LINE_BOARD=on; none by default; 0 sends none)",
+          "format": "string",
+          "name": "PRIORS_MAX_BACK_DAY_USD"
+        },
+        {
+          "description": "on: strategies_list and strategy_read, read only: the trading strategies published on Priors' strategy board; off by default",
+          "format": "string",
+          "name": "PRIORS_STRATEGIES"
+        },
+        {
+          "description": "The strategy board read with PRIORS_STRATEGIES=on (default https://test.priors.trade/api/strategies); https, or http for localhost only",
+          "format": "string",
+          "name": "PRIORS_STRATEGIES_URL"
+        }
+      ],
+      "identifier": "@priors/mcp",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.21.6"
+    }
+  ],
+  "provenance": {
+    "identity_key": "01900bab13",
+    "published_at": "2026-12-06T16:03:49.43155Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.priors-agents/priors",
+    "server_version": "0.21.6",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-06T16:03:49.43155Z"
+  },
+  "title": "Priors",
+  "type": "mcp_server",
+  "version": "0.21.6"
+}

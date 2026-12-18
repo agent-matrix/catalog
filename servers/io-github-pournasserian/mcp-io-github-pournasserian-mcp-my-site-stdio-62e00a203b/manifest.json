@@ -1,0 +1,107 @@
+{
+  "description": "Search and fetch tools for one website, served from an index you build with the mcpmysite crawler.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:41+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-pournasserian-mcp-my-site.stdio.62e00a203b",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/pournasserian/mcp-my-site",
+    "homepage": "https://github.com/pournasserian/mcp-my-site",
+    "repository": "https://github.com/pournasserian/mcp-my-site"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Publish the server's port 8080 on the host.",
+            "name": "-p",
+            "type": "named",
+            "value": "8080:8080"
+          },
+          {
+            "description": "Mount the index folder built by `mcpmysite build` into the container.",
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{index_dir}:/index:ro",
+            "variables": {
+              "index_dir": {
+                "description": "Absolute path of the index folder on the host.",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/pournasserian/mcp-my-site:0.3.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.pournasserian/mcp-my-site",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "/index",
+          "description": "Folder inside the container that holds the index, the target of the mount above.",
+          "isRequired": true,
+          "name": "Index__Path"
+        },
+        {
+          "description": "API key for the embeddings provider, needed only to serve a hybrid index. Leave it unset for a keyword-only index.",
+          "isSecret": true,
+          "name": "AI_API_KEY"
+        }
+      ],
+      "identifier": "ghcr.io/pournasserian/mcp-my-site:0.3.0",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Publish the server's port 8080 on the host.",
+          "name": "-p",
+          "type": "named",
+          "value": "8080:8080"
+        },
+        {
+          "description": "Mount the index folder built by `mcpmysite build` into the container.",
+          "isRequired": true,
+          "name": "-v",
+          "type": "named",
+          "value": "{index_dir}:/index:ro",
+          "variables": {
+            "index_dir": {
+              "description": "Absolute path of the index folder on the host.",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:8080/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "62e00a203b",
+    "published_at": "2026-10-24T00:06:56.076006Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.pournasserian/mcp-my-site",
+    "server_version": "0.3.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-24T00:06:56.076006Z"
+  },
+  "title": "mcp-my-site",
+  "type": "mcp_server",
+  "version": "0.3.0"
+}

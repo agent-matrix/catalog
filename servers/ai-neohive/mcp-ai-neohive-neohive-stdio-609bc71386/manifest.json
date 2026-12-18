@@ -1,0 +1,60 @@
+{
+  "description": "Self-hosted context and memory server for coding agents.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:18:07+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.ai-neohive-neohive.stdio.609bc71386",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {},
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "docker.io/neohivedev/neohive:v1.9.0-cpu"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "ai.neohive/neohive",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Your NeoHive license key from the NeoHive support team. This is required to connect to the NeoHive server.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "NEOHIVE_LICENSE_KEY"
+        },
+        {
+          "description": "ID of the hive to connect to, shown in the NeoHive dashboard. Only used to build the connection URL.",
+          "isRequired": true,
+          "name": "NEOHIVE_HIVE_ID"
+        }
+      ],
+      "identifier": "docker.io/neohivedev/neohive:v1.9.0-cpu",
+      "registryType": "oci",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:3577/hives/{NEOHIVE_HIVE_ID}/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "609bc71386",
+    "published_at": "2026-12-02T02:09:21.392845Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "ai.neohive/neohive",
+    "server_version": "1.9.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-02T02:09:21.392845Z"
+  },
+  "title": "NeoHive",
+  "type": "mcp_server",
+  "version": "1.9.0"
+}

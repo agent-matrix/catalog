@@ -1,0 +1,76 @@
+{
+  "description": "Token safety check for AI agents before they swap: quote-based sellability, $0.02/call, free gate.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:10+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-a32116150-ctrl-verify402-mcp.stdio.a8341f636b",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/a32116150-ctrl/verify402",
+    "homepage": "https://github.com/a32116150-ctrl/verify402",
+    "repository": "https://github.com/a32116150-ctrl/verify402"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "verify402-mcp@2.6.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.a32116150-ctrl/verify402-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "verify402 base URL. Default https://vex402.online, the live mainnet service. The public Base Sepolia demo was retired on 2026-11-19; there is no public testnet endpoint.",
+          "name": "VERIFY402_URL"
+        },
+        {
+          "description": "Private key for a dedicated hot wallet. Omit and the six paid tools refuse with a clear error (the free tools still work). verify402-mcp@2.6.1 (this published release) defaults paid calls to Base mainnet (eip155:8453) \u2014 real USDC, $0.02-$0.10 per call, capped by MAX_PAYMENT_USD. The public Base Sepolia testnet demo (eip155:84532) was retired on 2026-11-19; there is no public testnet endpoint. Never use a main wallet.",
+          "isSecret": true,
+          "name": "EVM_PRIVATE_KEY"
+        },
+        {
+          "default": "eip155:8453",
+          "description": "Comma-separated EVM payment networks for paid calls. Default Base mainnet (eip155:8453), real USDC; eip155:84532 (Base Sepolia) is no longer a public endpoint; the demo was retired on 2026-11-19. The supported network-to-canonical-asset map is constrained to Base mainnet and Base Sepolia.",
+          "name": "VERIFY402_NETWORKS"
+        },
+        {
+          "description": "Hard cap on one x402 payment in USD (default 0.25). Enforced before signing.",
+          "name": "MAX_PAYMENT_USD"
+        },
+        {
+          "description": "Optional cap for total spend per UTC day across restarts.",
+          "name": "MAX_DAILY_USD"
+        }
+      ],
+      "identifier": "verify402-mcp",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "2.6.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "a8341f636b",
+    "published_at": "2026-11-22T14:05:21.630784Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.a32116150-ctrl/verify402-mcp",
+    "server_version": "2.6.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-22T14:05:21.630784Z"
+  },
+  "title": "verify402",
+  "type": "mcp_server",
+  "version": "2.6.1"
+}

@@ -1,0 +1,112 @@
+{
+  "description": "Every client's Jamf Pro in one CLI: find devices, check posture and patch status, audit policies.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:57+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Servosity-jamf-pro-mcp.stdio.0e3d7eb811",
+  "lifecycle": {
+    "reason": "Missing required package metadata (runtimeHint not provided and registryType='mcpb' not in the inference table)",
+    "status": "disabled"
+  },
+  "links": {
+    "documentation": "https://github.com/servosity/msp-skills",
+    "homepage": "https://github.com/servosity/msp-skills",
+    "repository": "https://github.com/servosity/msp-skills"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Servosity/jamf-pro-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "The client ID of a Jamf Pro API client (Settings > System > API roles and clients).",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "JAMF_PRO_CLIENT_ID"
+        },
+        {
+          "description": "The client secret of that Jamf Pro API client.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "JAMF_PRO_CLIENT_SECRET"
+        },
+        {
+          "description": "Your Jamf Pro server host, for example acme.jamfcloud.com.",
+          "isRequired": true,
+          "name": "JAMF_PRO_SERVER"
+        },
+        {
+          "description": "Optional. Set to exactly 1 to expose only read-only tools and refuse any state-changing execute call.",
+          "name": "JAMF_PRO_MCP_READ_ONLY"
+        },
+        {
+          "description": "Optional. Set to 1 to keep no local copy of API responses: reads go to the API and the response cache is off.",
+          "name": "JAMF_PRO_NO_LOCAL_DATA"
+        },
+        {
+          "description": "Required only when running the MCP server with --transport http. Not needed for the default local stdio transport.",
+          "isSecret": true,
+          "name": "JAMF_PRO_MCP_HTTP_TOKEN"
+        },
+        {
+          "description": "Optional. Overrides the API base URL; leave blank to use your Jamf Pro server.",
+          "name": "JAMF_PRO_BASE_URL"
+        },
+        {
+          "description": "Optional. Scope sent when requesting a token; leave blank unless your API client needs one.",
+          "name": "JAMF_PRO_OAUTH_SCOPE"
+        },
+        {
+          "description": "Optional. Folder holding the registry of client instances; leave blank for the default.",
+          "name": "JAMF_PRO_FLEET_DIR"
+        },
+        {
+          "description": "Optional. name=secret pairs (comma-separated) for instances registered with instance add; used by the fleet tools and an instance pin.",
+          "isSecret": true,
+          "name": "JAMF_PRO_FLEET_SECRETS"
+        },
+        {
+          "description": "Optional. Name of a registered instance to point every single-server tool at.",
+          "name": "JAMF_PRO_INSTANCE"
+        },
+        {
+          "description": "Optional. Overrides the User-Agent header sent to Jamf Pro; leave blank for the default.",
+          "name": "JAMF_PRO_USER_AGENT"
+        },
+        {
+          "description": "Optional: binds the MCP server to an existing tenant-gated Printing Press client profile. Leave unset for a single-tenant install.",
+          "isSecret": true,
+          "name": "PRINTING_PRESS_CLIENT_PROFILE"
+        }
+      ],
+      "fileSha256": "1f962ad310161c6f08775edaaa646e5fff95eca13383a96253dd6f101fd3bfb9",
+      "identifier": "https://github.com/Servosity/msp-skills/releases/download/jamf-pro-v0.1.1/jamf-pro-mcp.mcpb",
+      "registryType": "mcpb",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "0e3d7eb811",
+    "published_at": "2026-11-09T21:07:38.661359Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Servosity/jamf-pro-mcp",
+    "server_version": "0.1.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-09T21:07:38.661359Z"
+  },
+  "title": "Jamf Pro MCP",
+  "type": "mcp_server",
+  "version": "0.1.1"
+}

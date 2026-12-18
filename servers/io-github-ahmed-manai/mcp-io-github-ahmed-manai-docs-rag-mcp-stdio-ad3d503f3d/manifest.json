@@ -1,0 +1,123 @@
+{
+  "description": "Search your own documents (Markdown, text, PDF) with RAG from Claude, Copilot or Cursor.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:05+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Ahmed-Manai-docs-rag-mcp.stdio.ad3d503f3d",
+  "lifecycle": {
+    "reason": "Missing required package metadata (runtimeHint not provided and registryType='nuget' not in the inference table)",
+    "status": "disabled"
+  },
+  "links": {
+    "documentation": "https://github.com/Ahmed-Manai/docs-rag-mcp",
+    "homepage": "https://github.com/Ahmed-Manai/docs-rag-mcp",
+    "repository": "https://github.com/Ahmed-Manai/docs-rag-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Ahmed-Manai/docs-rag-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "choices": [
+            "ollama",
+            "openai",
+            "azure"
+          ],
+          "default": "ollama",
+          "description": "Embedding provider: ollama (default), openai or azure.",
+          "name": "DOCSRAG_PROVIDER"
+        },
+        {
+          "description": "Embedding model, or the deployment name for Azure OpenAI. Defaults to nomic-embed-text (Ollama) or text-embedding-3-small (OpenAI).",
+          "name": "DOCSRAG_MODEL"
+        },
+        {
+          "description": "Service URL. Required for Azure OpenAI; optional for Ollama (http://localhost:11434) and OpenAI-compatible APIs.",
+          "name": "DOCSRAG_ENDPOINT"
+        },
+        {
+          "description": "API key for OpenAI or Azure OpenAI. Leave it out for Azure to sign in with Microsoft Entra ID.",
+          "isSecret": true,
+          "name": "DOCSRAG_API_KEY"
+        },
+        {
+          "description": "Folders the server may index, separated by ; on Windows or : on macOS and Linux.",
+          "name": "DOCSRAG_ALLOWED_PATHS"
+        },
+        {
+          "description": "Path of the SQLite index file. Defaults to ~/.docs-rag-mcp/index.db.",
+          "name": "DOCSRAG_DATABASE"
+        },
+        {
+          "choices": [
+            "hybrid",
+            "vector"
+          ],
+          "default": "hybrid",
+          "description": "hybrid (default) combines keyword and vector ranking; vector uses vector similarity only.",
+          "name": "DOCSRAG_SEARCH_MODE"
+        },
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "default": "true",
+          "description": "true (default) watches indexed folders and indexes changes automatically; false indexes only when index_folder is called.",
+          "name": "DOCSRAG_WATCH"
+        },
+        {
+          "description": "Optional. URL of a Cohere-style /rerank endpoint (llama.cpp, Cohere, Jina, vLLM...), such as http://localhost:8012/v1/rerank. Turns on reranking of the best results with a cross-encoder model.",
+          "name": "DOCSRAG_RERANK_ENDPOINT"
+        },
+        {
+          "description": "Reranking model, for rerank services that serve several, such as rerank-v3.5 for Cohere.",
+          "name": "DOCSRAG_RERANK_MODEL"
+        },
+        {
+          "description": "API key for the rerank service, sent as a bearer token.",
+          "isSecret": true,
+          "name": "DOCSRAG_RERANK_API_KEY"
+        },
+        {
+          "default": "20",
+          "description": "How many of the best results are sent to the reranker, from 1 to 100. Defaults to 20.",
+          "name": "DOCSRAG_RERANK_CANDIDATES"
+        },
+        {
+          "default": "30",
+          "description": "How long a rerank call may take, in seconds, before the normal ranking is used instead. Must be at least 1. Defaults to 30.",
+          "name": "DOCSRAG_RERANK_TIMEOUT"
+        }
+      ],
+      "identifier": "DocsRagMcp",
+      "registryType": "nuget",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.10.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "ad3d503f3d",
+    "published_at": "2026-12-03T15:51:05.215261Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Ahmed-Manai/docs-rag-mcp",
+    "server_version": "0.10.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-03T15:51:05.215261Z"
+  },
+  "title": "Docs RAG",
+  "type": "mcp_server",
+  "version": "0.10.1"
+}

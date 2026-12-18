@@ -1,0 +1,74 @@
+{
+  "description": "Read, write, search, lock and audit files in LucidLink filespaces, plus workspace admin tools.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:19:02+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.com-lucidlink-mcp.stdio.a07615a72c",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {},
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "lucidlink-mcp==1.0.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "com.lucidlink/mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "LucidLink service-account token (sa_live:...). Minted by a workspace admin under Service Accounts.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "LUCIDLINK_TOKEN"
+        },
+        {
+          "description": "Filespace to auto-link at first use. Leave empty when the account sees exactly one filespace.",
+          "format": "string",
+          "name": "LUCIDLINK_FILESPACE"
+        },
+        {
+          "description": "Comma-separated tool planes. Empty = full file toolset. 'admin' adds workspace, member, group and permission tools (writes need Node.js 22+); 'core' trims to a minimal file set.",
+          "format": "string",
+          "name": "LUCIDLINK_MCP_TOOLSETS"
+        },
+        {
+          "default": "0",
+          "description": "Set to 1 to expose only read, search and inspect tools.",
+          "format": "string",
+          "name": "LUCIDLINK_MCP_READ_ONLY"
+        }
+      ],
+      "identifier": "lucidlink-mcp",
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.0.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "a07615a72c",
+    "published_at": "2026-10-24T18:05:58.131096Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "com.lucidlink/mcp",
+    "server_version": "1.0.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-24T18:05:58.131096Z"
+  },
+  "title": "LucidLink",
+  "type": "mcp_server",
+  "version": "1.0.1"
+}

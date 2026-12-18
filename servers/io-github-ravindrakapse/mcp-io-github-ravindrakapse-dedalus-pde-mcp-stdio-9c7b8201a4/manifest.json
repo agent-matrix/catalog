@@ -1,0 +1,125 @@
+{
+  "description": "Build, solve and analyse PDEs with the Dedalus spectral framework, step by step.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:53+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Ravindrakapse-dedalus-pde-mcp.stdio.9c7b8201a4",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/Ravindrakapse/dedalus-pde-mcp",
+    "homepage": "https://github.com/Ravindrakapse/dedalus-pde-mcp",
+    "repository": "https://github.com/Ravindrakapse/dedalus-pde-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "type": "positional",
+            "value": "run"
+          },
+          {
+            "type": "positional",
+            "value": "--rm"
+          },
+          {
+            "type": "positional",
+            "value": "-i"
+          },
+          {
+            "name": "--network",
+            "type": "named",
+            "value": "none"
+          },
+          {
+            "description": "Host directory for plots, scripts and outputs, mounted at /workspace",
+            "name": "-v",
+            "type": "named",
+            "value": "{workspace}:/workspace",
+            "variables": {
+              "workspace": {
+                "description": "Absolute path of a host directory for the workspace",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/ravindrakapse/dedalus-pde-mcp:0.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Ravindrakapse/dedalus-pde-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Comma-separated toolsets: core, solve, analysis, outputs, runs (default: all of these)",
+          "format": "string",
+          "name": "DEDALUS_MCP_TOOLSETS"
+        },
+        {
+          "description": "Maximum MPI processes per background run (default 8)",
+          "format": "number",
+          "name": "DEDALUS_MCP_MAX_PROCS"
+        }
+      ],
+      "identifier": "ghcr.io/ravindrakapse/dedalus-pde-mcp:0.1.0",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "type": "positional",
+          "value": "run"
+        },
+        {
+          "type": "positional",
+          "value": "--rm"
+        },
+        {
+          "type": "positional",
+          "value": "-i"
+        },
+        {
+          "name": "--network",
+          "type": "named",
+          "value": "none"
+        },
+        {
+          "description": "Host directory for plots, scripts and outputs, mounted at /workspace",
+          "name": "-v",
+          "type": "named",
+          "value": "{workspace}:/workspace",
+          "variables": {
+            "workspace": {
+              "description": "Absolute path of a host directory for the workspace",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "9c7b8201a4",
+    "published_at": "2026-12-11T09:22:12.005071Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Ravindrakapse/dedalus-pde-mcp",
+    "server_version": "0.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-11T09:22:12.005071Z"
+  },
+  "title": "Dedalus spectral PDE solver",
+  "type": "mcp_server",
+  "version": "0.1.0"
+}

@@ -1,0 +1,100 @@
+{
+  "description": "Verifica transferencias SPEI contra el CEP de Banxico y opera la API p\u00fablica de Veriko.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:25:31+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.mx-veriko-veriko.stdio.afe82d1ef8",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/veriko-mx-labs/veriko-mcp",
+    "homepage": "https://github.com/veriko-mx-labs/veriko-mcp",
+    "repository": "https://github.com/veriko-mx-labs/veriko-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@veriko-mx/mcp@0.2.6"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "mx.veriko/veriko",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Clave de API del integrador (veriko_ seguido de 64 caracteres hexadecimales). Es opcional para las herramientas que leen datos p\u00fablicos.",
+          "format": "string",
+          "isSecret": true,
+          "name": "VERIKO_API_KEY"
+        },
+        {
+          "default": "core",
+          "description": "Perfil de herramientas: core, all o familias separadas por comas.",
+          "format": "string",
+          "name": "VERIKO_MCP_PROFILE"
+        },
+        {
+          "default": "write",
+          "description": "Riesgo m\u00e1ximo que se anuncia: read, write o destructive.",
+          "format": "string",
+          "name": "VERIKO_MCP_MAX_RISK"
+        },
+        {
+          "description": "URL base de la API. S\u00f3lo HTTPS, salvo localhost.",
+          "format": "string",
+          "name": "VERIKO_BASE_URL"
+        },
+        {
+          "default": "60000",
+          "description": "Tiempo l\u00edmite por petici\u00f3n en milisegundos, de 1000 a 300000.",
+          "format": "number",
+          "name": "VERIKO_TIMEOUT_MS"
+        },
+        {
+          "default": "2",
+          "description": "Reintentos autom\u00e1ticos de fallas transitorias, de 0 a 5.",
+          "format": "number",
+          "name": "VERIKO_MAX_RETRIES"
+        },
+        {
+          "default": "en",
+          "description": "Idioma del texto de los errores de la API: en o es.",
+          "format": "string",
+          "name": "VERIKO_ACCEPT_LANGUAGE"
+        },
+        {
+          "description": "Directorios absolutos, separados por el delimitador de rutas de la plataforma, de los que image_path y file_path pueden leer. Sin esta variable esos argumentos no se anuncian.",
+          "format": "string",
+          "name": "VERIKO_MCP_FILE_ROOTS"
+        }
+      ],
+      "identifier": "@veriko-mx/mcp",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.2.6"
+    }
+  ],
+  "provenance": {
+    "identity_key": "afe82d1ef8",
+    "published_at": "2026-11-27T02:21:59.598674Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "mx.veriko/veriko",
+    "server_version": "0.2.6",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-27T02:21:59.598674Z"
+  },
+  "title": "Veriko",
+  "type": "mcp_server",
+  "version": "0.2.6"
+}

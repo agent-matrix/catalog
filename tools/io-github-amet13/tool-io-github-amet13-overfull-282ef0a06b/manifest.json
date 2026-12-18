@@ -1,0 +1,90 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/amet13/overfull:4.2.0-check"
+      }
+    }
+  ],
+  "description": "LaTeX preflight: build log, PDF, references, PDF/UA and venue rules, with rule ids and fixes",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:07+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/Amet13/overfull",
+  "id": "tool.io-github-amet13-overfull.282ef0a06b",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/Amet13/overfull",
+    "homepage": "https://github.com/Amet13/overfull",
+    "repository": "https://github.com/Amet13/overfull"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "LaTeX preflight: build log, PDF, references, PDF/UA and venue rules, with rule ids and fixes",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.Amet13/overfull",
+      "request_type": "POST",
+      "url": "https://github.com/Amet13/overfull"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "The LaTeX project folder, mounted where the server works",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={project_dir},dst=/work",
+            "variables": {
+              "project_dir": {
+                "description": "The LaTeX project folder (the one with overfull.yml)",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/amet13/overfull:4.2.0-check"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Amet13/overfull",
+  "provenance": {
+    "identity_key": "69d6efb50d",
+    "promoted_from": "mcp.io-github-Amet13-overfull.stdio.69d6efb50d",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Amet13/overfull",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-Amet13-overfull.stdio.69d6efb50d",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/Amet13/overfull",
+  "summary": "LaTeX preflight: build log, PDF, references, PDF/UA and venue rules, with rule ids and fixes",
+  "tags": [
+    "build",
+    "latex",
+    "overfull",
+    "preflight",
+    "references",
+    "rules",
+    "venue"
+  ],
+  "title": "Overfull",
+  "type": "tool",
+  "version": "4.2.0"
+}

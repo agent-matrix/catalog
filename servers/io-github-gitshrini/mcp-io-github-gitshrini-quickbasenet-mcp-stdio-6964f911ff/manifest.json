@@ -1,0 +1,97 @@
+{
+  "description": "Read Quickbase data and make previewed, allowlisted changes from Claude, Copilot or Cursor.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:16+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-gitshrini-quickbasenet-mcp.stdio.6964f911ff",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/gitshrini/QuickbaseNet.Mcp",
+    "homepage": "https://github.com/gitshrini/QuickbaseNet.Mcp",
+    "repository": "https://github.com/gitshrini/QuickbaseNet.Mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "dnx",
+          "QuickbaseDotNet.Mcp==0.2.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.gitshrini/quickbasenet-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Quickbase realm host, such as acme.quickbase.com.",
+          "isRequired": true,
+          "name": "QB_REALM"
+        },
+        {
+          "description": "Quickbase user token with access to the allowed apps.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "QB_USER_TOKEN"
+        },
+        {
+          "description": "Comma separated app IDs the server may use.",
+          "isRequired": true,
+          "name": "QB_ALLOWED_APPS"
+        },
+        {
+          "description": "Optional comma separated table IDs that narrow the allowed apps.",
+          "name": "QB_ALLOWED_TABLES"
+        },
+        {
+          "choices": [
+            "read",
+            "write"
+          ],
+          "default": "read",
+          "description": "read registers read tools only. write adds preview and apply tools.",
+          "name": "QB_MODE"
+        },
+        {
+          "default": "200",
+          "description": "Most rows a tool returns or changes in one call. Up to 5000.",
+          "name": "QB_MAX_ROWS"
+        },
+        {
+          "description": "Comma separated fids or labels that are never returned, such as SSN,Salary.",
+          "name": "QB_HIDDEN_FIELDS"
+        },
+        {
+          "description": "File path for a JSON lines audit log or stderr.",
+          "name": "QB_AUDIT_LOG"
+        }
+      ],
+      "identifier": "QuickbaseDotNet.Mcp",
+      "registryBaseUrl": "https://api.nuget.org/v3/index.json",
+      "registryType": "nuget",
+      "runtimeHint": "dnx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.2.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "6964f911ff",
+    "published_at": "2026-12-18T05:53:56.698846Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.gitshrini/quickbasenet-mcp",
+    "server_version": "0.2.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-18T05:53:56.698846Z"
+  },
+  "title": "Quickbase",
+  "type": "mcp_server",
+  "version": "0.2.0"
+}

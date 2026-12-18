@@ -1,0 +1,112 @@
+{
+  "description": "WebDAV MCP server: your AI agent finds, reads, saves and organizes the files on any WebDAV server.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:41+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-langmail-webdav-mcp.stdio.bd38a60929",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/langmail/webdav-mcp",
+    "homepage": "https://github.com/langmail/webdav-mcp",
+    "repository": "https://github.com/langmail/webdav-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "webdav-mcp@1.8.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.langmail/webdav-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "URL of your WebDAV folder, such as https://cloud.example.com/remote.php/dav/files/alex/",
+          "format": "string",
+          "isRequired": true,
+          "name": "WEBDAV_URL"
+        },
+        {
+          "description": "Username for the WebDAV server",
+          "format": "string",
+          "isRequired": true,
+          "name": "WEBDAV_USERNAME"
+        },
+        {
+          "description": "Password for the WebDAV server; an app password where the provider offers one",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "WEBDAV_PASSWORD"
+        },
+        {
+          "description": "Optional folder under WEBDAV_URL, such as /Documents, that every tool is confined to",
+          "format": "string",
+          "name": "WEBDAV_ROOT"
+        },
+        {
+          "choices": [
+            "read-only",
+            "no-delete",
+            "everything"
+          ],
+          "default": "everything",
+          "description": "What the agent may do: read-only only reads files and writes nothing; no-delete also saves, creates, moves, copies and renames, and downloads files to this computer, but never overwrites or deletes; everything also overwrites and deletes, and on Nextcloud and ownCloud sees sharing, makes links and shares with people once the user confirms, and stops sharing",
+          "format": "string",
+          "name": "MCP_ACCESS"
+        },
+        {
+          "default": "127.0.0.1",
+          "description": "Only with --http: the address to listen on; 0.0.0.0 listens on every interface and needs MCP_AUTH_TOKEN",
+          "format": "string",
+          "name": "MCP_HOST"
+        },
+        {
+          "default": "3000",
+          "description": "Only with --http: the TCP port to listen on (PORT, else 3000, when unset)",
+          "format": "number",
+          "name": "MCP_PORT"
+        },
+        {
+          "default": "3000",
+          "description": "Only with --http: the port when MCP_PORT is unset, as platforms such as Cloud Run set it",
+          "format": "number",
+          "name": "PORT"
+        },
+        {
+          "description": "Only with --http: a secret every request must send as Authorization: Bearer <token>; required when MCP_HOST is not a loopback address",
+          "format": "string",
+          "isSecret": true,
+          "name": "MCP_AUTH_TOKEN"
+        }
+      ],
+      "identifier": "webdav-mcp",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.8.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "bd38a60929",
+    "published_at": "2026-12-16T10:25:16.48475Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.langmail/webdav-mcp",
+    "server_version": "1.8.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-16T10:25:16.48475Z"
+  },
+  "title": "WebDAV files",
+  "type": "mcp_server",
+  "version": "1.8.0"
+}

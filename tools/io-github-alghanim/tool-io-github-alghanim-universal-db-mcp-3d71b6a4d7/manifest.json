@@ -1,0 +1,90 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/alghanim/universal-db-mcp:0.2.0"
+      }
+    }
+  ],
+  "description": "Read-only, guarded SQL access for AI agents: PostgreSQL, MySQL, ClickHouse, Oracle, SQL Server, Db2",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:15+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/alghanim/universal-db-mcp",
+  "id": "tool.io-github-alghanim-universal-db-mcp.3d71b6a4d7",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/alghanim/universal-db-mcp",
+    "homepage": "https://github.com/alghanim/universal-db-mcp",
+    "repository": "https://github.com/alghanim/universal-db-mcp"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Read-only, guarded SQL access for AI agents: PostgreSQL, MySQL, ClickHouse, Oracle, SQL Server, Db2",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.alghanim/universal-db-mcp",
+      "request_type": "POST",
+      "url": "https://github.com/alghanim/universal-db-mcp"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Mount, read-only, the directory holding config.yaml and the secret files it names",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={config_dir},dst=/etc/universal-db-mcp,readonly",
+            "variables": {
+              "config_dir": {
+                "description": "Host directory with config.yaml (see config.example.yaml) and its secrets",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/alghanim/universal-db-mcp:0.2.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.alghanim/universal-db-mcp",
+  "provenance": {
+    "identity_key": "02c3204809",
+    "promoted_from": "mcp.io-github-alghanim-universal-db-mcp.stdio.02c3204809",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.alghanim/universal-db-mcp",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-alghanim-universal-db-mcp.stdio.02c3204809",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/alghanim/universal-db-mcp",
+  "summary": "Read-only, guarded SQL access for AI agents: PostgreSQL, MySQL, ClickHouse, Oracle, SQL Server, Db2",
+  "tags": [
+    "access",
+    "agents",
+    "guarded",
+    "only",
+    "postgresql",
+    "read",
+    "universal"
+  ],
+  "title": "Universal DB (read-only)",
+  "type": "tool",
+  "version": "0.2.0"
+}

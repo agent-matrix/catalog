@@ -1,0 +1,101 @@
+{
+  "description": "Connect an MCP client to your almyty tools, skills and agents over stdio.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:18:33+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.com-almyty-mcp-server.stdio.b9a4ce005d",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/almyty-inc/almyty",
+    "homepage": "https://github.com/almyty-inc/almyty",
+    "repository": "https://github.com/almyty-inc/almyty"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@almyty/mcp-server@1.5.17"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "com.almyty/mcp-server",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "An almyty API key or login token. Without it the server reads ~/.almyty/credentials.json, written by `almyty login`.",
+          "isSecret": true,
+          "name": "ALMYTY_TOKEN"
+        },
+        {
+          "default": "https://api.almyty.com",
+          "description": "The almyty API to connect to. Set it for a self-hosted install.",
+          "format": "string",
+          "name": "ALMYTY_URL"
+        },
+        {
+          "description": "Serve one gateway, as orgSlug/gatewaySlug. Same as the positional argument.",
+          "name": "ALMYTY_GATEWAY_ID"
+        },
+        {
+          "choices": [
+            "skill-first",
+            "full"
+          ],
+          "default": "skill-first",
+          "description": "skill-first exposes gateway actions through search and execute, with skills as prompts; full lists gateway tools individually. Management tools are available in both modes.",
+          "name": "ALMYTY_MODE"
+        },
+        {
+          "choices": [
+            "auto",
+            "modern",
+            "legacy"
+          ],
+          "default": "auto",
+          "description": "How the server talks to almyty: auto tries MCP 2026-07-28 first and falls back to the earlier protocol.",
+          "name": "ALMYTY_MCP_PROTOCOL"
+        },
+        {
+          "default": "5000",
+          "description": "How long the client's first message waits for the gateway's tool list, in milliseconds (0 to 60000).",
+          "format": "number",
+          "name": "ALMYTY_DISCOVERY_WAIT_MS"
+        }
+      ],
+      "identifier": "@almyty/mcp-server",
+      "packageArguments": [
+        {
+          "description": "Serve one gateway, as orgSlug/gatewaySlug. Leave it out to serve every gateway the token can see.",
+          "type": "positional",
+          "valueHint": "gateway"
+        }
+      ],
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.5.17"
+    }
+  ],
+  "provenance": {
+    "identity_key": "b9a4ce005d",
+    "published_at": "2026-11-26T08:32:24.581587Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "com.almyty/mcp-server",
+    "server_version": "1.5.17",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-26T08:32:24.581587Z"
+  },
+  "title": "almyty",
+  "type": "mcp_server",
+  "version": "1.5.17"
+}

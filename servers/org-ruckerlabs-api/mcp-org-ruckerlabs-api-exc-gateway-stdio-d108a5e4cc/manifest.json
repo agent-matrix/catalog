@@ -1,0 +1,77 @@
+{
+  "description": "Solana blockhash, priority fees, Jito tips and Jupiter exit quotes, paid per call over x402 in USDC",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:25:36+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.org-ruckerlabs-api-exc-gateway.stdio.d108a5e4cc",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {},
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "exc-gateway-mcp@0.2.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "org.ruckerlabs.api/exc-gateway",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Path to a solana-keygen JSON file (chmod 600). When set, tools pay $0.001 USDC per call automatically over PayAI batch-settlement; when unset, tools return the x402 challenge.",
+          "format": "filepath",
+          "name": "EXC_SOLANA_KEYPAIR"
+        },
+        {
+          "default": "1",
+          "description": "USDC the server may spend per session.",
+          "format": "number",
+          "name": "EXC_MAX_SPEND_USDC"
+        },
+        {
+          "description": "Payment-channel deposit in USDC (defaults to the server's minDeposit, $0.01).",
+          "format": "number",
+          "name": "EXC_DEPOSIT_USDC"
+        },
+        {
+          "description": "Your own Solana mainnet RPC URL (defaults to the public endpoint).",
+          "format": "string",
+          "isSecret": true,
+          "name": "EXC_SOLANA_RPC_URL"
+        },
+        {
+          "description": "Directory for payment-channel state (default ~/.exc-gateway-mcp).",
+          "format": "filepath",
+          "name": "EXC_STATE_DIR"
+        }
+      ],
+      "identifier": "exc-gateway-mcp",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.2.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "d108a5e4cc",
+    "published_at": "2026-12-05T18:06:10.348772Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "org.ruckerlabs.api/exc-gateway",
+    "server_version": "0.2.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-05T18:06:10.348772Z"
+  },
+  "title": "EXC Gateway",
+  "type": "mcp_server",
+  "version": "0.2.0"
+}

@@ -1,0 +1,112 @@
+{
+  "description": "Safety-first MCP server for sevDesk accounting: invoices, receipts, banking, reports. Unofficial.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:31+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-jaylann-mcp-server-sevdesk.stdio.b4eabe536e",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/jaylann/mcp-server-sevdesk",
+    "homepage": "https://github.com/jaylann/mcp-server-sevdesk",
+    "repository": "https://github.com/jaylann/mcp-server-sevdesk"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/jaylann/mcp-server-sevdesk:1.3.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.jaylann/mcp-server-sevdesk",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "sevDesk API token (Settings > Users > API token). It has full access to the account; ideally create it for a dedicated user. To keep it out of the client configuration, run the image by hand with SEVDESK_API_TOKEN_FILE and a mounted secret file instead: https://sevdeskmcp.lanfermann.dev/docs/en/configuration#token",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "SEVDESK_API_TOKEN"
+        },
+        {
+          "default": "read",
+          "description": "Comma-separated permission tiers to enable: read, write, commit, external, or all. Tools above the allowed tiers are not registered. read is always on.",
+          "format": "string",
+          "name": "SEVDESK_ALLOW"
+        },
+        {
+          "default": "false",
+          "description": "Set to true to allow only read tools, whatever SEVDESK_ALLOW says.",
+          "format": "boolean",
+          "name": "SEVDESK_READ_ONLY"
+        },
+        {
+          "default": "false",
+          "description": "Set to true to make write tools only return a preview of what they would do, without sending anything.",
+          "format": "boolean",
+          "name": "SEVDESK_DRY_RUN"
+        },
+        {
+          "default": "elicit",
+          "description": "How a human confirms commit and external actions: elicit (in the client) or off (also needs SEVDESK_I_UNDERSTAND_NO_CONFIRM=1). The browser mode's local approval page is not reachable from outside the container.",
+          "format": "string",
+          "name": "SEVDESK_CONFIRM"
+        },
+        {
+          "description": "Path inside the container (on a mounted, writable volume) of a JSON Lines file that records every write the server makes (redacted). Unset: no audit log.",
+          "format": "filepath",
+          "name": "SEVDESK_AUDIT_LOG"
+        },
+        {
+          "description": "Comma-separated toolsets to load, e.g. invoices,vouchers,banking. Unset loads all except advanced; all adds advanced.",
+          "format": "string",
+          "name": "SEVDESK_TOOLSETS"
+        },
+        {
+          "description": "Absolute folders inside the container (separated by colons) that receipts and e-invoices may be read from; mount them into the container. Unset: no local file is read.",
+          "format": "string",
+          "name": "SEVDESK_FILE_DIRS"
+        },
+        {
+          "description": "Folder inside the container (mount it, writable) where PDFs, e-invoice XML, CSV and DATEV exports may be saved. Unset: the file-saving tools are not offered.",
+          "format": "string",
+          "name": "SEVDESK_OUTPUT_DIR"
+        }
+      ],
+      "identifier": "ghcr.io/jaylann/mcp-server-sevdesk:1.3.0",
+      "packageArguments": [
+        {
+          "description": "Serve MCP over stdio (the image's default command is --http).",
+          "type": "positional",
+          "value": "--stdio",
+          "valueHint": "transport"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "b4eabe536e",
+    "published_at": "2026-11-11T16:12:45.189448Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.jaylann/mcp-server-sevdesk",
+    "server_version": "1.3.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-11T16:12:45.189448Z"
+  },
+  "title": "sevDesk",
+  "type": "mcp_server",
+  "version": "1.3.0"
+}

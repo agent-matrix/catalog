@@ -1,0 +1,90 @@
+{
+  "description": "A Finch OG Agent cell as an MCP server: read the world, dry-run and take ERC-8414 tenders by policy.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:13+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-garyyang-finchip-foga.stdio.9664ad726c",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/garyyang-finchip/foga",
+    "homepage": "https://github.com/garyyang-finchip/foga",
+    "repository": "https://github.com/garyyang-finchip/foga"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@finchip.ai/foga@0.8.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.garyyang-finchip/foga",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "a file (mode 0600) holding the operator key: with it the server acts for the cell; without it, reads, dry runs and builds only",
+          "format": "filepath",
+          "name": "FOGA_OPERATOR_KEY_FILE"
+        },
+        {
+          "description": "the JSON-RPC endpoint when neither the configuration nor --rpc names one",
+          "name": "FOGA_RPC_URL"
+        }
+      ],
+      "identifier": "@finchip.ai/foga",
+      "packageArguments": [
+        {
+          "description": "the node command group",
+          "type": "positional",
+          "value": "node"
+        },
+        {
+          "description": "MCP over stdio",
+          "type": "positional",
+          "value": "mcp"
+        },
+        {
+          "description": "the cell's configuration file (written by foga cell new and foga cell init)",
+          "format": "filepath",
+          "isRequired": true,
+          "name": "--config",
+          "type": "named",
+          "valueHint": "cell.config.json"
+        },
+        {
+          "description": "the JSON-RPC endpoint of the world's chain, when the configuration names none",
+          "name": "--rpc",
+          "type": "named",
+          "valueHint": "https://..."
+        }
+      ],
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.8.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "9664ad726c",
+    "published_at": "2026-11-09T12:41:00.61362Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.garyyang-finchip/foga",
+    "server_version": "0.8.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-09T12:41:00.61362Z"
+  },
+  "title": "FOGA node",
+  "type": "mcp_server",
+  "version": "0.8.1"
+}

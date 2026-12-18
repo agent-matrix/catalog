@@ -1,0 +1,159 @@
+{
+  "description": "Read-only MySQL MCP server for querying data and inspecting schemas.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:39+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-MrLinWang-mysql-readonly-mcp.stdio.eddaf57568",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/MrLinWang/mysql-readonly-mcp",
+    "homepage": "https://github.com/MrLinWang/mysql-readonly-mcp",
+    "repository": "https://github.com/MrLinWang/mysql-readonly-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "isRepeated": true,
+            "name": "--env",
+            "type": "named",
+            "value": "MYSQL_PORT"
+          },
+          {
+            "isRepeated": true,
+            "name": "--env",
+            "type": "named",
+            "value": "MYSQL_DATABASE"
+          },
+          {
+            "isRepeated": true,
+            "name": "--env",
+            "type": "named",
+            "value": "MYSQL_SSL"
+          },
+          {
+            "isRepeated": true,
+            "name": "--env",
+            "type": "named",
+            "value": "MYSQL_QUERY_TIMEOUT_MS"
+          },
+          {
+            "isRepeated": true,
+            "name": "--env",
+            "type": "named",
+            "value": "MYSQL_MAX_ROWS"
+          },
+          "ghcr.io/mrlinwang/mysql-readonly-mcp:1.0.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.MrLinWang/mysql-readonly-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "MySQL server hostname or IP address.",
+          "isRequired": true,
+          "name": "MYSQL_HOST"
+        },
+        {
+          "description": "MySQL account with read-only privileges.",
+          "isRequired": true,
+          "name": "MYSQL_USER"
+        },
+        {
+          "description": "Password for the MySQL account.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "MYSQL_PASSWORD"
+        },
+        {
+          "default": "3306",
+          "description": "MySQL server port.",
+          "format": "number",
+          "name": "MYSQL_PORT"
+        },
+        {
+          "description": "Optional default database for unqualified table names.",
+          "name": "MYSQL_DATABASE"
+        },
+        {
+          "default": "false",
+          "description": "Set to true to enable TLS.",
+          "format": "boolean",
+          "name": "MYSQL_SSL"
+        },
+        {
+          "default": "30000",
+          "description": "Query timeout in milliseconds.",
+          "format": "number",
+          "name": "MYSQL_QUERY_TIMEOUT_MS"
+        },
+        {
+          "default": "200",
+          "description": "Default maximum rows returned by query, capped at 1000.",
+          "format": "number",
+          "name": "MYSQL_MAX_ROWS"
+        }
+      ],
+      "identifier": "ghcr.io/mrlinwang/mysql-readonly-mcp:1.0.0",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "isRepeated": true,
+          "name": "--env",
+          "type": "named",
+          "value": "MYSQL_PORT"
+        },
+        {
+          "isRepeated": true,
+          "name": "--env",
+          "type": "named",
+          "value": "MYSQL_DATABASE"
+        },
+        {
+          "isRepeated": true,
+          "name": "--env",
+          "type": "named",
+          "value": "MYSQL_SSL"
+        },
+        {
+          "isRepeated": true,
+          "name": "--env",
+          "type": "named",
+          "value": "MYSQL_QUERY_TIMEOUT_MS"
+        },
+        {
+          "isRepeated": true,
+          "name": "--env",
+          "type": "named",
+          "value": "MYSQL_MAX_ROWS"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "eddaf57568",
+    "published_at": "2026-12-09T01:34:06.194071Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.MrLinWang/mysql-readonly-mcp",
+    "server_version": "1.0.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-09T01:34:06.194071Z"
+  },
+  "title": "MySQL Readonly MCP",
+  "type": "mcp_server",
+  "version": "1.0.0"
+}

@@ -1,0 +1,71 @@
+{
+  "description": "MCP server for RhinoBid tender workspace: bids, vault, BOAMP/TED, INSEE, DUME XML & 25 connectors.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:19:16+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.com-rhinotenders-rhinobid-mcp.sse.ee7ac55d93",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/Meridtechnology/rhinobid-connect",
+    "homepage": "https://github.com/Meridtechnology/rhinobid-connect",
+    "repository": "https://github.com/Meridtechnology/rhinobid-connect"
+  },
+  "mcp_registration": {
+    "server": {
+      "transport": "SSE",
+      "url": "https://dxzl6dbn97.execute-api.eu-west-1.amazonaws.com/v1/mcp"
+    }
+  },
+  "name": "com.rhinotenders/rhinobid-mcp",
+  "provenance": {
+    "identity_key": "ee7ac55d93",
+    "published_at": "2026-12-18T12:33:14.553388Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "com.rhinotenders/rhinobid-mcp",
+    "server_version": "2.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-18T12:33:14.553388Z"
+  },
+  "remotes": [
+    {
+      "headers": [
+        {
+          "description": "Direct AWS API Gateway endpoint fallback. Format: Bearer rb_agt_<token>",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "Authorization",
+          "value": "Bearer {rhinobid_agent_token}",
+          "variables": {
+            "rhinobid_agent_token": {
+              "description": "Your scoped RhinoBid agent token (rb_agt_...)",
+              "isRequired": true,
+              "isSecret": true,
+              "placeholder": "rb_agt_your_agent_token"
+            }
+          }
+        },
+        {
+          "description": "Explicit legal entity UUID matching your agent token.",
+          "isRequired": true,
+          "name": "X-Organization-Id",
+          "value": "{rhinobid_organization_id}",
+          "variables": {
+            "rhinobid_organization_id": {
+              "description": "UUID of your RhinoBid organization entity",
+              "isRequired": true,
+              "placeholder": "00000000-0000-4000-8000-000000000000"
+            }
+          }
+        }
+      ],
+      "type": "streamable-http",
+      "url": "https://dxzl6dbn97.execute-api.eu-west-1.amazonaws.com/v1/mcp"
+    }
+  ],
+  "title": "RhinoBid Tender Workspace MCP",
+  "type": "mcp_server",
+  "version": "2.1.0"
+}

@@ -1,0 +1,79 @@
+{
+  "description": "MCP server for BirdWeather station detections, species, and stats.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:19+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-pfrederiksen-birdweather-mcp.stdio.76d3a90216",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/pfrederiksen/birdweather-mcp",
+    "homepage": "https://github.com/pfrederiksen/birdweather-mcp",
+    "repository": "https://github.com/pfrederiksen/birdweather-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "birdweather-mcp==0.2.5"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.pfrederiksen/birdweather-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Optional station REST API token (never logged).",
+          "isSecret": true,
+          "name": "BIRDWEATHER_STATION_TOKEN"
+        },
+        {
+          "default": "60",
+          "description": "In-memory upstream cache TTL in seconds. Set 0 to disable.",
+          "name": "BIRDWEATHER_CACHE_TTL"
+        },
+        {
+          "default": "256",
+          "description": "Max cached GraphQL/REST responses.",
+          "name": "BIRDWEATHER_CACHE_MAX_ENTRIES"
+        },
+        {
+          "description": "Set false/0/no/off to disable caching; true/1/yes/on to force on. Default: enabled when TTL > 0.",
+          "name": "BIRDWEATHER_CACHE_ENABLED"
+        },
+        {
+          "default": "5",
+          "description": "Retries with exponential backoff on HTTP 429/5xx and timeouts (min effective 1).",
+          "name": "BIRDWEATHER_MAX_RETRIES"
+        }
+      ],
+      "identifier": "birdweather-mcp",
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.2.5"
+    }
+  ],
+  "provenance": {
+    "identity_key": "76d3a90216",
+    "published_at": "2026-11-15T09:18:18.383301Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.pfrederiksen/birdweather-mcp",
+    "server_version": "0.2.5",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-15T09:18:18.383301Z"
+  },
+  "title": "BirdWeather",
+  "type": "mcp_server",
+  "version": "0.2.5"
+}

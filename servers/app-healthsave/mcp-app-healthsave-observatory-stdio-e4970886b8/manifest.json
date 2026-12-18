@@ -1,0 +1,108 @@
+{
+  "description": "Ask your AI client about data on your own HealthSave Observatory using a read-only connection.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:18:17+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.app-healthsave-observatory.stdio.e4970886b8",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/umutkeltek/healthsave-observatory",
+    "homepage": "https://github.com/umutkeltek/healthsave-observatory",
+    "repository": "https://github.com/umutkeltek/healthsave-observatory"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "type": "positional",
+            "value": "-i"
+          },
+          {
+            "type": "positional",
+            "value": "--rm"
+          },
+          {
+            "name": "--env",
+            "type": "named",
+            "value": "HEALTHSAVE_URL"
+          },
+          {
+            "name": "--env",
+            "type": "named",
+            "value": "HEALTHSAVE_API_KEY"
+          },
+          "ghcr.io/umutkeltek/healthsave-observatory:v1.6.8"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "app.healthsave/observatory",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Your Observatory URL, reachable from the computer running your MCP client.",
+          "isRequired": true,
+          "name": "HEALTHSAVE_URL"
+        },
+        {
+          "description": "The read-only key created by healthsave mcp on your Observatory.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "HEALTHSAVE_API_KEY"
+        }
+      ],
+      "identifier": "ghcr.io/umutkeltek/healthsave-observatory:v1.6.8",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "/opt/healthsave-mcp/bin/healthsave-mcp"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "type": "positional",
+          "value": "-i"
+        },
+        {
+          "type": "positional",
+          "value": "--rm"
+        },
+        {
+          "name": "--env",
+          "type": "named",
+          "value": "HEALTHSAVE_URL"
+        },
+        {
+          "name": "--env",
+          "type": "named",
+          "value": "HEALTHSAVE_API_KEY"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "e4970886b8",
+    "published_at": "2026-12-14T21:51:21.568339Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "app.healthsave/observatory",
+    "server_version": "1.6.8",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-14T21:51:21.568339Z"
+  },
+  "title": "HealthSave Observatory",
+  "type": "mcp_server",
+  "version": "1.6.8"
+}

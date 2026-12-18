@@ -1,0 +1,51 @@
+{
+  "description": "Search published help and hand customer chat to a person. Requires your app's backend integration.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:19:55+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-dovri-handoff.sse.d822043e4b",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {},
+  "mcp_registration": {
+    "server": {
+      "transport": "SSE",
+      "url": "https://api.dovri.io/mcp"
+    }
+  },
+  "name": "io.dovri/handoff",
+  "provenance": {
+    "identity_key": "d822043e4b",
+    "published_at": "2026-09-23T06:24:31.316022Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.dovri/handoff",
+    "server_version": "1.0.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-09-23T06:24:31.316022Z"
+  },
+  "remotes": [
+    {
+      "headers": [
+        {
+          "description": "Backend only. Use the thread-bound agent token from POST /v1/integrations/chat-session; expires within 15 minutes. Never use an app server key here or expose this token to a browser. See the setup guide; no OAuth enrollment.",
+          "name": "Authorization",
+          "value": "Bearer {agent_token}",
+          "variables": {
+            "agent_token": {
+              "description": "Private, short-lived token for one authorized app/customer/thread, minted by your backend for each agent run.",
+              "isRequired": true,
+              "isSecret": true
+            }
+          }
+        }
+      ],
+      "type": "streamable-http",
+      "url": "https://api.dovri.io/mcp"
+    }
+  ],
+  "title": "Dovri customer support handoff",
+  "type": "mcp_server",
+  "version": "1.0.0"
+}

@@ -1,0 +1,191 @@
+{
+  "description": "Query OTel traces across Jaeger, Tempo, Traceloop, Datadog, Sentry, X-Ray, New Relic, Honeycomb.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:53+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-mcpsmiths-tracehub-mcp.stdio.a38b8333c5",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/mcpsmiths/tracehub-mcp",
+    "homepage": "https://github.com/mcpsmiths/tracehub-mcp",
+    "repository": "https://github.com/mcpsmiths/tracehub-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "tracehub-mcp==0.13.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.mcpsmiths/tracehub-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "choices": [
+            "jaeger",
+            "tempo",
+            "traceloop",
+            "datadog",
+            "sentry",
+            "xray",
+            "newrelic",
+            "honeycomb"
+          ],
+          "default": "jaeger",
+          "description": "Which observability backend to query.",
+          "format": "string",
+          "isRequired": true,
+          "name": "BACKEND_TYPE"
+        },
+        {
+          "description": "Backend API endpoint, e.g. http://localhost:16686 for Jaeger, https://api.datadoghq.com for Datadog, https://api.newrelic.com/graphql for New Relic, or https://api.honeycomb.io for Honeycomb. For the X-Ray backend this is decorative only (e.g. https://xray.us-east-1.amazonaws.com) - never dereferenced for a live request.",
+          "format": "string",
+          "isRequired": true,
+          "name": "BACKEND_URL"
+        },
+        {
+          "description": "API key or auth token. Required for Traceloop, Datadog, Sentry, New Relic, and Honeycomb; not used by Jaeger, Tempo, or X-Ray. For New Relic this must be a User API key, not an Ingest or License key; for Honeycomb this must be a Configuration Key, not an Ingest or Management key.",
+          "format": "string",
+          "isSecret": true,
+          "name": "BACKEND_API_KEY"
+        },
+        {
+          "description": "AWS region, e.g. us-east-1. Required for the X-Ray backend only - X-Ray authenticates via boto3's standard AWS credential chain, not BACKEND_API_KEY.",
+          "format": "string",
+          "name": "BACKEND_AWS_REGION"
+        },
+        {
+          "description": "New Relic account ID, required for the New Relic backend only - NerdGraph queries are user-scoped, not account-scoped, so this identifies which account's data to read.",
+          "format": "string",
+          "name": "BACKEND_NEWRELIC_ACCOUNT_ID"
+        },
+        {
+          "description": "Honeycomb dataset slug, required for the Honeycomb backend only - the Query Data API is dataset-scoped.",
+          "format": "string",
+          "name": "BACKEND_HONEYCOMB_DATASET"
+        },
+        {
+          "description": "Datadog Application key, required in addition to BACKEND_API_KEY for the Datadog backend only.",
+          "format": "string",
+          "isSecret": true,
+          "name": "BACKEND_APP_KEY"
+        },
+        {
+          "description": "Grafana Cloud stack/instance ID, used with BACKEND_API_KEY for Basic Auth (Tempo backend only, required for Grafana Cloud-hosted Tempo, not needed for self-hosted Tempo).",
+          "format": "string",
+          "name": "BACKEND_TEMPO_INSTANCE_ID"
+        },
+        {
+          "description": "Sentry organization slug, required for the Sentry backend only.",
+          "format": "string",
+          "name": "BACKEND_SENTRY_ORG"
+        },
+        {
+          "description": "Sentry project slug, optional for the Sentry backend - narrows queries to one project.",
+          "format": "string",
+          "name": "BACKEND_SENTRY_PROJECT"
+        },
+        {
+          "default": "prd",
+          "description": "Comma-separated environments for the Traceloop backend only.",
+          "format": "string",
+          "name": "BACKEND_ENVIRONMENTS"
+        },
+        {
+          "default": "30",
+          "description": "Request timeout in seconds.",
+          "format": "number",
+          "name": "BACKEND_TIMEOUT"
+        },
+        {
+          "default": "67108864",
+          "description": "Ceiling on the decoded size of any single backend response, in bytes (1 to 1073741824). An oversized body is refused before it is buffered or parsed.",
+          "format": "number",
+          "name": "BACKEND_MAX_RESPONSE_BYTES"
+        },
+        {
+          "choices": [
+            "DEBUG",
+            "INFO",
+            "WARNING",
+            "ERROR"
+          ],
+          "default": "INFO",
+          "description": "Logging level.",
+          "format": "string",
+          "name": "LOG_LEVEL"
+        },
+        {
+          "default": "500",
+          "description": "Maximum traces validated per query (1-1000).",
+          "format": "number",
+          "name": "MAX_TRACES_PER_QUERY"
+        },
+        {
+          "description": "Logs a WARNING for any backend request slower than this, independent of LOG_LEVEL. Unset disables slow-request logging.",
+          "format": "number",
+          "name": "SLOW_REQUEST_THRESHOLD_MS"
+        },
+        {
+          "description": "Cache backend query results for this many seconds with in-flight request coalescing; finite, > 0 and at most 86400 (one day). Unset disables the cache.",
+          "format": "number",
+          "name": "QUERY_CACHE_TTL_SECONDS"
+        },
+        {
+          "default": "1024",
+          "description": "Upper bound on the number of cached query results held at once (1-100000); the least-recently-used entry is evicted first.",
+          "format": "number",
+          "name": "QUERY_CACHE_MAX_ENTRIES"
+        },
+        {
+          "description": "Enables opt-in OTel self-instrumentation of tool calls when set. Unset means zero overhead - no TracerProvider is configured and no middleware is registered.",
+          "format": "string",
+          "name": "OTEL_EXPORTER_OTLP_ENDPOINT"
+        },
+        {
+          "default": "tracehub-mcp",
+          "description": "Service name reported in self-instrumentation spans, only used when OTEL_EXPORTER_OTLP_ENDPOINT is set.",
+          "format": "string",
+          "name": "OTEL_SERVICE_NAME"
+        },
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "default": "false",
+          "description": "Include tool call arguments/results as OTel span attributes when self-instrumentation is enabled. Off by default since they may contain sensitive data.",
+          "format": "string",
+          "name": "MCP_INCLUDE_ARGS_IN_SPANS"
+        }
+      ],
+      "identifier": "tracehub-mcp",
+      "registryType": "pypi",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.13.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "a38b8333c5",
+    "published_at": "2026-10-14T17:49:14.083692Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.mcpsmiths/tracehub-mcp",
+    "server_version": "0.13.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-14T17:49:14.083692Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "0.13.0"
+}

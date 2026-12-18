@@ -1,0 +1,85 @@
+{
+  "description": "Reach an MCP server inside your Tailscale tailnet from an agent's sandbox, over stdio.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:34+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-zedong-peng-tailnet-mcp.stdio.c1133d716b",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/zedong-peng/tailnet-mcp",
+    "homepage": "https://github.com/zedong-peng/tailnet-mcp",
+    "repository": "https://github.com/zedong-peng/tailnet-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Keeps the node key, so the auth key is needed only once",
+            "name": "-v",
+            "type": "named",
+            "value": "tailnet-mcp:/home/nonroot/.local/state/tailnet-mcp"
+          },
+          "ghcr.io/zedong-peng/tailnet-mcp:v0.3.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.zedong-peng/tailnet-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Tagged, pre-authorized auth key; only needed the first time",
+          "isSecret": true,
+          "name": "TS_AUTHKEY"
+        }
+      ],
+      "identifier": "ghcr.io/zedong-peng/tailnet-mcp:v0.3.0",
+      "packageArguments": [
+        {
+          "description": "MCP endpoint inside the tailnet, e.g. https://server.tailnet.ts.net:8443/mcp",
+          "isRequired": true,
+          "name": "-url",
+          "type": "named"
+        },
+        {
+          "default": "tailnet-mcp",
+          "description": "Node name in the tailnet; a different one per server",
+          "name": "-hostname",
+          "type": "named"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Keeps the node key, so the auth key is needed only once",
+          "name": "-v",
+          "type": "named",
+          "value": "tailnet-mcp:/home/nonroot/.local/state/tailnet-mcp"
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "c1133d716b",
+    "published_at": "2026-11-03T15:40:07.160475Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.zedong-peng/tailnet-mcp",
+    "server_version": "0.3.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-03T15:40:07.160475Z"
+  },
+  "title": "Tailnet MCP bridge",
+  "type": "mcp_server",
+  "version": "0.3.0"
+}

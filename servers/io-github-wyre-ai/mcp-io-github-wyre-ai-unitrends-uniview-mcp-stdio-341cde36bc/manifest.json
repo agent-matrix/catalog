@@ -1,0 +1,89 @@
+{
+  "description": "Read-only MCP server for the Unitrends UniView API: backups, replication, alerts, appliances.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:05+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-WYRE-AI-unitrends-uniview-mcp.stdio.341cde36bc",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/WYRE-AI/unitrends-uniview-mcp",
+    "homepage": "https://github.com/WYRE-AI/unitrends-uniview-mcp",
+    "repository": "https://github.com/WYRE-AI/unitrends-uniview-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/wyre-ai/unitrends-uniview-mcp:v1.0.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.WYRE-AI/unitrends-uniview-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "UniView API client ID (UniView Portal > settings > API Access > + New).",
+          "format": "string",
+          "isRequired": true,
+          "name": "UNITRENDS_UNIVIEW_CLIENT_ID"
+        },
+        {
+          "description": "UniView API client secret (shown once when the credential is created).",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "UNITRENDS_UNIVIEW_CLIENT_SECRET"
+        },
+        {
+          "default": "read",
+          "description": "Comma-separated tool tiers. Every tool is read-only, so the only valid value is read (the default). The X-Conduit-Tool-Tiers request header can only narrow this set.",
+          "format": "string",
+          "name": "UNITRENDS_UNIVIEW_TOOL_TIERS"
+        },
+        {
+          "default": "stdio",
+          "description": "Set to 'stdio' for local CLI use; the image defaults to 'http' for gateway hosting.",
+          "format": "string",
+          "name": "MCP_TRANSPORT"
+        },
+        {
+          "default": "env",
+          "description": "Credential source: 'env' reads UNITRENDS_UNIVIEW_CLIENT_ID/_SECRET locally; 'gateway' expects the X-Unitrends-UniView-Client-ID and X-Unitrends-UniView-Client-Secret headers from the WYRE MCP Gateway and never reads env.",
+          "format": "string",
+          "name": "AUTH_MODE"
+        },
+        {
+          "default": "info",
+          "description": "Log verbosity: debug, info, warn, error",
+          "format": "string",
+          "name": "LOG_LEVEL"
+        }
+      ],
+      "identifier": "ghcr.io/wyre-ai/unitrends-uniview-mcp:v1.0.2",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "341cde36bc",
+    "published_at": "2026-12-17T01:41:30.693612Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.WYRE-AI/unitrends-uniview-mcp",
+    "server_version": "1.0.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-17T01:41:30.693612Z"
+  },
+  "title": "Unitrends UniView (cloud portal)",
+  "type": "mcp_server",
+  "version": "1.0.2"
+}

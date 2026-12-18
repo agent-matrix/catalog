@@ -1,0 +1,82 @@
+{
+  "description": "Read-only VMware ESXi diagnostics: CPU Ready, disk latency, snapshots, real space, hardware health.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:10+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-nicolasboattini-esxi-readonly-mcp.stdio.e997cda637",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/nicolasboattini/esxi-readonly-mcp",
+    "homepage": "https://github.com/nicolasboattini/esxi-readonly-mcp",
+    "repository": "https://github.com/nicolasboattini/esxi-readonly-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "esxi-readonly-mcp==0.1.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.nicolasboattini/esxi-readonly-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "ESXi host (or vCenter) IP or hostname",
+          "format": "string",
+          "isRequired": true,
+          "name": "ESXI_HOST"
+        },
+        {
+          "description": "ESXi user with a read-only role. Store its password with 'esxi-readonly-mcp --set-password'",
+          "format": "string",
+          "isRequired": true,
+          "name": "ESXI_USER"
+        },
+        {
+          "description": "Optional: password in plain text if the OS keyring is not available (not recommended)",
+          "format": "string",
+          "isSecret": true,
+          "name": "ESXI_PASSWORD"
+        },
+        {
+          "description": "API port (default 443)",
+          "format": "number",
+          "name": "ESXI_PORT"
+        },
+        {
+          "description": "Set to 1 to verify the TLS certificate (default 0, accepts ESXi self-signed certs)",
+          "format": "string",
+          "name": "ESXI_VERIFY_SSL"
+        }
+      ],
+      "identifier": "esxi-readonly-mcp",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "e997cda637",
+    "published_at": "2026-09-30T15:07:57.054228Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.nicolasboattini/esxi-readonly-mcp",
+    "server_version": "0.1.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-09-30T15:07:57.054228Z"
+  },
+  "title": "ESXi Read-Only Diagnostics",
+  "type": "mcp_server",
+  "version": "0.1.1"
+}

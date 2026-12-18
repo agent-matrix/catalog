@@ -1,0 +1,64 @@
+{
+  "description": "Self-hosted film library on your home network: search, matching, converter jobs, setup and diagnosis",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:38+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-cinevia-app-cinevia.sse.d024359f5c",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/cinevia-app/cinevia",
+    "homepage": "https://github.com/cinevia-app/cinevia",
+    "repository": "https://github.com/cinevia-app/cinevia"
+  },
+  "mcp_registration": {
+    "server": {
+      "transport": "SSE",
+      "url": "https://{rechner}:8443/mcp"
+    }
+  },
+  "name": "io.github.cinevia-app/cinevia",
+  "provenance": {
+    "identity_key": "d024359f5c",
+    "published_at": "2026-12-17T23:23:03.860076Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.cinevia-app/cinevia",
+    "server_version": "1.0.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-17T23:23:03.860076Z"
+  },
+  "remotes": [
+    {
+      "headers": [
+        {
+          "description": "Bearer token created on the server (browser: Administration, Tokens; or: sudo -u cinevia cinevia-server token anlegen --daten /var/lib/cinevia --name KI --rechte lesen,verwalten). Right lesen is enough to start; verwalten adds diagnose.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "Authorization",
+          "value": "Bearer {token}",
+          "variables": {
+            "token": {
+              "description": "Cinevia access token (starts with mh1_)",
+              "isRequired": true,
+              "isSecret": true
+            }
+          }
+        }
+      ],
+      "type": "streamable-http",
+      "url": "https://{rechner}:8443/mcp",
+      "variables": {
+        "rechner": {
+          "description": "Local server on your home network, not a cloud service: host name or address of your Cinevia server (Raspberry Pi or Linux), e.g. cinevia.local or 192.168.1.20. The server uses its own self-signed certificate. / Lokaler Server im Heimnetz, kein Cloud-Dienst: Name oder Adresse deines Cinevia-Servers.",
+          "isRequired": true,
+          "placeholder": "cinevia.local"
+        }
+      }
+    }
+  ],
+  "title": "Cinevia",
+  "type": "mcp_server",
+  "version": "1.0.0"
+}

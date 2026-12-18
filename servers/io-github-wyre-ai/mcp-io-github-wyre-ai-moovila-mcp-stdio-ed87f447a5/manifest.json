@@ -1,0 +1,83 @@
+{
+  "description": "Read-only MCP server for the Moovila Public API: projects, budgets, phases, tasks, and time entries.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:05+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-WYRE-AI-moovila-mcp.stdio.ed87f447a5",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/WYRE-AI/moovila-mcp",
+    "homepage": "https://github.com/WYRE-AI/moovila-mcp",
+    "repository": "https://github.com/WYRE-AI/moovila-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/wyre-ai/moovila-mcp:v1.0.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.WYRE-AI/moovila-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Moovila OAuth access token from an App Registration (authorization-code flow). Short-lived; the WYRE MCP Gateway handles refresh in gateway mode.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "MOOVILA_ACCESS_TOKEN"
+        },
+        {
+          "default": "read",
+          "description": "Comma-separated tool tiers. Every tool is read-only, so the only valid value is read (the default). The X-Conduit-Tool-Tiers request header can only narrow this set.",
+          "format": "string",
+          "name": "MOOVILA_TOOL_TIERS"
+        },
+        {
+          "default": "stdio",
+          "description": "Set to 'stdio' for local CLI use; the image defaults to 'http' for gateway hosting.",
+          "format": "string",
+          "name": "MCP_TRANSPORT"
+        },
+        {
+          "default": "env",
+          "description": "Credential source: 'env' reads MOOVILA_ACCESS_TOKEN locally; 'gateway' expects the X-Moovila-Access-Token header from the WYRE MCP Gateway and never reads env.",
+          "format": "string",
+          "name": "AUTH_MODE"
+        },
+        {
+          "default": "info",
+          "description": "Log verbosity: debug, info, warn, error",
+          "format": "string",
+          "name": "LOG_LEVEL"
+        }
+      ],
+      "identifier": "ghcr.io/wyre-ai/moovila-mcp:v1.0.2",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "ed87f447a5",
+    "published_at": "2026-12-18T00:14:47.249011Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.WYRE-AI/moovila-mcp",
+    "server_version": "1.0.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-18T00:14:47.249011Z"
+  },
+  "title": "Moovila",
+  "type": "mcp_server",
+  "version": "1.0.2"
+}

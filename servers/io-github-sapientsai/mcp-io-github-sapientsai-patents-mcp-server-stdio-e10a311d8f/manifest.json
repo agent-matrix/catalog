@@ -1,0 +1,112 @@
+{
+  "description": "Patent intelligence \u2014 USPTO Open Data, PTAB, EPO OPS and BigQuery full-text search.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:56+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-sapientsai-patents-mcp-server.stdio.e10a311d8f",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/sapientsai/mcp-servers",
+    "homepage": "https://github.com/sapientsai/mcp-servers",
+    "repository": "https://github.com/sapientsai/mcp-servers"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "patents-mcp-server@2.0.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.sapientsai/patents-mcp-server",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "USPTO Open Data Portal key (data.uspto.gov) \u2014 enables ODP, PTAB, citations and office actions",
+          "format": "string",
+          "isSecret": true,
+          "name": "USPTO_API_KEY"
+        },
+        {
+          "description": "EPO OPS consumer key (developers.epo.org) \u2014 enables international patent families and legal status",
+          "format": "string",
+          "isSecret": true,
+          "name": "EPO_CONSUMER_KEY"
+        },
+        {
+          "description": "EPO OPS consumer secret",
+          "format": "string",
+          "isSecret": true,
+          "name": "EPO_CONSUMER_SECRET"
+        },
+        {
+          "description": "Path to a GCP service-account key with bigquery.jobUser and bigquery.dataViewer \u2014 enables full-text search across 90M+ patents",
+          "format": "filepath",
+          "name": "GOOGLE_APPLICATION_CREDENTIALS"
+        },
+        {
+          "description": "GCP service-account key as inline JSON \u2014 the alternative to GOOGLE_APPLICATION_CREDENTIALS when no file can be mounted",
+          "format": "string",
+          "isSecret": true,
+          "name": "GOOGLE_CREDENTIALS_JSON"
+        },
+        {
+          "description": "GCP project ID billed for the BigQuery queries",
+          "format": "string",
+          "name": "GOOGLE_CLOUD_PROJECT"
+        },
+        {
+          "description": "Transport: 'stdio' (default) or 'httpStream' for remote/Docker deployments",
+          "format": "string",
+          "name": "TRANSPORT"
+        },
+        {
+          "description": "Port to listen on when TRANSPORT is httpStream (default 8080)",
+          "format": "number",
+          "name": "PORT"
+        },
+        {
+          "description": "Log verbosity: DEBUG, INFO (default), WARN or ERROR",
+          "format": "string",
+          "name": "LOG_LEVEL"
+        },
+        {
+          "description": "Interface to bind when TRANSPORT is httpStream (default 0.0.0.0)",
+          "format": "string",
+          "name": "HOST"
+        },
+        {
+          "description": "Base URL used to build the /resources/{id}.pdf links that odp-download-document returns",
+          "format": "string",
+          "name": "PUBLIC_BASE_URL"
+        }
+      ],
+      "identifier": "patents-mcp-server",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "2.0.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "e10a311d8f",
+    "published_at": "2026-11-25T01:02:24.595233Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.sapientsai/patents-mcp-server",
+    "server_version": "2.0.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-25T01:02:24.595233Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "2.0.0"
+}

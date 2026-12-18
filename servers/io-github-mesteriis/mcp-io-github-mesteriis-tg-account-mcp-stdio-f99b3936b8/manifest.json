@@ -1,0 +1,80 @@
+{
+  "description": "Self-hosted, consent-based access to Telegram accounts and bots for MCP clients",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:38+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Mesteriis-tg-account-mcp.stdio.f99b3936b8",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/Mesteriis/tg-account-mcp",
+    "homepage": "https://github.com/Mesteriis/tg-account-mcp",
+    "repository": "https://github.com/Mesteriis/tg-account-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "tg-account-mcp==0.5.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Mesteriis/tg-account-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Private directory initialized with tg-mcp setup",
+          "format": "filepath",
+          "name": "TG_MCP_STATE_DIR"
+        }
+      ],
+      "identifier": "tg-account-mcp",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "serve"
+        }
+      ],
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer {mcp_token}",
+            "variables": {
+              "mcp_token": {
+                "description": "Token returned by tg-mcp show-token",
+                "format": "string",
+                "isRequired": true,
+                "isSecret": true
+              }
+            }
+          }
+        ],
+        "type": "streamable-http",
+        "url": "http://127.0.0.1:8000/mcp"
+      },
+      "version": "0.5.2"
+    }
+  ],
+  "provenance": {
+    "identity_key": "f99b3936b8",
+    "published_at": "2026-09-18T05:22:49.129116Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Mesteriis/tg-account-mcp",
+    "server_version": "0.5.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-09-18T05:22:49.129116Z"
+  },
+  "title": "TG multi-account MCP",
+  "type": "mcp_server",
+  "version": "0.5.2"
+}

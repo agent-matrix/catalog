@@ -1,0 +1,90 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/major7apps/pensyve-mcp:5.0.0"
+      }
+    }
+  ],
+  "description": "Universal memory runtime for AI agents \u2014 episodic, semantic, and procedural memory.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:46+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/major7apps/pensyve",
+  "id": "tool.io-github-major7apps-pensyve.d44097038c",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/major7apps/pensyve",
+    "homepage": "https://github.com/major7apps/pensyve",
+    "repository": "https://github.com/major7apps/pensyve"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Universal memory runtime for AI agents \u2014 episodic, semantic, and procedural memory.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.major7apps/pensyve",
+      "request_type": "POST",
+      "url": "https://github.com/major7apps/pensyve"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Persist memories in a Docker volume",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=volume,src={volume_name},dst=/home/pensyve/data",
+            "variables": {
+              "volume_name": {
+                "default": "pensyve-data",
+                "description": "Docker volume that holds the Pensyve memory store",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/major7apps/pensyve-mcp:5.0.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.major7apps/pensyve",
+  "provenance": {
+    "identity_key": "ce0cdeb1ee",
+    "promoted_from": "mcp.io-github-major7apps-pensyve.stdio.ce0cdeb1ee",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.major7apps/pensyve",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-major7apps-pensyve.stdio.ce0cdeb1ee",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/major7apps/pensyve",
+  "summary": "Universal memory runtime for AI agents \u2014 episodic, semantic, and procedural memory.",
+  "tags": [
+    "agents",
+    "episodic",
+    "memory",
+    "pensyve",
+    "runtime",
+    "semantic",
+    "universal"
+  ],
+  "title": "Pensyve",
+  "type": "tool",
+  "version": "5.0.0"
+}

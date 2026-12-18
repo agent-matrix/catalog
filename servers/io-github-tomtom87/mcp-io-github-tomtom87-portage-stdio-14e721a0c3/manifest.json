@@ -1,0 +1,80 @@
+{
+  "description": "A shopper's agent searches stores, compares prices and buys with the shopper's approval.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:18+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-tomtom87-portage.stdio.14e721a0c3",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/tomtom87/Portage",
+    "homepage": "https://github.com/tomtom87/Portage",
+    "repository": "https://github.com/tomtom87/Portage"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Mount your Portage records, spending policy and keys into the container",
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{portage_dir}:/root/.portage",
+            "variables": {
+              "portage_dir": {
+                "description": "Absolute path to your ~/.portage directory, e.g. /Users/you/.portage (no ~, it is not expanded)",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/tomtom87/portage-mcp:0.14.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.tomtom87/portage",
+  "packages": [
+    {
+      "identifier": "ghcr.io/tomtom87/portage-mcp:0.14.0",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Mount your Portage records, spending policy and keys into the container",
+          "isRequired": true,
+          "name": "-v",
+          "type": "named",
+          "value": "{portage_dir}:/root/.portage",
+          "variables": {
+            "portage_dir": {
+              "description": "Absolute path to your ~/.portage directory, e.g. /Users/you/.portage (no ~, it is not expanded)",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "14e721a0c3",
+    "published_at": "2026-10-21T12:39:06.300526Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.tomtom87/portage",
+    "server_version": "0.17.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-21T12:39:06.300526Z"
+  },
+  "title": "Portage",
+  "type": "mcp_server",
+  "version": "0.17.0"
+}

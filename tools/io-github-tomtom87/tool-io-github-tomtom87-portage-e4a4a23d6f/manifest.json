@@ -1,0 +1,90 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/tomtom87/portage-mcp:0.14.0"
+      }
+    }
+  ],
+  "description": "A shopper's agent searches stores, compares prices and buys with the shopper's approval.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:18+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/tomtom87/Portage",
+  "id": "tool.io-github-tomtom87-portage.e4a4a23d6f",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/tomtom87/Portage",
+    "homepage": "https://github.com/tomtom87/Portage",
+    "repository": "https://github.com/tomtom87/Portage"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "A shopper's agent searches stores, compares prices and buys with the shopper's approval.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.tomtom87/portage",
+      "request_type": "POST",
+      "url": "https://github.com/tomtom87/Portage"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Mount your Portage records, spending policy and keys into the container",
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{portage_dir}:/root/.portage",
+            "variables": {
+              "portage_dir": {
+                "description": "Absolute path to your ~/.portage directory, e.g. /Users/you/.portage (no ~, it is not expanded)",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/tomtom87/portage-mcp:0.14.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.tomtom87/portage",
+  "provenance": {
+    "identity_key": "14e721a0c3",
+    "promoted_from": "mcp.io-github-tomtom87-portage.stdio.14e721a0c3",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.tomtom87/portage",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-tomtom87-portage.stdio.14e721a0c3",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/tomtom87/Portage",
+  "summary": "A shopper's agent searches stores, compares prices and buys with the shopper's approval.",
+  "tags": [
+    "buys",
+    "compares",
+    "portage",
+    "prices",
+    "searches",
+    "shopper",
+    "stores"
+  ],
+  "title": "Portage",
+  "type": "tool",
+  "version": "0.17.0"
+}

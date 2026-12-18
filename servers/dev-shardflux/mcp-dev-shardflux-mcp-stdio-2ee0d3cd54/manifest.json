@@ -1,0 +1,132 @@
+{
+  "description": "Persistent cloud workspaces for AI agents: run commands, edit files, use git and a browser.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:19:45+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.dev-shardflux-mcp.stdio.2ee0d3cd54",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {},
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@shardflux/mcp@0.9.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "dev.shardflux/mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Scoped Shardflux project API key (sfk_<key id>_<secret>). Its tool permissions decide which workspace tools are listed.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "SHARDFLUX_API_KEY",
+          "placeholder": "sfk_..."
+        },
+        {
+          "default": "https://api.shardflux.dev",
+          "description": "API base URL. Plain http:// is allowed only for loopback hosts.",
+          "format": "string",
+          "name": "SHARDFLUX_API_URL"
+        },
+        {
+          "description": "Pin one workspace: workspace_key becomes optional on every tool and any other key is refused (workspace_pinned).",
+          "format": "string",
+          "name": "SHARDFLUX_WORKSPACE_KEY",
+          "placeholder": "me/scratch"
+        },
+        {
+          "description": "Default template slug for workspace_open.",
+          "format": "string",
+          "name": "SHARDFLUX_TEMPLATE",
+          "placeholder": "python-node-browser"
+        },
+        {
+          "default": "120000",
+          "description": "Default and maximum deadline per tool call in milliseconds (1000-3600000). A call's timeout_ms can only shorten it.",
+          "format": "number",
+          "name": "SHARDFLUX_MCP_TOOL_TIMEOUT_MS"
+        },
+        {
+          "choices": [
+            "on",
+            "off"
+          ],
+          "default": "on",
+          "description": "on: workspace tools resume a suspended workspace and then run. off: they return the workspace_not_running refusal.",
+          "format": "string",
+          "name": "SHARDFLUX_WAKE"
+        },
+        {
+          "default": "120000",
+          "description": "Longest wait per tool call for a workspace to wake or finish a transition, in milliseconds (1000-3600000; clamped to SHARDFLUX_MCP_TOOL_TIMEOUT_MS).",
+          "format": "number",
+          "name": "SHARDFLUX_WAKE_TIMEOUT_MS"
+        },
+        {
+          "default": "mcp",
+          "description": "Attribution label of every tool token this server obtains (shown as an agent session).",
+          "format": "string",
+          "name": "SHARDFLUX_AGENT_LABEL"
+        },
+        {
+          "choices": [
+            "debug",
+            "info",
+            "warn",
+            "error"
+          ],
+          "default": "info",
+          "description": "Log level of the JSON log lines on stderr (stdout carries the protocol).",
+          "format": "string",
+          "name": "SHARDFLUX_MCP_LOG_LEVEL"
+        },
+        {
+          "choices": [
+            "0",
+            "1"
+          ],
+          "description": "Unset: private HTTP/1.1 pooling on Node 26, native fetch elsewhere. 0: force connection closure for diagnosis. 1: select native pooling.",
+          "format": "string",
+          "name": "SHARDFLUX_HTTP_KEEPALIVE"
+        },
+        {
+          "default": "off",
+          "description": "Offer explicit workspace_hint for tool input streaming (on or off).",
+          "format": "string",
+          "name": "SHARDFLUX_PREWAKE"
+        }
+      ],
+      "identifier": "@shardflux/mcp",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.9.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "2ee0d3cd54",
+    "published_at": "2026-10-04T06:29:39.977416Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "dev.shardflux/mcp",
+    "server_version": "0.9.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-04T06:29:39.977416Z"
+  },
+  "title": "Shardflux",
+  "type": "mcp_server",
+  "version": "0.9.0"
+}

@@ -1,0 +1,160 @@
+{
+  "description": "Coordinate AI-agent work on a local-first, owner-controlled MCP board",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:08+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-swisspra-pursers.stdio.4dc2c55044",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/swisspra/Pursers",
+    "homepage": "https://github.com/swisspra/Pursers",
+    "repository": "https://github.com/swisspra/Pursers"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "pursers-central==0.1.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.swisspra/pursers",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "127.0.0.1",
+          "description": "Loopback bind host used by the packaged runtime",
+          "name": "ONBOARD_CENTRAL_HOST"
+        },
+        {
+          "default": "8766",
+          "description": "Loopback bind port used by the packaged runtime",
+          "format": "number",
+          "name": "ONBOARD_CENTRAL_PORT"
+        },
+        {
+          "description": "Private Central data directory; --data-dir/--data-root is the equivalent CLI input",
+          "format": "filepath",
+          "name": "ONBOARD_CENTRAL_DATA_DIR"
+        },
+        {
+          "default": "info",
+          "description": "Packaged runtime log level",
+          "name": "ONBOARD_CENTRAL_LOG_LEVEL"
+        },
+        {
+          "description": "Optional comma-separated bare Host names accepted in addition to the bind host",
+          "name": "ONBOARD_CENTRAL_ALLOWED_HOSTS"
+        },
+        {
+          "description": "Optional TLS certificate path; requires ONBOARD_CENTRAL_TLS_KEYFILE",
+          "format": "filepath",
+          "name": "ONBOARD_CENTRAL_TLS_CERTFILE"
+        },
+        {
+          "description": "Optional TLS private-key path; requires ONBOARD_CENTRAL_TLS_CERTFILE",
+          "format": "filepath",
+          "isSecret": true,
+          "name": "ONBOARD_CENTRAL_TLS_KEYFILE"
+        },
+        {
+          "description": "Central admission policy; Pursers supports invite-only admission",
+          "name": "CENTRAL_ADMISSION",
+          "value": "invite"
+        },
+        {
+          "description": "Central authentication mode; Pursers supports JWT authentication",
+          "name": "CENTRAL_AUTH_MODE",
+          "value": "jwt"
+        },
+        {
+          "description": "Path to the issuer public JWKS used to verify seat credentials",
+          "format": "filepath",
+          "isRequired": true,
+          "name": "CENTRAL_JWKS_PATH"
+        },
+        {
+          "description": "MCP resource URL in audience and resource claims; defaults to the loopback bind URL",
+          "name": "CENTRAL_JWT_AUDIENCE"
+        },
+        {
+          "default": "30",
+          "description": "Allowed JWT clock skew in seconds",
+          "format": "number",
+          "name": "CENTRAL_JWT_CLOCK_SKEW"
+        },
+        {
+          "description": "Exact issuer URL in every accepted seat credential",
+          "isRequired": true,
+          "name": "CENTRAL_JWT_ISSUER"
+        },
+        {
+          "default": "32",
+          "description": "Maximum concurrent event streams accepted per principal",
+          "format": "number",
+          "name": "CENTRAL_PRINCIPAL_STREAM_CAP"
+        },
+        {
+          "default": "30.0",
+          "description": "Interval in seconds between expired-lease reaper sweeps",
+          "format": "number",
+          "name": "CENTRAL_REAPER_INTERVAL_S"
+        },
+        {
+          "description": "Optional restart-safe request-state keyring path",
+          "format": "filepath",
+          "isSecret": true,
+          "name": "CENTRAL_REQUEST_STATE_KEY_FILE"
+        },
+        {
+          "default": "0",
+          "description": "String flag: use 1 to expose deprecated coordination tools; use 0 to keep them hidden",
+          "format": "string",
+          "name": "PURSERS_LEGACY_TOOLS"
+        },
+        {
+          "description": "Central storage backend; Pursers supports SQLite",
+          "name": "STORE_BACKEND",
+          "value": "sqlite"
+        }
+      ],
+      "identifier": "pursers-central",
+      "packageArguments": [
+        {
+          "description": "Private directory for the Central SQLite store and request-state keys",
+          "format": "filepath",
+          "isRequired": true,
+          "name": "--data-root",
+          "type": "named"
+        }
+      ],
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://127.0.0.1:8766/mcp"
+      },
+      "version": "0.1.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "4dc2c55044",
+    "published_at": "2026-09-21T05:35:53.468032Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.swisspra/pursers",
+    "server_version": "5.0.3",
+    "source": "mcp-registry",
+    "updated_at": "2026-09-21T05:35:53.468032Z"
+  },
+  "title": "Pursers",
+  "type": "mcp_server",
+  "version": "5.0.3"
+}

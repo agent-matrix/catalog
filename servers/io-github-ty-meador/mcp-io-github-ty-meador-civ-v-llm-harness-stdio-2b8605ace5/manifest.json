@@ -1,0 +1,79 @@
+{
+  "description": "Play Sid Meier's Civilization V (native Linux) as a human seat, by the game's own rules.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:20+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-ty-meador-civ-v-llm-harness.stdio.2b8605ace5",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://gitlab.com/Tyler-Meador/civ-v-linux-mcp",
+    "homepage": "https://gitlab.com/Tyler-Meador/civ-v-linux-mcp",
+    "repository": "https://gitlab.com/Tyler-Meador/civ-v-linux-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "civ-v-llm-harness==2.18.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.ty-meador/civ-v-llm-harness",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Path of the Unix socket of the running tuner daemon (python -m harness.tunerd), usually $XDG_RUNTIME_DIR/civ5-tuner.sock. The game and the daemon must be running first; see the install guide.",
+          "format": "filepath",
+          "isRequired": true,
+          "name": "CIV5_TUNERD_SOCK"
+        },
+        {
+          "description": "This agent's seat token, when the daemon runs with a seat table (--seats). Not needed for a solo game.",
+          "isSecret": true,
+          "name": "CIV5_TUNERD_TOKEN"
+        },
+        {
+          "description": "Optional path of a JSON-lines file that receives one line per tool call. Off when unset.",
+          "format": "filepath",
+          "name": "CIV5_CALL_LOG"
+        }
+      ],
+      "identifier": "civ-v-llm-harness",
+      "packageArguments": [
+        {
+          "default": "auto",
+          "description": "The player id this server plays, or 'auto' for the local player. In a hotseat game give each agent its own seat number.",
+          "name": "--seat",
+          "type": "named"
+        }
+      ],
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "2.18.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "2b8605ace5",
+    "published_at": "2026-11-22T15:48:45.055933Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.ty-meador/civ-v-llm-harness",
+    "server_version": "2.18.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-22T15:48:45.055933Z"
+  },
+  "title": "Civilization V Harness (Linux)",
+  "type": "mcp_server",
+  "version": "2.18.0"
+}

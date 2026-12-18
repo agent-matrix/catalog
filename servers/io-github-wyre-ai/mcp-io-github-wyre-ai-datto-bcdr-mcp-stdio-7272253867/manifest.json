@@ -1,0 +1,90 @@
+{
+  "description": "MCP server for Datto BCDR \u2014 appliances, agents, recovery points, screenshots, alerts.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:05+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-WYRE-AI-datto-bcdr-mcp.stdio.7272253867",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/WYRE-AI/datto-bcdr-mcp",
+    "homepage": "https://github.com/WYRE-AI/datto-bcdr-mcp",
+    "repository": "https://github.com/WYRE-AI/datto-bcdr-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/wyre-ai/datto-bcdr-mcp:v1.1.6"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.WYRE-AI/datto-bcdr-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Datto BCDR partner portal public API key",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "DATTO_BCDR_PUBLIC_KEY"
+        },
+        {
+          "description": "Datto BCDR partner portal private API key",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "DATTO_BCDR_PRIVATE_KEY"
+        },
+        {
+          "default": "us",
+          "description": "Region: 'us' (default) or 'eu'",
+          "format": "string",
+          "name": "DATTO_BCDR_REGION"
+        },
+        {
+          "default": "stdio",
+          "description": "Transport mode for the server. Set to 'stdio' for local CLI use; the image defaults to 'http' for gateway hosting.",
+          "format": "string",
+          "name": "MCP_TRANSPORT"
+        },
+        {
+          "default": "env",
+          "description": "Credential source: 'env' reads vars locally, 'gateway' expects header injection from the WYRE MCP Gateway.",
+          "format": "string",
+          "name": "AUTH_MODE"
+        },
+        {
+          "default": "info",
+          "description": "Log verbosity: debug, info, warn, error",
+          "format": "string",
+          "name": "LOG_LEVEL"
+        }
+      ],
+      "identifier": "ghcr.io/wyre-ai/datto-bcdr-mcp:v1.1.6",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "7272253867",
+    "published_at": "2026-10-14T16:07:26.052434Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.WYRE-AI/datto-bcdr-mcp",
+    "server_version": "1.1.6",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-14T16:07:26.052434Z"
+  },
+  "title": "Datto BCDR",
+  "type": "mcp_server",
+  "version": "1.1.6"
+}

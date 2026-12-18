@@ -1,0 +1,59 @@
+{
+  "description": "Self-hosted bridge that lets an AI agent use allowlisted tools and files on one paired computer.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:09+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-finogeeks-fintether.stdio.69050818a2",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/finogeeks/fintether",
+    "homepage": "https://github.com/finogeeks/fintether",
+    "repository": "https://github.com/finogeeks/fintether"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/finogeeks/fintether-gateway:0.2.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.finogeeks/fintether",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Host (and port, if not 443) of your own FinTether gateway, for example gw.example.com:8788.",
+          "isRequired": true,
+          "name": "gateway",
+          "placeholder": "gw.example.com:8788"
+        }
+      ],
+      "identifier": "ghcr.io/finogeeks/fintether-gateway:0.2.0",
+      "registryType": "oci",
+      "transport": {
+        "type": "streamable-http",
+        "url": "https://{gateway}/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "69050818a2",
+    "published_at": "2026-12-07T05:47:18.940175Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.finogeeks/fintether",
+    "server_version": "0.2.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-07T05:47:18.940175Z"
+  },
+  "title": "FinTether",
+  "type": "mcp_server",
+  "version": "0.2.0"
+}

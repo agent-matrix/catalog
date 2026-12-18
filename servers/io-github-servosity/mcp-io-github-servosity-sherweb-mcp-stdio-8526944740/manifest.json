@@ -1,0 +1,107 @@
+{
+  "description": "Every Sherweb Partner API capability, plus a local SQLite store, offline analytics, and",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:57+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Servosity-sherweb-mcp.stdio.8526944740",
+  "lifecycle": {
+    "reason": "Missing required package metadata (runtimeHint not provided and registryType='mcpb' not in the inference table)",
+    "status": "disabled"
+  },
+  "links": {
+    "documentation": "https://github.com/servosity/msp-skills",
+    "homepage": "https://github.com/servosity/msp-skills",
+    "repository": "https://github.com/servosity/msp-skills"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Servosity/sherweb-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "https://api.sherweb.com",
+          "description": "Base URL for the Sherweb API. Leave the prefilled default unless your account uses a different regional or self-hosted host.",
+          "name": "SHERWEB_BASE_URL"
+        },
+        {
+          "description": "Set the SHERWEB_CLIENT_ID credential for the Sherweb MCP server.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "SHERWEB_CLIENT_ID"
+        },
+        {
+          "description": "Set the SHERWEB_CLIENT_SECRET credential for the Sherweb MCP server.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "SHERWEB_CLIENT_SECRET"
+        },
+        {
+          "description": "Set the SHERWEB_OAUTH_SCOPE credential for the Sherweb MCP server.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "SHERWEB_OAUTH_SCOPE"
+        },
+        {
+          "description": "Set the SHERWEB_SUBSCRIPTION_KEY credential for the Sherweb MCP server.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "SHERWEB_SUBSCRIPTION_KEY"
+        },
+        {
+          "default": "https://api.sherweb.com/auth/oidc/connect/token",
+          "description": "Token endpoint the client-credentials exchange posts to. Leave the prefilled default unless your tenant uses a different token endpoint.",
+          "name": "SHERWEB_TOKEN_URL"
+        },
+        {
+          "description": "Set to 1 to keep credentials off disk. The token cache becomes a no-op, so the connector mints a fresh token each run instead of writing one to config.toml. Leave blank for the default cached behaviour.",
+          "name": "SHERWEB_NO_CONFIG_WRITE"
+        },
+        {
+          "description": "Optional. Set to 1 to list only read-only tools.",
+          "name": "SHERWEB_MCP_READ_ONLY"
+        },
+        {
+          "description": "Required only when running the MCP server with --transport http (a remote/hosted deployment). Callers must send a matching Authorization: Bearer header. Not needed for the default local stdio transport that Claude Desktop uses.",
+          "isSecret": true,
+          "name": "SHERWEB_MCP_HTTP_TOKEN"
+        },
+        {
+          "description": "Optional. Set to 1 to keep no local copy of API responses: reads go to the API instead of the local store. Leave blank to keep the local store.",
+          "name": "SHERWEB_NO_LOCAL_DATA"
+        },
+        {
+          "description": "Overrides the User-Agent the CLI sends on Sherweb requests. Leave blank to use the CLI's own built-in User-Agent.",
+          "name": "SHERWEB_USER_AGENT"
+        }
+      ],
+      "fileSha256": "fc1884c430f0ae8eeca9b3a7d56137a3ec5895ac6ff435888d91d8eab464079d",
+      "identifier": "https://github.com/Servosity/msp-skills/releases/download/sherweb-v0.1.13/sherweb-mcp.mcpb",
+      "registryType": "mcpb",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.13"
+    }
+  ],
+  "provenance": {
+    "identity_key": "8526944740",
+    "published_at": "2026-12-17T23:12:11.944154Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Servosity/sherweb-mcp",
+    "server_version": "0.1.13",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-17T23:12:11.944154Z"
+  },
+  "title": "Sherweb MCP",
+  "type": "mcp_server",
+  "version": "0.1.13"
+}

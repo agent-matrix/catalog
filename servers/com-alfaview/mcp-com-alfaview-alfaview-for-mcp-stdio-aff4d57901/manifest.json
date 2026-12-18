@@ -1,0 +1,102 @@
+{
+  "description": "A Model Context Protocol (MCP) server for alfaview rooms, guest links, meetings and attendance.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:18:33+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.com-alfaview-alfaview-for-mcp.stdio.aff4d57901",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/alfaview/alfaview-for-mcp",
+    "homepage": "https://github.com/alfaview/alfaview-for-mcp",
+    "repository": "https://github.com/alfaview/alfaview-for-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@alfaview-integrations/alfaview-for-mcp@0.4.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "com.alfaview/alfaview-for-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "The ID of your alfaview company. The administration interface of alfaview shows it as the account ID.",
+          "isRequired": true,
+          "name": "ALFAVIEW_COMPANY_ID"
+        },
+        {
+          "description": "The alias of the API key, also called client ID.",
+          "isRequired": true,
+          "name": "ALFAVIEW_CLIENT_ID"
+        },
+        {
+          "description": "The API key. The administration interface of alfaview shows it as the code. It is a secret.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "ALFAVIEW_API_KEY"
+        },
+        {
+          "choices": [
+            "read",
+            "standard",
+            "manage"
+          ],
+          "default": "standard",
+          "description": "The access level, which decides which tools the server offers. The level full needs a manual configuration with a confirmation, which this entry does not offer.",
+          "name": "ALFAVIEW_ACCESS_LEVEL"
+        },
+        {
+          "description": "A comma list of the tools of the access level that the server offers. Empty: all tools of the level.",
+          "name": "ALFAVIEW_TOOLS"
+        },
+        {
+          "default": "Europe/Berlin",
+          "description": "The time zone of a time without an offset, as an IANA name such as America/New_York.",
+          "name": "ALFAVIEW_TIME_ZONE"
+        },
+        {
+          "choices": [
+            "include",
+            "omit"
+          ],
+          "default": "include",
+          "description": "The option Personal data. With include, the results give every value. With omit, they leave out names, email addresses and the texts that people write about a meeting or a booking.",
+          "name": "ALFAVIEW_PERSONAL_DATA"
+        },
+        {
+          "default": "https://apis.alfaview.com",
+          "description": "The address of the alfaview API. The server takes no other host.",
+          "name": "ALFAVIEW_API_BASE_URL"
+        }
+      ],
+      "identifier": "@alfaview-integrations/alfaview-for-mcp",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.4.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "aff4d57901",
+    "published_at": "2026-12-01T14:49:50.386275Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "com.alfaview/alfaview-for-mcp",
+    "server_version": "0.4.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-01T14:49:50.386275Z"
+  },
+  "title": "alfaview",
+  "type": "mcp_server",
+  "version": "0.4.0"
+}

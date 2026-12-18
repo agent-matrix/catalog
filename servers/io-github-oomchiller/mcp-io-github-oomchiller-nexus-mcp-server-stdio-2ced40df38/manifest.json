@@ -1,0 +1,98 @@
+{
+  "description": "Read-only-first Sonatype Nexus Repository 3 inspection, audit and documentation.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:15+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-oomchiller-nexus-mcp-server.stdio.2ced40df38",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/oomchiller/nexus-mcp-server",
+    "homepage": "https://github.com/oomchiller/nexus-mcp-server",
+    "repository": "https://github.com/oomchiller/nexus-mcp-server"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/oomchiller/nexus-mcp-server:0.2.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.oomchiller/nexus-mcp-server",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Nexus base URL, for example https://nexus.example.com",
+          "format": "string",
+          "isRequired": true,
+          "name": "NEXUS_URL"
+        },
+        {
+          "description": "Nexus user; a read-only account is recommended",
+          "format": "string",
+          "name": "NEXUS_USERNAME"
+        },
+        {
+          "description": "Password for NEXUS_USERNAME",
+          "format": "string",
+          "isSecret": true,
+          "name": "NEXUS_PASSWORD"
+        },
+        {
+          "default": "true",
+          "description": "Verify the Nexus TLS certificate",
+          "format": "boolean",
+          "name": "NEXUS_VERIFY_TLS"
+        },
+        {
+          "choices": [
+            "readonly",
+            "audit",
+            "admin"
+          ],
+          "default": "readonly",
+          "description": "readonly, audit or admin",
+          "format": "string",
+          "name": "NEXUS_MCP_MODE"
+        },
+        {
+          "default": "false",
+          "description": "With admin mode, list and allow repository deletion and task runs",
+          "format": "boolean",
+          "name": "NEXUS_MCP_ENABLE_WRITE_TOOLS"
+        },
+        {
+          "default": "false",
+          "description": "List the nexus_api_call tool for REST paths under /service/rest/",
+          "format": "boolean",
+          "name": "NEXUS_MCP_ENABLE_RAW_API"
+        }
+      ],
+      "identifier": "ghcr.io/oomchiller/nexus-mcp-server:0.2.1",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "2ced40df38",
+    "published_at": "2026-11-03T21:36:28.957751Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.oomchiller/nexus-mcp-server",
+    "server_version": "0.2.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-03T21:36:28.957751Z"
+  },
+  "title": "Sonatype Nexus",
+  "type": "mcp_server",
+  "version": "0.2.1"
+}

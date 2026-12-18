@@ -1,0 +1,99 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/robertkeus/keep-me-secure-mcp:v1.3.2"
+      }
+    }
+  ],
+  "description": "Tells your coding agent whether your installed packages need patching, with advice on what to do.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:49+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/robertkeus/keep-me-secure-mcp",
+  "id": "tool.io-github-robertkeus-keep-me-secure-mcp.916df9c97d",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/robertkeus/keep-me-secure-mcp",
+    "homepage": "https://github.com/robertkeus/keep-me-secure-mcp",
+    "repository": "https://github.com/robertkeus/keep-me-secure-mcp"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Tells your coding agent whether your installed packages need patching, with advice on what to do.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.robertkeus/keep-me-secure-mcp",
+      "request_type": "POST",
+      "url": "https://github.com/robertkeus/keep-me-secure-mcp"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "name": "--read-only",
+            "type": "named"
+          },
+          {
+            "name": "--cap-drop",
+            "type": "named",
+            "value": "ALL"
+          },
+          {
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{project_dir}:/workspace:ro",
+            "variables": {
+              "project_dir": {
+                "description": "Absolute path to the project to scan",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/robertkeus/keep-me-secure-mcp:v1.3.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.robertkeus/keep-me-secure-mcp",
+  "provenance": {
+    "identity_key": "dbd5f7a45b",
+    "promoted_from": "mcp.io-github-robertkeus-keep-me-secure-mcp.stdio.dbd5f7a45b",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.robertkeus/keep-me-secure-mcp",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-robertkeus-keep-me-secure-mcp.stdio.dbd5f7a45b",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/robertkeus/keep-me-secure-mcp",
+  "summary": "Tells your coding agent whether your installed packages need patching, with advice on what to do.",
+  "tags": [
+    "coding",
+    "installed",
+    "keep",
+    "need",
+    "packages",
+    "secure",
+    "tells",
+    "whether"
+  ],
+  "title": "Keep Me Secure",
+  "type": "tool",
+  "version": "1.3.2"
+}

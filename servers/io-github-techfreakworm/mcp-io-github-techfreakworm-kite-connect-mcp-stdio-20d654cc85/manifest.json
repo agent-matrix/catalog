@@ -1,0 +1,91 @@
+{
+  "description": "Zerodha Kite Connect v3 for AI agents: orders (dry-run by default), GTT, alerts, portfolio, quotes",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:10+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-techfreakworm-kite-connect-mcp.stdio.20d654cc85",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/techfreakworm/kite-connect-mcp",
+    "homepage": "https://github.com/techfreakworm/kite-connect-mcp",
+    "repository": "https://github.com/techfreakworm/kite-connect-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "kite-connect-mcp==0.2.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.techfreakworm/kite-connect-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "API key of your Kite Connect app (developers.kite.trade)",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "KITE_API_KEY"
+        },
+        {
+          "description": "API secret of your Kite Connect app, needed for the daily login (or use KITE_API_SECRET_FILE)",
+          "isSecret": true,
+          "name": "KITE_API_SECRET"
+        },
+        {
+          "default": "managed",
+          "description": "managed (this server owns the daily login) or external (read a token file another program writes)",
+          "name": "KITE_MCP_AUTH_MODE"
+        },
+        {
+          "description": "Path of the access-token file (default: ~/.local/state/kite-connect-mcp/access_token.json)",
+          "name": "KITE_TOKEN_FILE"
+        },
+        {
+          "default": "dry_run",
+          "description": "dry_run (default: writes are only previewed) or live (writes need a confirmation token)",
+          "name": "KITE_MCP_TRADING_MODE"
+        },
+        {
+          "default": "false",
+          "description": "true hides every tool that can change the account",
+          "name": "KITE_MCP_READ_ONLY"
+        }
+      ],
+      "identifier": "kite-connect-mcp",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "serve"
+        }
+      ],
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.2.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "20d654cc85",
+    "published_at": "2026-11-14T05:56:26.704115Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.techfreakworm/kite-connect-mcp",
+    "server_version": "0.2.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-14T05:56:26.704115Z"
+  },
+  "title": "Kite Connect MCP",
+  "type": "mcp_server",
+  "version": "0.2.0"
+}

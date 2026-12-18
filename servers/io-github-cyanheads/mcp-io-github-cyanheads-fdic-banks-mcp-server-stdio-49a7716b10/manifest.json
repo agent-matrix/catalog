@@ -1,0 +1,122 @@
+{
+  "description": "Search FDIC-insured banks, Call Report financials, peer rankings, failures, mergers, deposit share.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:48+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-cyanheads-fdic-banks-mcp-server.stdio.49a7716b10",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/cyanheads/fdic-banks-mcp-server",
+    "homepage": "https://github.com/cyanheads/fdic-banks-mcp-server",
+    "repository": "https://github.com/cyanheads/fdic-banks-mcp-server"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@cyanheads/fdic-banks-mcp-server@0.3.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.cyanheads/fdic-banks-mcp-server",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Selects the HTTP transport.",
+          "format": "string",
+          "name": "MCP_TRANSPORT_TYPE",
+          "value": "http"
+        },
+        {
+          "default": "8",
+          "description": "Maximum request starts per second to api.fdic.gov (1\u201315), shared by every caller of this process.",
+          "format": "number",
+          "name": "FDIC_RATE_LIMIT_RPS"
+        },
+        {
+          "default": "3600",
+          "description": "TTL of the in-process FDIC response cache in seconds; 0 disables caching.",
+          "format": "number",
+          "name": "FDIC_CACHE_TTL_SECONDS"
+        },
+        {
+          "default": "50000",
+          "description": "Row cap for one fdic_query_financials panel (1,000\u2013200,000). Newest quarters are kept when it binds.",
+          "format": "number",
+          "name": "FDIC_PANEL_MAX_ROWS"
+        },
+        {
+          "default": "86400",
+          "description": "Per-table TTL for staged dataframes, in seconds (minimum 60).",
+          "format": "number",
+          "name": "FDIC_DATASET_TTL_SECONDS"
+        },
+        {
+          "default": "false",
+          "description": "Set to true to expose fdic_dataframe_drop; otherwise it is registered disabled.",
+          "format": "boolean",
+          "name": "FDIC_DATAFRAME_DROP_ENABLED"
+        },
+        {
+          "default": "127.0.0.1",
+          "description": "The hostname for the HTTP server.",
+          "format": "string",
+          "name": "MCP_HTTP_HOST"
+        },
+        {
+          "default": "3010",
+          "description": "The port to run the HTTP server on.",
+          "format": "string",
+          "name": "MCP_HTTP_PORT"
+        },
+        {
+          "default": "/mcp",
+          "description": "The endpoint path for the MCP server.",
+          "format": "string",
+          "name": "MCP_HTTP_ENDPOINT_PATH"
+        },
+        {
+          "default": "none",
+          "description": "Authentication mode to use: 'none', 'jwt', or 'oauth'.",
+          "format": "string",
+          "name": "MCP_AUTH_MODE"
+        },
+        {
+          "default": "info",
+          "description": "Sets the minimum log level for output (e.g., 'debug', 'info', 'warn').",
+          "format": "string",
+          "name": "MCP_LOG_LEVEL"
+        }
+      ],
+      "identifier": "@cyanheads/fdic-banks-mcp-server",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:3010/mcp"
+      },
+      "version": "0.3.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "49a7716b10",
+    "published_at": "2026-10-28T17:31:45.716264Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.cyanheads/fdic-banks-mcp-server",
+    "server_version": "0.3.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-28T17:31:45.716264Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "0.3.0"
+}

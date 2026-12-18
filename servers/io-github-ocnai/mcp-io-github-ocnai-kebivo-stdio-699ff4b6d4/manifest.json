@@ -1,0 +1,113 @@
+{
+  "description": "Self-hosted inbox for questions your AI agents couldn't answer. Report knowledge gaps over MCP.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:48+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-OCNAI-kebivo.stdio.699ff4b6d4",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/OCNAI/kebivo",
+    "homepage": "https://github.com/OCNAI/kebivo",
+    "repository": "https://github.com/OCNAI/kebivo"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Expose Kebivo on host loopback port 8000 only",
+            "name": "--publish",
+            "type": "named",
+            "value": "127.0.0.1:8000:8000"
+          },
+          {
+            "description": "Named volume for the SQLite database",
+            "name": "--volume",
+            "type": "named",
+            "value": "kebivo-data:/data"
+          },
+          "ghcr.io/ocnai/kebivo:0.1.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.OCNAI/kebivo",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "At least 32 random characters, for example from openssl rand -hex 32",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "SECRET_KEY"
+        },
+        {
+          "description": "64 hex characters from openssl rand -hex 32; back it up apart from the data volume",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "ENCRYPTION_KEY"
+        },
+        {
+          "default": "http://127.0.0.1:8000",
+          "description": "Browser origin allowed to sign in to the admin UI",
+          "name": "ALLOWED_ORIGINS"
+        }
+      ],
+      "identifier": "ghcr.io/ocnai/kebivo:0.1.1",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Expose Kebivo on host loopback port 8000 only",
+          "name": "--publish",
+          "type": "named",
+          "value": "127.0.0.1:8000:8000"
+        },
+        {
+          "description": "Named volume for the SQLite database",
+          "name": "--volume",
+          "type": "named",
+          "value": "kebivo-data:/data"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "headers": [
+          {
+            "description": "Kebivo project token, issued in the admin UI",
+            "isRequired": true,
+            "isSecret": true,
+            "name": "Authorization",
+            "value": "Bearer {kebivo_token}",
+            "variables": {
+              "kebivo_token": {
+                "description": "Project token from the Kebivo admin UI (select a project, then Project tokens)",
+                "isRequired": true,
+                "isSecret": true
+              }
+            }
+          }
+        ],
+        "type": "streamable-http",
+        "url": "http://127.0.0.1:8000/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "699ff4b6d4",
+    "published_at": "2026-10-25T20:33:09.281932Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.OCNAI/kebivo",
+    "server_version": "0.1.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-25T20:33:09.281932Z"
+  },
+  "title": "Kebivo",
+  "type": "mcp_server",
+  "version": "0.1.1"
+}

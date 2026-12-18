@@ -1,0 +1,57 @@
+{
+  "description": "Sourced state rules and rates tables, whole or by date. 500 calls for $5.00, $0.01 a call.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:19:05+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.com-mathproven-tables-paid.sse.c14be75a53",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/mathproven/agent-tools",
+    "homepage": "https://github.com/mathproven/agent-tools",
+    "repository": "https://github.com/mathproven/agent-tools"
+  },
+  "mcp_registration": {
+    "server": {
+      "transport": "SSE",
+      "url": "https://mathproven.com/api/agents/paid?ref=marketplace-mcp-registry"
+    }
+  },
+  "name": "com.mathproven/tables-paid",
+  "provenance": {
+    "identity_key": "c14be75a53",
+    "published_at": "2026-11-26T17:43:47.421611Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "com.mathproven/tables-paid",
+    "server_version": "0.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-26T17:43:47.421611Z"
+  },
+  "remotes": [
+    {
+      "headers": [
+        {
+          "description": "A pack's key. A pack is 500 calls for $5.00 ($0.01 a call); a call made without a key answers with the price and the link to buy one.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "Authorization",
+          "value": "Bearer {pack_key}",
+          "variables": {
+            "pack_key": {
+              "description": "The key shown after paying for a pack (it starts mpk1.)",
+              "isRequired": true,
+              "isSecret": true
+            }
+          }
+        }
+      ],
+      "type": "streamable-http",
+      "url": "https://mathproven.com/api/agents/paid?ref=marketplace-mcp-registry"
+    }
+  ],
+  "title": "Mathproven reference tables, by the pack",
+  "type": "mcp_server",
+  "version": "0.1.0"
+}

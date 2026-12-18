@@ -1,0 +1,86 @@
+{
+  "description": "Local embedded agent memory: remember, cue-driven recall, conflict resolution, agent handoffs.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:25+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-voxmastery-fluctlightdb.stdio.dcc5c495ca",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/voxmastery/FluctlightDB",
+    "homepage": "https://github.com/voxmastery/FluctlightDB",
+    "repository": "https://github.com/voxmastery/FluctlightDB"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          {
+            "description": "Pull in the native Rust engine and the MCP SDK (the [native,mcp] extras).",
+            "name": "--with",
+            "type": "named",
+            "value": "fluctlightdb[native,mcp]==0.5.24"
+          },
+          "fluctlightdb==0.5.24"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.voxmastery/fluctlightdb",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Directory of the agent brain used by the memory_* tools. Needed unless the server runs inside a repo set up with `fluctlight-project init`, where it defaults to .fluctlight/agents/<FLUCTLIGHT_AGENT>.",
+          "format": "filepath",
+          "name": "FLUCTLIGHT_BRAIN_PATH"
+        },
+        {
+          "description": "Agent spoke name in a `fluctlight-project init` repo (e.g. claude, codex, cursor). memory_* tools fall back to 'cursor'; fluctlight_* project tools fall back to 'auto'.",
+          "format": "string",
+          "name": "FLUCTLIGHT_AGENT"
+        }
+      ],
+      "identifier": "fluctlightdb",
+      "packageArguments": [
+        {
+          "description": "Subcommand that starts the stdio MCP server.",
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "runtimeArguments": [
+        {
+          "description": "Pull in the native Rust engine and the MCP SDK (the [native,mcp] extras).",
+          "name": "--with",
+          "type": "named",
+          "value": "fluctlightdb[native,mcp]==0.5.24"
+        }
+      ],
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.5.24"
+    }
+  ],
+  "provenance": {
+    "identity_key": "dcc5c495ca",
+    "published_at": "2026-12-11T23:56:24.569398Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.voxmastery/fluctlightdb",
+    "server_version": "0.5.24",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-11T23:56:24.569398Z"
+  },
+  "title": "FluctlightDB",
+  "type": "mcp_server",
+  "version": "0.5.24"
+}

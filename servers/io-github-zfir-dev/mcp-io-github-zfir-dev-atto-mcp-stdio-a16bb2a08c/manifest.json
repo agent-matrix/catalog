@@ -1,0 +1,80 @@
+{
+  "description": "Audit log, approvals and undo for AI agents: an MCP proxy that records every tool call.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:35+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-zfir-dev-atto-mcp.stdio.a16bb2a08c",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/zfir-dev/atto-mcp",
+    "homepage": "https://github.com/zfir-dev/atto-mcp",
+    "repository": "https://github.com/zfir-dev/atto-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "atto-mcp@0.1.3"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.zfir-dev/atto-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Optional. Secret (32+ characters) that signs the Approve/Reject links in alerts. Without it, alerts carry no links.",
+          "isSecret": true,
+          "name": "ATTO_ALERT_SECRET"
+        },
+        {
+          "description": "Optional. smtp(s)://user:pass@host:port for email alerts sent through your own mail account.",
+          "isSecret": true,
+          "name": "ATTO_SMTP_URL"
+        }
+      ],
+      "identifier": "atto-mcp",
+      "packageArguments": [
+        {
+          "description": "Run Atto as an MCP proxy on stdio.",
+          "type": "positional",
+          "value": "proxy"
+        },
+        {
+          "description": "Path to your atto.config.json (lists the upstream MCP servers, rules and undo settings). Create one with: npx -y atto-mcp init",
+          "format": "filepath",
+          "isRequired": true,
+          "name": "--config",
+          "placeholder": "/path/to/atto.config.json",
+          "type": "named"
+        }
+      ],
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.3"
+    }
+  ],
+  "provenance": {
+    "identity_key": "a16bb2a08c",
+    "published_at": "2026-12-01T14:03:48.312708Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.zfir-dev/atto-mcp",
+    "server_version": "0.1.3",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-01T14:03:48.312708Z"
+  },
+  "title": "Atto",
+  "type": "mcp_server",
+  "version": "0.1.3"
+}

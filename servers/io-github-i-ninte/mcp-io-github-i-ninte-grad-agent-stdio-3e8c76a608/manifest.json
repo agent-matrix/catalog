@@ -1,0 +1,125 @@
+{
+  "description": "Autonomous MCP agent for grad school applications: prof discovery, cold emails, SOP, tracking.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:26+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-i-ninte-grad-agent.stdio.3e8c76a608",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/i-ninte/grad-agent",
+    "homepage": "https://github.com/i-ninte/grad-agent",
+    "repository": "https://github.com/i-ninte/grad-agent"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          {
+            "isRequired": true,
+            "type": "positional",
+            "value": "server"
+          },
+          "grad-agent==0.2.9"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.i-ninte/grad-agent",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Anthropic API key used by Claude Haiku for hook synthesis and verification.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "ANTHROPIC_API_KEY"
+        },
+        {
+          "default": "smtp.gmail.com",
+          "description": "SMTP host for the review mailer.",
+          "isRequired": true,
+          "name": "SMTP_SERVER"
+        },
+        {
+          "default": "587",
+          "description": "SMTP port.",
+          "isRequired": true,
+          "name": "SMTP_PORT"
+        },
+        {
+          "description": "SMTP username; used as From address by default.",
+          "isRequired": true,
+          "name": "SMTP_USERNAME"
+        },
+        {
+          "description": "SMTP password. Gmail App Password recommended.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "SMTP_PASSWORD"
+        },
+        {
+          "description": "Envelope From address for drafts emailed to the user's review inbox.",
+          "isRequired": true,
+          "name": "SMTP_FROM"
+        },
+        {
+          "description": "Optional. Personal access token used to enumerate the user's public and private GitHub repos during catalog sync.",
+          "isSecret": true,
+          "name": "GITHUB_TOKEN"
+        },
+        {
+          "description": "Optional. HuggingFace token used to enumerate the user's published models and datasets during catalog sync.",
+          "isSecret": true,
+          "name": "HF_TOKEN"
+        },
+        {
+          "default": "~/.grad-agent",
+          "description": "Optional. Override the default ~/.grad-agent/ location for profile, programs, secrets, and data.",
+          "name": "GRAD_AGENT_HOME"
+        },
+        {
+          "description": "Optional. Absolute path to a letterhead / company logo image (.png / .jpg / .pdf) embedded at the top of Letters of Recommendation during LaTeX compile. Leave unset for a plain top block. Can also be set at runtime via the `set_letterhead` MCP tool.",
+          "name": "LOR_LETTERHEAD_PATH"
+        },
+        {
+          "default": "2.2in",
+          "description": "Optional. LaTeX length for the letterhead image width (e.g. '2.5in'). Used only when LOR_LETTERHEAD_PATH is set.",
+          "name": "LOR_LETTERHEAD_WIDTH"
+        }
+      ],
+      "identifier": "grad-agent",
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "runtimeArguments": [
+        {
+          "isRequired": true,
+          "type": "positional",
+          "value": "server"
+        }
+      ],
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.2.9"
+    }
+  ],
+  "provenance": {
+    "identity_key": "3e8c76a608",
+    "published_at": "2026-09-25T16:02:22.267066Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.i-ninte/grad-agent",
+    "server_version": "0.2.9",
+    "source": "mcp-registry",
+    "updated_at": "2026-09-25T16:02:22.267066Z"
+  },
+  "title": "grad-agent",
+  "type": "mcp_server",
+  "version": "0.2.9"
+}

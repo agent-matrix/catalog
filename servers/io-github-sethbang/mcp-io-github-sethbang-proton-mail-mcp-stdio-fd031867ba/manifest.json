@@ -1,0 +1,141 @@
+{
+  "description": "Unofficial Proton Mail MCP \u2014 send, read, search & organize email over SMTP and IMAP",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:59+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-sethbang-proton-mail-mcp.stdio.fd031867ba",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/sethbang/proton-mail-mcp",
+    "homepage": "https://github.com/sethbang/proton-mail-mcp",
+    "repository": "https://github.com/sethbang/proton-mail-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "proton-mail-mcp@2.0.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.sethbang/proton-mail-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Your Proton Mail email address",
+          "isRequired": true,
+          "name": "PROTONMAIL_USERNAME"
+        },
+        {
+          "description": "The Proton Mail Bridge password (not your login password); with smtp.protonmail.ch, an SMTP token. Set exactly one of PROTONMAIL_PASSWORD, PROTONMAIL_PASSWORD_FILE or PROTONMAIL_PASSWORD_COMMAND",
+          "isSecret": true,
+          "name": "PROTONMAIL_PASSWORD"
+        },
+        {
+          "description": "Alternative to PROTONMAIL_PASSWORD: path to a file containing the password",
+          "name": "PROTONMAIL_PASSWORD_FILE"
+        },
+        {
+          "description": "Alternative to PROTONMAIL_PASSWORD: shell command that prints the password, e.g. a macOS Keychain lookup",
+          "name": "PROTONMAIL_PASSWORD_COMMAND"
+        },
+        {
+          "default": "127.0.0.1",
+          "description": "SMTP host. Defaults to Proton Mail Bridge; use smtp.protonmail.ch for Proton's SMTP submission service (the default before 2.0.0)",
+          "name": "PROTONMAIL_HOST"
+        },
+        {
+          "description": "SMTP port. When unset: 1025 (Bridge) for a host on this machine, 587 for any other host such as smtp.protonmail.ch",
+          "format": "number",
+          "name": "PROTONMAIL_PORT"
+        },
+        {
+          "default": "false",
+          "description": "false: STARTTLS (Bridge's default). true: TLS from the first byte (Bridge's SSL mode, or port 465)",
+          "name": "PROTONMAIL_SECURE"
+        },
+        {
+          "default": "127.0.0.1",
+          "description": "Proton Mail Bridge IMAP host (required for read/search tools)",
+          "name": "IMAP_HOST"
+        },
+        {
+          "default": "1143",
+          "description": "Proton Mail Bridge IMAP port",
+          "format": "number",
+          "name": "IMAP_PORT"
+        },
+        {
+          "default": "false",
+          "description": "Use TLS for IMAP",
+          "name": "IMAP_SECURE"
+        },
+        {
+          "description": "Proton Mail Bridge username (falls back to PROTONMAIL_USERNAME)",
+          "name": "IMAP_USERNAME"
+        },
+        {
+          "description": "Proton Mail Bridge password (falls back to PROTONMAIL_PASSWORD)",
+          "isSecret": true,
+          "name": "IMAP_PASSWORD"
+        },
+        {
+          "default": "false",
+          "description": "Disable all mutating tools (send, move, delete, flags, labels, bulk ops, folder/label management)",
+          "name": "READONLY"
+        },
+        {
+          "default": "false",
+          "description": "Refuse live sends to any recipient other than PROTONMAIL_USERNAME (for throwaway/QA accounts)",
+          "name": "RESTRICT_OUTBOUND_TO_SELF"
+        },
+        {
+          "description": "Allowlist directory enabling download_attachment.saveTo; when unset, attachments return as inline base64",
+          "name": "ALLOW_FILE_DOWNLOAD_DIR"
+        },
+        {
+          "description": "Folder send_email and save_draft may read attachments from by path; when unset, attachments must be passed as base64",
+          "name": "ALLOW_FILE_ATTACH_DIR"
+        },
+        {
+          "default": "false",
+          "description": "Register the empty_folder tool (not recommended)",
+          "name": "ALLOW_EMPTY_FOLDER"
+        },
+        {
+          "default": "false",
+          "description": "Enable verbose logging to stderr",
+          "name": "DEBUG"
+        }
+      ],
+      "identifier": "proton-mail-mcp",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "2.0.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "fd031867ba",
+    "published_at": "2026-11-30T23:18:45.889838Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.sethbang/proton-mail-mcp",
+    "server_version": "2.0.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-30T23:18:45.889838Z"
+  },
+  "title": "Proton Mail (unofficial)",
+  "type": "mcp_server",
+  "version": "2.0.0"
+}

@@ -1,0 +1,171 @@
+{
+  "description": "Private x402 payments on Solana: shield, pay, and unshield USDC under caps you set.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:57+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-ShinjukuStaition-shinjuku-mcp.stdio.ab77475256",
+  "lifecycle": {
+    "status": "deprecated"
+  },
+  "links": {
+    "documentation": "https://github.com/ShinjukuStaition/shinjuku-mcp",
+    "homepage": "https://github.com/ShinjukuStaition/shinjuku-mcp",
+    "repository": "https://github.com/ShinjukuStaition/shinjuku-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "shinjuku-shielded@0.3.21"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.ShinjukuStaition/shinjuku-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "The private folder that holds the encrypted wallet (the folder that init used).",
+          "format": "filepath",
+          "isRequired": true,
+          "name": "SHIELDED_WALLET_HOME"
+        },
+        {
+          "description": "The wallet passphrase, if you do not use --passphrase-file.",
+          "isSecret": true,
+          "name": "SHIELDED_WALLET_PASSPHRASE"
+        }
+      ],
+      "identifier": "shinjuku-shielded",
+      "packageArguments": [
+        {
+          "description": "The wallet command that runs the MCP server on stdio.",
+          "type": "positional",
+          "value": "mcp",
+          "valueHint": "command"
+        },
+        {
+          "description": "The most one payment may cost, in atomic USDC (50000 = 0.05 USDC). Optional (default: no limit); setup writes the caps you set to config.json.",
+          "format": "number",
+          "name": "--max-payment",
+          "placeholder": "50000",
+          "type": "named"
+        },
+        {
+          "description": "The most this server process may pay in total, in atomic USDC. Optional (default: no limit); setup writes the caps you set to config.json.",
+          "format": "number",
+          "name": "--max-session",
+          "placeholder": "200000",
+          "type": "named"
+        },
+        {
+          "default": "F7MWGF8vG8Bv3Y4pRRFqky5YzZndGtQaUXbMMvpmtoRV",
+          "description": "The shielded pool. The wallet file is $SHIELDED_WALLET_HOME/<pool>/wallet.json.",
+          "name": "--pool",
+          "type": "named"
+        },
+        {
+          "default": "8PYPw3FSFTMbvSneXdcoH6jNoN4VD23nHwPY2A2riUy1",
+          "description": "The shielded pool program.",
+          "name": "--program",
+          "type": "named"
+        },
+        {
+          "default": "https://pay.shinjukustaition.com",
+          "description": "The facilitator that serves the encrypted memos. Its RPC relay serves reads without --rpc-file.",
+          "name": "--memo-service",
+          "type": "named"
+        },
+        {
+          "description": "Absolute path of a private file that holds the wallet passphrase. Without it, SHIELDED_WALLET_PASSPHRASE.",
+          "format": "filepath",
+          "name": "--passphrase-file",
+          "type": "named"
+        },
+        {
+          "description": "Absolute path of proof-tools.json. Turns wallet_shield on and is needed to pay shielded-exact.",
+          "format": "filepath",
+          "name": "--proof-tools",
+          "type": "named"
+        },
+        {
+          "description": "Absolute path of exit-proof-tools.json. With --profile and --proof-tools, turns wallet_unshield on.",
+          "format": "filepath",
+          "name": "--exit-proof-tools",
+          "type": "named"
+        },
+        {
+          "description": "Absolute path of public-profile.json (the facilitator's public profile). Needed for wallet_unshield.",
+          "format": "filepath",
+          "name": "--profile",
+          "type": "named"
+        },
+        {
+          "description": "A public Solana address that wallet_unshield sends to with no confirmation. Never the wallet's own key.",
+          "isRepeated": true,
+          "name": "--unshield-to",
+          "type": "named"
+        },
+        {
+          "description": "The most one wallet_unshield call, and this process in total, may send, in atomic USDC.",
+          "format": "number",
+          "name": "--max-unshield",
+          "type": "named"
+        },
+        {
+          "description": "The most one wallet_shield call, and this process in total, may move, in atomic USDC.",
+          "format": "number",
+          "name": "--max-shield",
+          "type": "named"
+        },
+        {
+          "description": "The most one seller host may receive in 24 hours, in atomic USDC.",
+          "format": "number",
+          "name": "--max-per-host-day",
+          "type": "named"
+        },
+        {
+          "description": "Pay only this seller host (host or host:port).",
+          "isRepeated": true,
+          "name": "--allow-host",
+          "type": "named"
+        },
+        {
+          "description": "Absolute path of a private file with your own Solana RPC URL. Without it, reads go to the facilitator relay.",
+          "format": "filepath",
+          "name": "--rpc-file",
+          "type": "named"
+        },
+        {
+          "description": "Stop the idle return of pockets that an older version filled to the shielded balance. Standard exact sellers are paid through Shinjuku (float pay); no pocket is filled.",
+          "name": "--no-auto-pockets",
+          "type": "named"
+        }
+      ],
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.3.21"
+    }
+  ],
+  "provenance": {
+    "identity_key": "ab77475256",
+    "published_at": "2026-10-14T13:06:05.693849Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.ShinjukuStaition/shinjuku-mcp",
+    "server_version": "0.3.21",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-12T11:34:52.200325Z"
+  },
+  "title": "Shinjuku Shielded",
+  "type": "mcp_server",
+  "version": "0.3.21"
+}

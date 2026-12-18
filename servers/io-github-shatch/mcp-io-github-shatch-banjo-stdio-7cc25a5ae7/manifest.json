@@ -1,0 +1,126 @@
+{
+  "description": "Self-hosted AI assistant that places real phone calls for you: bookings, reservations, errands.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:59+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-shatch-banjo.stdio.7cc25a5ae7",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/shatch/banjo",
+    "homepage": "https://github.com/shatch/banjo",
+    "repository": "https://github.com/shatch/banjo"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/shatch/banjo:0.1.17"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.shatch/banjo",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Postgres connection URL. Migrations run on boot.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "DATABASE_URL"
+        },
+        {
+          "description": "Bearer token MCP clients must send (at least 32 characters, e.g. openssl rand -hex 32).",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "MCP_API_KEY"
+        },
+        {
+          "description": "The name of the person Banjo calls on behalf of.",
+          "isRequired": true,
+          "name": "ASSISTANT_PRINCIPAL_NAME"
+        },
+        {
+          "description": "Public hostname Twilio reaches this server on (no scheme), e.g. a tunnel or reverse proxy.",
+          "isRequired": true,
+          "name": "PUBLIC_HOSTNAME"
+        },
+        {
+          "choices": [
+            "openai",
+            "openai-live",
+            "gemini",
+            "elevenlabs"
+          ],
+          "default": "openai",
+          "description": "Voice AI vendor. openai is the one carrying live traffic.",
+          "isRequired": true,
+          "name": "VOICE_AI_PROVIDER"
+        },
+        {
+          "description": "OpenAI API key, for VOICE_AI_PROVIDER=openai or openai-live.",
+          "isSecret": true,
+          "name": "OPENAI_API_KEY"
+        },
+        {
+          "description": "Twilio account SID.",
+          "isRequired": true,
+          "name": "TWILIO_ACCOUNT_SID"
+        },
+        {
+          "description": "Twilio auth token.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "TWILIO_AUTH_TOKEN"
+        },
+        {
+          "description": "The Twilio number Banjo calls from, in E.164 (+15551234567).",
+          "isRequired": true,
+          "name": "TWILIO_PHONE_NUMBER"
+        },
+        {
+          "choices": [
+            "twilio_sms",
+            "pushover",
+            "none"
+          ],
+          "default": "twilio_sms",
+          "description": "How Banjo tells you a call's outcome. twilio_sms also needs NOTIFY_TO_PHONE_NUMBER and NOTIFY_FROM_PHONE_NUMBER; pushover needs PUSHOVER_APP_TOKEN and PUSHOVER_USER_KEY.",
+          "name": "NOTIFICATION_CHANNEL"
+        }
+      ],
+      "identifier": "ghcr.io/shatch/banjo:0.1.17",
+      "registryType": "oci",
+      "transport": {
+        "headers": [
+          {
+            "description": "Bearer token: \"Bearer \" followed by the MCP_API_KEY you gave the server.",
+            "isRequired": true,
+            "isSecret": true,
+            "name": "Authorization"
+          }
+        ],
+        "type": "streamable-http",
+        "url": "http://localhost:3000/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "7cc25a5ae7",
+    "published_at": "2026-10-31T02:08:36.139068Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.shatch/banjo",
+    "server_version": "0.1.17",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-31T02:08:36.139068Z"
+  },
+  "title": "Banjo",
+  "type": "mcp_server",
+  "version": "0.1.17"
+}

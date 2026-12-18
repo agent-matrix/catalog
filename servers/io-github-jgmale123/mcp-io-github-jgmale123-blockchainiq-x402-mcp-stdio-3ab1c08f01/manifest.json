@@ -1,0 +1,77 @@
+{
+  "description": "Pay-per-call crypto market data over x402 (USDC on Base). Free catalog and sample without a wallet.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:32+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-jgmale123-blockchainiq-x402-mcp.stdio.3ab1c08f01",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {},
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "blockchainiq-x402-mcp@0.1.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.jgmale123/blockchainiq-x402-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Private key of your own EVM wallet holding USDC on Base, used to pay for paid tools. Optional: without it only the free catalog and sample tools return data. Use a dedicated low-balance wallet, never a main wallet. It is read locally to sign payments and is not sent anywhere.",
+          "format": "string",
+          "isSecret": true,
+          "name": "AGENT_PRIVATE_KEY"
+        },
+        {
+          "default": "0.30",
+          "description": "The most, in US dollars, the server will pay for a single call. A request priced above this is refused. Must be a positive number. The dearest call is $0.25.",
+          "format": "number",
+          "name": "MAX_USDC_PER_CALL"
+        },
+        {
+          "default": "https://www.blockchainiq.co",
+          "description": "Base URL of the API. Only change this to test against another deployment.",
+          "format": "string",
+          "name": "BLOCKCHAINIQ_BASE_URL"
+        },
+        {
+          "choices": [
+            "base",
+            "base-sepolia"
+          ],
+          "default": "base",
+          "description": "The one network the wallet will pay on: base (Base mainnet) or base-sepolia (testnet, only for a test deployment). Payment requests on any other network are refused.",
+          "format": "string",
+          "name": "BLOCKCHAINIQ_NETWORK"
+        }
+      ],
+      "identifier": "blockchainiq-x402-mcp",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "3ab1c08f01",
+    "published_at": "2026-10-02T18:47:16.500543Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.jgmale123/blockchainiq-x402-mcp",
+    "server_version": "0.1.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-02T18:47:16.500543Z"
+  },
+  "title": "Blockchain IQ x402 Crypto Data",
+  "type": "mcp_server",
+  "version": "0.1.1"
+}

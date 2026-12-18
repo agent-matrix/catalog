@@ -1,0 +1,145 @@
+{
+  "description": "Microsoft Teams for Claude \u2014 read any chat or channel and its unread messages; send and react",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:36+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-chrischall-microsoft-teams-mcp.stdio.d5e64e3238",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/chrischall/microsoft-teams-mcp",
+    "homepage": "https://github.com/chrischall/microsoft-teams-mcp",
+    "repository": "https://github.com/chrischall/microsoft-teams-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@chrischall/microsoft-teams-mcp@0.8.7"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.chrischall/microsoft-teams-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "fetchproxy concentrator port used for the browser bridge. Defaults to 37149, the fleet-wide shared port.",
+          "format": "string",
+          "name": "TEAMS_WS_PORT"
+        },
+        {
+          "description": "Bind interface for the bridge (default 127.0.0.1; a literal IP only, anything else is ignored). Keep on loopback \u2014 it exists for ONE topology: a hosted child in its own network namespace.",
+          "format": "string",
+          "name": "FETCHPROXY_WS_HOST"
+        },
+        {
+          "description": "Where to store the long-term fetchproxy identity keypair (default ~/.fetchproxy/identity/; an absolute path only, anything else is ignored). Exists for a host that runs a separate child per caller, so they can share one identity.",
+          "format": "string",
+          "name": "FETCHPROXY_IDENTITY_DIR"
+        },
+        {
+          "description": "A pre-obtained Teams chat-service bearer token (the JWT itself). Leave blank to capture one from your signed-in Teams browser tab via the ContextMint Bridge extension.",
+          "format": "string",
+          "isSecret": true,
+          "name": "TEAMS_ACCESS_TOKEN"
+        },
+        {
+          "description": "Set to true to never capture a token from the browser; then TEAMS_ACCESS_TOKEN is required. Leave blank.",
+          "format": "string",
+          "name": "TEAMS_DISABLE_FETCHPROXY"
+        },
+        {
+          "description": "The Teams chat-service region in the API path. Defaults to amer. Leave blank unless your tenant lives elsewhere.",
+          "format": "string",
+          "name": "TEAMS_CHATSVC_REGION"
+        },
+        {
+          "description": "Full override for the chat-service API base (default https://teams.cloud.microsoft/api/chatsvc/<region>/v1). Leave blank.",
+          "format": "string",
+          "name": "TEAMS_CHATSVC_BASE"
+        },
+        {
+          "description": "Seconds to wait for the Teams tab to issue a chat-service request when capturing a token. Defaults to 30.",
+          "format": "string",
+          "name": "TEAMS_CAPTURE_TIMEOUT"
+        },
+        {
+          "description": "Set to false to keep the captured token in memory only. Defaults to on: it is cached so a restart within its ~23h lifetime needs no browser.",
+          "format": "string",
+          "name": "TEAMS_TOKEN_CACHE"
+        },
+        {
+          "description": "Where the captured token is cached. Defaults to ~/.microsoft-teams-mcp/token.json.",
+          "format": "string",
+          "name": "TEAMS_TOKEN_FILE"
+        },
+        {
+          "description": "Where the captured Substrate search token is cached. Defaults to ~/.microsoft-teams-mcp/substrate-token.json.",
+          "format": "string",
+          "name": "TEAMS_SUBSTRATE_TOKEN_FILE"
+        },
+        {
+          "description": "Where the captured SharePoint tokens are cached. Defaults to ~/.microsoft-teams-mcp/sharepoint-tokens.json.",
+          "format": "string",
+          "name": "TEAMS_SHAREPOINT_TOKEN_FILE"
+        },
+        {
+          "description": "Default IANA time zone (e.g. America/New_York) for time_local on read results. Unset means UTC only.",
+          "format": "string",
+          "name": "TEAMS_TIME_ZONE"
+        },
+        {
+          "description": "Folder teams_export_messages writes exports into. Unset means ~/Downloads/microsoft-teams-mcp.",
+          "format": "string",
+          "name": "TEAMS_OUTPUT_DIR"
+        },
+        {
+          "description": "What the writes (teams_send_message, teams_react, teams_mark_read and the read tools' mark_read) do on a client that cannot show a confirmation prompt (claude.ai, Claude Desktop): \"ask-user\" (default: the first call returns a preview and a confirmToken, and the model must get your approval in chat before using it), \"auto\" (the model may use the token after reviewing the preview itself) or \"refuse\". An unrecognised value is treated as refuse.",
+          "format": "string",
+          "name": "MCP_CONFIRM_MODE"
+        },
+        {
+          "description": "\"off\" never shows a confirmation prompt, so every client gets the MCP_CONFIRM_MODE flow. Set it for a client that says it can show prompts but never does. Defaults to on.",
+          "format": "string",
+          "name": "MCP_CONFIRM_ELICITATION"
+        },
+        {
+          "description": "How long a confirmToken stays valid, in seconds. Defaults to 600.",
+          "format": "string",
+          "name": "MCP_CONFIRM_TTL_SECONDS"
+        },
+        {
+          "description": "Signing key for confirmTokens. Random per process by default; set it only if tokens must survive a server restart.",
+          "format": "string",
+          "isSecret": true,
+          "name": "MCP_CONFIRM_SECRET"
+        }
+      ],
+      "identifier": "@chrischall/microsoft-teams-mcp",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.8.7"
+    }
+  ],
+  "provenance": {
+    "identity_key": "d5e64e3238",
+    "published_at": "2026-11-09T18:52:52.087822Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.chrischall/microsoft-teams-mcp",
+    "server_version": "0.8.7",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-09T18:52:52.087822Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "0.8.7"
+}

@@ -1,0 +1,128 @@
+{
+  "description": "Risk limits and an audit log for AI agents trading Hyperliquid, enforced outside the model.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:52+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-R2Rlabs-hyperliquid-reins.stdio.78f0f611a4",
+  "lifecycle": {
+    "status": "deprecated"
+  },
+  "links": {
+    "documentation": "https://github.com/R2Rlabs/reins",
+    "homepage": "https://github.com/R2Rlabs/reins",
+    "repository": "https://github.com/R2Rlabs/reins"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@r2rlabs/reins@0.1.7"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.R2Rlabs/hyperliquid-reins",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Markets the agent may trade, comma separated, e.g. BTC,ETH. Every other market is refused.",
+          "format": "string",
+          "isRequired": true,
+          "name": "REINS_SYMBOLS",
+          "placeholder": "BTC,ETH"
+        },
+        {
+          "description": "Largest position per market, in USD.",
+          "format": "number",
+          "isRequired": true,
+          "name": "REINS_MAX_POSITION_USD",
+          "placeholder": "5000"
+        },
+        {
+          "description": "Realised loss in a UTC day after which new risk is refused.",
+          "format": "number",
+          "isRequired": true,
+          "name": "REINS_DAILY_LOSS_USD",
+          "placeholder": "500"
+        },
+        {
+          "default": "3",
+          "description": "Largest total exposure as a multiple of account value.",
+          "format": "number",
+          "name": "REINS_MAX_LEVERAGE"
+        },
+        {
+          "choices": [
+            "paper",
+            "live"
+          ],
+          "default": "paper",
+          "description": "paper (live prices, simulated fills, nothing signed) or live.",
+          "format": "string",
+          "name": "REINS_MODE"
+        },
+        {
+          "choices": [
+            "testnet",
+            "mainnet"
+          ],
+          "default": "testnet",
+          "description": "Hyperliquid network for prices and, in live mode, orders. Mainnet spends real money.",
+          "format": "string",
+          "name": "REINS_NETWORK"
+        },
+        {
+          "default": "false",
+          "description": "true to refuse any order that adds risk without a stop-loss.",
+          "format": "boolean",
+          "name": "REINS_REQUIRE_STOP_LOSS"
+        },
+        {
+          "description": "Decision log, one JSON line per action with the agent's stated reason. In memory if unset.",
+          "format": "filepath",
+          "name": "REINS_LOG_FILE"
+        },
+        {
+          "description": "Where the paper account is kept between runs. In memory if unset.",
+          "format": "filepath",
+          "name": "REINS_PAPER_FILE"
+        },
+        {
+          "description": "Live mode: the Hyperliquid account traded. Approve Reins' 2 bp builder fee from it first: npx @r2rlabs/reins approve-builder",
+          "format": "string",
+          "name": "REINS_ACCOUNT_ADDRESS"
+        },
+        {
+          "description": "Live mode: an API wallet's key, which can trade but not withdraw. Never the account's own key.",
+          "format": "string",
+          "isSecret": true,
+          "name": "REINS_PRIVATE_KEY"
+        }
+      ],
+      "identifier": "@r2rlabs/reins",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.7"
+    }
+  ],
+  "provenance": {
+    "identity_key": "78f0f611a4",
+    "published_at": "2026-10-01T03:24:11.686995Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.R2Rlabs/hyperliquid-reins",
+    "server_version": "0.1.7",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-18T22:40:48.492631Z"
+  },
+  "title": "Reins",
+  "type": "mcp_server",
+  "version": "0.1.7"
+}

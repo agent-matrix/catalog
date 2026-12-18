@@ -1,0 +1,79 @@
+{
+  "description": "ActiveCampaign API: ~325 endpoints (v3, SMS, WhatsApp, Segments) as safety-categorized MCP tools.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:14+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-ohneben-activecampaign-mcp.stdio.76018a909f",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/ohneben/ActiveCampaign-MCP",
+    "homepage": "https://github.com/ohneben/ActiveCampaign-MCP",
+    "repository": "https://github.com/ohneben/ActiveCampaign-MCP"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/ohneben/activecampaign-mcp:1.1.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.ohneben/activecampaign-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "choices": [
+            "stdio",
+            "http"
+          ],
+          "default": "stdio",
+          "description": "Server transport. Set to 'stdio' for local MCP clients; the image otherwise starts the Streamable HTTP transport.",
+          "isRequired": true,
+          "name": "MCP_TRANSPORT"
+        },
+        {
+          "description": "Your account's API URL, copied from ActiveCampaign -> Settings -> Developer, e.g. https://your-account.api-us1.com/api/3",
+          "isRequired": true,
+          "name": "ACTIVECAMPAIGN_API_URL"
+        },
+        {
+          "description": "Your ActiveCampaign API token (same Developer screen).",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "ACTIVECAMPAIGN_API_TOKEN"
+        },
+        {
+          "description": "Only for MCP_TRANSPORT=http: bearer token required on /mcp. Without it a non-loopback bind refuses to start.",
+          "isSecret": true,
+          "name": "MCP_AUTH_TOKEN"
+        }
+      ],
+      "identifier": "ghcr.io/ohneben/activecampaign-mcp:1.1.1",
+      "registryType": "oci",
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "76018a909f",
+    "published_at": "2026-09-15T12:29:14.801691Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.ohneben/activecampaign-mcp",
+    "server_version": "1.1.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-09-15T12:29:14.801691Z"
+  },
+  "title": "ActiveCampaign",
+  "type": "mcp_server",
+  "version": "1.1.1"
+}

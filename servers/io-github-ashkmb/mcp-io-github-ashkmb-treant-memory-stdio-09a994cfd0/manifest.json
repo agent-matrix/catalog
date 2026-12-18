@@ -1,0 +1,95 @@
+{
+  "description": "Self-hosted graph memory for AI coding agents: Postgres + pgvector, isolated workspaces.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:20+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-ashkmb-treant-memory.stdio.09a994cfd0",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/ashkmb/treant-memory",
+    "homepage": "https://github.com/ashkmb/treant-memory",
+    "repository": "https://github.com/ashkmb/treant-memory"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/ashkmb/treant-memory:0.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.ashkmb/treant-memory",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Postgres 17 with pgvector (the quick start's docker compose runs one)",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "TREANT_DATABASE_URL"
+        },
+        {
+          "description": "OpenAI-compatible embedding service (the quick start runs one)",
+          "isRequired": true,
+          "name": "TREANT_EMBED_URL"
+        },
+        {
+          "default": "embeddinggemma-300m",
+          "description": "Embedding model name",
+          "name": "TREANT_EMBED_MODEL"
+        },
+        {
+          "default": "768",
+          "description": "Embedding dimensions",
+          "name": "TREANT_EMBED_DIMS"
+        },
+        {
+          "default": "0.0.0.0:8000",
+          "description": "Listen address inside the container",
+          "name": "TREANT_BIND"
+        }
+      ],
+      "identifier": "ghcr.io/ashkmb/treant-memory:0.1.0",
+      "registryType": "oci",
+      "transport": {
+        "headers": [
+          {
+            "description": "Bearer token for one workspace: docker compose run --rm admin token create <workspace>",
+            "isRequired": true,
+            "isSecret": true,
+            "name": "Authorization",
+            "value": "Bearer {token}",
+            "variables": {
+              "token": {
+                "description": "Treant token",
+                "isRequired": true,
+                "isSecret": true
+              }
+            }
+          }
+        ],
+        "type": "streamable-http",
+        "url": "http://localhost:8000/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "09a994cfd0",
+    "published_at": "2026-11-26T13:25:56.737144Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.ashkmb/treant-memory",
+    "server_version": "0.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-26T13:25:56.737144Z"
+  },
+  "title": "Treant",
+  "type": "mcp_server",
+  "version": "0.1.0"
+}

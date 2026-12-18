@@ -1,0 +1,216 @@
+{
+  "description": "Slack MCP server that acts as you: messages, search, canvases, lists, files and charts",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:44+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-qungtai-slack-mcp.stdio.2080058f53",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/qungtai/slack-mcp",
+    "homepage": "https://github.com/qungtai/slack-mcp",
+    "repository": "https://github.com/qungtai/slack-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "slack-user-mcp==0.2.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.qungtai/slack-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Slack user token (xoxp-) or bot token (xoxb-). Leave unset to use the login saved by `slack-user-mcp auth login`.",
+          "isSecret": true,
+          "name": "SLACK_MCP_TOKEN"
+        },
+        {
+          "description": "Comma-separated channel ids. When set, every write that targets a channel is refused unless the channel is listed.",
+          "name": "SLACK_MCP_WRITE_CHANNELS"
+        },
+        {
+          "description": "Comma-separated channel ids. When set, reads that name a channel are refused unless it is listed.",
+          "name": "SLACK_MCP_READ_CHANNELS"
+        },
+        {
+          "default": "false",
+          "description": "Refuse every write (true or false).",
+          "format": "boolean",
+          "name": "SLACK_MCP_READ_ONLY"
+        },
+        {
+          "default": "false",
+          "description": "Permit direct messages and writes about other people while a channel allowlist is active (true or false).",
+          "format": "boolean",
+          "name": "SLACK_MCP_ALLOW_DMS"
+        },
+        {
+          "default": "false",
+          "description": "Allow creating channels and user groups while a write allowlist is active (true or false).",
+          "format": "boolean",
+          "name": "SLACK_MCP_ALLOW_CREATE"
+        },
+        {
+          "default": "true",
+          "description": "Refuse conversations.mark and conversations.join outside SLACK_MCP_WRITE_CHANNELS, because they leave read markers and join events (true or false).",
+          "format": "boolean",
+          "name": "SLACK_MCP_NO_TRACE"
+        },
+        {
+          "description": "Comma-separated toolsets to expose. Unset excludes optional bot and enterprise toolsets.",
+          "name": "SLACK_MCP_TOOLSETS"
+        },
+        {
+          "default": "~/Downloads/slack-mcp",
+          "description": "Folder for downloaded Slack files.",
+          "format": "filepath",
+          "name": "SLACK_MCP_DOWNLOAD_DIR"
+        },
+        {
+          "default": "false",
+          "description": "Forward tools that have no local implementation to Slack's hosted MCP server (true or false).",
+          "format": "boolean",
+          "name": "SLACK_MCP_HOSTED"
+        },
+        {
+          "default": "stdio",
+          "description": "Transport the server speaks: stdio (default) or http (streamable HTTP on loopback, no authentication).",
+          "name": "SLACK_MCP_TRANSPORT"
+        },
+        {
+          "default": "127.0.0.1",
+          "description": "Bind address for the http transport. Loopback only (127.0.0.1, localhost or ::1).",
+          "name": "SLACK_MCP_HOST"
+        },
+        {
+          "default": "8765",
+          "description": "Port for the http transport (1-65535).",
+          "name": "SLACK_MCP_PORT"
+        },
+        {
+          "description": "Seconds a cached read response stays fresh. 0 disables the response cache; unset uses 3600 for stable reads and 300 for others.",
+          "name": "SLACK_MCP_CACHE_TTL"
+        },
+        {
+          "default": "file",
+          "description": "Credential store used when SLACK_MCP_TOKEN is unset: file or keychain (macOS).",
+          "name": "SLACK_MCP_TOKEN_STORE"
+        },
+        {
+          "default": "~/.config/slack-mcp/credentials.json",
+          "description": "Path of the credential file for the file store.",
+          "format": "filepath",
+          "name": "SLACK_MCP_CREDENTIALS_FILE"
+        },
+        {
+          "default": "slack-mcp",
+          "description": "Keychain service name for the keychain store.",
+          "name": "SLACK_MCP_KEYCHAIN_SERVICE"
+        },
+        {
+          "default": "~/.cache/slack-mcp/token.lock",
+          "description": "Lock file that serializes token refresh between processes.",
+          "format": "filepath",
+          "name": "SLACK_MCP_LOCK_PATH"
+        },
+        {
+          "description": "Slack app client id, used to refresh a rotating token. `auth login` saves it, so this is rarely needed.",
+          "name": "SLACK_MCP_CLIENT_ID"
+        },
+        {
+          "description": "Slack app client secret, used to refresh a rotating token. `auth login` saves it, so this is rarely needed.",
+          "isSecret": true,
+          "name": "SLACK_MCP_CLIENT_SECRET"
+        },
+        {
+          "description": "Explicit named credential profile.",
+          "name": "SLACK_MCP_PROFILE"
+        },
+        {
+          "description": "Separate bot token for optional bot tools.",
+          "isSecret": true,
+          "name": "SLACK_MCP_BOT_TOKEN"
+        },
+        {
+          "description": "App-level token for Socket Mode.",
+          "isSecret": true,
+          "name": "SLACK_MCP_APP_TOKEN"
+        },
+        {
+          "description": "Separate enterprise token for optional enterprise tools.",
+          "isSecret": true,
+          "name": "SLACK_MCP_ENTERPRISE_TOKEN"
+        },
+        {
+          "default": "false",
+          "description": "Enable the separate bot and app identities.",
+          "format": "boolean",
+          "name": "SLACK_MCP_ENABLE_BOT"
+        },
+        {
+          "default": "false",
+          "description": "Enable the separate enterprise identity.",
+          "format": "boolean",
+          "name": "SLACK_MCP_ENABLE_ENTERPRISE"
+        },
+        {
+          "default": "false",
+          "description": "Allow enterprise writes when enterprise is enabled.",
+          "format": "boolean",
+          "name": "SLACK_MCP_ALLOW_ENTERPRISE_WRITES"
+        },
+        {
+          "default": "false",
+          "description": "Permit creating or revoking public file links.",
+          "format": "boolean",
+          "name": "SLACK_MCP_ALLOW_PUBLIC_LINKS"
+        },
+        {
+          "description": "Separate Slack configuration token for function distribution permissions.",
+          "isSecret": true,
+          "name": "SLACK_MCP_CONFIGURATION_TOKEN"
+        },
+        {
+          "description": "Browser-session token (xoxc-). With the session cookie it enables the optional session toolset of undocumented endpoints.",
+          "isSecret": true,
+          "name": "SLACK_MCP_SESSION_TOKEN"
+        },
+        {
+          "description": "Browser-session d cookie (xoxd-). With the session token it enables the optional session toolset of undocumented endpoints.",
+          "isSecret": true,
+          "name": "SLACK_MCP_SESSION_COOKIE"
+        }
+      ],
+      "identifier": "slack-user-mcp",
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.2.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "2080058f53",
+    "published_at": "2026-12-08T20:01:13.963122Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.qungtai/slack-mcp",
+    "server_version": "0.2.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-08T20:01:13.963122Z"
+  },
+  "title": "Slack MCP",
+  "type": "mcp_server",
+  "version": "0.2.0"
+}

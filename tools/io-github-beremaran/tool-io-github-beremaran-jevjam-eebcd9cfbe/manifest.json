@@ -1,0 +1,94 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/beremaran/jevjam:0.3.2"
+      }
+    }
+  ],
+  "description": "Typed decisions (choice, score, yes/no) from Laya, Julia-1 and clef-flash on your own GPU",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:26+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/beremaran/jevjam",
+  "id": "tool.io-github-beremaran-jevjam.eebcd9cfbe",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/beremaran/jevjam",
+    "homepage": "https://github.com/beremaran/jevjam",
+    "repository": "https://github.com/beremaran/jevjam"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Typed decisions (choice, score, yes/no) from Laya, Julia-1 and clef-flash on your own GPU",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.beremaran/jevjam",
+      "request_type": "POST",
+      "url": "https://github.com/beremaran/jevjam"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Give the container the host's NVIDIA GPUs (needs the NVIDIA Container Toolkit)",
+            "name": "--gpus",
+            "type": "named",
+            "value": "all"
+          },
+          {
+            "description": "Publish the HTTP API and MCP endpoint on loopback",
+            "name": "-p",
+            "type": "named",
+            "value": "127.0.0.1:8000:8000"
+          },
+          {
+            "description": "Keep downloaded checkpoints across restarts",
+            "name": "-v",
+            "type": "named",
+            "value": "jevjam-models:/models"
+          },
+          "ghcr.io/beremaran/jevjam:0.3.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.beremaran/jevjam",
+  "provenance": {
+    "identity_key": "62a753c75a",
+    "promoted_from": "mcp.io-github-beremaran-jevjam.stdio.62a753c75a",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.beremaran/jevjam",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-beremaran-jevjam.stdio.62a753c75a",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/beremaran/jevjam",
+  "summary": "Typed decisions (choice, score, yes/no) from Laya, Julia-1 and clef-flash on your own GPU",
+  "tags": [
+    "choice",
+    "decisions",
+    "jevjam",
+    "julia",
+    "laya",
+    "score",
+    "typed"
+  ],
+  "title": "jevjam",
+  "type": "tool",
+  "version": "0.3.2"
+}

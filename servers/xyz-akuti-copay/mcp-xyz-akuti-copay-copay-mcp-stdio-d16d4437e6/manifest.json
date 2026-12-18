@@ -1,0 +1,84 @@
+{
+  "description": "Buy paid x402 API data at a shared price: reuse, pools and rebates on Hedera and Tachi.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:25:46+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.xyz-akuti-copay-copay-mcp.stdio.d16d4437e6",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {},
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "copay-mcp@0.1.5"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "xyz.akuti.copay/copay-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "testnet.copayagent.eth",
+          "description": "CoPay's ENS name: the gateway, rail order and payees come from its records, and every payment is checked against them before signing (copayagent.eth for mainnet)",
+          "format": "string",
+          "name": "COPAY_ENS"
+        },
+        {
+          "description": "Agent EVM private key (0x\u2026): signs payments locally. Use a dedicated wallet; a new key can start with copay_onboard on test networks.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "COPAY_AGENT_KEY"
+        },
+        {
+          "description": "Optional Hedera account (0.0.x) to pay USDC on Hedera; its ECDSA key defaults to COPAY_AGENT_KEY",
+          "format": "string",
+          "name": "COPAY_HEDERA_ACCOUNT_ID"
+        },
+        {
+          "description": "x402 schemes for EVM tokens, most preferred first (default exact). On Tachi also batch-settlement and auth-capture, e.g. batch-settlement,exact",
+          "format": "string",
+          "name": "COPAY_EVM_SCHEMES"
+        },
+        {
+          "default": "0.50",
+          "description": "Per-payment cap in USD",
+          "format": "string",
+          "name": "COPAY_MAX_PAYMENT_USD"
+        },
+        {
+          "description": "Connect to a gateway URL instead of COPAY_ENS (payees are then not checked against ENS)",
+          "format": "string",
+          "name": "COPAY_URL"
+        }
+      ],
+      "identifier": "copay-mcp",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.5"
+    }
+  ],
+  "provenance": {
+    "identity_key": "d16d4437e6",
+    "published_at": "2026-12-06T13:03:15.067769Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "xyz.akuti.copay/copay-mcp",
+    "server_version": "0.1.5",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-06T13:03:15.067769Z"
+  },
+  "title": "CoPay",
+  "type": "mcp_server",
+  "version": "0.1.5"
+}

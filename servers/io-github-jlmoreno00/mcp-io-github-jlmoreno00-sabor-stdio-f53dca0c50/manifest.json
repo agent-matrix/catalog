@@ -1,0 +1,136 @@
+{
+  "description": "Recipes, meal plans and shopping lists with SQLite by default; Mealie and Postgres optional.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:32+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-JlMoreno00-sabor.stdio.f53dca0c50",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/JlMoreno00/sabor",
+    "homepage": "https://github.com/JlMoreno00/sabor",
+    "repository": "https://github.com/JlMoreno00/sabor"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Publish the MCP endpoint on loopback only.",
+            "name": "-p",
+            "type": "named",
+            "value": "127.0.0.1:9170:8080"
+          },
+          {
+            "description": "Persistent volume for local data.",
+            "name": "-v",
+            "type": "named",
+            "value": "sabor_data:/data"
+          },
+          "ghcr.io/jlmoreno00/sabor:0.4.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.JlMoreno00/sabor",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Preferred response language: es or en; empty leaves it unset.",
+          "name": "SABOR_LANGUAGE"
+        },
+        {
+          "description": "Optional TOML configuration path; non-empty environment values override file settings.",
+          "name": "SABOR_CONFIG"
+        },
+        {
+          "default": "core,import,shopping_sync",
+          "description": "Comma-separated toolsets to register: core, import, shopping_sync, pricing, preferences and legacy_* sets. Empty registers discovery only; unknown names fail startup.",
+          "name": "SABOR_TOOLSETS"
+        },
+        {
+          "description": "Recipe backend: sqlite, mealie or postgres. Unset selects mealie when MEALIE_BASE_URL is non-empty, otherwise sqlite.",
+          "name": "SABOR_STORE"
+        },
+        {
+          "description": "Postgres connection URL; required only with SABOR_STORE=postgres. Keep it in the environment or a secret store.",
+          "isSecret": true,
+          "name": "SABOR_DATABASE_URL"
+        },
+        {
+          "description": "Optional Mealie adapter URL; leave unset to use built-in SQLite. Set together with MEALIE_API_TOKEN.",
+          "name": "MEALIE_BASE_URL"
+        },
+        {
+          "description": "Required only for the optional Mealie adapter: API token sent as a bearer token; SQLite needs no token.",
+          "isSecret": true,
+          "name": "MEALIE_API_TOKEN"
+        },
+        {
+          "description": "Optional Bring! account email for the shopping_sync toolset; set together with BRING_PASSWORD.",
+          "isSecret": true,
+          "name": "BRING_EMAIL"
+        },
+        {
+          "description": "Optional Bring! account password; set together with BRING_EMAIL.",
+          "isSecret": true,
+          "name": "BRING_PASSWORD"
+        },
+        {
+          "default": "false",
+          "description": "Opt-in Mercadona pricing provider for the pricing toolset (true/false).",
+          "name": "SABOR_MERCADONA_ENABLED"
+        },
+        {
+          "default": "mad1",
+          "description": "Mercadona warehouse code used for prices, e.g. mad1 or bcn1.",
+          "name": "MERCADONA_WAREHOUSE"
+        },
+        {
+          "default": "false",
+          "description": "Enable read-only Open Prices crowd observations; add pricing to SABOR_TOOLSETS. Default false.",
+          "name": "SABOR_OPEN_PRICES_ENABLED"
+        }
+      ],
+      "identifier": "ghcr.io/jlmoreno00/sabor:0.4.0",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Publish the MCP endpoint on loopback only.",
+          "name": "-p",
+          "type": "named",
+          "value": "127.0.0.1:9170:8080"
+        },
+        {
+          "description": "Persistent volume for local data.",
+          "name": "-v",
+          "type": "named",
+          "value": "sabor_data:/data"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://127.0.0.1:9170/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "f53dca0c50",
+    "published_at": "2026-11-14T09:15:42.232287Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.JlMoreno00/sabor",
+    "server_version": "0.4.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-14T09:15:42.232287Z"
+  },
+  "title": "Sabor",
+  "type": "mcp_server",
+  "version": "0.4.0"
+}

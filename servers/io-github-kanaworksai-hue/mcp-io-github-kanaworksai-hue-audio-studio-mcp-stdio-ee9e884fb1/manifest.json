@@ -1,0 +1,101 @@
+{
+  "description": "Local AI BGM and sound effects with Stable Audio 3 (Apple Silicon MLX, NVIDIA CUDA)",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:36+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-kanaworksai-hue-audio-studio-mcp.stdio.ee9e884fb1",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/kanaworksai-hue/audio-studio-mcp",
+    "homepage": "https://github.com/kanaworksai-hue/audio-studio-mcp",
+    "repository": "https://github.com/kanaworksai-hue/audio-studio-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          {
+            "description": "PyTorch 2.7.1 (Windows) has no wheels for the newest Python; uvx ignores the upper bound of requires-python",
+            "name": "--python",
+            "type": "named",
+            "value": "3.11"
+          },
+          {
+            "description": "Windows: install the CUDA build of PyTorch (PyPI only has CPU builds). No effect on macOS",
+            "name": "--torch-backend",
+            "type": "named",
+            "value": "cu126"
+          },
+          "audio-studio-mcp==1.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.kanaworksai-hue/audio-studio-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Folder for generated audio (default: ~/AudioStudio)",
+          "format": "filepath",
+          "name": "AUDIO_STUDIO_OUTPUT_DIR"
+        },
+        {
+          "choices": [
+            "medium",
+            "sm-music",
+            "sm-sfx"
+          ],
+          "default": "medium",
+          "description": "Model: medium (default, best quality), sm-music or sm-sfx (small and fast)",
+          "name": "AUDIO_STUDIO_SA3_MODEL"
+        },
+        {
+          "default": "10",
+          "description": "Minutes without a request before the model is freed from memory (0 = never)",
+          "format": "number",
+          "name": "AUDIO_STUDIO_IDLE_UNLOAD_MIN"
+        }
+      ],
+      "identifier": "audio-studio-mcp",
+      "registryType": "pypi",
+      "runtimeArguments": [
+        {
+          "description": "PyTorch 2.7.1 (Windows) has no wheels for the newest Python; uvx ignores the upper bound of requires-python",
+          "name": "--python",
+          "type": "named",
+          "value": "3.11"
+        },
+        {
+          "description": "Windows: install the CUDA build of PyTorch (PyPI only has CPU builds). No effect on macOS",
+          "name": "--torch-backend",
+          "type": "named",
+          "value": "cu126"
+        }
+      ],
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.1.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "ee9e884fb1",
+    "published_at": "2026-11-16T05:41:47.111357Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.kanaworksai-hue/audio-studio-mcp",
+    "server_version": "1.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-16T05:41:47.111357Z"
+  },
+  "title": "Audio Studio",
+  "type": "mcp_server",
+  "version": "1.1.0"
+}

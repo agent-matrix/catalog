@@ -1,0 +1,95 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "docker.io/tradik/mddb:2.19.12"
+      }
+    }
+  ],
+  "description": "Embedded knowledge base with 115 MCP tools, hybrid BM25+vector search and RAG. One Go binary.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:19:29+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/tradik/mddb",
+  "id": "tool.com-tradik-mddb.c7919429f1",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/tradik/mddb",
+    "homepage": "https://github.com/tradik/mddb",
+    "repository": "https://github.com/tradik/mddb"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Embedded knowledge base with 115 MCP tools, hybrid BM25+vector search and RAG. One Go binary.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "com.tradik/mddb",
+      "request_type": "POST",
+      "url": "https://github.com/tradik/mddb"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Reach an MDDB server already running on this host",
+            "name": "--network",
+            "type": "named",
+            "value": "host"
+          },
+          {
+            "description": "Where the database file lives between runs",
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{volume}:/app/data",
+            "variables": {
+              "volume": {
+                "default": "mddb-data",
+                "description": "Named Docker volume or host path for the database"
+              }
+            }
+          },
+          "docker.io/tradik/mddb:2.19.12"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "com.tradik/mddb",
+  "provenance": {
+    "identity_key": "602eb77a15",
+    "promoted_from": "mcp.com-tradik-mddb.stdio.602eb77a15",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "com.tradik/mddb",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.com-tradik-mddb.stdio.602eb77a15",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/tradik/mddb",
+  "summary": "Embedded knowledge base with 115 MCP tools, hybrid BM25+vector search and RAG. One Go binary.",
+  "tags": [
+    "base",
+    "bm25",
+    "embedded",
+    "hybrid",
+    "knowledge",
+    "mddb",
+    "tools"
+  ],
+  "title": "MDDB",
+  "type": "tool",
+  "version": "2.19.12"
+}

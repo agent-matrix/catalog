@@ -1,0 +1,53 @@
+{
+  "description": "Query DORA, SPACE, AI-impact, PR-risk and alert data from DevPrism. Enterprise plan, API token.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:19:55+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-devprism-mcp.sse.0d5648f619",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {},
+  "mcp_registration": {
+    "server": {
+      "transport": "SSE",
+      "url": "https://app.devprism.io/mcp"
+    }
+  },
+  "name": "io.devprism/mcp",
+  "provenance": {
+    "identity_key": "0d5648f619",
+    "published_at": "2026-12-17T10:29:27.776456Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.devprism/mcp",
+    "server_version": "1.0.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-17T10:29:27.776456Z"
+  },
+  "remotes": [
+    {
+      "headers": [
+        {
+          "description": "DevPrism API token sent as a Bearer token. Requires a DevPrism organization on the Enterprise plan.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "Authorization",
+          "value": "Bearer {api_token}",
+          "variables": {
+            "api_token": {
+              "description": "API token created in DevPrism under Settings > API Tokens (starts with dvp_). Scope mcp:read is required; add mcp:write to acknowledge or snooze alerts and create alert rules.",
+              "isRequired": true,
+              "isSecret": true
+            }
+          }
+        }
+      ],
+      "type": "streamable-http",
+      "url": "https://app.devprism.io/mcp"
+    }
+  ],
+  "title": "DevPrism",
+  "type": "mcp_server",
+  "version": "1.0.0"
+}

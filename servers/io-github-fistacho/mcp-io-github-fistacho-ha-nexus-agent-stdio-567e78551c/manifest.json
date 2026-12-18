@@ -1,0 +1,92 @@
+{
+  "description": "MCP server for Home Assistant: entities, automations, dashboards, ESPHome, energy, HACS",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:25+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Fistacho-ha-nexus-agent.stdio.567e78551c",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/Fistacho/ha-nexus-agent",
+    "homepage": "https://github.com/Fistacho/ha-nexus-agent",
+    "repository": "https://github.com/Fistacho/ha-nexus-agent"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "name": "-i",
+            "type": "named"
+          },
+          {
+            "name": "--rm",
+            "type": "named"
+          },
+          "ghcr.io/fistacho/nexus-agent:1.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Fistacho/ha-nexus-agent",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Base URL of your Home Assistant instance, e.g. http://homeassistant.local:8123",
+          "isRequired": true,
+          "name": "HA_URL"
+        },
+        {
+          "description": "Home Assistant long-lived access token (Profile -> Security -> Long-Lived Access Tokens)",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "HA_TOKEN"
+        },
+        {
+          "default": "false",
+          "description": "true = read-only mode: every tool not annotated read-only, including generic service calls, is hidden and refused by the server",
+          "format": "boolean",
+          "name": "NEXUS_READ_ONLY"
+        },
+        {
+          "description": "Comma-separated tool namespaces to hide and refuse, e.g. files,git,supervisor (an unknown name stops startup)",
+          "name": "NEXUS_DISABLED_NAMESPACES"
+        }
+      ],
+      "identifier": "ghcr.io/fistacho/nexus-agent:1.1.0",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "name": "-i",
+          "type": "named"
+        },
+        {
+          "name": "--rm",
+          "type": "named"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "567e78551c",
+    "published_at": "2026-12-10T06:07:06.458065Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Fistacho/ha-nexus-agent",
+    "server_version": "1.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-10T06:07:06.458065Z"
+  },
+  "title": "Nexus Agent",
+  "type": "mcp_server",
+  "version": "1.1.0"
+}

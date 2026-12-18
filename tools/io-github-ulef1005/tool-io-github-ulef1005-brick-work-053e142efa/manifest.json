@@ -1,0 +1,104 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/ulef1005/brick-work:1.2.0"
+      }
+    }
+  ],
+  "description": "Ask an assistant about your brick collection through your own Brick Work install.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:03+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/Ulef1005/brick-work",
+  "id": "tool.io-github-ulef1005-brick-work.053e142efa",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/Ulef1005/brick-work",
+    "homepage": "https://github.com/Ulef1005/brick-work",
+    "repository": "https://github.com/Ulef1005/brick-work"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Ask an assistant about your brick collection through your own Brick Work install.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.Ulef1005/brick-work",
+      "request_type": "POST",
+      "url": "https://github.com/Ulef1005/brick-work"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Run the brickwork command instead of the web server",
+            "isRequired": true,
+            "name": "--entrypoint",
+            "type": "named",
+            "value": "brickwork"
+          },
+          {
+            "description": "Let the container reach the Brick Work that runs on this computer",
+            "isRequired": true,
+            "name": "--add-host",
+            "type": "named",
+            "value": "host.docker.internal:host-gateway"
+          },
+          {
+            "description": "File with an API token, read only",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={token_file},dst=/run/mcp-token,readonly",
+            "variables": {
+              "token_file": {
+                "description": "Path of a file that holds an API token. Create one in Tools & Admin, API tokens, or with brickwork token create.",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/ulef1005/brick-work:1.2.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Ulef1005/brick-work",
+  "provenance": {
+    "identity_key": "b56b70784c",
+    "promoted_from": "mcp.io-github-Ulef1005-brick-work.stdio.b56b70784c",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Ulef1005/brick-work",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-Ulef1005-brick-work.stdio.b56b70784c",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/Ulef1005/brick-work",
+  "summary": "Ask an assistant about your brick collection through your own Brick Work install.",
+  "tags": [
+    "about",
+    "assistant",
+    "brick",
+    "collection",
+    "install",
+    "through",
+    "work"
+  ],
+  "title": "Brick Work",
+  "type": "tool",
+  "version": "1.2.0"
+}

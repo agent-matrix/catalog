@@ -1,0 +1,83 @@
+{
+  "description": "Read-only packet capture analysis with tshark: Diameter, GTP, SIP, RTP, SIGTRAN, DNS, TCP and TLS.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:35+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Kx96xx-tshark-mcp.stdio.355339701c",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/Kx96xx/tshark-mcp",
+    "homepage": "https://github.com/Kx96xx/tshark-mcp",
+    "repository": "https://github.com/Kx96xx/tshark-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "tshark-mcp-server==0.3.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Kx96xx/tshark-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Directories the server may read captures from, colon-separated. Required: the server refuses to start without one.",
+          "format": "string",
+          "isRequired": true,
+          "name": "TSHARK_MCP_ALLOW_DIRS",
+          "placeholder": "/path/to/pcaps"
+        },
+        {
+          "description": "Path to the tshark binary (4.0 or newer) when it is not on PATH.",
+          "format": "filepath",
+          "name": "TSHARK_MCP_TSHARK"
+        },
+        {
+          "choices": [
+            "off",
+            "ids",
+            "ids+ips"
+          ],
+          "default": "off",
+          "description": "Pseudonymise identifiers in every result: ids (IMSI, MSISDN, IMEI, SIP users, UE IPs) or ids+ips (every IP too).",
+          "format": "string",
+          "name": "TSHARK_MCP_REDACT"
+        },
+        {
+          "description": "Turns on export_subset: the one directory it may write new pcapng files to. Must not overlap an allowed dir. Unset: the server writes nothing.",
+          "format": "filepath",
+          "name": "TSHARK_MCP_EXPORT_DIR"
+        }
+      ],
+      "identifier": "tshark-mcp-server",
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.3.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "355339701c",
+    "published_at": "2026-11-13T02:03:46.78804Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Kx96xx/tshark-mcp",
+    "server_version": "0.3.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-13T02:03:46.78804Z"
+  },
+  "title": "tshark-mcp",
+  "type": "mcp_server",
+  "version": "0.3.0"
+}

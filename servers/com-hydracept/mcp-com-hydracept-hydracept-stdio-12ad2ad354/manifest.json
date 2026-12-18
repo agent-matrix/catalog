@@ -1,0 +1,75 @@
+{
+  "description": "Directory-safe MCP: quote and run text/domain jobs with OAuth, receipts, BYOK.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:18:56+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.com-hydracept-hydracept.stdio.12ad2ad354",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/zencodeinc/hydracept-public",
+    "homepage": "https://github.com/zencodeinc/hydracept-public",
+    "repository": "https://github.com/zencodeinc/hydracept-public"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "hydracept==0.5.4"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "com.hydracept/hydracept",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Hydracept API key from https://hydracept.com/start (or use project secrets after init). Stdio only \u2014 the hosted remote uses OAuth, not this key.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "HYDRACEPT_API_KEY"
+        },
+        {
+          "description": "Stdio MCP tools/list for the process lifetime: full (default when unset) or compact (eleven lifecycle tools). Hosted POST /mcp defaults to compact for new API keys; POST /mcp/full always lists all specialists. The registry remote (/mcp/claude) is the directory-safe OAuth surface.",
+          "name": "HYDRACEPT_MCP_TOOL_PROFILE"
+        }
+      ],
+      "identifier": "hydracept",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        },
+        {
+          "type": "positional",
+          "value": "serve"
+        }
+      ],
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.5.4"
+    }
+  ],
+  "provenance": {
+    "identity_key": "12ad2ad354",
+    "published_at": "2026-11-12T16:51:11.226764Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "com.hydracept/hydracept",
+    "server_version": "0.5.6",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-12T16:51:11.226764Z"
+  },
+  "title": "Hydracept",
+  "type": "mcp_server",
+  "version": "0.5.6"
+}

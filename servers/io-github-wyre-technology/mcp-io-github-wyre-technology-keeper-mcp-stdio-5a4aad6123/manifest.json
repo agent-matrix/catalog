@@ -1,0 +1,82 @@
+{
+  "description": "Read-only multitenant Streamable HTTP bridge over Keeper Secrets Manager's MCP server.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:30+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-wyre-technology-keeper-mcp.stdio.5a4aad6123",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/wyre-technology/keeper-mcp",
+    "homepage": "https://github.com/wyre-technology/keeper-mcp",
+    "repository": "https://github.com/wyre-technology/keeper-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/wyre-technology/keeper-mcp:v1.0.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.wyre-technology/keeper-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "8080",
+          "description": "Public listen port for the bridge (POST /mcp, GET /health)",
+          "format": "string",
+          "name": "PORT"
+        },
+        {
+          "default": "/usr/local/bin/ksm-mcp",
+          "description": "Path to the upstream ksm-mcp binary the bridge spawns per tenant",
+          "format": "string",
+          "name": "KSM_MCP_BIN"
+        },
+        {
+          "default": "/tmp/ksm-mcp-home",
+          "description": "Writable HOME for upstream child processes",
+          "format": "string",
+          "name": "CHILD_HOME"
+        },
+        {
+          "default": "900000",
+          "description": "Idle tenant timeout before an upstream child is evicted (ms)",
+          "format": "string",
+          "name": "IDLE_EVICT_MS"
+        },
+        {
+          "default": "30000",
+          "description": "How long to wait for a spawned child to answer the MCP handshake (ms)",
+          "format": "string",
+          "name": "SPAWN_TIMEOUT_MS"
+        }
+      ],
+      "identifier": "ghcr.io/wyre-technology/keeper-mcp:v1.0.0",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "5a4aad6123",
+    "published_at": "2026-09-17T17:55:22.561146Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.wyre-technology/keeper-mcp",
+    "server_version": "1.0.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-09-17T17:55:22.561146Z"
+  },
+  "title": "Keeper Secrets Manager",
+  "type": "mcp_server",
+  "version": "1.0.0"
+}

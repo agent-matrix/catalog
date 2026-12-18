@@ -1,0 +1,94 @@
+{
+  "description": "MikroTik RouterOS over the binary API, addressing rules by real .id not list position.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:59+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-StefanKnol-mikrotik-mcp.stdio.0c1e72cb3d",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/StefanKnol/mikrotik-mcp",
+    "homepage": "https://github.com/StefanKnol/mikrotik-mcp",
+    "repository": "https://github.com/StefanKnol/mikrotik-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "mikrotik-mcp==0.3.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.StefanKnol/mikrotik-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "IP address or hostname of the router, e.g. 192.168.88.1",
+          "format": "string",
+          "isRequired": true,
+          "name": "MIKROTIK_HOST"
+        },
+        {
+          "description": "RouterOS user. Use a dedicated account rather than admin; its group must carry the `api` policy, and a group without it is rejected with the same error as a wrong password.",
+          "format": "string",
+          "isRequired": true,
+          "name": "MIKROTIK_USERNAME"
+        },
+        {
+          "description": "Password for that user.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "MIKROTIK_PASSWORD"
+        },
+        {
+          "description": "API port: 8729 for api-ssl (default), 8728 for plaintext.",
+          "format": "number",
+          "name": "MIKROTIK_PORT"
+        },
+        {
+          "description": "Use the TLS API. Defaults to true; turning it off sends the router password over the network in the clear.",
+          "format": "boolean",
+          "name": "MIKROTIK_TLS"
+        },
+        {
+          "description": "SHA-256 of the router certificate. MikroTik's API-SSL certificate is self-signed, so pinning this is what makes the connection authenticated rather than merely encrypted.",
+          "format": "string",
+          "name": "MIKROTIK_TLS_FINGERPRINT"
+        },
+        {
+          "description": "Connection timeout in seconds. Defaults to 10.",
+          "format": "number",
+          "name": "MIKROTIK_TIMEOUT"
+        }
+      ],
+      "identifier": "mikrotik-mcp",
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.3.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "0c1e72cb3d",
+    "published_at": "2026-11-12T18:45:15.645473Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.StefanKnol/mikrotik-mcp",
+    "server_version": "0.3.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-12T18:45:15.645473Z"
+  },
+  "title": "MikroTik RouterOS",
+  "type": "mcp_server",
+  "version": "0.3.1"
+}

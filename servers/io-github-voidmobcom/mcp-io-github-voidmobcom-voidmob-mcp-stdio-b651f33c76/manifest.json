@@ -1,0 +1,90 @@
+{
+  "description": "Mobile proxies, non-VoIP SMS verifications, dedicated numbers, and global eSIMs for AI agents.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:25+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-voidmobcom-voidmob-mcp.stdio.b651f33c76",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/voidmobcom/voidmob-mcp",
+    "homepage": "https://github.com/voidmobcom/voidmob-mcp",
+    "repository": "https://github.com/voidmobcom/voidmob-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@voidmob/mcp@1.2.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.voidmobcom/voidmob-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "API key from https://dashboard.voidmob.com/developers/api-keys (vmk_live_...). Needed for real purchases; without it tools are listed but every call returns setup instructions.",
+          "format": "string",
+          "isSecret": true,
+          "name": "VOIDMOB_API_KEY",
+          "placeholder": "vmk_live_..."
+        },
+        {
+          "description": "Set to 1 to use offline mock data with a $500 play balance instead of the live API (no key needed, nothing is charged).",
+          "format": "string",
+          "name": "VOIDMOB_SANDBOX",
+          "placeholder": "1"
+        },
+        {
+          "description": "Set to 1 to hide every tool that spends money or changes anything (searches and reads stay available).",
+          "format": "boolean",
+          "name": "VOIDMOB_READ_ONLY",
+          "placeholder": "1"
+        },
+        {
+          "description": "Refuse any single purchase, renewal or top-up whose max price is above this many US cents (e.g. 2500 = $25).",
+          "format": "number",
+          "name": "VOIDMOB_MAX_ORDER_CENTS",
+          "placeholder": "2500"
+        },
+        {
+          "description": "Spend cap in US cents for this server process (a per-session safety net, not an account limit); purchases that would exceed it, and turning on auto-renew, are refused.",
+          "format": "number",
+          "name": "VOIDMOB_BUDGET_CENTS",
+          "placeholder": "5000"
+        },
+        {
+          "description": "Comma list of tool groups to load: sms, numbers, esim, proxy (account, orders and geo tools are always on). Default: all.",
+          "format": "string",
+          "name": "VOIDMOB_TOOLSETS",
+          "placeholder": "sms,esim"
+        }
+      ],
+      "identifier": "@voidmob/mcp",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.2.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "b651f33c76",
+    "published_at": "2026-10-01T11:45:37.458433Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.voidmobcom/voidmob-mcp",
+    "server_version": "1.2.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-01T11:45:37.458433Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "1.2.0"
+}

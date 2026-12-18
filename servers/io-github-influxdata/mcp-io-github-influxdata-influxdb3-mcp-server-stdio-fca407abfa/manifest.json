@@ -1,0 +1,104 @@
+{
+  "description": "Official InfluxDB 3 MCP server: query, write and manage Core, Enterprise and Cloud databases.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:28+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-influxdata-influxdb3-mcp-server.stdio.fca407abfa",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/influxdata/influxdb3_mcp_server",
+    "homepage": "https://github.com/influxdata/influxdb3_mcp_server",
+    "repository": "https://github.com/influxdata/influxdb3_mcp_server"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@influxdata/influxdb3-mcp-server@2.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.influxdata/influxdb3-mcp-server",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "choices": [
+            "core",
+            "enterprise",
+            "cloud-serverless",
+            "cloud-dedicated",
+            "clustered"
+          ],
+          "description": "InfluxDB edition or service; use its runtime configuration value.",
+          "format": "string",
+          "isRequired": true,
+          "name": "INFLUX_DB_PRODUCT_TYPE"
+        },
+        {
+          "description": "Operator, admin, resource or database token. Required for Core, Enterprise and Cloud Serverless; needed for query/write on Cloud Dedicated and Clustered.",
+          "format": "string",
+          "isSecret": true,
+          "name": "INFLUX_DB_TOKEN"
+        },
+        {
+          "description": "InfluxDB URL. Required for Core, Enterprise, Cloud Serverless and Clustered; e.g. http://localhost:8181/ for Core or Enterprise.",
+          "format": "string",
+          "name": "INFLUX_DB_INSTANCE_URL"
+        },
+        {
+          "description": "Management API token for Cloud Dedicated or Clustered. Provide this or INFLUX_DB_TOKEN, or both for full functionality.",
+          "format": "string",
+          "isSecret": true,
+          "name": "INFLUX_DB_MANAGEMENT_TOKEN"
+        },
+        {
+          "description": "Account ID required when using a management token with Cloud Dedicated.",
+          "format": "string",
+          "name": "INFLUX_DB_ACCOUNT_ID"
+        },
+        {
+          "description": "Cluster ID required for Cloud Dedicated.",
+          "format": "string",
+          "name": "INFLUX_DB_CLUSTER_ID"
+        },
+        {
+          "choices": [
+            "readonly",
+            "readwrite",
+            "operator"
+          ],
+          "default": "operator",
+          "description": "Tools to expose. readonly exposes read-only tools; readwrite adds write_line_protocol; operator exposes all tools. Other values stop the server at startup.",
+          "format": "string",
+          "name": "INFLUX_MCP_TOOL_PROFILE"
+        }
+      ],
+      "identifier": "@influxdata/influxdb3-mcp-server",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "2.1.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "fca407abfa",
+    "published_at": "2026-11-30T18:05:16.827579Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.influxdata/influxdb3-mcp-server",
+    "server_version": "2.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-30T18:05:16.827579Z"
+  },
+  "title": "InfluxDB 3",
+  "type": "mcp_server",
+  "version": "2.1.0"
+}

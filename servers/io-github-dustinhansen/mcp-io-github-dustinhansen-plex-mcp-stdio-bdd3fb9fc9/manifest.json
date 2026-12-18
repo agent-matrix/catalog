@@ -1,0 +1,101 @@
+{
+  "description": "Full-library Plex access for AI agents: watched state, all-user watch history, safe curation writes.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:04+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-dustinhansen-plex-mcp.stdio.bdd3fb9fc9",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/dustinhansen/plex-mcp",
+    "homepage": "https://github.com/dustinhansen/plex-mcp",
+    "repository": "https://github.com/dustinhansen/plex-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Publish the MCP port on loopback only",
+            "name": "--publish",
+            "type": "named",
+            "value": "127.0.0.1:8627:8627"
+          },
+          "ghcr.io/dustinhansen/plex-mcp:v0.12.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.dustinhansen/plex-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Plex server base URL, e.g. http://<plex-host>:32400 (`npx @dustinhansen/plex-mcp login` prints it)",
+          "isRequired": true,
+          "name": "PLEX_URL"
+        },
+        {
+          "description": "Owner/admin X-Plex-Token (run `npx @dustinhansen/plex-mcp login`)",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "PLEX_TOKEN"
+        },
+        {
+          "description": "The endpoint's only credential: a long random string in the URL path, e.g. from `openssl rand -hex 32`",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "PLEX_MCP_PATH_SECRET"
+        },
+        {
+          "description": "Set to 1 to enable play-to-client tools",
+          "name": "PLEX_ALLOW_PLAYBACK"
+        },
+        {
+          "description": "Set to 1 to register no write or playback tools",
+          "name": "PLEX_READ_ONLY"
+        },
+        {
+          "description": "Optional Tautulli base URL",
+          "name": "TAUTULLI_URL"
+        },
+        {
+          "description": "Optional Tautulli API key",
+          "isSecret": true,
+          "name": "TAUTULLI_API_KEY"
+        }
+      ],
+      "identifier": "ghcr.io/dustinhansen/plex-mcp:v0.12.0",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Publish the MCP port on loopback only",
+          "name": "--publish",
+          "type": "named",
+          "value": "127.0.0.1:8627:8627"
+        }
+      ],
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:8627/{PLEX_MCP_PATH_SECRET}/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "bdd3fb9fc9",
+    "published_at": "2026-12-10T06:30:28.168269Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.dustinhansen/plex-mcp",
+    "server_version": "0.12.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-10T06:30:28.168269Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "0.12.0"
+}

@@ -1,0 +1,98 @@
+{
+  "description": "Argo CD MCP server (MCP 2026-07-28): status, sync, rollback, drift, AppSets; writes or read-only",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:24+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-vish288-mcp-argocd.stdio.0b53bee9cf",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/vish288/mcp-argocd",
+    "homepage": "https://github.com/vish288/mcp-argocd",
+    "repository": "https://github.com/vish288/mcp-argocd"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "mcp-argocd==0.10.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.vish288/mcp-argocd",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Argo CD bearer token (also accepts ARGOCD_AUTH_TOKEN or ARGOCD_API_TOKEN)",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "ARGOCD_TOKEN"
+        },
+        {
+          "description": "Argo CD base URL including any path prefix (e.g. https://argocd.example.com)",
+          "format": "string",
+          "isRequired": true,
+          "name": "ARGOCD_URL"
+        },
+        {
+          "description": "Alias for MCP_READ_ONLY. Any value other than false/0/no/off/empty locks the server read-only; --read-only can only raise the lock",
+          "format": "string",
+          "name": "ARGOCD_READ_ONLY"
+        },
+        {
+          "description": "Locks the server read-only: write tools and write-workflow prompts are not listed and nothing lifts the lock at runtime. Shared name across the mcp-* servers; set it in the deployer's env",
+          "format": "string",
+          "name": "MCP_READ_ONLY"
+        },
+        {
+          "description": "Comma list of tool groups to expose (apps, appsets, admin); unset or 'all' lists every tool. Shrinks tools/list for clients with a tool budget; MCP_READ_ONLY still applies after the selection",
+          "format": "string",
+          "name": "MCP_TOOLSETS"
+        },
+        {
+          "description": "Comma list of tool names to expose, exactly as in tools/list (e.g. argocd_get_application,argocd_list_applications); unset lists every tool the toolsets allow. Applied after MCP_TOOLSETS; unknown names exit 2",
+          "format": "string",
+          "name": "MCP_TOOLS"
+        },
+        {
+          "description": "Comma list of tool names to hide, exactly as in tools/list; applied after MCP_TOOLSETS and MCP_TOOLS. Unknown names, or a selection that leaves no tools, exit 2",
+          "format": "string",
+          "name": "MCP_EXCLUDE_TOOLS"
+        },
+        {
+          "description": "Bearer token (min 16 chars) required to bind an HTTP transport to a non-loopback host; clients send it as 'Authorization: Bearer <token>'",
+          "format": "string",
+          "isSecret": true,
+          "name": "ARGOCD_HTTP_BEARER_TOKEN"
+        }
+      ],
+      "identifier": "mcp-argocd",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.10.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "0b53bee9cf",
+    "published_at": "2026-12-02T02:20:57.243809Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.vish288/mcp-argocd",
+    "server_version": "0.10.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-02T02:20:57.243809Z"
+  },
+  "title": "Argo CD",
+  "type": "mcp_server",
+  "version": "0.10.0"
+}

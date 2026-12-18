@@ -1,0 +1,91 @@
+{
+  "description": "Prototype: nine read-only FHIR R4 tools, per-patient grants and HMAC audit. Synthetic data only.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:09+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-tanya-ok-hipaa-fhir-mcp.stdio.c5f30eb668",
+  "lifecycle": {
+    "reason": "Missing required package metadata (runtimeHint not provided and registryType='mcpb' not in the inference table)",
+    "status": "disabled"
+  },
+  "links": {
+    "documentation": "https://github.com/tanya-ok/hipaa-fhir-mcp",
+    "homepage": "https://github.com/tanya-ok/hipaa-fhir-mcp",
+    "repository": "https://github.com/tanya-ok/hipaa-fhir-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.tanya-ok/hipaa-fhir-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "64 hex characters used to HMAC patient ids in audit records",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "AUDIT_HMAC_KEY"
+        },
+        {
+          "default": "https://r4.smarthealthit.org",
+          "description": "FHIR R4 base URL; defaults to the public synthetic SMART sandbox",
+          "name": "FHIR_BASE_URL"
+        },
+        {
+          "default": "mcp-client-local",
+          "description": "Operator label written into audit records, not an authenticated identity",
+          "name": "CALLER_IDENTITY"
+        },
+        {
+          "description": "SMART Backend Services client id; set with SMART_KEY_ID and SMART_PRIVATE_KEY_FILE",
+          "name": "SMART_CLIENT_ID"
+        },
+        {
+          "description": "kid of the registered public key",
+          "name": "SMART_KEY_ID"
+        },
+        {
+          "description": "Absolute path to a PEM private key, RSA 2048+ or EC P-384, mode 600",
+          "name": "SMART_PRIVATE_KEY_FILE"
+        },
+        {
+          "description": "Absolute path to the JSON patient policy (principal, patients, tools); every tool call is denied when empty",
+          "name": "PATIENT_POLICY_FILE"
+        },
+        {
+          "description": "Local fixture identity matched against the policy, not an authenticated caller; every tool call is denied when empty",
+          "name": "LOCAL_SYNTHETIC_PRINCIPAL"
+        },
+        {
+          "description": "Optional absolute path for the audit file sink; stderr when empty",
+          "name": "AUDIT_LOG_FILE"
+        }
+      ],
+      "fileSha256": "e5de9606c144276a8a92acb1a28be6a2ba9bee990c6ac05fa35acaa60426cbeb",
+      "identifier": "https://github.com/tanya-ok/hipaa-fhir-mcp/releases/download/v0.7.0/hipaa-fhir-mcp-0.7.0.mcpb",
+      "registryType": "mcpb",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "c5f30eb668",
+    "published_at": "2026-11-25T11:05:53.858273Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.tanya-ok/hipaa-fhir-mcp",
+    "server_version": "0.7.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-25T11:05:53.858273Z"
+  },
+  "title": "HIPAA FHIR MCP (prototype)",
+  "type": "mcp_server",
+  "version": "0.7.0"
+}

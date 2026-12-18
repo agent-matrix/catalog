@@ -1,0 +1,90 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "docker.io/stickerdaniel/linkedin-mcp-server:4.33.0"
+      }
+    }
+  ],
+  "description": "Access LinkedIn profiles, companies, jobs and messages through your own logged-in browser session.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:06+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/stickerdaniel/linkedin-mcp-server",
+  "id": "tool.io-github-stickerdaniel-linkedin-mcp-server.9b81682833",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/stickerdaniel/linkedin-mcp-server",
+    "homepage": "https://github.com/stickerdaniel/linkedin-mcp-server",
+    "repository": "https://github.com/stickerdaniel/linkedin-mcp-server"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Access LinkedIn profiles, companies, jobs and messages through your own logged-in browser session.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.stickerdaniel/linkedin-mcp-server",
+      "request_type": "POST",
+      "url": "https://github.com/stickerdaniel/linkedin-mcp-server"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Persist the LinkedIn session outside the container. Without this mount every run starts logged out.",
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{session_dir}:/home/pwuser/.linkedin-mcp",
+            "variables": {
+              "session_dir": {
+                "description": "Absolute path on the host holding the session, such as /Users/you/.linkedin-mcp. Create it before the first run; the container writes as its own user. A leading ~ is not expanded here and Docker refuses it as a mount source.",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "docker.io/stickerdaniel/linkedin-mcp-server:4.33.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.stickerdaniel/linkedin-mcp-server",
+  "provenance": {
+    "identity_key": "82e9eaf495",
+    "promoted_from": "mcp.io-github-stickerdaniel-linkedin-mcp-server.stdio.82e9eaf495",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.stickerdaniel/linkedin-mcp-server",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-stickerdaniel-linkedin-mcp-server.stdio.82e9eaf495",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/stickerdaniel/linkedin-mcp-server",
+  "summary": "Access LinkedIn profiles, companies, jobs and messages through your own logged-in browser session.",
+  "tags": [
+    "access",
+    "companies",
+    "jobs",
+    "linkedin",
+    "messages",
+    "profiles",
+    "through"
+  ],
+  "title": "MCP Server for LinkedIn",
+  "type": "tool",
+  "version": "4.33.0"
+}

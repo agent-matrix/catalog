@@ -1,0 +1,93 @@
+{
+  "description": "Wraps a database MCP server: reads pass, writes wait for a supervisor to approve them.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:36+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-hibira-mcp-approval-gate.stdio.5d929ea387",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/hibira-io/mcp-approval-gate",
+    "homepage": "https://github.com/hibira-io/mcp-approval-gate",
+    "repository": "https://github.com/hibira-io/mcp-approval-gate"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@hibira-io/mcp-approval-gate@0.2.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.hibira/mcp-approval-gate",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "The database MCP server to wrap, e.g. npx -y @bytebase/dbhub --transport stdio --dsn postgres://user:pass@host/db",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "GATE_COMMAND"
+        },
+        {
+          "description": "Hibira app ID (hibira.io portal)",
+          "isRequired": true,
+          "name": "HIBIRA_APP_ID"
+        },
+        {
+          "description": "Hibira app key",
+          "isRequired": true,
+          "name": "HIBIRA_KEY"
+        },
+        {
+          "description": "Hibira app secret",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "HIBIRA_SECRET"
+        },
+        {
+          "description": "The database's name on the approval page",
+          "name": "GATE_LABEL"
+        },
+        {
+          "description": "Comma-separated push interests that receive approval requests",
+          "name": "GATE_PUSH_INTERESTS"
+        },
+        {
+          "choices": [
+            "writes",
+            "all",
+            "none"
+          ],
+          "default": "writes",
+          "description": "writes (default), all or none",
+          "name": "GATE_MODE"
+        }
+      ],
+      "identifier": "@hibira-io/mcp-approval-gate",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.2.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "5d929ea387",
+    "published_at": "2026-11-12T13:53:12.460394Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.hibira/mcp-approval-gate",
+    "server_version": "0.2.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-12T13:53:12.460394Z"
+  },
+  "title": "Approval gate for databases",
+  "type": "mcp_server",
+  "version": "0.2.0"
+}

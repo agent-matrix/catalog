@@ -1,0 +1,107 @@
+{
+  "description": "Pre-flight query cost and result-size guardrails for AI agents on BigQuery, Snowflake, Databricks",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:53+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-mcpsmiths-cost-guard-mcp.stdio.4a33241644",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/mcpsmiths/cost-guard-mcp",
+    "homepage": "https://github.com/mcpsmiths/cost-guard-mcp",
+    "repository": "https://github.com/mcpsmiths/cost-guard-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "cost-guard-mcp==0.3.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.mcpsmiths/cost-guard-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "BigQuery: path to a service-account key file (Application Default Credentials). Required to use the bigquery engine.",
+          "isSecret": true,
+          "name": "GOOGLE_APPLICATION_CREDENTIALS"
+        },
+        {
+          "description": "Snowflake: account identifier. Required to use the snowflake engine.",
+          "name": "SNOWFLAKE_ACCOUNT"
+        },
+        {
+          "description": "Snowflake: username. Required to use the snowflake engine.",
+          "name": "SNOWFLAKE_USER"
+        },
+        {
+          "description": "Snowflake: role to assume. Required to use the snowflake engine; has no default and must never be ACCOUNTADMIN.",
+          "name": "SNOWFLAKE_ROLE"
+        },
+        {
+          "description": "Snowflake: path to an RSA private key file for key-pair auth (preferred over SNOWFLAKE_PASSWORD). Either this or SNOWFLAKE_PASSWORD is required to use the snowflake engine.",
+          "isSecret": true,
+          "name": "SNOWFLAKE_PRIVATE_KEY_PATH"
+        },
+        {
+          "description": "Snowflake: passphrase for an encrypted SNOWFLAKE_PRIVATE_KEY_PATH key file, if the key is encrypted.",
+          "isSecret": true,
+          "name": "SNOWFLAKE_PRIVATE_KEY_PASSPHRASE"
+        },
+        {
+          "description": "Snowflake: password (discouraged; prefer SNOWFLAKE_PRIVATE_KEY_PATH). Either this or SNOWFLAKE_PRIVATE_KEY_PATH is required to use the snowflake engine.",
+          "isSecret": true,
+          "name": "SNOWFLAKE_PASSWORD"
+        },
+        {
+          "description": "Databricks: SQL warehouse server hostname (e.g. my-workspace.cloud.databricks.com, no scheme, no trailing slash). Required to use the databricks engine.",
+          "name": "DATABRICKS_SERVER_HOSTNAME"
+        },
+        {
+          "description": "Databricks: SQL warehouse HTTP path (from the warehouse's Connection Details tab, e.g. /sql/1.0/warehouses/<warehouse-id>). Required to use the databricks engine.",
+          "name": "DATABRICKS_HTTP_PATH"
+        },
+        {
+          "description": "Databricks: personal access token (simplest auth option). Either this or DATABRICKS_CLIENT_ID + DATABRICKS_CLIENT_SECRET is required to use the databricks engine.",
+          "isSecret": true,
+          "name": "DATABRICKS_TOKEN"
+        },
+        {
+          "description": "Databricks: OAuth machine-to-machine service-principal client ID (preferred for automated use). Requires DATABRICKS_CLIENT_SECRET as well.",
+          "name": "DATABRICKS_CLIENT_ID"
+        },
+        {
+          "description": "Databricks: OAuth machine-to-machine service-principal client secret. Requires DATABRICKS_CLIENT_ID as well.",
+          "isSecret": true,
+          "name": "DATABRICKS_CLIENT_SECRET"
+        }
+      ],
+      "identifier": "cost-guard-mcp",
+      "registryType": "pypi",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.3.2"
+    }
+  ],
+  "provenance": {
+    "identity_key": "4a33241644",
+    "published_at": "2026-09-28T11:38:05.233048Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.mcpsmiths/cost-guard-mcp",
+    "server_version": "0.3.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-09-28T11:38:05.233048Z"
+  },
+  "title": "Cost Guard MCP",
+  "type": "mcp_server",
+  "version": "0.3.2"
+}

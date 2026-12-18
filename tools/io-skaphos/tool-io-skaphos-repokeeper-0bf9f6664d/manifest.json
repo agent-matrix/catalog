@@ -1,0 +1,96 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/skaphos/repokeeper:2.1.1"
+      }
+    }
+  ],
+  "description": "Inventory, drift reporting and sync planning for a multi-repo Git workspace. Read and write tools.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:39+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/skaphos/repokeeper",
+  "id": "tool.io-skaphos-repokeeper.0bf9f6664d",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/skaphos/repokeeper",
+    "homepage": "https://github.com/skaphos/repokeeper",
+    "repository": "https://github.com/skaphos/repokeeper"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Inventory, drift reporting and sync planning for a multi-repo Git workspace. Read and write tools.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.skaphos/repokeeper",
+      "request_type": "POST",
+      "url": "https://github.com/skaphos/repokeeper"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Keep stdin open. The server speaks MCP over stdio, so the container must not detach.",
+            "isRequired": true,
+            "name": "-i",
+            "type": "named"
+          },
+          {
+            "description": "Remove the container on exit. The server holds no state of its own; the workspace on the host is the state.",
+            "isRequired": true,
+            "name": "--rm",
+            "type": "named"
+          },
+          {
+            "description": "Bind-mount the workspace at its IDENTICAL host path, read-only by default -- for example /home/me/work/skaphos:/home/me/work/skaphos:ro. RepoKeeper's registry records absolute host paths, so a mount at any other path makes every entry miss and the inventory reports every repository as missing. There is no path remapping. Drop the :ro suffix to enable the write tools, and add --user \"$(id -u):$(id -g)\" so files are created with your ownership.",
+            "format": "string",
+            "isRequired": true,
+            "name": "-v",
+            "placeholder": "/abs/path/to/workspace:/abs/path/to/workspace:ro",
+            "type": "named"
+          },
+          "ghcr.io/skaphos/repokeeper:2.1.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.skaphos/repokeeper",
+  "provenance": {
+    "identity_key": "d2050bf3b4",
+    "promoted_from": "mcp.io-skaphos-repokeeper.stdio.d2050bf3b4",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.skaphos/repokeeper",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-skaphos-repokeeper.stdio.d2050bf3b4",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/skaphos/repokeeper",
+  "summary": "Inventory, drift reporting and sync planning for a multi-repo Git workspace. Read and write tools.",
+  "tags": [
+    "drift",
+    "inventory",
+    "multi",
+    "planning",
+    "repokeeper",
+    "reporting",
+    "sync"
+  ],
+  "title": "Repokeeper",
+  "type": "tool",
+  "version": "2.1.1"
+}

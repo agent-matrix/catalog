@@ -1,0 +1,122 @@
+{
+  "description": "Manage a Ubiquiti UniFi network: devices, clients, WiFi, firewall and VPN. Read-only by default.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:50+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-mattoddie-unifi-mcp.stdio.8bc8d746d0",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/mattoddie/unifi-mcp",
+    "homepage": "https://github.com/mattoddie/unifi-mcp",
+    "repository": "https://github.com/mattoddie/unifi-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/mattoddie/unifi-mcp:0.10.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.mattoddie/unifi-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "The image serves HTTP by default; this runs it over stdio.",
+          "name": "MCP_TRANSPORT",
+          "value": "stdio"
+        },
+        {
+          "description": "Address of your UniFi console. For a legacy self-hosted Network application, include the port.",
+          "isRequired": true,
+          "name": "UNIFI_URL",
+          "placeholder": "https://192.168.1.1"
+        },
+        {
+          "description": "API key from UniFi Network \u2192 Settings \u2192 Control Plane \u2192 Integrations. Or use a username and password.",
+          "isSecret": true,
+          "name": "UNIFI_API_KEY"
+        },
+        {
+          "description": "A local (not Ubiquiti cloud) account, used instead of an API key. Required for legacy controllers.",
+          "name": "UNIFI_USERNAME"
+        },
+        {
+          "description": "The local account's password, used with the username.",
+          "isSecret": true,
+          "name": "UNIFI_PASSWORD"
+        },
+        {
+          "description": "Recommended for an https controller with a self-signed certificate: its SHA-256 fingerprint, to pin it.",
+          "name": "UNIFI_TLS_FINGERPRINT",
+          "placeholder": "AA:BB:CC:\u2026"
+        },
+        {
+          "description": "Leave empty when you set a fingerprint. true: publicly trusted certificate. false: skip the check (insecure).",
+          "format": "boolean",
+          "name": "UNIFI_VERIFY_SSL"
+        },
+        {
+          "default": "default",
+          "description": "The site's short name, used when a request doesn't name a site.",
+          "name": "UNIFI_SITE"
+        },
+        {
+          "default": "false",
+          "description": "Allow changes: restart devices, block clients, edit WiFi, firewall and networks. Off means read-only.",
+          "format": "boolean",
+          "name": "UNIFI_ALLOW_WRITES"
+        },
+        {
+          "default": "false",
+          "description": "Also allow deleting configuration and forgetting clients. Needs UNIFI_ALLOW_WRITES.",
+          "format": "boolean",
+          "name": "UNIFI_ALLOW_DELETES"
+        },
+        {
+          "default": "false",
+          "description": "Allow unredacted passwords and keys (include_secrets) and the WiFi QR tool. Off keeps all output redacted.",
+          "format": "boolean",
+          "name": "UNIFI_ALLOW_SECRETS"
+        },
+        {
+          "description": "Optional comma-separated list to expose fewer tools, e.g. overview,devices,clients. Empty means all except raw, which has to be listed by name.",
+          "name": "UNIFI_TOOLSETS"
+        },
+        {
+          "description": "Optional comma-separated API path prefixes, e.g. /api/s/default/stat, that limit the raw API tool (toolset raw) to those paths. Empty allows any path.",
+          "name": "UNIFI_RAW_ALLOWED_PATHS"
+        },
+        {
+          "description": "Set to stderr to log every change the assistant makes or previews as JSON lines. Off when empty.",
+          "name": "UNIFI_AUDIT_LOG"
+        }
+      ],
+      "identifier": "ghcr.io/mattoddie/unifi-mcp:0.10.0",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "8bc8d746d0",
+    "published_at": "2026-11-29T07:29:08.63641Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.mattoddie/unifi-mcp",
+    "server_version": "0.10.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-29T07:29:08.63641Z"
+  },
+  "title": "UniFi",
+  "type": "mcp_server",
+  "version": "0.10.0"
+}

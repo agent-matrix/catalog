@@ -1,0 +1,108 @@
+{
+  "description": "State-aware agentic memory engine with tiered HNSW, multi-hop KG, supersession, and skill memory.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:32+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-jersobh-epochdb.stdio.2f9a921c50",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/jersobh/epochdb",
+    "homepage": "https://github.com/jersobh/epochdb",
+    "repository": "https://github.com/jersobh/epochdb"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          {
+            "name": "--from",
+            "type": "named",
+            "value": "epochdb[mcp,embeddings,extraction]"
+          },
+          {
+            "type": "positional",
+            "value": "epochdb-mcp"
+          },
+          "epochdb==1.15.5"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.jersobh/epochdb",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Directory path where EpochDB stores hot/cold tiers, WAL, and knowledge graph files (defaults to ./.epochdb_data).",
+          "name": "EPOCHDB_STORAGE_DIR"
+        },
+        {
+          "description": "Embedding model name or provider prefix (defaults to jersobh/epochdb-embed; also supports openai:, google:, ollama:).",
+          "name": "EMBEDDING_MODEL"
+        },
+        {
+          "description": "Embedding vector dimension matching EMBEDDING_MODEL (defaults to 384).",
+          "name": "EMBEDDING_DIM"
+        },
+        {
+          "description": "Triple extraction model (defaults to jersobh/epochdb-extractor; also supports local, google:, openai:, hf:).",
+          "name": "EPOCHDB_EXTRACTION_MODEL"
+        },
+        {
+          "description": "Optional tenant ID for physically isolated multi-tenant storage.",
+          "name": "EPOCHDB_TENANT"
+        },
+        {
+          "description": "Optional logical namespace to scope memory reads and writes.",
+          "name": "EPOCHDB_NAMESPACE"
+        },
+        {
+          "description": "Optional OpenAI API key when using openai: embedding or extraction models.",
+          "isSecret": true,
+          "name": "OPENAI_API_KEY"
+        },
+        {
+          "description": "Optional Google Gemini API key when using google: embedding or extraction models.",
+          "isSecret": true,
+          "name": "GEMINI_API_KEY"
+        }
+      ],
+      "identifier": "epochdb",
+      "registryType": "pypi",
+      "runtimeArguments": [
+        {
+          "name": "--from",
+          "type": "named",
+          "value": "epochdb[mcp,embeddings,extraction]"
+        },
+        {
+          "type": "positional",
+          "value": "epochdb-mcp"
+        }
+      ],
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.15.5"
+    }
+  ],
+  "provenance": {
+    "identity_key": "2f9a921c50",
+    "published_at": "2026-12-15T17:59:59.861968Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.jersobh/epochdb",
+    "server_version": "1.15.5",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-15T17:59:59.861968Z"
+  },
+  "title": "EpochDB \u2014 Agentic Memory Engine",
+  "type": "mcp_server",
+  "version": "1.15.5"
+}

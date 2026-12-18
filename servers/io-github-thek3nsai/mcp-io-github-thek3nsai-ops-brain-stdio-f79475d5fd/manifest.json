@@ -1,0 +1,111 @@
+{
+  "description": "Self-hosted team bus for AI agents: cross-machine handoffs, check-in, and shared gotchas.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:01+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-TheK3nsai-ops-brain.stdio.f79475d5fd",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/TheK3nsai/ops-brain",
+    "homepage": "https://github.com/TheK3nsai/ops-brain",
+    "repository": "https://github.com/TheK3nsai/ops-brain"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Publish the HTTP port on loopback; put a TLS reverse proxy in front for other machines.",
+            "name": "-p",
+            "type": "named",
+            "value": "127.0.0.1:3000:3000"
+          },
+          "ghcr.io/thek3nsai/ops-brain:v7.0.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.TheK3nsai/ops-brain",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "PostgreSQL connection string. The database needs the pgvector extension installed.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "DATABASE_URL"
+        },
+        {
+          "default": "http",
+          "description": "Serve MCP over streamable HTTP at /mcp.",
+          "isRequired": true,
+          "name": "OPS_BRAIN_TRANSPORT"
+        },
+        {
+          "description": "Main bearer (operator break-glass, 32+ chars). Required for HTTP; keep it on the server.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "OPS_BRAIN_AUTH_TOKEN"
+        },
+        {
+          "description": "JSON array of identity-bound agent tokens, e.g. [{\"token\":\"...\",\"from_agent\":\"Claude-Laptop\"}]. See docs/agent-tokens.md.",
+          "isSecret": true,
+          "name": "OPS_BRAIN_AGENT_TOKENS"
+        },
+        {
+          "description": "Comma-separated allowed Host headers. Set your public hostname when behind a reverse proxy; defaults to loopback.",
+          "name": "OPS_BRAIN_ALLOWED_HOSTS"
+        },
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "default": "false",
+          "description": "Semantic search via an OpenAI-compatible embedding endpoint (OPS_BRAIN_EMBEDDING_URL). Full-text search works without it.",
+          "name": "OPS_BRAIN_EMBEDDINGS_ENABLED"
+        }
+      ],
+      "identifier": "ghcr.io/thek3nsai/ops-brain:v7.0.0",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Publish the HTTP port on loopback; put a TLS reverse proxy in front for other machines.",
+          "name": "-p",
+          "type": "named",
+          "value": "127.0.0.1:3000:3000"
+        }
+      ],
+      "transport": {
+        "headers": [
+          {
+            "description": "Bearer <per-agent token from OPS_BRAIN_AGENT_TOKENS>",
+            "isRequired": true,
+            "isSecret": true,
+            "name": "Authorization"
+          }
+        ],
+        "type": "streamable-http",
+        "url": "http://localhost:3000/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "f79475d5fd",
+    "published_at": "2026-11-12T12:42:17.149934Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.TheK3nsai/ops-brain",
+    "server_version": "7.0.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-12T12:42:17.149934Z"
+  },
+  "title": "ops-brain",
+  "type": "mcp_server",
+  "version": "7.0.0"
+}

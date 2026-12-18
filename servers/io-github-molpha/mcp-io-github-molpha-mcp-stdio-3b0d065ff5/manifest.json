@@ -1,0 +1,178 @@
+{
+  "description": "Lets AI agents fetch signed Molpha oracle data, publish it on Solana, and build verifier calldata.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:00+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-molpha-mcp.stdio.3b0d065ff5",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/molpha/mcp",
+    "homepage": "https://github.com/molpha/mcp",
+    "repository": "https://github.com/molpha/mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@molpha/mcp@0.2.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.molpha/mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "choices": [
+            "memory",
+            "keychain",
+            "none"
+          ],
+          "description": "Signing backend: memory (local keypair), keychain (Privy / Turnkey), or none. Leave unset with no keypair for a read-only server that cannot sign or spend.",
+          "name": "SIGNER_BACKEND"
+        },
+        {
+          "description": "Path to a Solana JSON keypair file. Required when SIGNER_BACKEND=memory.",
+          "format": "filepath",
+          "name": "OWNER_KEYPAIR"
+        },
+        {
+          "choices": [
+            "privy",
+            "turnkey"
+          ],
+          "description": "Keychain provider: privy or turnkey. Required when SIGNER_BACKEND=keychain.",
+          "name": "KEYCHAIN_BACKEND"
+        },
+        {
+          "description": "Privy app ID. Required for KEYCHAIN_BACKEND=privy.",
+          "isSecret": true,
+          "name": "PRIVY_APP_ID"
+        },
+        {
+          "description": "Privy app secret. Required for KEYCHAIN_BACKEND=privy.",
+          "isSecret": true,
+          "name": "PRIVY_APP_SECRET"
+        },
+        {
+          "description": "Privy wallet ID. Required for KEYCHAIN_BACKEND=privy.",
+          "isSecret": true,
+          "name": "PRIVY_WALLET_ID"
+        },
+        {
+          "description": "Solana address for the Privy wallet.",
+          "name": "PRIVY_WALLET_ADDRESS"
+        },
+        {
+          "description": "Turnkey API public key. Required for KEYCHAIN_BACKEND=turnkey.",
+          "isSecret": true,
+          "name": "TURNKEY_API_PUBLIC_KEY"
+        },
+        {
+          "description": "Turnkey API private key. Required for KEYCHAIN_BACKEND=turnkey.",
+          "isSecret": true,
+          "name": "TURNKEY_API_PRIVATE_KEY"
+        },
+        {
+          "description": "Turnkey organization ID. Required for KEYCHAIN_BACKEND=turnkey.",
+          "isSecret": true,
+          "name": "TURNKEY_ORGANIZATION_ID"
+        },
+        {
+          "description": "Solana address for the Turnkey wallet.",
+          "name": "TURNKEY_WALLET_ADDRESS"
+        },
+        {
+          "default": "https://api.devnet.solana.com",
+          "description": "Solana RPC endpoint.",
+          "name": "SOLANA_RPC"
+        },
+        {
+          "description": "Comma-separated Molpha gateway URLs. Leave empty to use the SDK default.",
+          "name": "GATEWAY_ENDPOINTS"
+        },
+        {
+          "description": "Comma-separated base58 gateway authorities, one per GATEWAY_ENDPOINTS entry in the same order. Bound into request signatures; required for gateways that do not serve GET /v1/info.",
+          "name": "GATEWAY_AUTHORITIES"
+        },
+        {
+          "default": "evm-sepolia",
+          "description": "Comma-separated EVM verifier networks.",
+          "name": "MOLPHA_EVM_NETWORKS"
+        },
+        {
+          "default": "starknet-sepolia",
+          "description": "Comma-separated Starknet verifier networks.",
+          "name": "MOLPHA_STARKNET_NETWORKS"
+        },
+        {
+          "default": "true",
+          "description": "Preview all write and spend operations without submitting them. While true, a tool call cannot turn it off.",
+          "format": "boolean",
+          "name": "MOLPHA_DRY_RUN"
+        },
+        {
+          "default": "100",
+          "description": "Process-local daily Solana submit cap.",
+          "format": "number",
+          "name": "MOLPHA_MAX_EXECUTES_PER_DAY"
+        },
+        {
+          "default": "1",
+          "description": "Refuse to pay for an x402 round priced above this amount (decimal USDC).",
+          "name": "MOLPHA_X402_MAX_PRICE_USDC"
+        },
+        {
+          "default": "10",
+          "description": "Process-local daily cap on USDC signed for x402 rounds (decimal USDC).",
+          "name": "MOLPHA_X402_MAX_SPEND_PER_DAY_USDC"
+        },
+        {
+          "description": "Hex private key of the EVM wallet that pays paywalled sources. Never printed or returned by a tool. Source payment stays off without it.",
+          "isSecret": true,
+          "name": "MOLPHA_SOURCE_PAYER_KEY"
+        },
+        {
+          "description": "Comma-separated CAIP-2 EVM networks a source may be paid on, e.g. eip155:84532 (Base Sepolia). Empty keeps source payment off, even with a payer key.",
+          "name": "MOLPHA_SOURCE_PAYMENT_NETWORKS"
+        },
+        {
+          "default": "0.25",
+          "description": "Refuse a round whose worst case (price per fetch \u00d7 the nodes that may fetch) exceeds this (decimal USDC).",
+          "name": "MOLPHA_SOURCE_MAX_PER_ROUND_USDC"
+        },
+        {
+          "default": "1",
+          "description": "Process-local daily cap on USDC committed to paying sources (decimal USDC).",
+          "name": "MOLPHA_SOURCE_MAX_SPEND_PER_DAY_USDC"
+        }
+      ],
+      "identifier": "@molpha/mcp",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.2.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "3b0d065ff5",
+    "published_at": "2026-12-04T11:15:43.354037Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.molpha/mcp",
+    "server_version": "0.2.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-04T11:15:43.354037Z"
+  },
+  "title": "Molpha MCP",
+  "type": "mcp_server",
+  "version": "0.2.0"
+}

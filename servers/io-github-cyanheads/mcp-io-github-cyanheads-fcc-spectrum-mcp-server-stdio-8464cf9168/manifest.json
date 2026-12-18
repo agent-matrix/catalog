@@ -1,0 +1,120 @@
+{
+  "description": "Search FCC radio licenses, find nearby transmitter sites, and see who is licensed on a frequency.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:48+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-cyanheads-fcc-spectrum-mcp-server.stdio.8464cf9168",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/cyanheads/fcc-spectrum-mcp-server",
+    "homepage": "https://github.com/cyanheads/fcc-spectrum-mcp-server",
+    "repository": "https://github.com/cyanheads/fcc-spectrum-mcp-server"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "node",
+          "@cyanheads/fcc-spectrum-mcp-server@0.1.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.cyanheads/fcc-spectrum-mcp-server",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "127.0.0.1",
+          "description": "The hostname for the HTTP server.",
+          "format": "string",
+          "name": "MCP_HTTP_HOST"
+        },
+        {
+          "default": "3010",
+          "description": "The port to run the HTTP server on.",
+          "format": "string",
+          "name": "MCP_HTTP_PORT"
+        },
+        {
+          "default": "/mcp",
+          "description": "The endpoint path for the MCP server.",
+          "format": "string",
+          "name": "MCP_HTTP_ENDPOINT_PATH"
+        },
+        {
+          "default": "none",
+          "description": "Authentication mode to use: 'none', 'jwt', or 'oauth'.",
+          "format": "string",
+          "name": "MCP_AUTH_MODE"
+        },
+        {
+          "default": "info",
+          "description": "Sets the minimum log level for output (e.g., 'debug', 'info', 'warn').",
+          "format": "string",
+          "name": "MCP_LOG_LEVEL"
+        },
+        {
+          "default": ".mirror/fcc-uls",
+          "description": "Directory for the local ULS index generations, current.json, the ingest lock, and temp zips. A relative path resolves against the working directory, so set an absolute path.",
+          "format": "string",
+          "name": "FCC_SPECTRUM_MIRROR_DIR"
+        },
+        {
+          "default": "LMpriv,LMcomm,LMbcast,micro,cell,market,paging,coast,mdsitfs,amat",
+          "description": "Comma list of weekly ULS service groups to index, case-insensitive. Opt-in: gmrs, ship, aircr.",
+          "format": "string",
+          "name": "FCC_SPECTRUM_SERVICES"
+        },
+        {
+          "default": "true",
+          "description": "Redact individual licensees and trustee names and exclude individuals from name search. Only false/0/no/off disables it.",
+          "format": "string",
+          "name": "FCC_SPECTRUM_REDACT_INDIVIDUALS"
+        },
+        {
+          "default": "https://data.fcc.gov/download/pub/uls",
+          "description": "ULS bulk file host root, read at ingest time only.",
+          "format": "string",
+          "name": "FCC_SPECTRUM_BASE_URL"
+        }
+      ],
+      "identifier": "@cyanheads/fcc-spectrum-mcp-server",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "run"
+        },
+        {
+          "type": "positional",
+          "value": "start:http"
+        }
+      ],
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "node",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:3010/mcp"
+      },
+      "version": "0.1.2"
+    }
+  ],
+  "provenance": {
+    "identity_key": "8464cf9168",
+    "published_at": "2026-10-02T15:20:08.889125Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.cyanheads/fcc-spectrum-mcp-server",
+    "server_version": "0.1.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-02T15:20:08.889125Z"
+  },
+  "title": "fcc-spectrum-mcp-server",
+  "type": "mcp_server",
+  "version": "0.1.2"
+}

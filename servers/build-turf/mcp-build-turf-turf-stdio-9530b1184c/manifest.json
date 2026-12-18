@@ -1,0 +1,92 @@
+{
+  "description": "Self-hosted, autonomous infrastructure-as-code tool, built on OpenTofu. Proprietary; terms apply.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:18:25+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.build-turf-turf.stdio.9530b1184c",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/turfbuild/turf-mcp",
+    "homepage": "https://github.com/turfbuild/turf-mcp",
+    "repository": "https://github.com/turfbuild/turf-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/turfbuild/turf-mcp-server:v1.7.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "build.turf/turf",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "choices": [
+            "yes"
+          ],
+          "description": "Turf is proprietary software. To accept the Turf license terms (version 1.0, https://turf.build/license/v1/), run `turf license accept` or set TURF_ACCEPT_EULA=yes. Free for individuals, education and small businesses within the Community limits. Government and larger organizations need a commercial license.",
+          "isRequired": true,
+          "name": "TURF_ACCEPT_EULA"
+        },
+        {
+          "description": "The Turf engine's restate-server ingress, an http(s) URL or unix:<socket path>. The image runs no engine of its own, so a container run needs one.",
+          "isRequired": true,
+          "name": "TURF_RESTATE_URL",
+          "placeholder": "http://restate:8080"
+        },
+        {
+          "description": "Maps this server's working directory to the engine's, when the engine mounts the configurations at a different path. Set the engine's --workdir too.",
+          "format": "filepath",
+          "name": "TURF_WORKDIR"
+        },
+        {
+          "description": "Variables this server sends to the Turf engine for provider plugins, by name. Comma-separated: NAME (this server's value of it), NAME=VALUE (a fixed value) or PREFIX_* (every variable under the prefix). In a container, pass the variable itself in too (-e), or use NAME=VALUE; a path or profile names one where the engine runs. Nothing is sent unless named; PATH never is.",
+          "name": "TURF_PROVIDER_ENV",
+          "placeholder": "AWS_PROFILE"
+        },
+        {
+          "choices": [
+            "read",
+            "plan",
+            "apply",
+            "full"
+          ],
+          "default": "full",
+          "description": "Permission tier: which tools the server lists and what their arguments may do.",
+          "name": "TURF_TIER"
+        },
+        {
+          "description": "Where a browser opens the Turf console for the engine TURF_RESTATE_URL names; results then carry console_url links.",
+          "name": "TURF_CONSOLE_URL",
+          "placeholder": "http://localhost:8873"
+        }
+      ],
+      "identifier": "ghcr.io/turfbuild/turf-mcp-server:v1.7.0",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "9530b1184c",
+    "published_at": "2026-12-14T05:26:31.074284Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "build.turf/turf",
+    "server_version": "1.7.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-14T05:26:31.074284Z"
+  },
+  "title": "Turf",
+  "type": "mcp_server",
+  "version": "1.7.0"
+}

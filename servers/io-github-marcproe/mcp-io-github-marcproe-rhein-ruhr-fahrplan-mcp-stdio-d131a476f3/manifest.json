@@ -1,0 +1,68 @@
+{
+  "description": "Public transit data for the Rhein-Ruhr region: live departures, trips, disruptions, GTFS schedules.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:37+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-MarcProe-rhein-ruhr-fahrplan-mcp.stdio.d131a476f3",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/MarcProe/rhein-ruhr-fahrplan-mcp",
+    "homepage": "https://github.com/MarcProe/rhein-ruhr-fahrplan-mcp",
+    "repository": "https://github.com/MarcProe/rhein-ruhr-fahrplan-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "rhein-ruhr-fahrplan-mcp==1.2.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.MarcProe/rhein-ruhr-fahrplan-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Comma-separated GTFS agency IDs to enable the schedule database (e.g. 'nia-25'). Without it the server runs live-only; schedule tools return a configuration hint. An unfiltered import would create a ~500 MB database and is intentionally not the default.",
+          "format": "string",
+          "name": "FAHRPLAN_AGENCY_IDS"
+        },
+        {
+          "description": "Optional: filter live departures/arrivals by operator code (e.g. 'NIAG'). Empty = all operators.",
+          "format": "string",
+          "name": "FAHRPLAN_OPERATOR"
+        },
+        {
+          "description": "Optional: default start stop (DHID like 'de:05154:35739', EFA ID or unique name), available via the get_default_start tool.",
+          "format": "string",
+          "name": "FAHRPLAN_DEFAULT_START"
+        }
+      ],
+      "identifier": "rhein-ruhr-fahrplan-mcp",
+      "registryType": "pypi",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.2.2"
+    }
+  ],
+  "provenance": {
+    "identity_key": "d131a476f3",
+    "published_at": "2026-10-06T13:10:07.914458Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.MarcProe/rhein-ruhr-fahrplan-mcp",
+    "server_version": "1.2.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-06T13:10:07.914458Z"
+  },
+  "title": "Rhein-Ruhr Fahrplan MCP",
+  "type": "mcp_server",
+  "version": "1.2.2"
+}

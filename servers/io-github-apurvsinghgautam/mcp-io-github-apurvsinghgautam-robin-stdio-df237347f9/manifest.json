@@ -1,0 +1,93 @@
+{
+  "description": "Dark web OSINT over Tor: search onion engines, scrape pages, report with your own model.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:19+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-apurvsinghgautam-robin.stdio.df237347f9",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/apurvsinghgautam/robin",
+    "homepage": "https://github.com/apurvsinghgautam/robin",
+    "repository": "https://github.com/apurvsinghgautam/robin"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Keep stdin open. The stdio transport is a JSON-RPC conversation on the container's stdin and stdout.",
+            "name": "-i",
+            "type": "named"
+          },
+          {
+            "description": "Remove the container when the host disconnects. Robin keeps nothing in the container itself; saved investigations live in the volume below.",
+            "name": "--rm",
+            "type": "named"
+          },
+          {
+            "description": "Keep saved investigations in the named Docker volume robin-investigations, so they survive --rm and any Robin container that mounts the same volume, the Streamlit UI included, sees them.",
+            "name": "-v",
+            "type": "named",
+            "value": "robin-investigations:/app/investigations"
+          },
+          "docker.io/apurvsg/robin:v3.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.apurvsinghgautam/robin",
+  "packages": [
+    {
+      "identifier": "docker.io/apurvsg/robin:v3.1",
+      "packageArguments": [
+        {
+          "description": "Start the MCP server. With no command the same image serves the Streamlit UI on 8501 instead.",
+          "type": "positional",
+          "value": "mcp",
+          "valueHint": "command"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Keep stdin open. The stdio transport is a JSON-RPC conversation on the container's stdin and stdout.",
+          "name": "-i",
+          "type": "named"
+        },
+        {
+          "description": "Remove the container when the host disconnects. Robin keeps nothing in the container itself; saved investigations live in the volume below.",
+          "name": "--rm",
+          "type": "named"
+        },
+        {
+          "description": "Keep saved investigations in the named Docker volume robin-investigations, so they survive --rm and any Robin container that mounts the same volume, the Streamlit UI included, sees them.",
+          "name": "-v",
+          "type": "named",
+          "value": "robin-investigations:/app/investigations"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "df237347f9",
+    "published_at": "2026-10-03T00:20:33.226788Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.apurvsinghgautam/robin",
+    "server_version": "3.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-03T00:20:33.226788Z"
+  },
+  "title": "Robin: AI-Powered Dark Web OSINT",
+  "type": "mcp_server",
+  "version": "3.1.0"
+}

@@ -1,0 +1,89 @@
+{
+  "description": "Self-hosted Telegram Bot MCP server for rich text, media and interactive buttons.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:55+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-cyuanxv-telegram-bot-mcp-server.stdio.9a89af3f8d",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/cyuanxv/telegram-bot-mcp-server",
+    "homepage": "https://github.com/cyuanxv/telegram-bot-mcp-server",
+    "repository": "https://github.com/cyuanxv/telegram-bot-mcp-server"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@cyuanxv/telegram-bot-mcp-server@1.0.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.cyuanxv/telegram-bot-mcp-server",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Choose a strong local MCP access key. Use the same key in the Authorization header.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "MCP_API_KEY"
+        },
+        {
+          "description": "Your own Telegram Bot token. Required for real Bot operations.",
+          "isSecret": true,
+          "name": "TELEGRAM_BOT_TOKEN"
+        },
+        {
+          "description": "Your own default Telegram chat ID.",
+          "isSecret": true,
+          "name": "TELEGRAM_CHAT_ID"
+        }
+      ],
+      "identifier": "@cyuanxv/telegram-bot-mcp-server",
+      "packageArguments": [
+        {
+          "default": "3000",
+          "format": "number",
+          "isRequired": true,
+          "name": "--port",
+          "type": "named",
+          "valueHint": "port"
+        }
+      ],
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "headers": [
+          {
+            "description": "Bearer followed by the same MCP_API_KEY configured for the local server.",
+            "isRequired": true,
+            "isSecret": true,
+            "name": "Authorization"
+          }
+        ],
+        "type": "streamable-http",
+        "url": "http://127.0.0.1:{port}/api/mcp"
+      },
+      "version": "1.0.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "9a89af3f8d",
+    "published_at": "2026-10-22T13:28:21.952404Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.cyuanxv/telegram-bot-mcp-server",
+    "server_version": "1.0.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-22T13:28:21.952404Z"
+  },
+  "title": "Telegram Bot MCP Server",
+  "type": "mcp_server",
+  "version": "1.0.0"
+}

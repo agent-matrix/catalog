@@ -1,0 +1,108 @@
+{
+  "description": "Read-only MCP server for SmileBack: CSAT reviews, NPS and survey responses, contacts, and agents.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:05+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-WYRE-AI-smileback-mcp.stdio.a28d599418",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/WYRE-AI/smileback-mcp",
+    "homepage": "https://github.com/WYRE-AI/smileback-mcp",
+    "repository": "https://github.com/WYRE-AI/smileback-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/wyre-ai/smileback-mcp:v1.0.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.WYRE-AI/smileback-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "SmileBack API Client ID (Account menu > API Credentials).",
+          "format": "string",
+          "isRequired": true,
+          "name": "SMILEBACK_CLIENT_ID"
+        },
+        {
+          "description": "SmileBack API Client Secret (Account menu > API Credentials).",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "SMILEBACK_CLIENT_SECRET"
+        },
+        {
+          "description": "Email of the SmileBack user the API signs in as. Use a dedicated API user.",
+          "format": "string",
+          "isRequired": true,
+          "name": "SMILEBACK_USERNAME"
+        },
+        {
+          "description": "Native SmileBack password of that user (OAuth2 password grant).",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "SMILEBACK_PASSWORD"
+        },
+        {
+          "default": "us",
+          "description": "SmileBack region: us (app.smileback.io, default) or eu (app.smileback.eu).",
+          "format": "string",
+          "name": "SMILEBACK_REGION"
+        },
+        {
+          "default": "read",
+          "description": "Comma-separated tool tiers. Every tool is read-only, so the only valid value is read (the default). The X-Conduit-Tool-Tiers request header can only narrow this set.",
+          "format": "string",
+          "name": "SMILEBACK_TOOL_TIERS"
+        },
+        {
+          "default": "stdio",
+          "description": "Set to 'stdio' for local CLI use; the image defaults to 'http' for gateway hosting.",
+          "format": "string",
+          "name": "MCP_TRANSPORT"
+        },
+        {
+          "default": "env",
+          "description": "Credential source: 'env' reads SMILEBACK_* locally; 'gateway' expects the X-SmileBack-* headers from the WYRE MCP Gateway and never reads env.",
+          "format": "string",
+          "name": "AUTH_MODE"
+        },
+        {
+          "default": "info",
+          "description": "Log verbosity: debug, info, warn, error",
+          "format": "string",
+          "name": "LOG_LEVEL"
+        }
+      ],
+      "identifier": "ghcr.io/wyre-ai/smileback-mcp:v1.0.2",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "a28d599418",
+    "published_at": "2026-12-18T00:15:04.087823Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.WYRE-AI/smileback-mcp",
+    "server_version": "1.0.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-18T00:15:04.087823Z"
+  },
+  "title": "SmileBack",
+  "type": "mcp_server",
+  "version": "1.0.2"
+}

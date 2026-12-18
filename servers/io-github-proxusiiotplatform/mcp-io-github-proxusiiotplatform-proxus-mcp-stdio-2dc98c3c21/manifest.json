@@ -1,0 +1,80 @@
+{
+  "description": "Read-only Modbus TCP and OPC UA access to PLCs and industrial devices, with connection diagnostics",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:42+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-proxusiiotplatform-proxus-mcp.stdio.2dc98c3c21",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/proxusiiotplatform/proxus-mcp",
+    "homepage": "https://github.com/proxusiiotplatform/proxus-mcp",
+    "repository": "https://github.com/proxusiiotplatform/proxus-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Folder that holds proxus-mcp.json (the devices the server may reach) and its OPC UA certificates",
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{config_dir}:/config",
+            "variables": {
+              "config_dir": {
+                "description": "Absolute path of the folder with proxus-mcp.json",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/proxusiiotplatform/proxus-mcp:0.1.0-beta.7"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.proxusiiotplatform/proxus-mcp",
+  "packages": [
+    {
+      "identifier": "ghcr.io/proxusiiotplatform/proxus-mcp:0.1.0-beta.7",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Folder that holds proxus-mcp.json (the devices the server may reach) and its OPC UA certificates",
+          "isRequired": true,
+          "name": "-v",
+          "type": "named",
+          "value": "{config_dir}:/config",
+          "variables": {
+            "config_dir": {
+              "description": "Absolute path of the folder with proxus-mcp.json",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "2dc98c3c21",
+    "published_at": "2026-10-31T11:24:02.011054Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.proxusiiotplatform/proxus-mcp",
+    "server_version": "0.1.0-beta.7",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-31T11:24:02.011054Z"
+  },
+  "title": "Proxus Industrial MCP Server",
+  "type": "mcp_server",
+  "version": "0.1.0-beta.7"
+}

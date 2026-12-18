@@ -1,0 +1,105 @@
+{
+  "description": "Read-only MCP server for Trino: queries run as the verified user, and Trino's own policies decide.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:10+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-ab2dridi-akko-mcp-trino.stdio.b5532ec41e",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/AKKO-p/akko-mcp-trino",
+    "homepage": "https://github.com/AKKO-p/akko-mcp-trino",
+    "repository": "https://github.com/AKKO-p/akko-mcp-trino"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "akko-mcp-trino==0.7.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.ab2dridi/akko-mcp-trino",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Trino coordinator host",
+          "isRequired": true,
+          "name": "TRINO_HOST"
+        },
+        {
+          "description": "https (required by the default identity mode)",
+          "isRequired": true,
+          "name": "TRINO_HTTP_SCHEME"
+        },
+        {
+          "description": "JWKS endpoint of the OIDC provider",
+          "isRequired": true,
+          "name": "MCP_JWKS_URL"
+        },
+        {
+          "description": "Expected token issuer",
+          "isRequired": true,
+          "name": "MCP_OIDC_ISSUER"
+        },
+        {
+          "description": "The audience of tokens issued for this server (never Trino's)",
+          "isRequired": true,
+          "name": "MCP_OIDC_AUDIENCE"
+        },
+        {
+          "description": "Token endpoint for OAuth 2.0 Token Exchange (jwt mode)",
+          "name": "TRINO_TOKEN_EXCHANGE_URL"
+        },
+        {
+          "description": "This server's client at the provider (jwt mode)",
+          "name": "TRINO_TOKEN_EXCHANGE_CLIENT_ID"
+        },
+        {
+          "description": "Its secret (jwt mode)",
+          "isSecret": true,
+          "name": "TRINO_TOKEN_EXCHANGE_CLIENT_SECRET"
+        },
+        {
+          "description": "The audience Trino accepts (jwt mode)",
+          "name": "TRINO_TOKEN_EXCHANGE_AUDIENCE"
+        },
+        {
+          "description": "jwt (default), impersonation, oauth2 (Trino browser login, stdio only; needs the door open, MCP_AUTH_REQUIRED=false, or a verified MCP_USER_TOKEN), or service",
+          "name": "TRINO_IDENTITY_MODE"
+        },
+        {
+          "description": "The user's bearer token, issued for this server (stdio transport)",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "MCP_USER_TOKEN"
+        }
+      ],
+      "identifier": "akko-mcp-trino",
+      "registryType": "pypi",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.7.2"
+    }
+  ],
+  "provenance": {
+    "identity_key": "b5532ec41e",
+    "published_at": "2026-11-04T15:41:40.161567Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.ab2dridi/akko-mcp-trino",
+    "server_version": "0.7.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-04T15:41:40.161567Z"
+  },
+  "title": "AKKO MCP server for Trino",
+  "type": "mcp_server",
+  "version": "0.7.2"
+}

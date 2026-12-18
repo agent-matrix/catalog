@@ -1,0 +1,96 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/dasred/discord-mcp:1.2.1"
+      }
+    }
+  ],
+  "description": "Read Discord servers, channels and direct messages of your account, optionally send messages.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:19+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/DasRed/discord-mcp",
+  "id": "tool.io-github-dasred-discord-mcp.a0db2b3125",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/DasRed/discord-mcp",
+    "homepage": "https://github.com/DasRed/discord-mcp",
+    "repository": "https://github.com/DasRed/discord-mcp"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Read Discord servers, channels and direct messages of your account, optionally send messages.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.DasRed/discord-mcp",
+      "request_type": "POST",
+      "url": "https://github.com/DasRed/discord-mcp"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "default": "3000:3000",
+            "description": "Port mapping host:container. The URL below assumes host port 3000.",
+            "isRequired": true,
+            "name": "-p",
+            "type": "named"
+          },
+          {
+            "default": "discord-mcp-data:/var/www/data",
+            "description": "Volume for the stored Discord session, otherwise every start needs a new login",
+            "isRequired": true,
+            "name": "-v",
+            "type": "named"
+          },
+          {
+            "default": "256m",
+            "description": "Shared memory for Chromium during the login",
+            "name": "--shm-size",
+            "type": "named"
+          },
+          "ghcr.io/dasred/discord-mcp:1.2.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.DasRed/discord-mcp",
+  "provenance": {
+    "identity_key": "38e701c3e0",
+    "promoted_from": "mcp.io-github-DasRed-discord-mcp.stdio.38e701c3e0",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.DasRed/discord-mcp",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-DasRed-discord-mcp.stdio.38e701c3e0",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/DasRed/discord-mcp",
+  "summary": "Read Discord servers, channels and direct messages of your account, optionally send messages.",
+  "tags": [
+    "account",
+    "channels",
+    "direct",
+    "discord",
+    "messages",
+    "read",
+    "servers"
+  ],
+  "title": "Discord",
+  "type": "tool",
+  "version": "1.2.1"
+}

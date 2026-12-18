@@ -1,0 +1,96 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/kikutano/tinyprobe:0.20.1"
+      }
+    }
+  ],
+  "description": "API testing in YAML: inspect, call and run endpoints and workflows, with the guide to write them.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:38+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/kikutano/tinyprobe",
+  "id": "tool.io-github-kikutano-tinyprobe.41c0a88047",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/kikutano/tinyprobe",
+    "homepage": "https://github.com/kikutano/tinyprobe",
+    "repository": "https://github.com/kikutano/tinyprobe"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "API testing in YAML: inspect, call and run endpoints and workflows, with the guide to write them.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.kikutano/tinyprobe",
+      "request_type": "POST",
+      "url": "https://github.com/kikutano/tinyprobe"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "The project folder with the tinyprobe files, mounted as the working directory /work",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={project_dir},dst=/work",
+            "variables": {
+              "project_dir": {
+                "description": "Absolute path of the project folder on this machine",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "default": "host",
+            "description": "host lets the tools reach an API running on this machine at localhost (Linux; on macOS and Windows use host.docker.internal as the host instead)",
+            "name": "--network",
+            "type": "named"
+          },
+          "ghcr.io/kikutano/tinyprobe:0.20.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.kikutano/tinyprobe",
+  "provenance": {
+    "identity_key": "9157290250",
+    "promoted_from": "mcp.io-github-kikutano-tinyprobe.stdio.9157290250",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.kikutano/tinyprobe",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-kikutano-tinyprobe.stdio.9157290250",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/kikutano/tinyprobe",
+  "summary": "API testing in YAML: inspect, call and run endpoints and workflows, with the guide to write them.",
+  "tags": [
+    "call",
+    "endpoints",
+    "inspect",
+    "testing",
+    "tinyprobe",
+    "workflows",
+    "yaml"
+  ],
+  "title": "tinyprobe",
+  "type": "tool",
+  "version": "0.20.1"
+}

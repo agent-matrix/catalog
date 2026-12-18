@@ -1,0 +1,77 @@
+{
+  "description": "Contract-first MCP server for RabbitMQ: one typed tool per message contract, safe error recovery.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:42+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-lazogio-rabbit-mcp.stdio.2e5ae480c8",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/lazogio/rabbit-mcp",
+    "homepage": "https://github.com/lazogio/rabbit-mcp",
+    "repository": "https://github.com/lazogio/rabbit-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "stdin for MCP stdio",
+            "name": "-i",
+            "type": "named"
+          },
+          "ghcr.io/lazogio/rabbit-mcp:1.0.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.lazogio/rabbit-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "stdio",
+          "description": "stdio for a local client (the image defaults to http).",
+          "isRequired": true,
+          "name": "RabbitMcp__Transport"
+        },
+        {
+          "description": "AMQP URI of the broker, reachable from the container.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "RabbitMcp__Uri"
+        }
+      ],
+      "identifier": "ghcr.io/lazogio/rabbit-mcp:1.0.2",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "stdin for MCP stdio",
+          "name": "-i",
+          "type": "named"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "2e5ae480c8",
+    "published_at": "2026-10-25T11:46:12.494619Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.lazogio/rabbit-mcp",
+    "server_version": "1.0.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-25T11:46:12.494619Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "1.0.2"
+}

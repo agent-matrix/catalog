@@ -1,0 +1,110 @@
+{
+  "description": "MCP server for Matrix42: explore the API and data model, search the service desk, act on tickets",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:08+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-sus-tech-gmbh-matrix42-mcp.stdio.cf4fe0a6c4",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/sus-tech-gmbh/matrix42-mcp",
+    "homepage": "https://github.com/sus-tech-gmbh/matrix42-mcp",
+    "repository": "https://github.com/sus-tech-gmbh/matrix42-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "matrix42-mcp@0.1.6"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.sus-tech-gmbh/matrix42-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Base URL of the Matrix42 instance",
+          "isRequired": true,
+          "name": "M42_HOST",
+          "placeholder": "https://matrix42.example.com"
+        },
+        {
+          "description": "API token created in the Matrix42 Administration application",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "M42_API_TOKEN"
+        },
+        {
+          "default": "false",
+          "description": "Expose the tools that modify tickets. Off by default, which keeps the server read-only",
+          "format": "boolean",
+          "name": "M42_ALLOW_WRITES"
+        },
+        {
+          "default": "en-US",
+          "description": "Response language, sent as the Explicit-Language header",
+          "name": "M42_LANGUAGE"
+        },
+        {
+          "description": "Comma-separated tool ids to expose. Left unset, all tools are exposed",
+          "name": "M42_TOOLS",
+          "placeholder": "server_info,webservice_discovery"
+        },
+        {
+          "default": "true",
+          "description": "Mark created tickets with an internal note saying they were raised through this server",
+          "format": "boolean",
+          "name": "M42_AUDIT_NOTE"
+        },
+        {
+          "default": "Matrix42 MCP server",
+          "description": "How the assistant is named in that note",
+          "name": "M42_AGENT_LABEL"
+        },
+        {
+          "description": "Origin of the web interface, for deep links. Discovered from the instance when unset",
+          "name": "M42_UI_URL",
+          "placeholder": "https://matrix42.example.com"
+        },
+        {
+          "default": "false",
+          "description": "Skip TLS certificate verification. Only for self-signed development instances",
+          "format": "boolean",
+          "name": "M42_ALLOW_INSECURE_TLS"
+        },
+        {
+          "default": "30000",
+          "description": "Per-request timeout in milliseconds",
+          "format": "number",
+          "name": "M42_TIMEOUT_MS"
+        }
+      ],
+      "identifier": "matrix42-mcp",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.6"
+    }
+  ],
+  "provenance": {
+    "identity_key": "cf4fe0a6c4",
+    "published_at": "2026-10-01T07:56:27.602278Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.sus-tech-gmbh/matrix42-mcp",
+    "server_version": "0.1.6",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-01T07:56:27.602278Z"
+  },
+  "title": "Matrix42",
+  "type": "mcp_server",
+  "version": "0.1.6"
+}

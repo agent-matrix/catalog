@@ -1,0 +1,124 @@
+{
+  "description": "Create, test and break real Proxmox VE clusters in QEMU/KVM on the local host.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:24+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-virtbase-proxbase.stdio.0bdddeb400",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/virtbase/proxbase",
+    "homepage": "https://github.com/virtbase/proxbase",
+    "repository": "https://github.com/virtbase/proxbase"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "KVM for the node VMs",
+            "isRequired": true,
+            "name": "--device",
+            "type": "named",
+            "value": "/dev/kvm"
+          },
+          {
+            "description": "Group that may use /dev/kvm",
+            "isRequired": true,
+            "name": "--group-add",
+            "type": "named",
+            "value": "{kvm_gid}",
+            "variables": {
+              "kvm_gid": {
+                "description": "GID of /dev/kvm on the host (stat -c %g /dev/kvm)",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "description": "Reach the nodes' web UI, API and SSH ports from the host",
+            "name": "--network",
+            "type": "named",
+            "value": "host"
+          },
+          {
+            "description": "Keep clusters, ISOs and base images between runs",
+            "isRequired": true,
+            "name": "--volume",
+            "type": "named",
+            "value": "proxbase:/data"
+          },
+          "ghcr.io/virtbase/proxbase:0.3.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.virtbase/proxbase",
+  "packages": [
+    {
+      "identifier": "ghcr.io/virtbase/proxbase:0.3.0",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "KVM for the node VMs",
+          "isRequired": true,
+          "name": "--device",
+          "type": "named",
+          "value": "/dev/kvm"
+        },
+        {
+          "description": "Group that may use /dev/kvm",
+          "isRequired": true,
+          "name": "--group-add",
+          "type": "named",
+          "value": "{kvm_gid}",
+          "variables": {
+            "kvm_gid": {
+              "description": "GID of /dev/kvm on the host (stat -c %g /dev/kvm)",
+              "isRequired": true
+            }
+          }
+        },
+        {
+          "description": "Reach the nodes' web UI, API and SSH ports from the host",
+          "name": "--network",
+          "type": "named",
+          "value": "host"
+        },
+        {
+          "description": "Keep clusters, ISOs and base images between runs",
+          "isRequired": true,
+          "name": "--volume",
+          "type": "named",
+          "value": "proxbase:/data"
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "0bdddeb400",
+    "published_at": "2026-10-22T19:38:29.515751Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.virtbase/proxbase",
+    "server_version": "0.3.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-22T19:38:29.515751Z"
+  },
+  "title": "Proxbase",
+  "type": "mcp_server",
+  "version": "0.3.0"
+}

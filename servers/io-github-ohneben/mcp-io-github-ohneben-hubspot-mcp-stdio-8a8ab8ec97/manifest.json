@@ -1,0 +1,105 @@
+{
+  "description": "HubSpot API: 1,000+ endpoints as safety-categorized, hub- and plan-aware MCP tools, stdio or HTTP.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:14+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-ohneben-hubspot-mcp.stdio.8a8ab8ec97",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/ohneben/Hubspot-MCP",
+    "homepage": "https://github.com/ohneben/Hubspot-MCP",
+    "repository": "https://github.com/ohneben/Hubspot-MCP"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/ohneben/hubspot-mcp:2.0.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.ohneben/hubspot-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "choices": [
+            "stdio",
+            "http"
+          ],
+          "default": "stdio",
+          "description": "Server transport. Set to 'stdio' for local MCP clients; the image otherwise starts the Streamable HTTP transport.",
+          "isRequired": true,
+          "name": "MCP_TRANSPORT"
+        },
+        {
+          "description": "HubSpot service key or legacy private app token (pat-...), from Settings -> Integrations. An OAuth access token also works.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "HUBSPOT_ACCESS_TOKEN"
+        },
+        {
+          "description": "API host. Default https://api.hubapi.com; use https://api-eu1.hubapi.com for EU data residency portals.",
+          "name": "HUBSPOT_BASE_URL"
+        },
+        {
+          "choices": [
+            "discovery",
+            "all"
+          ],
+          "default": "discovery",
+          "description": "'discovery' (default) exposes 3 meta-tools that search, inspect and call all 1,076 endpoints; 'all' exposes the ~690 endpoint tools directly.",
+          "name": "HUBSPOT_TOOL_MODE"
+        },
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "default": "false",
+          "description": "Set to 'true' to expose only read-only tools.",
+          "name": "HUBSPOT_READ_ONLY"
+        },
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "default": "true",
+          "description": "Read the token's scopes and probe paid-tier or beta API groups at startup (read-only, up to about 30 API calls). Set to 'false' to skip.",
+          "name": "HUBSPOT_CAPABILITY_CHECK"
+        },
+        {
+          "description": "Only for MCP_TRANSPORT=http: bearer token required on /mcp. Without it a non-loopback bind refuses to start.",
+          "isSecret": true,
+          "name": "MCP_AUTH_TOKEN"
+        }
+      ],
+      "identifier": "ghcr.io/ohneben/hubspot-mcp:2.0.1",
+      "registryType": "oci",
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "8a8ab8ec97",
+    "published_at": "2026-09-15T13:46:38.492013Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.ohneben/hubspot-mcp",
+    "server_version": "2.0.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-09-15T13:46:38.492013Z"
+  },
+  "title": "HubSpot",
+  "type": "mcp_server",
+  "version": "2.0.1"
+}

@@ -1,0 +1,90 @@
+{
+  "description": "Process photos and video into 3D Gaussian splats; review costs, upload and retrieve results.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:54+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Rock-Garden-Inc-twinbly.stdio.f73db9f7cf",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {},
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "twinbly@0.1.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Rock-Garden-Inc/twinbly",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Processing key required for account, estimates and job operations. Optional for starting the server, listing tools and reading capabilities. Supply through the host secret environment; never a prompt.",
+          "format": "string",
+          "isSecret": true,
+          "name": "TWINBLY_API_KEY"
+        }
+      ],
+      "identifier": "twinbly",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        },
+        {
+          "description": "Existing absolute folder containing captures this host may access. Supply a real path.",
+          "isRequired": true,
+          "name": "--input-root",
+          "type": "named",
+          "value": "{input_root}",
+          "variables": {
+            "input_root": {
+              "description": "Existing absolute folder containing captures this host may access. Supply a real path.",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        },
+        {
+          "description": "Optional private unsynced workflow folder. Defaults to ~/.twinbly/workflows; supply a real absolute path when setting it.",
+          "name": "--state-dir",
+          "type": "named",
+          "value": "{state_dir}",
+          "variables": {
+            "state_dir": {
+              "description": "Optional private unsynced workflow folder. Defaults to ~/.twinbly/workflows; supply a real absolute path when setting it.",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "f73db9f7cf",
+    "published_at": "2026-11-18T01:45:14.046296Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Rock-Garden-Inc/twinbly",
+    "server_version": "0.1.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-18T01:45:14.046296Z"
+  },
+  "title": "Twinbly Gaussian Splatting",
+  "type": "mcp_server",
+  "version": "0.1.1"
+}

@@ -1,0 +1,79 @@
+{
+  "description": "Compress images, PDFs, video, audio, documents & archives via micompress.com",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:19:06+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.com-micompress-mcp.stdio.cb508be1f0",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/micompress/micompress-mcp",
+    "homepage": "https://github.com/micompress/micompress-mcp",
+    "repository": "https://github.com/micompress/micompress-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Mount the folder whose files the agent should compress; paths are relative to /data.",
+            "name": "-v",
+            "type": "named",
+            "value": "{host_dir}:/data",
+            "variables": {
+              "host_dir": {
+                "description": "Absolute path of the folder on your machine",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "docker.io/huuhuybn/micompress-mcp:0.1.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "com.micompress/mcp",
+  "packages": [
+    {
+      "identifier": "docker.io/huuhuybn/micompress-mcp:0.1.1",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Mount the folder whose files the agent should compress; paths are relative to /data.",
+          "name": "-v",
+          "type": "named",
+          "value": "{host_dir}:/data",
+          "variables": {
+            "host_dir": {
+              "description": "Absolute path of the folder on your machine",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "cb508be1f0",
+    "published_at": "2026-10-24T13:24:55.599627Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "com.micompress/mcp",
+    "server_version": "0.1.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-24T13:24:55.599627Z"
+  },
+  "title": "MiCompress",
+  "type": "mcp_server",
+  "version": "0.1.1"
+}

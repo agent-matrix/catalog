@@ -1,0 +1,91 @@
+{
+  "description": "Manage ConnectWise Control (ScreenConnect) remote support and access sessions from one CLI or agent.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:56+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Servosity-connectwise-control-mcp.stdio.96197b9969",
+  "lifecycle": {
+    "reason": "Missing required package metadata (runtimeHint not provided and registryType='mcpb' not in the inference table)",
+    "status": "disabled"
+  },
+  "links": {
+    "documentation": "https://github.com/servosity/msp-skills",
+    "homepage": "https://github.com/servosity/msp-skills",
+    "repository": "https://github.com/servosity/msp-skills"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Servosity/connectwise-control-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Your ScreenConnect instance base URL, e.g. https://company.screenconnect.com (per-instance).",
+          "isRequired": true,
+          "name": "CONNECTWISE_CONTROL_BASE_URL"
+        },
+        {
+          "description": "Your ConnectWise Control instance user name (HTTP Basic auth).",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "CONNECTWISE_CONTROL_USERNAME"
+        },
+        {
+          "description": "Your ConnectWise Control instance password (HTTP Basic auth).",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "CONNECTWISE_CONTROL_PASSWORD"
+        },
+        {
+          "description": "Optional. Overrides the User-Agent the CLI sends on ConnectWise Control requests. Leave blank to use the CLI's own built-in User-Agent.",
+          "name": "CONNECTWISE_CONTROL_USER_AGENT"
+        },
+        {
+          "description": "Optional. Set to exactly 1 to expose only read-only tools and refuse any state-changing call. Leave blank to keep every tool available.",
+          "name": "CONNECTWISE_CONTROL_MCP_READ_ONLY"
+        },
+        {
+          "description": "Optional. Set to 1 to keep no local copy of API responses: reads go to the API and the response cache is off. Leave blank to keep the local store.",
+          "name": "CONNECTWISE_CONTROL_NO_LOCAL_DATA"
+        },
+        {
+          "description": "Required only when running the MCP server with --transport http (32 characters or more). Callers must send a matching Authorization: Bearer header. Not needed for the default local stdio transport that Claude Desktop uses.",
+          "isSecret": true,
+          "name": "CONNECTWISE_CONTROL_MCP_HTTP_TOKEN"
+        },
+        {
+          "description": "Optional: binds the MCP server to an existing tenant-gated Printing Press client profile. Leave unset for a single-tenant install.",
+          "isSecret": true,
+          "name": "PRINTING_PRESS_CLIENT_PROFILE"
+        }
+      ],
+      "fileSha256": "ed9ad2598988dadb2f97af0e9b01b426fa70d5eff92ad955bcefa54283f67711",
+      "identifier": "https://github.com/Servosity/msp-skills/releases/download/connectwise-control-v0.1.13/connectwise-control-mcp.mcpb",
+      "registryType": "mcpb",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.13"
+    }
+  ],
+  "provenance": {
+    "identity_key": "96197b9969",
+    "published_at": "2026-11-11T09:38:17.283901Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Servosity/connectwise-control-mcp",
+    "server_version": "0.1.13",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-11T09:38:17.283901Z"
+  },
+  "title": "ConnectWise Control MCP",
+  "type": "mcp_server",
+  "version": "0.1.13"
+}

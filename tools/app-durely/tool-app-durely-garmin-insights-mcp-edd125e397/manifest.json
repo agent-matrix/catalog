@@ -1,0 +1,105 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/durely/garmin-insights-mcp:0.5.2"
+      }
+    }
+  ],
+  "description": "Your full Garmin history, kept locally, analysed down to the second, via the official Personal API.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:18:16+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/durely/garmin-insights-mcp",
+  "id": "tool.app-durely-garmin-insights-mcp.edd125e397",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/durely/garmin-insights-mcp",
+    "homepage": "https://github.com/durely/garmin-insights-mcp",
+    "repository": "https://github.com/durely/garmin-insights-mcp"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Your full Garmin history, kept locally, analysed down to the second, via the official Personal API.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "app.durely/garmin-insights-mcp",
+      "request_type": "POST",
+      "url": "https://github.com/durely/garmin-insights-mcp"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Your Garmin Personal API key file, mounted read-only.",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={key_file},dst=/run/secrets/garmin_api_key,readonly",
+            "variables": {
+              "key_file": {
+                "description": "Full path to the file that holds your key, e.g. /Users/you/.config/garmin/connect-personal-api-key.",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "description": "Docker volume for the local cache of your Garmin history.",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=volume,src={volume},dst=/data",
+            "variables": {
+              "volume": {
+                "default": "garmin-mcp-data",
+                "description": "Name of the Docker volume.",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/durely/garmin-insights-mcp:0.5.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "app.durely/garmin-insights-mcp",
+  "provenance": {
+    "identity_key": "e5235fc766",
+    "promoted_from": "mcp.app-durely-garmin-insights-mcp.stdio.e5235fc766",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "app.durely/garmin-insights-mcp",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.app-durely-garmin-insights-mcp.stdio.e5235fc766",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/durely/garmin-insights-mcp",
+  "summary": "Your full Garmin history, kept locally, analysed down to the second, via the official Personal API.",
+  "tags": [
+    "analysed",
+    "down",
+    "full",
+    "garmin",
+    "history",
+    "insights",
+    "kept",
+    "locally"
+  ],
+  "title": "durely insights MCP for Garmin",
+  "type": "tool",
+  "version": "0.5.2"
+}

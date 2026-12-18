@@ -1,0 +1,179 @@
+{
+  "description": "Spending limits, approvals and a verifiable ledger for AI agents that pay, in front of your wallet.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:36+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Leeway-mcp-leeway-mcp.stdio.c415af133f",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/Leeway-mcp/Leeway-mcp",
+    "homepage": "https://github.com/Leeway-mcp/Leeway-mcp",
+    "repository": "https://github.com/Leeway-mcp/Leeway-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "leeway-mcp@1.5.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Leeway-mcp/leeway-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Tools the agent sees: readonly (26 tools, nothing can sign; start here), payments (32: adds x402_pay, wallet and approval status, grants and propose_intent) or full (36, the default)",
+          "format": "string",
+          "name": "LEEWAY_PROFILE"
+        },
+        {
+          "description": "Explicit comma-separated tool list that replaces the profile; an unknown tool name stops the server",
+          "format": "string",
+          "name": "LEEWAY_TOOLS"
+        },
+        {
+          "description": "Config file to read (default ~/.leeway-mcp/config.env, written by `leeway-mcp init`; it can only tighten settings and must exist when named), or none to read no file",
+          "format": "string",
+          "name": "LEEWAY_CONFIG"
+        },
+        {
+          "description": "Owner public key (base64, as `leeway-mcp owner-key show` prints it): approvals, grants and sessions count only when signed with it. Set it here, never in the config file",
+          "format": "string",
+          "name": "LEEWAY_OWNER_PUBKEY"
+        },
+        {
+          "description": "Daily spend limit in USD (default 50)",
+          "format": "number",
+          "name": "LEEWAY_DAILY_LIMIT_USD"
+        },
+        {
+          "description": "Per-transaction limit in USD (default 25)",
+          "format": "number",
+          "name": "LEEWAY_PER_TX_LIMIT_USD"
+        },
+        {
+          "description": "Hard cap: anything above is denied (default 500)",
+          "format": "number",
+          "name": "LEEWAY_HARD_CAP_USD"
+        },
+        {
+          "description": "Comma-separated merchants/protocols allowed above the micro allowance",
+          "format": "string",
+          "name": "LEEWAY_ALLOWLIST"
+        },
+        {
+          "description": "Contracts the agent may call with calldata without a human decision (0x<address> or <chain>:0x<address>, comma-separated); still within every limit",
+          "format": "string",
+          "name": "LEEWAY_CONTRACT_ALLOWLIST"
+        },
+        {
+          "description": "Optional policy file (named rules: chain, action, asset, counterparty, contract, USD range, hours) applied as a last layer that can only restrict",
+          "format": "string",
+          "name": "LEEWAY_POLICY_FILE"
+        },
+        {
+          "description": "on (default; also true/1/yes): calldata to a contract not on LEEWAY_CONTRACT_ALLOWLIST needs a human decision. off (also false/0/no) restores the pre-0.7.4 behaviour (unsafe)",
+          "format": "string",
+          "name": "LEEWAY_STRICT_CONTRACT_CALLS"
+        },
+        {
+          "description": "on (default) or off: off disables every signing tool (read-only)",
+          "format": "string",
+          "name": "LEEWAY_EXECUTION"
+        },
+        {
+          "description": "Chains where the agent may sign (default base-sepolia)",
+          "format": "string",
+          "name": "LEEWAY_EXECUTION_CHAINS"
+        },
+        {
+          "description": "on (default) or off: screen recipients against the bundled U.S. Treasury OFAC SDN list of digital currency addresses; a hit is a hard deny",
+          "format": "string",
+          "name": "LEEWAY_SANCTIONS"
+        },
+        {
+          "description": "Agent hot-wallet private key (or run init-wallet)",
+          "format": "string",
+          "isSecret": true,
+          "name": "LEEWAY_AGENT_KEY"
+        },
+        {
+          "description": "Bot token for Telegram approvals",
+          "format": "string",
+          "isSecret": true,
+          "name": "LEEWAY_TELEGRAM_BOT_TOKEN"
+        },
+        {
+          "description": "Your Telegram chat id (only this chat can approve)",
+          "format": "string",
+          "name": "LEEWAY_TELEGRAM_CHAT_ID"
+        },
+        {
+          "description": "Slack incoming webhook for approval requests (decided with decision links)",
+          "format": "string",
+          "isSecret": true,
+          "name": "LEEWAY_SLACK_WEBHOOK_URL"
+        },
+        {
+          "description": "Discord channel webhook for approval requests (decided with decision links)",
+          "format": "string",
+          "isSecret": true,
+          "name": "LEEWAY_DISCORD_WEBHOOK_URL"
+        },
+        {
+          "description": "URL that receives approval requests (email via Zapier/Make/n8n/Resend)",
+          "format": "string",
+          "name": "LEEWAY_APPROVAL_WEBHOOK"
+        },
+        {
+          "description": "HMAC-SHA256 secret for the X-Leeway-Signature header",
+          "format": "string",
+          "isSecret": true,
+          "name": "LEEWAY_APPROVAL_WEBHOOK_SECRET"
+        },
+        {
+          "description": "Parity Guard: max premium (%) a tokenized stock may trade above the real share (default 0.5)",
+          "format": "number",
+          "name": "LEEWAY_EQ_PARITY_BAND_PCT"
+        },
+        {
+          "description": "eoa (default) or smart: ERC-4337 Coinbase Smart Wallet owned by the agent key",
+          "format": "string",
+          "name": "LEEWAY_ACCOUNT"
+        },
+        {
+          "description": "ERC-4337 bundler RPC, {chainId} placeholder allowed (default Pimlico public)",
+          "format": "string",
+          "isSecret": true,
+          "name": "LEEWAY_BUNDLER_URL"
+        }
+      ],
+      "identifier": "leeway-mcp",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.5.2"
+    }
+  ],
+  "provenance": {
+    "identity_key": "c415af133f",
+    "published_at": "2026-12-16T21:25:03.148944Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Leeway-mcp/leeway-mcp",
+    "server_version": "1.5.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-16T21:25:03.148944Z"
+  },
+  "title": "Leeway: spending limits and approvals for AI agents that pay",
+  "type": "mcp_server",
+  "version": "1.5.2"
+}

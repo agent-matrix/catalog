@@ -1,0 +1,83 @@
+{
+  "description": "MCP server for Cisco Umbrella's deployment, admin, policy, reporting, and investigate APIs.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:05+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-WYRE-AI-cisco-umbrella-mcp.stdio.5421a0828d",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/WYRE-AI/cisco-umbrella-mcp",
+    "homepage": "https://github.com/WYRE-AI/cisco-umbrella-mcp",
+    "repository": "https://github.com/WYRE-AI/cisco-umbrella-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/wyre-ai/cisco-umbrella-mcp:v1.0.6"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.WYRE-AI/cisco-umbrella-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Cisco Umbrella API Key, from Admin > API Keys (or Console Settings > API Keys for Multi-org/MSP) in the Umbrella admin console.",
+          "format": "string",
+          "isRequired": true,
+          "name": "CISCOUMBRELLA_API_KEY"
+        },
+        {
+          "description": "Cisco Umbrella API Secret paired with the API Key. Shown only once at creation and cannot be retrieved later.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "CISCOUMBRELLA_API_SECRET"
+        },
+        {
+          "default": "stdio",
+          "description": "Transport mode for the server. Set to 'stdio' for local CLI use; the image defaults to 'http' for gateway hosting.",
+          "format": "string",
+          "name": "MCP_TRANSPORT"
+        },
+        {
+          "default": "env",
+          "description": "Credential source: 'env' reads vars locally, 'gateway' expects header injection from the WYRE MCP Gateway.",
+          "format": "string",
+          "name": "AUTH_MODE"
+        },
+        {
+          "default": "info",
+          "description": "Log verbosity: debug, info, warn, error",
+          "format": "string",
+          "name": "LOG_LEVEL"
+        }
+      ],
+      "identifier": "ghcr.io/wyre-ai/cisco-umbrella-mcp:v1.0.6",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "5421a0828d",
+    "published_at": "2026-12-14T16:41:54.611439Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.WYRE-AI/cisco-umbrella-mcp",
+    "server_version": "1.0.6",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-14T16:41:54.611439Z"
+  },
+  "title": "Cisco Umbrella",
+  "type": "mcp_server",
+  "version": "1.0.6"
+}

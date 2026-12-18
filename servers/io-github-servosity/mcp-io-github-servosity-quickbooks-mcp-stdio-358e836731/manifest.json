@@ -1,0 +1,114 @@
+{
+  "description": "Every QuickBooks Online Accounting entity, plus an offline SQLite mirror and AR/AP aging.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:57+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Servosity-quickbooks-mcp.stdio.358e836731",
+  "lifecycle": {
+    "reason": "Missing required package metadata (runtimeHint not provided and registryType='mcpb' not in the inference table)",
+    "status": "disabled"
+  },
+  "links": {
+    "documentation": "https://github.com/servosity/msp-skills",
+    "homepage": "https://github.com/servosity/msp-skills",
+    "repository": "https://github.com/servosity/msp-skills"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Servosity/quickbooks-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "OAuth 2.0 bearer access token (scope com.intuit.quickbooks.accounting). Mint it from the Intuit OAuth 2.0 Playground or `quickbooks-cli auth refresh`.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "QUICKBOOKS_ACCESS_TOKEN"
+        },
+        {
+          "description": "Full company-scoped API base, e.g. https://quickbooks.api.intuit.com/v3/company/<realm-id>. Leave blank when you set the realm ID and environment above; the CLI builds this from them.",
+          "name": "QUICKBOOKS_BASE_URL"
+        },
+        {
+          "description": "Client ID of your Intuit app (developer.intuit.com > your app > Keys). Set it with the client secret and refresh token so the CLI can mint a fresh access token; leave blank if you paste an access token instead.",
+          "isSecret": true,
+          "name": "QUICKBOOKS_CLIENT_ID"
+        },
+        {
+          "description": "Client secret paired with QUICKBOOKS_CLIENT_ID.",
+          "isSecret": true,
+          "name": "QUICKBOOKS_CLIENT_SECRET"
+        },
+        {
+          "default": "production",
+          "description": "Which Intuit host the realm lives on: production or sandbox. Combined with the realm ID to build the base URL.",
+          "name": "QUICKBOOKS_ENVIRONMENT"
+        },
+        {
+          "description": "The QuickBooks company ('realm') ID every call is scoped to. Find it in the Intuit developer dashboard or the sandbox company URL. Without it the CLI cannot build a working base URL.",
+          "isRequired": true,
+          "name": "QUICKBOOKS_REALM_ID"
+        },
+        {
+          "description": "OAuth 2.0 refresh token. Refresh tokens live ~100 days and rotate on every refresh, so the CLI writes the new one back to its config.",
+          "isSecret": true,
+          "name": "QUICKBOOKS_REFRESH_TOKEN"
+        },
+        {
+          "default": "https://oauth.platform.intuit.com/oauth2/v1/tokens/bearer",
+          "description": "Token endpoint the client-credentials exchange posts to. Leave the prefilled default unless your tenant uses a different token endpoint.",
+          "name": "QUICKBOOKS_TOKEN_URL"
+        },
+        {
+          "description": "Optional: binds the MCP server to an existing tenant-gated Printing Press client profile. Leave unset for a single-tenant install.",
+          "isSecret": true,
+          "name": "PRINTING_PRESS_CLIENT_PROFILE"
+        },
+        {
+          "description": "Optional. Set to exactly 1 to expose only read-only tools and refuse any state-changing execute call.",
+          "name": "QUICKBOOKS_MCP_READ_ONLY"
+        },
+        {
+          "description": "Optional. Set to 1 to save no API data locally: sync is refused, the response cache is off, and reads go to the API. Commands that read the local mirror still read what is already there.",
+          "name": "QUICKBOOKS_NO_LOCAL_DATA"
+        },
+        {
+          "description": "Required only when running the MCP server with --transport http. Not needed for the default local stdio transport.",
+          "isSecret": true,
+          "name": "QUICKBOOKS_MCP_HTTP_TOKEN"
+        },
+        {
+          "description": "Overrides the User-Agent the CLI sends on QuickBooks Online requests.",
+          "name": "QUICKBOOKS_USER_AGENT"
+        }
+      ],
+      "fileSha256": "fb3216d3d8eb76bc4e663cb1a00554eb2b60b64b2eb5cfb5c76b14c17ef45b56",
+      "identifier": "https://github.com/Servosity/msp-skills/releases/download/quickbooks-v0.1.17/quickbooks-mcp.mcpb",
+      "registryType": "mcpb",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.17"
+    }
+  ],
+  "provenance": {
+    "identity_key": "358e836731",
+    "published_at": "2026-11-10T20:06:47.382166Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Servosity/quickbooks-mcp",
+    "server_version": "0.1.17",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-10T20:06:47.382166Z"
+  },
+  "title": "QuickBooks Online MCP",
+  "type": "mcp_server",
+  "version": "0.1.17"
+}

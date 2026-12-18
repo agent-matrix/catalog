@@ -1,0 +1,85 @@
+{
+  "description": "Extracts PDF text locally, with macOS PDFKit and Vision OCR fallbacks and optional AI retry.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:32+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Jim-Panse-pdf-to-text.stdio.d5f706ba81",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/Jim-Panse/PDF-to-TXT-MCP",
+    "homepage": "https://github.com/Jim-Panse/PDF-to-TXT-MCP",
+    "repository": "https://github.com/Jim-Panse/PDF-to-TXT-MCP"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@jim-panse/pdf-to-text-mcp@0.6.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Jim-Panse/pdf-to-text",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Required existing directory that defines the root-relative filesystem namespace for PDF input and derived text output.",
+          "isRequired": true,
+          "name": "PDF_TO_TEXT_MCP_ROOT"
+        },
+        {
+          "description": "Optional secret. Enables one AI extraction retry when local extraction is inadequate; omit for local-only operation.",
+          "isSecret": true,
+          "name": "OPENAI_API_KEY"
+        },
+        {
+          "description": "Optional OpenAI model used only for AI retry. Defaults to gpt-5.4-mini.",
+          "name": "OPENAI_MODEL",
+          "placeholder": "gpt-5.4-mini"
+        },
+        {
+          "default": "32000",
+          "description": "Optional cap for all AI-generated output tokens, including non-visible reasoning tokens. Integer minimum 800; defaults to 32000.",
+          "name": "AI_MAX_OUTPUT_TOKENS",
+          "placeholder": "32000"
+        },
+        {
+          "choices": [
+            "false",
+            "true"
+          ],
+          "default": "false",
+          "description": "Optionally save successful extraction text beside the source PDF.",
+          "format": "boolean",
+          "name": "WRITE_TEXT"
+        }
+      ],
+      "identifier": "@jim-panse/pdf-to-text-mcp",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.6.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "d5f706ba81",
+    "published_at": "2026-10-15T08:52:49.344269Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Jim-Panse/pdf-to-text",
+    "server_version": "0.6.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-15T08:52:49.344269Z"
+  },
+  "title": "PDF To Text",
+  "type": "mcp_server",
+  "version": "0.6.0"
+}

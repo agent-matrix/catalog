@@ -1,0 +1,98 @@
+{
+  "description": "Every ESET Connect endpoint, plus per-customer health, exposure and QBR reports from a local mirror",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:57+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Servosity-eset-protect-mcp.stdio.3a75a262c0",
+  "lifecycle": {
+    "reason": "Missing required package metadata (runtimeHint not provided and registryType='mcpb' not in the inference table)",
+    "status": "disabled"
+  },
+  "links": {
+    "documentation": "https://github.com/servosity/msp-skills",
+    "homepage": "https://github.com/servosity/msp-skills",
+    "repository": "https://github.com/servosity/msp-skills"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Servosity/eset-protect-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Email of the dedicated ESET Connect API user.",
+          "isRequired": true,
+          "name": "ESET_PROTECT_USERNAME"
+        },
+        {
+          "description": "Password of the ESET Connect API user; exchanged for a one-hour bearer token.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "ESET_PROTECT_PASSWORD"
+        },
+        {
+          "default": "eu",
+          "description": "Optional: tenant data center, eu, de, us, ca or jpn (default eu).",
+          "name": "ESET_PROTECT_REGION"
+        },
+        {
+          "description": "Optional: pre-minted bearer token; used instead of the email and password. Leave unset.",
+          "isSecret": true,
+          "name": "ESET_PROTECT_TOKEN"
+        },
+        {
+          "description": "Optional: route every call through this proxy or test server. Leave unset.",
+          "name": "ESET_PROTECT_BASE_URL"
+        },
+        {
+          "description": "Optional: override the User-Agent the CLI sends.",
+          "name": "ESET_PROTECT_USER_AGENT"
+        },
+        {
+          "description": "Optional: set to 1 so the MCP server runs read tools and GET endpoints only.",
+          "name": "ESET_PROTECT_MCP_READ_ONLY"
+        },
+        {
+          "description": "Optional: set to 1 to keep no local copy of API responses (reads go to the API; sync refuses).",
+          "name": "ESET_PROTECT_NO_LOCAL_DATA"
+        },
+        {
+          "description": "Bearer token callers must present when the server runs with --transport http; not used by stdio.",
+          "isSecret": true,
+          "name": "ESET_PROTECT_MCP_HTTP_TOKEN"
+        },
+        {
+          "description": "Not enforced by this connector (no tenant-gated profiles); leave unset. It does not limit access.",
+          "name": "PRINTING_PRESS_CLIENT_PROFILE"
+        }
+      ],
+      "fileSha256": "c54133afaf60d60f558ed5ec36cfe1a06e93867d0ea1b382275b9f0072dd0107",
+      "identifier": "https://github.com/Servosity/msp-skills/releases/download/eset-protect-v0.1.0/eset-protect-mcp.mcpb",
+      "registryType": "mcpb",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "3a75a262c0",
+    "published_at": "2026-11-07T16:29:28.968291Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Servosity/eset-protect-mcp",
+    "server_version": "0.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-07T16:29:28.968291Z"
+  },
+  "title": "ESET MCP",
+  "type": "mcp_server",
+  "version": "0.1.0"
+}

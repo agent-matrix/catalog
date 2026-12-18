@@ -1,0 +1,171 @@
+{
+  "description": "Lets your AI read PDF, Office files, EPUB, HTML, Jupyter and images, with OCR, search and paging.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:03+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-drolosoft-go-docs-mcp.stdio.b01e41a475",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/drolosoft/go-docs-mcp",
+    "homepage": "https://github.com/drolosoft/go-docs-mcp",
+    "repository": "https://github.com/drolosoft/go-docs-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Keep stdin open: MCP talks to the server over it",
+            "type": "positional",
+            "value": "-i"
+          },
+          {
+            "description": "Remove the container when the client closes it",
+            "type": "positional",
+            "value": "--rm"
+          },
+          {
+            "description": "Folder with your documents, mounted read-only on /documents, the folder the server reads",
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{documents_dir}:/documents:ro",
+            "variables": {
+              "documents_dir": {
+                "description": "Absolute path of the folder with your documents",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "description": "Tesseract language for OCR when a call names none. The image has eng and spa; eng+spa reads both. Default eng.",
+            "name": "-e",
+            "type": "named",
+            "value": "DOCS_MCP_OCR_LANG={ocr_language}",
+            "variables": {
+              "ocr_language": {
+                "default": "eng",
+                "description": "eng, spa or eng+spa"
+              }
+            }
+          },
+          {
+            "description": "Set to 1 to remove the read_url tool, so the server never reaches the network.",
+            "name": "-e",
+            "type": "named",
+            "value": "DOCS_MCP_DISABLE_URL={disable_url}",
+            "variables": {
+              "disable_url": {
+                "format": "boolean"
+              }
+            }
+          },
+          {
+            "description": "Cap of the extracted text cache in MB. Default 256, 0 disables it.",
+            "name": "-e",
+            "type": "named",
+            "value": "DOCS_MCP_CACHE_MB={cache_mb}",
+            "variables": {
+              "cache_mb": {
+                "default": "256",
+                "format": "number"
+              }
+            }
+          },
+          "ghcr.io/drolosoft/go-docs-mcp:1.5.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.drolosoft/go-docs-mcp",
+  "packages": [
+    {
+      "identifier": "ghcr.io/drolosoft/go-docs-mcp:1.5.0",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Keep stdin open: MCP talks to the server over it",
+          "type": "positional",
+          "value": "-i"
+        },
+        {
+          "description": "Remove the container when the client closes it",
+          "type": "positional",
+          "value": "--rm"
+        },
+        {
+          "description": "Folder with your documents, mounted read-only on /documents, the folder the server reads",
+          "isRequired": true,
+          "name": "-v",
+          "type": "named",
+          "value": "{documents_dir}:/documents:ro",
+          "variables": {
+            "documents_dir": {
+              "description": "Absolute path of the folder with your documents",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        },
+        {
+          "description": "Tesseract language for OCR when a call names none. The image has eng and spa; eng+spa reads both. Default eng.",
+          "name": "-e",
+          "type": "named",
+          "value": "DOCS_MCP_OCR_LANG={ocr_language}",
+          "variables": {
+            "ocr_language": {
+              "default": "eng",
+              "description": "eng, spa or eng+spa"
+            }
+          }
+        },
+        {
+          "description": "Set to 1 to remove the read_url tool, so the server never reaches the network.",
+          "name": "-e",
+          "type": "named",
+          "value": "DOCS_MCP_DISABLE_URL={disable_url}",
+          "variables": {
+            "disable_url": {
+              "format": "boolean"
+            }
+          }
+        },
+        {
+          "description": "Cap of the extracted text cache in MB. Default 256, 0 disables it.",
+          "name": "-e",
+          "type": "named",
+          "value": "DOCS_MCP_CACHE_MB={cache_mb}",
+          "variables": {
+            "cache_mb": {
+              "default": "256",
+              "format": "number"
+            }
+          }
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "b01e41a475",
+    "published_at": "2026-11-09T10:01:11.736658Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.drolosoft/go-docs-mcp",
+    "server_version": "1.5.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-09T10:01:11.736658Z"
+  },
+  "title": "go-docs-mcp",
+  "type": "mcp_server",
+  "version": "1.5.0"
+}

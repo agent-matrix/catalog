@@ -1,0 +1,72 @@
+{
+  "description": "Read and safely act on a real Home Assistant house: rooms, live state, scenes, gated actions.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:11+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-nirholas-home-mcp.stdio.91eac95d63",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/nirholas/three.ws",
+    "homepage": "https://github.com/nirholas/three.ws",
+    "repository": "https://github.com/nirholas/three.ws"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@three-ws/home-mcp@0.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.nirholas/home-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Base URL of the Home Assistant instance, e.g. https://abc123.ui.nabu.casa. It has to be a URL this process can actually reach: a server outside the house cannot route to 192.168.x.x, so a LAN-only home needs Home Assistant Cloud or the household's own reverse proxy.",
+          "format": "string",
+          "isRequired": true,
+          "name": "HOME_ASSISTANT_URL"
+        },
+        {
+          "description": "A Home Assistant long-lived access token (Home Assistant, your profile, Security, Long-lived access tokens, Create token). It carries the full rights of the account that minted it, so mint it from an account with only the access this agent should have.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "HOME_ASSISTANT_TOKEN"
+        },
+        {
+          "description": "Comma-separated entity ids the person running this server has pre-approved for guarded actions, e.g. lock.office_door. This is the ONLY way an action that opens the house runs over stdio, and it is deliberately a human, out-of-band decision: no tool can add to it. Per entity, never per domain. Leave unset to refuse every such action.",
+          "format": "string",
+          "name": "HOME_ALLOWED_ENTITIES"
+        }
+      ],
+      "identifier": "@three-ws/home-mcp",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "91eac95d63",
+    "published_at": "2026-09-30T08:08:46.231175Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.nirholas/home-mcp",
+    "server_version": "0.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-09-30T08:08:46.231175Z"
+  },
+  "title": "three.ws Home",
+  "type": "mcp_server",
+  "version": "0.1.0"
+}

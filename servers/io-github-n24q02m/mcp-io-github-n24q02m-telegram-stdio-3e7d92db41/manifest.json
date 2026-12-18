@@ -1,0 +1,109 @@
+{
+  "description": "Telegram for AI agents: messages, chats, media, and contacts in bot and user-account modes.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:08+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-n24q02m-telegram.stdio.3e7d92db41",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/n24q02m/telegram.git",
+    "homepage": "https://github.com/n24q02m/telegram.git",
+    "repository": "https://github.com/n24q02m/telegram.git"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Publish the image's HTTP port (8080) on loopback",
+            "name": "-p",
+            "type": "named",
+            "value": "127.0.0.1:8080:8080"
+          },
+          {
+            "description": "Mount a config.toml whose [server] auth is \"token\" (token_hash from `telegram token hash`); the image binds 0.0.0.0, which \"no-auth\" refuses",
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{config_toml}:/home/appuser/.telegram/config.toml:ro",
+            "variables": {
+              "config_toml": {
+                "description": "Path to the config.toml on the host",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "docker.io/n24q02m/telegram:latest"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.n24q02m/telegram",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Telegram bot token from @BotFather (for bot mode)",
+          "isSecret": true,
+          "name": "TELEGRAM_BOT_TOKEN"
+        }
+      ],
+      "identifier": "docker.io/n24q02m/telegram:latest",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Publish the image's HTTP port (8080) on loopback",
+          "name": "-p",
+          "type": "named",
+          "value": "127.0.0.1:8080:8080"
+        },
+        {
+          "description": "Mount a config.toml whose [server] auth is \"token\" (token_hash from `telegram token hash`); the image binds 0.0.0.0, which \"no-auth\" refuses",
+          "isRequired": true,
+          "name": "-v",
+          "type": "named",
+          "value": "{config_toml}:/home/appuser/.telegram/config.toml:ro",
+          "variables": {
+            "config_toml": {
+              "description": "Path to the config.toml on the host",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "headers": [
+          {
+            "description": "Bearer <token>, the token whose hash is token_hash in the mounted config.toml",
+            "isRequired": true,
+            "isSecret": true,
+            "name": "Authorization"
+          }
+        ],
+        "type": "streamable-http",
+        "url": "http://127.0.0.1:8080/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "3e7d92db41",
+    "published_at": "2026-12-13T13:01:10.755387Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.n24q02m/telegram",
+    "server_version": "4.30.3",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-13T13:01:10.755387Z"
+  },
+  "title": "Telegram MCP",
+  "type": "mcp_server",
+  "version": "4.30.3"
+}

@@ -1,0 +1,99 @@
+{
+  "description": "Query PostgreSQL and read/write Google Sheets safely: read-only by default, scoped, fully audited.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:20+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-hamza533-mcp-postgres-sheets.stdio.018e8e3744",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/hamza533/mcp-postgres-sheets",
+    "homepage": "https://github.com/hamza533/mcp-postgres-sheets",
+    "repository": "https://github.com/hamza533/mcp-postgres-sheets"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "mcp-postgres-sheets==0.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.hamza533/mcp-postgres-sheets",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "PostgreSQL connection string for a READ-ONLY role (see deploy/sql/001_readonly_role.sql).",
+          "format": "string",
+          "isSecret": true,
+          "name": "DATABASE_URL",
+          "placeholder": "postgresql://mcp_readonly:<password>@localhost:5432/mydb"
+        },
+        {
+          "default": "public",
+          "description": "Comma-separated schemas the AI may query.",
+          "format": "string",
+          "name": "ALLOWED_SCHEMAS"
+        },
+        {
+          "description": "Optional comma-separated table allow-list (empty = all tables in ALLOWED_SCHEMAS).",
+          "format": "string",
+          "name": "ALLOWED_TABLES"
+        },
+        {
+          "description": "Path to the Google service-account key file (share your sheets with its email).",
+          "format": "filepath",
+          "isSecret": true,
+          "name": "GOOGLE_SERVICE_ACCOUNT_JSON"
+        },
+        {
+          "description": "Comma-separated spreadsheet IDs the AI may use.",
+          "format": "string",
+          "name": "ALLOWED_SHEET_IDS"
+        },
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "default": "true",
+          "description": "true hides the Sheets write tools entirely.",
+          "format": "boolean",
+          "name": "READ_ONLY"
+        },
+        {
+          "description": "File for the JSON-lines audit log (default: stderr).",
+          "format": "filepath",
+          "name": "AUDIT_LOG_PATH"
+        }
+      ],
+      "identifier": "mcp-postgres-sheets",
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "018e8e3744",
+    "published_at": "2026-12-14T20:42:46.450278Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.hamza533/mcp-postgres-sheets",
+    "server_version": "0.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-14T20:42:46.450278Z"
+  },
+  "title": "PG Sheets MCP",
+  "type": "mcp_server",
+  "version": "0.1.0"
+}

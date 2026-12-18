@@ -1,0 +1,113 @@
+{
+  "description": "Query MySQL databases from AI assistants, read-only by default with opt-in writes.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:30+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-burakdirin-mysqldb-mcp-server.stdio.32e19613b1",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/burakdirin/mysqldb-mcp-server",
+    "homepage": "https://github.com/burakdirin/mysqldb-mcp-server",
+    "repository": "https://github.com/burakdirin/mysqldb-mcp-server"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "mysqldb-mcp-server==0.2.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.burakdirin/mysqldb-mcp-server",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "MySQL host name or IP address.",
+          "isRequired": true,
+          "name": "MYSQL_HOST"
+        },
+        {
+          "default": "3306",
+          "description": "TCP port of the MySQL server.",
+          "format": "number",
+          "name": "MYSQL_PORT"
+        },
+        {
+          "description": "User name; use a dedicated user with SELECT and SHOW VIEW grants only.",
+          "isRequired": true,
+          "name": "MYSQL_USER"
+        },
+        {
+          "description": "Password of the MySQL user.",
+          "isSecret": true,
+          "name": "MYSQL_PASSWORD"
+        },
+        {
+          "description": "Default schema for unqualified table names.",
+          "name": "MYSQL_DATABASE"
+        },
+        {
+          "choices": [
+            "DISABLED",
+            "PREFERRED",
+            "REQUIRED",
+            "VERIFY_CA",
+            "VERIFY_IDENTITY"
+          ],
+          "default": "PREFERRED",
+          "description": "TLS mode, as in the mysql client: DISABLED, PREFERRED, REQUIRED, VERIFY_CA or VERIFY_IDENTITY. Defaults to VERIFY_CA when MYSQL_SSL_CA is set.",
+          "name": "MYSQL_SSL_MODE"
+        },
+        {
+          "description": "CA certificate file that VERIFY_CA and VERIFY_IDENTITY trust in addition to the system's CAs.",
+          "format": "filepath",
+          "name": "MYSQL_SSL_CA"
+        },
+        {
+          "default": "false",
+          "description": "Offer the mysql_execute tool, which can change data and schema.",
+          "format": "boolean",
+          "name": "MYSQL_ALLOW_WRITE"
+        },
+        {
+          "default": "30",
+          "description": "Seconds a call may take before its statement is stopped.",
+          "format": "number",
+          "name": "MYSQL_QUERY_TIMEOUT"
+        },
+        {
+          "default": "1000",
+          "description": "Most rows mysql_query returns.",
+          "format": "number",
+          "name": "MYSQL_MAX_ROWS"
+        }
+      ],
+      "identifier": "mysqldb-mcp-server",
+      "registryType": "pypi",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.2.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "32e19613b1",
+    "published_at": "2026-12-04T09:16:34.278375Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.burakdirin/mysqldb-mcp-server",
+    "server_version": "0.2.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-04T09:16:34.278375Z"
+  },
+  "title": "MySQL",
+  "type": "mcp_server",
+  "version": "0.2.0"
+}

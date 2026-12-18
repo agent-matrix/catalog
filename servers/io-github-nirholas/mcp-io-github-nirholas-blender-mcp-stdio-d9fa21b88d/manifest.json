@@ -1,0 +1,112 @@
+{
+  "description": "Drive a local Blender headlessly: inspect, convert, render and script 3D files.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:11+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-nirholas-blender-mcp.stdio.d9fa21b88d",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/nirholas/three.ws",
+    "homepage": "https://github.com/nirholas/three.ws",
+    "repository": "https://github.com/nirholas/three.ws"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@three-ws/blender-mcp@0.5.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.nirholas/blender-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Absolute path to the Blender 3.0+ executable. Leave unset to discover it on PATH and at the platform's standard install locations.",
+          "format": "string",
+          "name": "BLENDER_PATH"
+        },
+        {
+          "default": "300000",
+          "description": "Ceiling for one Blender job in milliseconds. Renders and heavy conversions are the slow ones.",
+          "format": "number",
+          "name": "BLENDER_MCP_TIMEOUT_MS"
+        },
+        {
+          "description": "Directory for outputs written when a tool is called without an explicit output path.",
+          "format": "string",
+          "name": "BLENDER_MCP_WORKDIR"
+        },
+        {
+          "default": "1",
+          "description": "Set to 0 to withdraw blender_run_python, which executes caller-supplied Python inside Blender, from the advertised tool list.",
+          "format": "string",
+          "name": "BLENDER_MCP_ALLOW_PYTHON"
+        },
+        {
+          "default": "1500000",
+          "description": "Ceiling on inlined image bytes. Past this the image stays on disk and the response says where.",
+          "format": "number",
+          "name": "BLENDER_MCP_INLINE_IMAGE_BYTES"
+        },
+        {
+          "default": "768",
+          "description": "Longest edge of the render copy returned inline in a tool result. The full-resolution PNG is always written to disk.",
+          "format": "number",
+          "name": "BLENDER_MCP_INLINE_IMAGE_PX"
+        },
+        {
+          "default": "2",
+          "description": "How many Blender processes may run at once. Further calls queue rather than compete for memory.",
+          "format": "number",
+          "name": "BLENDER_MCP_MAX_CONCURRENCY"
+        },
+        {
+          "default": "https://three.ws",
+          "description": "Base URL of the three.ws deployment backing blender_forge_import.",
+          "format": "string",
+          "name": "THREE_WS_BASE"
+        },
+        {
+          "default": "600000",
+          "description": "Ceiling for one text-to-3D generation in milliseconds.",
+          "format": "number",
+          "name": "THREE_WS_FORGE_TIMEOUT_MS"
+        },
+        {
+          "description": "Meshy/Tripo API key for the bring-your-own-key geometry lane. The default image lane is free and needs no key.",
+          "format": "string",
+          "isSecret": true,
+          "name": "THREE_WS_FORGE_PROVIDER_KEY"
+        }
+      ],
+      "identifier": "@three-ws/blender-mcp",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.5.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "d9fa21b88d",
+    "published_at": "2026-09-30T08:08:43.867474Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.nirholas/blender-mcp",
+    "server_version": "0.5.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-09-30T08:08:43.867474Z"
+  },
+  "title": "three.ws Blender",
+  "type": "mcp_server",
+  "version": "0.5.0"
+}

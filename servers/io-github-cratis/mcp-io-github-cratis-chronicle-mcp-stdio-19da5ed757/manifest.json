@@ -1,0 +1,116 @@
+{
+  "description": "Inspect Cratis Chronicle event stores read-only by default; opt-in, authorized job control.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:18+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Cratis-chronicle-mcp.stdio.19da5ed757",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/Cratis/Chronicle.Mcp",
+    "homepage": "https://github.com/Cratis/Chronicle.Mcp",
+    "repository": "https://github.com/Cratis/Chronicle.Mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Keep stdin open for MCP stdio communication.",
+            "name": "-i",
+            "type": "named"
+          },
+          {
+            "description": "Remove the container when the server exits.",
+            "name": "--rm",
+            "type": "named"
+          },
+          "docker.io/cratis/chronicle-mcp:3.0.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Cratis/chronicle-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "ReadOnly",
+          "description": "Deployment profile. ReadOnly (default) registers inspection tools only. Mutation also needs an Authorization policy: https://www.cratis.io/chronicle-mcp/deployment-profiles/",
+          "format": "string",
+          "name": "Cratis__Chronicle__Mcp__Profile"
+        },
+        {
+          "default": "chronicle://host.docker.internal:35000",
+          "description": "Chronicle endpoint reachable from the container; host.docker.internal reaches the host on macOS/Windows.",
+          "format": "string",
+          "name": "Cratis__Chronicle__Mcp__ConnectionString"
+        },
+        {
+          "description": "OAuth client ID; set together with ClientSecret to override development credentials.",
+          "format": "string",
+          "name": "Cratis__Chronicle__Mcp__ClientId"
+        },
+        {
+          "description": "OAuth client secret; set together with ClientId to override development credentials.",
+          "format": "string",
+          "isSecret": true,
+          "name": "Cratis__Chronicle__Mcp__ClientSecret"
+        },
+        {
+          "description": "API key for authentication, as an alternative to client credentials.",
+          "format": "string",
+          "isSecret": true,
+          "name": "Cratis__Chronicle__Mcp__ApiKey"
+        },
+        {
+          "default": "default",
+          "description": "Default event store used by tools when none is specified.",
+          "format": "string",
+          "name": "Cratis__Chronicle__Mcp__EventStore"
+        },
+        {
+          "default": "Default",
+          "description": "Default namespace used by tools when none is specified.",
+          "format": "string",
+          "name": "Cratis__Chronicle__Mcp__Namespace"
+        }
+      ],
+      "identifier": "docker.io/cratis/chronicle-mcp:3.0.1",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Keep stdin open for MCP stdio communication.",
+          "name": "-i",
+          "type": "named"
+        },
+        {
+          "description": "Remove the container when the server exits.",
+          "name": "--rm",
+          "type": "named"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "19da5ed757",
+    "published_at": "2026-11-26T15:27:35.800099Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Cratis/chronicle-mcp",
+    "server_version": "3.0.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-26T15:27:35.800099Z"
+  },
+  "title": "Cratis Chronicle",
+  "type": "mcp_server",
+  "version": "3.0.1"
+}

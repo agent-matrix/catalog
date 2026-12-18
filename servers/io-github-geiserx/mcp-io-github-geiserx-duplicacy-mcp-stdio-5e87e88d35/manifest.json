@@ -1,0 +1,88 @@
+{
+  "description": "MCP server for Duplicacy: backup health, status and Prometheus metrics from duplicacy-exporter",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:26+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-GeiserX-duplicacy-mcp.stdio.5e87e88d35",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/GeiserX/duplicacy-mcp",
+    "homepage": "https://github.com/GeiserX/duplicacy-mcp",
+    "repository": "https://github.com/GeiserX/duplicacy-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "drumsergio/duplicacy-mcp:v0.2.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.GeiserX/duplicacy-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "http://duplicacy-exporter:9750",
+          "description": "Base URL of duplicacy-exporter as the container reaches it, for example http://duplicacy-exporter:9750",
+          "format": "string",
+          "name": "DUPLICACY_EXPORTER_URL"
+        },
+        {
+          "description": "Bearer token clients must send; the image refuses to start without one. At least 16 characters, for example from openssl rand -hex 32",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "MCP_AUTH_TOKEN"
+        },
+        {
+          "description": "Comma-separated browser origins allowed to call the endpoint cross-origin",
+          "format": "string",
+          "name": "MCP_ALLOWED_ORIGINS"
+        }
+      ],
+      "identifier": "drumsergio/duplicacy-mcp:v0.2.2",
+      "registryType": "oci",
+      "transport": {
+        "headers": [
+          {
+            "description": "The MCP_AUTH_TOKEN value as a bearer token",
+            "isRequired": true,
+            "isSecret": true,
+            "name": "Authorization",
+            "value": "Bearer {token}",
+            "variables": {
+              "token": {
+                "description": "The same value as MCP_AUTH_TOKEN",
+                "format": "string",
+                "isRequired": true,
+                "isSecret": true
+              }
+            }
+          }
+        ],
+        "type": "streamable-http",
+        "url": "http://localhost:8080/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "5e87e88d35",
+    "published_at": "2026-11-11T20:56:01.610361Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.GeiserX/duplicacy-mcp",
+    "server_version": "0.2.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-11T20:56:01.610361Z"
+  },
+  "title": "Duplicacy MCP",
+  "type": "mcp_server",
+  "version": "0.2.2"
+}

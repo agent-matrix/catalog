@@ -1,0 +1,111 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/ravikiran-dhulipala/aitg-audit-mcp:0.1.8"
+      }
+    }
+  ],
+  "description": "Unofficial auditor for LLM apps and AI agents, using the public OWASP AI Testing Guide as rules.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:52+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/ravikiran-dhulipala/aitg-audit-mcp",
+  "id": "tool.io-github-ravikiran-dhulipala-aitg-audit-mcp.52c8776413",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/ravikiran-dhulipala/aitg-audit-mcp",
+    "homepage": "https://github.com/ravikiran-dhulipala/aitg-audit-mcp",
+    "repository": "https://github.com/ravikiran-dhulipala/aitg-audit-mcp"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Unofficial auditor for LLM apps and AI agents, using the public OWASP AI Testing Guide as rules.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.RAVIKIRAN-DHULIPALA/aitg-audit-mcp",
+      "request_type": "POST",
+      "url": "https://github.com/ravikiran-dhulipala/aitg-audit-mcp"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "name": "-v",
+            "type": "named",
+            "value": "{project_dir}:/workspace:ro",
+            "variables": {
+              "project_dir": {
+                "description": "Absolute path of the project to audit. It is mounted read-only.",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "name": "-e",
+            "type": "named",
+            "value": "AUDIT_PATH_MAP={project_dir}=/workspace",
+            "variables": {
+              "project_dir": {
+                "description": "Absolute path of the project to audit. It is mounted read-only.",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "name": "-v",
+            "type": "named",
+            "value": "aitg-audit-data:/data"
+          },
+          {
+            "name": "--add-host",
+            "type": "named",
+            "value": "host.docker.internal:host-gateway"
+          },
+          "ghcr.io/ravikiran-dhulipala/aitg-audit-mcp:0.1.8"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.RAVIKIRAN-DHULIPALA/aitg-audit-mcp",
+  "provenance": {
+    "identity_key": "f393a22015",
+    "promoted_from": "mcp.io-github-RAVIKIRAN-DHULIPALA-aitg-audit-mcp.stdio.f393a22015",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.RAVIKIRAN-DHULIPALA/aitg-audit-mcp",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-RAVIKIRAN-DHULIPALA-aitg-audit-mcp.stdio.f393a22015",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/ravikiran-dhulipala/aitg-audit-mcp",
+  "summary": "Unofficial auditor for LLM apps and AI agents, using the public OWASP AI Testing Guide as rules.",
+  "tags": [
+    "agents",
+    "aitg",
+    "apps",
+    "audit",
+    "auditor",
+    "owasp",
+    "public",
+    "unofficial"
+  ],
+  "title": "AITG Audit (unofficial)",
+  "type": "tool",
+  "version": "0.1.8"
+}

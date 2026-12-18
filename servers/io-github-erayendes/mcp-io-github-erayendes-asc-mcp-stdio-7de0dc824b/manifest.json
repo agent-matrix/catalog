@@ -1,0 +1,82 @@
+{
+  "description": "App Store Connect, TestFlight & StoreKit 2. 786 tools in 14 profiles, narrow to 17.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:06+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-erayendes-asc-mcp.stdio.7de0dc824b",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/erayendes/app-store-connect-mcp",
+    "homepage": "https://github.com/erayendes/app-store-connect-mcp",
+    "repository": "https://github.com/erayendes/app-store-connect-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@erayendes/asc-mcp@3.1.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.erayendes/asc-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "App Store Connect API Key ID. Normally written for you by `npx -y @erayendes/asc-mcp setup`.",
+          "name": "ASC_KEY_ID"
+        },
+        {
+          "description": "App Store Connect Issuer ID (a UUID). Normally written for you by `setup`.",
+          "name": "ASC_ISSUER_ID"
+        },
+        {
+          "description": "The .p8 private key as PEM text. Prefer `setup`, which stores it in the macOS Keychain instead of any config file; set this only where a Keychain is unavailable, such as CI.",
+          "isSecret": true,
+          "name": "ASC_PRIVATE_KEY"
+        },
+        {
+          "description": "Path to the .p8 file, as an alternative to pasting its contents. Off macOS this is what `setup` records.",
+          "name": "ASC_PRIVATE_KEY_PATH"
+        },
+        {
+          "description": "Optional default app (bundle ID) for the StoreKit 2 transaction tools on the monetization profile; they also take the app's name.",
+          "name": "ASC_BUNDLE_ID"
+        }
+      ],
+      "identifier": "@erayendes/asc-mcp",
+      "packageArguments": [
+        {
+          "description": "Which slice of App Store Connect to serve. One of general, distribution, monetization, marketing, access, testflight, analytics, provisioning, game-center, app-clips, xcode-cloud, webhooks, background-assets \u2014 plus core (app lookup, tool search, screenshots), which runs next to them, or add --with-core to fold it into one server. Narrow further with a colon \u2014 monetization:subscription-offers is 17 tools instead of 186. Optional: without a profile argument, ASC-Default serves core + general + analytics in one process, forced read-only. Tools can be listed without credentials. For full use, run npx -y @erayendes/asc-mcp setup in a terminal and pick profiles. Unknown or retired names still serve only a setup notice.",
+          "type": "positional",
+          "valueHint": "profile"
+        }
+      ],
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "3.1.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "7de0dc824b",
+    "published_at": "2026-11-16T08:59:57.241232Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.erayendes/asc-mcp",
+    "server_version": "3.1.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-16T08:59:57.241232Z"
+  },
+  "title": "Heimdall \u2014 App Store Connect, TestFlight & StoreKit",
+  "type": "mcp_server",
+  "version": "3.1.1"
+}

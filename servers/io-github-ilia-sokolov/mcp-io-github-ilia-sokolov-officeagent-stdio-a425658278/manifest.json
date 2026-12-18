@@ -1,0 +1,78 @@
+{
+  "description": "Edit your Word, PowerPoint and Excel files and fill company templates without breaking formatting",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:27+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-ilia-sokolov-officeagent.stdio.a425658278",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/ilia-sokolov/OfficeAgent.NET",
+    "homepage": "https://github.com/ilia-sokolov/OfficeAgent.NET",
+    "repository": "https://github.com/ilia-sokolov/OfficeAgent.NET"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "officeagent-mcp==1.3.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.ilia-sokolov/officeagent",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "documents",
+          "description": "Connection id the agent uses to address documents on the filesystem (any non-empty string). Optional: with nothing configured the server starts with an in-memory session connection whose documents last only while it runs. Set this and RootPath to edit documents on disk instead; SharePoint is OfficeAgent__SharePointConnections__0__*",
+          "name": "OfficeAgent__FileSystemConnections__0__ConnectionId",
+          "placeholder": "documents"
+        },
+        {
+          "description": "Absolute path to the directory this filesystem connection may read and write documents under. Only .docx is allowed unless OfficeAgent__FileSystemConnections__0__AllowedExtensions__N adds more (.pptx for decks or .xlsx for workbooks). Deck connections usually want OfficeAgent__FileSystemConnections__0__DefaultChangeMode=Direct because PowerPoint cannot record tracked changes",
+          "format": "filepath",
+          "name": "OfficeAgent__FileSystemConnections__0__RootPath",
+          "placeholder": "/path/to/documents"
+        },
+        {
+          "default": "false",
+          "description": "Set to true to expose create_document, so an agent can author a new file in the connection rather than only editing existing ones. Off by default: creating agent-named files under a connection root is a capability the host should choose deliberately",
+          "name": "OfficeAgent__AllowCreation",
+          "placeholder": "true"
+        }
+      ],
+      "identifier": "officeagent-mcp",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "--stdio"
+        }
+      ],
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.3.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "a425658278",
+    "published_at": "2026-11-24T19:31:06.869704Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.ilia-sokolov/officeagent",
+    "server_version": "1.3.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-24T19:31:06.869704Z"
+  },
+  "title": "OfficeAgent.NET",
+  "type": "mcp_server",
+  "version": "1.3.1"
+}

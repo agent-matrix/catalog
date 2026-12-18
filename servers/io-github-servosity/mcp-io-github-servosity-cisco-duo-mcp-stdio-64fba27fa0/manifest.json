@@ -1,0 +1,95 @@
+{
+  "description": "Fix Duo MFA lockouts and see every MSP subaccount at once, from your AI agent.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:56+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Servosity-cisco-duo-mcp.stdio.64fba27fa0",
+  "lifecycle": {
+    "reason": "Missing required package metadata (runtimeHint not provided and registryType='mcpb' not in the inference table)",
+    "status": "disabled"
+  },
+  "links": {
+    "documentation": "https://github.com/servosity/msp-skills",
+    "homepage": "https://github.com/servosity/msp-skills",
+    "repository": "https://github.com/servosity/msp-skills"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Servosity/cisco-duo-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Your Duo API hostname, e.g. api-XXXXXXXX.duosecurity.com (Duo Admin Panel > Applications > your Admin API application). For an MSP, use the parent account's hostname.",
+          "isRequired": true,
+          "name": "CISCO_DUO_API_HOST"
+        },
+        {
+          "description": "Admin API integration key (ikey) from the same Admin API application.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "CISCO_DUO_IKEY"
+        },
+        {
+          "description": "Admin API secret key (skey). Used only to sign each request; it is never sent to Duo.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "CISCO_DUO_SKEY"
+        },
+        {
+          "description": "Default customer subaccount for every call (account ID, or exact name from accounts list); a tool call that names its own account-id overrides it. Leave blank to act on the account the keys belong to; the fleet tools always cover every subaccount.",
+          "name": "CISCO_DUO_ACCOUNT_ID"
+        },
+        {
+          "default": "1",
+          "description": "Set to 1 for a read-only server: only read-only tools are listed, so lockout fix, phone-swap, enrollment chase, the API execute tool, sync, import and export are hidden. Leave blank for the full tool set.",
+          "name": "CISCO_DUO_MCP_READ_ONLY"
+        },
+        {
+          "description": "Overrides the full API root (for a test server). Leave blank; CISCO_DUO_API_HOST is the normal setting.",
+          "name": "CISCO_DUO_BASE_URL"
+        },
+        {
+          "description": "Bearer token that cisco-duo-mcp --transport http requires from every HTTP client (Authorization: Bearer). Leave blank for the default stdio transport, which Claude Desktop uses and which never reads it.",
+          "isSecret": true,
+          "name": "CISCO_DUO_MCP_HTTP_TOKEN"
+        },
+        {
+          "description": "Overrides the User-Agent the CLI sends on Duo requests. Leave blank to use the CLI's own built-in User-Agent.",
+          "name": "CISCO_DUO_USER_AGENT"
+        },
+        {
+          "description": "Binds this MCP server to one tenant-gated client profile. Leave blank unless you configured client profiles.",
+          "name": "PRINTING_PRESS_CLIENT_PROFILE"
+        }
+      ],
+      "fileSha256": "cd03657e2247feb3bfcbfafc239d40d5dcf56ffa3c7be9e84ae7c51652de48e8",
+      "identifier": "https://github.com/Servosity/msp-skills/releases/download/cisco-duo-v0.1.9/cisco-duo-mcp.mcpb",
+      "registryType": "mcpb",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.9"
+    }
+  ],
+  "provenance": {
+    "identity_key": "64fba27fa0",
+    "published_at": "2026-12-17T14:56:25.059111Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Servosity/cisco-duo-mcp",
+    "server_version": "0.1.9",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-17T14:56:25.059111Z"
+  },
+  "title": "Cisco Duo MCP",
+  "type": "mcp_server",
+  "version": "0.1.9"
+}

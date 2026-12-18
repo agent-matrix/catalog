@@ -1,0 +1,120 @@
+{
+  "description": "Run commands on your remote test machines over SSH without the agent ever seeing a secret.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:22+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-EranYonai-conning.stdio.ac75df9f1c",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/EranYonai/Conning",
+    "homepage": "https://github.com/EranYonai/Conning",
+    "repository": "https://github.com/EranYonai/Conning"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "name": "--network",
+            "type": "named",
+            "value": "host"
+          },
+          {
+            "name": "--volume",
+            "type": "named",
+            "value": "{conning_home}:/conning",
+            "variables": {
+              "conning_home": {
+                "description": "Absolute path of Conning's config folder on your machine (usually ~/.config/conning, expanded)",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "name": "--volume",
+            "type": "named",
+            "value": "{ssh_auth_sock}:/ssh-agent",
+            "variables": {
+              "ssh_auth_sock": {
+                "description": "Your ssh-agent socket ($SSH_AUTH_SOCK; /run/host-services/ssh-auth.sock on Docker Desktop for Mac)",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "name": "--env",
+            "type": "named",
+            "value": "SSH_AUTH_SOCK=/ssh-agent"
+          },
+          "ghcr.io/eranyonai/conning:0.6.4"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.EranYonai/conning",
+  "packages": [
+    {
+      "identifier": "ghcr.io/eranyonai/conning:0.6.4",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "name": "--network",
+          "type": "named",
+          "value": "host"
+        },
+        {
+          "name": "--volume",
+          "type": "named",
+          "value": "{conning_home}:/conning",
+          "variables": {
+            "conning_home": {
+              "description": "Absolute path of Conning's config folder on your machine (usually ~/.config/conning, expanded)",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        },
+        {
+          "name": "--volume",
+          "type": "named",
+          "value": "{ssh_auth_sock}:/ssh-agent",
+          "variables": {
+            "ssh_auth_sock": {
+              "description": "Your ssh-agent socket ($SSH_AUTH_SOCK; /run/host-services/ssh-auth.sock on Docker Desktop for Mac)",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        },
+        {
+          "name": "--env",
+          "type": "named",
+          "value": "SSH_AUTH_SOCK=/ssh-agent"
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "ac75df9f1c",
+    "published_at": "2026-10-20T06:04:45.77777Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.EranYonai/conning",
+    "server_version": "0.6.4",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-20T06:04:45.77777Z"
+  },
+  "title": "Conning",
+  "type": "mcp_server",
+  "version": "0.6.4"
+}

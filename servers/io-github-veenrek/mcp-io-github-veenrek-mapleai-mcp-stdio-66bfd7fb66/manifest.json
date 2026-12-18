@@ -1,0 +1,103 @@
+{
+  "description": "Pay-per-request GPT chat, embeddings, agents and prepaid keys with local x402 USDC signing",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:23+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-veenrek-mapleai-mcp.stdio.66bfd7fb66",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/veenrek/mapleai-gateway",
+    "homepage": "https://github.com/veenrek/mapleai-gateway",
+    "repository": "https://github.com/veenrek/mapleai-gateway"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "mapleai-mcp@0.3.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.veenrek/mapleai-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "0x-prefixed wallet key for paid calls on Base, Polygon and Arc (x402 signing happens locally; the key never leaves this process)",
+          "format": "string",
+          "isSecret": true,
+          "name": "EVM_PRIVATE_KEY"
+        },
+        {
+          "description": "Solana wallet key (base58 or JSON byte array) for paid calls on Solana",
+          "format": "string",
+          "isSecret": true,
+          "name": "SVM_PRIVATE_KEY"
+        },
+        {
+          "description": "Verified API recipient on Base: 0x63db6eaf635a31bbc6714fe37bdc85243864f611 (check https://base.mapleai.shop/.well-known/x402)",
+          "format": "string",
+          "name": "MCP_PAY_TO_BASE"
+        },
+        {
+          "description": "Verified API recipient on Polygon: 0x63db6eaf635a31bbc6714fe37bdc85243864f611 (check https://polygon.mapleai.shop/.well-known/x402)",
+          "format": "string",
+          "name": "MCP_PAY_TO_POLYGON"
+        },
+        {
+          "description": "Verified API recipient on Arc: 0x63db6eaf635a31bbc6714fe37bdc85243864f611 (check https://arc.mapleai.shop/.well-known/x402)",
+          "format": "string",
+          "name": "MCP_PAY_TO_ARC"
+        },
+        {
+          "description": "Verified API recipient on Solana: 9DbpH2Mf9D26ak4bASsv6KA4Ra4V571oLpiVdZjAjcU8 (check https://sol.mapleai.shop/.well-known/x402)",
+          "format": "string",
+          "name": "MCP_PAY_TO_SOLANA"
+        },
+        {
+          "default": "0.10",
+          "description": "Per-call spending cap for metered tools (chat, Jev, agent execution). Default 0.10",
+          "format": "string",
+          "name": "MCP_MAX_PAYMENT_USDC"
+        },
+        {
+          "default": "3.00",
+          "description": "Per-purchase cap for prepaid key packs (covers the largest 1M-token pack). Default 3.00",
+          "format": "string",
+          "name": "MCP_MAX_PREPAID_USDC"
+        },
+        {
+          "default": "polygon",
+          "description": "Default network for tools: base, polygon, arc or solana. Default polygon",
+          "format": "string",
+          "name": "MCP_NETWORK"
+        }
+      ],
+      "identifier": "mapleai-mcp",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.3.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "66bfd7fb66",
+    "published_at": "2026-10-05T11:59:35.203414Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.veenrek/mapleai-mcp",
+    "server_version": "0.3.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-05T11:59:35.203414Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "0.3.1"
+}

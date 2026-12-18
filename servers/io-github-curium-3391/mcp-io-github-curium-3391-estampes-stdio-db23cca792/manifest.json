@@ -1,0 +1,104 @@
+{
+  "description": "Shared image canvas: you and the AI draw, point and measure on the same picture. Self-hosted.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:18+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Curium-3391-estampes.stdio.db23cca792",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/Curium-3391/Estampes",
+    "homepage": "https://github.com/Curium-3391/Estampes",
+    "repository": "https://github.com/Curium-3391/Estampes"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Publish the MCP port on this machine only (8787)",
+            "name": "-p",
+            "type": "named",
+            "value": "127.0.0.1:8787:8787"
+          },
+          {
+            "description": "Persistent storage for canvases, images and the access key",
+            "name": "-v",
+            "type": "named",
+            "value": "estampes-data:/data"
+          },
+          "ghcr.io/curium-3391/estampes:0.20.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Curium-3391/estampes",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Optional fixed access key. Leave empty to have one generated and saved in /data/access-key.",
+          "isSecret": true,
+          "name": "ESTAMPES_ACCESS_KEY"
+        },
+        {
+          "description": "Public https origin used in download links (set it when the server is behind a proxy or tunnel).",
+          "name": "PUBLIC_BASE_URL"
+        }
+      ],
+      "identifier": "ghcr.io/curium-3391/estampes:0.20.1",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Publish the MCP port on this machine only (8787)",
+          "name": "-p",
+          "type": "named",
+          "value": "127.0.0.1:8787:8787"
+        },
+        {
+          "description": "Persistent storage for canvases, images and the access key",
+          "name": "-v",
+          "type": "named",
+          "value": "estampes-data:/data"
+        }
+      ],
+      "transport": {
+        "headers": [
+          {
+            "description": "Bearer <access key>. The key is generated on first start and saved as /data/access-key (docker exec <container> cat /data/access-key); or set ESTAMPES_ACCESS_KEY yourself.",
+            "isRequired": true,
+            "isSecret": true,
+            "name": "Authorization",
+            "value": "Bearer {access_key}",
+            "variables": {
+              "access_key": {
+                "description": "The server's access key",
+                "isRequired": true,
+                "isSecret": true
+              }
+            }
+          }
+        ],
+        "type": "streamable-http",
+        "url": "http://localhost:8787/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "db23cca792",
+    "published_at": "2026-11-29T16:06:51.371538Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Curium-3391/estampes",
+    "server_version": "0.20.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-29T16:06:51.371538Z"
+  },
+  "title": "Estampes",
+  "type": "mcp_server",
+  "version": "0.20.1"
+}

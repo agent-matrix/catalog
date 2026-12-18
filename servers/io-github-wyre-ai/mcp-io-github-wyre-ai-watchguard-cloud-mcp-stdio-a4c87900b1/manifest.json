@@ -1,0 +1,96 @@
+{
+  "description": "MCP server for WatchGuard Cloud's account, activation, and operator APIs.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:05+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-WYRE-AI-watchguard-cloud-mcp.stdio.a4c87900b1",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/WYRE-AI/watchguard-cloud-mcp",
+    "homepage": "https://github.com/WYRE-AI/watchguard-cloud-mcp",
+    "repository": "https://github.com/WYRE-AI/watchguard-cloud-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/wyre-ai/watchguard-cloud-mcp:v1.0.4"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.WYRE-AI/watchguard-cloud-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "WatchGuard Cloud API Access ID (read-write), from Account Settings > API Access.",
+          "format": "string",
+          "isRequired": true,
+          "name": "WATCHGUARDCLOUD_ACCESS_ID"
+        },
+        {
+          "description": "WatchGuard Cloud API Password (read-write) paired with the Access ID.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "WATCHGUARDCLOUD_PASSWORD"
+        },
+        {
+          "description": "WatchGuard-API-Key generated when API access is enabled in WatchGuard Cloud.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "WATCHGUARDCLOUD_API_KEY"
+        },
+        {
+          "default": "usa",
+          "description": "WatchGuard Cloud account data-storage region: usa (default), deu (EMEA), or jpn (APAC).",
+          "format": "string",
+          "name": "WATCHGUARDCLOUD_REGION"
+        },
+        {
+          "default": "stdio",
+          "description": "Transport mode for the server. Set to 'stdio' for local CLI use; the image defaults to 'http' for gateway hosting.",
+          "format": "string",
+          "name": "MCP_TRANSPORT"
+        },
+        {
+          "default": "env",
+          "description": "Credential source: 'env' reads vars locally, 'gateway' expects header injection from the WYRE MCP Gateway.",
+          "format": "string",
+          "name": "AUTH_MODE"
+        },
+        {
+          "default": "info",
+          "description": "Log verbosity: debug, info, warn, error",
+          "format": "string",
+          "name": "LOG_LEVEL"
+        }
+      ],
+      "identifier": "ghcr.io/wyre-ai/watchguard-cloud-mcp:v1.0.4",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "a4c87900b1",
+    "published_at": "2026-12-13T12:30:02.076773Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.WYRE-AI/watchguard-cloud-mcp",
+    "server_version": "1.0.4",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-13T12:30:02.076773Z"
+  },
+  "title": "WatchGuard Cloud",
+  "type": "mcp_server",
+  "version": "1.0.4"
+}

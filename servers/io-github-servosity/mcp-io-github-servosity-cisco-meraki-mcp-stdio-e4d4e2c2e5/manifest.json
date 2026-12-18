@@ -1,0 +1,84 @@
+{
+  "description": "Meraki Dashboard for MSPs: every API operation plus cross-org outages, renewals, and changes",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:56+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Servosity-cisco-meraki-mcp.stdio.e4d4e2c2e5",
+  "lifecycle": {
+    "reason": "Missing required package metadata (runtimeHint not provided and registryType='mcpb' not in the inference table)",
+    "status": "disabled"
+  },
+  "links": {
+    "documentation": "https://github.com/servosity/msp-skills",
+    "homepage": "https://github.com/servosity/msp-skills",
+    "repository": "https://github.com/servosity/msp-skills"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Servosity/cisco-meraki-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Meraki Dashboard API key (Dashboard > My profile > API access); reaches every org its admin can see.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "MERAKI_DASHBOARD_API_KEY"
+        },
+        {
+          "description": "Regional dashboard API URL, e.g. https://api.meraki.ca/api/v1. Leave blank for https://api.meraki.com/api/v1.",
+          "name": "CISCO_MERAKI_BASE_URL"
+        },
+        {
+          "default": "1",
+          "description": "Set to 1 to refuse every write from the MCP server (GET only; fleet push --apply refused).",
+          "name": "CISCO_MERAKI_MCP_READ_ONLY"
+        },
+        {
+          "description": "Set to 1 to keep no local copy of API responses (reads go to the API; the response cache is off).",
+          "name": "CISCO_MERAKI_NO_LOCAL_DATA"
+        },
+        {
+          "description": "Overrides the User-Agent the CLI sends on Meraki requests.",
+          "name": "CISCO_MERAKI_USER_AGENT"
+        },
+        {
+          "description": "Required only when running the MCP server with --transport http. Not needed for the default local stdio transport.",
+          "isSecret": true,
+          "name": "CISCO_MERAKI_MCP_HTTP_TOKEN"
+        },
+        {
+          "description": "Binds this MCP server to one tenant-gated client profile. Leave blank to use the default client profile.",
+          "name": "PRINTING_PRESS_CLIENT_PROFILE"
+        }
+      ],
+      "fileSha256": "9dad342f5eb5109881a8573a0a31190d26460c11ffa6541a191274baf990ff3d",
+      "identifier": "https://github.com/Servosity/msp-skills/releases/download/cisco-meraki-v0.1.10/cisco-meraki-mcp.mcpb",
+      "registryType": "mcpb",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.10"
+    }
+  ],
+  "provenance": {
+    "identity_key": "e4d4e2c2e5",
+    "published_at": "2026-12-17T16:43:02.473776Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Servosity/cisco-meraki-mcp",
+    "server_version": "0.1.10",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-17T16:43:02.473776Z"
+  },
+  "title": "Cisco Meraki MCP",
+  "type": "mcp_server",
+  "version": "0.1.10"
+}

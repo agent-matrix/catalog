@@ -1,0 +1,119 @@
+{
+  "description": "Search, read, file, tag and upload documents in paperless-ngx 3.x",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:13+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-gardenbaum-mcp-server-paperless.stdio.cf271c5f33",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/gardenbaum/mcp-server-paperless",
+    "homepage": "https://github.com/gardenbaum/mcp-server-paperless",
+    "repository": "https://github.com/gardenbaum/mcp-server-paperless"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "mcp-server-paperless==0.3.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.gardenbaum/mcp-server-paperless",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Base URL of the paperless-ngx 3.x instance",
+          "isRequired": true,
+          "name": "PAPERLESS_URL",
+          "placeholder": "https://paperless.example.org"
+        },
+        {
+          "description": "Paperless API token; the server acts as this user",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "PAPERLESS_TOKEN"
+        },
+        {
+          "description": "Base URL for links shown to users, if it differs from PAPERLESS_URL",
+          "name": "PAPERLESS_PUBLIC_URL"
+        },
+        {
+          "default": "core,ai",
+          "description": "Toolsets to offer, comma-separated, or all",
+          "name": "PAPERLESS_MCP_TOOLSETS"
+        },
+        {
+          "default": "false",
+          "description": "Offer only tools that change nothing",
+          "format": "boolean",
+          "name": "PAPERLESS_MCP_READ_ONLY"
+        },
+        {
+          "description": "Tools never offered, comma-separated",
+          "name": "PAPERLESS_MCP_DISABLED_TOOLS"
+        },
+        {
+          "description": "Absolute directories the upload tools may read files from by path (default: none)",
+          "name": "PAPERLESS_MCP_UPLOAD_DIRS"
+        },
+        {
+          "default": "10485760",
+          "description": "Largest file the upload tools take, in bytes (at most 104857600)",
+          "format": "number",
+          "name": "PAPERLESS_MCP_MAX_UPLOAD_BYTES"
+        },
+        {
+          "default": "524288",
+          "description": "Largest file download_document attaches, in bytes (at most 33554432)",
+          "format": "number",
+          "name": "PAPERLESS_MCP_MAX_DOWNLOAD_BYTES"
+        },
+        {
+          "choices": [
+            "DEBUG",
+            "INFO",
+            "WARNING",
+            "ERROR",
+            "CRITICAL"
+          ],
+          "default": "INFO",
+          "description": "Minimum level of log records written to stderr",
+          "name": "PAPERLESS_MCP_LOG_LEVEL"
+        },
+        {
+          "default": "5",
+          "description": "Seconds the startup check may take",
+          "format": "number",
+          "name": "PAPERLESS_MCP_STARTUP_TIMEOUT"
+        }
+      ],
+      "identifier": "mcp-server-paperless",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.3.2"
+    }
+  ],
+  "provenance": {
+    "identity_key": "cf271c5f33",
+    "published_at": "2026-11-23T11:03:37.355392Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.gardenbaum/mcp-server-paperless",
+    "server_version": "0.3.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-23T11:03:37.355392Z"
+  },
+  "title": "Paperless-ngx",
+  "type": "mcp_server",
+  "version": "0.3.2"
+}

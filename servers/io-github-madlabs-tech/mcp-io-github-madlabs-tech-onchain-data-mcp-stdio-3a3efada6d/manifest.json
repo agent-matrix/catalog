@@ -1,0 +1,97 @@
+{
+  "description": "Blockchain data for EVM and Solana: balances, tokens, prices, DeFi and RPC via free-tier vendors",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:46+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-madlabs-tech-onchain-data-mcp.stdio.3a3efada6d",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/madlabs-tech/onchain-data-mcp",
+    "homepage": "https://github.com/madlabs-tech/onchain-data-mcp",
+    "repository": "https://github.com/madlabs-tech/onchain-data-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Keeps usage counters and quota state between runs.",
+            "name": "--volume",
+            "type": "named",
+            "value": "onchain-data-mcp-data:/data"
+          },
+          "ghcr.io/madlabs-tech/onchain-data-mcp:0.2.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.madlabs-tech/onchain-data-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Optional Alchemy key: EVM RPC, token balances and transfers.",
+          "isSecret": true,
+          "name": "ALCHEMY_API_KEY"
+        },
+        {
+          "description": "Optional Helius key: Solana RPC and token data.",
+          "isSecret": true,
+          "name": "HELIUS_API_KEY"
+        },
+        {
+          "description": "Optional CoinGecko key: token prices and market data.",
+          "isSecret": true,
+          "name": "COINGECKO_API_KEY"
+        },
+        {
+          "description": "Optional Moralis key: wallet history and token data.",
+          "isSecret": true,
+          "name": "MORALIS_API_KEY"
+        }
+      ],
+      "identifier": "ghcr.io/madlabs-tech/onchain-data-mcp:0.2.1",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "--config-dir"
+        },
+        {
+          "type": "positional",
+          "value": "/config"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Keeps usage counters and quota state between runs.",
+          "name": "--volume",
+          "type": "named",
+          "value": "onchain-data-mcp-data:/data"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "3a3efada6d",
+    "published_at": "2026-09-26T16:50:43.258047Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.madlabs-tech/onchain-data-mcp",
+    "server_version": "0.2.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-09-26T16:50:43.258047Z"
+  },
+  "title": "Onchain Data MCP",
+  "type": "mcp_server",
+  "version": "0.2.1"
+}

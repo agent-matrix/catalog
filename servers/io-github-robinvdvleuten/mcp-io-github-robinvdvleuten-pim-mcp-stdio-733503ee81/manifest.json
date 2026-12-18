@@ -1,0 +1,95 @@
+{
+  "description": "Read your mail and manage your calendar on your own IMAP and CalDAV servers.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:50+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-robinvdvleuten-pim-mcp.stdio.733503ee81",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/robinvdvleuten/pim-mcp",
+    "homepage": "https://github.com/robinvdvleuten/pim-mcp",
+    "repository": "https://github.com/robinvdvleuten/pim-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "The directory that holds the account settings, made with `pim-mcp account add`.",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={config_dir},dst=/home/nonroot/.config/pim-mcp",
+            "variables": {
+              "config_dir": {
+                "description": "The settings directory on the host.",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/robinvdvleuten/pim-mcp:v0.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.robinvdvleuten/pim-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "The account password. A container has no keychain, so this is needed. Only works with a single account.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "PIM_MCP_PASSWORD"
+        },
+        {
+          "choices": [
+            "1"
+          ],
+          "description": "Set to 1 to remove every tool that can change something.",
+          "name": "PIM_MCP_READ_ONLY"
+        }
+      ],
+      "identifier": "ghcr.io/robinvdvleuten/pim-mcp:v0.1.0",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "The directory that holds the account settings, made with `pim-mcp account add`.",
+          "isRequired": true,
+          "name": "--mount",
+          "type": "named",
+          "value": "type=bind,src={config_dir},dst=/home/nonroot/.config/pim-mcp",
+          "variables": {
+            "config_dir": {
+              "description": "The settings directory on the host.",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "733503ee81",
+    "published_at": "2026-11-12T17:24:21.96118Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.robinvdvleuten/pim-mcp",
+    "server_version": "0.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-12T17:24:21.96118Z"
+  },
+  "title": "pim-mcp",
+  "type": "mcp_server",
+  "version": "0.1.0"
+}

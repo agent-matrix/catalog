@@ -1,0 +1,112 @@
+{
+  "description": "AI trading agent for Hyperliquid: exact stop and target on every order. Mainnet; testnet opt-in.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:33+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Julian-dev28-pathiel.stdio.e7b3a68e78",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/Julian-dev28/pathiel",
+    "homepage": "https://github.com/Julian-dev28/pathiel",
+    "repository": "https://github.com/Julian-dev28/pathiel"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Keep stdin open: the server speaks MCP over stdio.",
+            "name": "-i",
+            "type": "named"
+          },
+          {
+            "description": "Remove the container when the client disconnects.",
+            "name": "--rm",
+            "type": "named"
+          },
+          {
+            "description": "Mount the folder that holds your pathiel env file, config and state.",
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{pathiel_home}:/data",
+            "variables": {
+              "pathiel_home": {
+                "description": "Absolute path to your pathiel folder, usually ~/.pathiel. Keys stay in its .env.local and never go in this config.",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/julian-dev28/pathiel-mcp:0.9.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Julian-dev28/pathiel",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "choices": [
+            "mainnet",
+            "testnet"
+          ],
+          "default": "mainnet",
+          "description": "Hyperliquid network: mainnet (the default; real money once a key is set) or testnet (test funds).",
+          "name": "PATHIEL_NETWORK"
+        }
+      ],
+      "identifier": "ghcr.io/julian-dev28/pathiel-mcp:0.9.1",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Keep stdin open: the server speaks MCP over stdio.",
+          "name": "-i",
+          "type": "named"
+        },
+        {
+          "description": "Remove the container when the client disconnects.",
+          "name": "--rm",
+          "type": "named"
+        },
+        {
+          "description": "Mount the folder that holds your pathiel env file, config and state.",
+          "isRequired": true,
+          "name": "-v",
+          "type": "named",
+          "value": "{pathiel_home}:/data",
+          "variables": {
+            "pathiel_home": {
+              "description": "Absolute path to your pathiel folder, usually ~/.pathiel. Keys stay in its .env.local and never go in this config.",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "e7b3a68e78",
+    "published_at": "2026-12-09T01:00:34.038879Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Julian-dev28/pathiel",
+    "server_version": "0.9.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-09T01:00:34.038879Z"
+  },
+  "title": "pathiel",
+  "type": "mcp_server",
+  "version": "0.9.1"
+}

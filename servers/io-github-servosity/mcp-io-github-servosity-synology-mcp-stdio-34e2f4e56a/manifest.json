@@ -1,0 +1,107 @@
+{
+  "description": "Active Backup for Business jobs and storage health from every client Synology NAS, in one database",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:57+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Servosity-synology-mcp.stdio.34e2f4e56a",
+  "lifecycle": {
+    "reason": "Missing required package metadata (runtimeHint not provided and registryType='mcpb' not in the inference table)",
+    "status": "disabled"
+  },
+  "links": {
+    "documentation": "https://github.com/servosity/msp-skills",
+    "homepage": "https://github.com/servosity/msp-skills",
+    "repository": "https://github.com/servosity/msp-skills"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Servosity/synology-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "DSM address of the NAS with scheme and port, for example https://nas.acme.example:5001.",
+          "isRequired": true,
+          "name": "SYNOLOGY_BASE_URL"
+        },
+        {
+          "description": "DSM account name used for the SYNO.API.Auth login.",
+          "isRequired": true,
+          "name": "SYNOLOGY_ACCOUNT"
+        },
+        {
+          "description": "DSM account password; sent only in the login request, never written to disk.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "SYNOLOGY_PASSWORD"
+        },
+        {
+          "description": "Optional. Trusted-device token from an earlier two-factor login, used instead of a one-time code.",
+          "isSecret": true,
+          "name": "SYNOLOGY_DEVICE_ID"
+        },
+        {
+          "description": "Optional. One-time code for the first login of a two-factor account.",
+          "isSecret": true,
+          "name": "SYNOLOGY_OTP_CODE"
+        },
+        {
+          "description": "Optional. SHA-256 fingerprint of the NAS certificate to pin (DSM ships a self-signed certificate).",
+          "name": "SYNOLOGY_TLS_FINGERPRINT"
+        },
+        {
+          "description": "Optional. Set to 1 to skip certificate verification; prefer SYNOLOGY_TLS_FINGERPRINT.",
+          "name": "SYNOLOGY_SKIP_TLS_VERIFY"
+        },
+        {
+          "description": "Optional. Blank, 0, false, no or off keeps every tool; any other value removes every write tool.",
+          "name": "SYNOLOGY_MCP_READ_ONLY"
+        },
+        {
+          "description": "Bearer token of at least 32 characters that callers must present when the server runs with --transport http; not used by stdio.",
+          "isSecret": true,
+          "name": "SYNOLOGY_MCP_HTTP_TOKEN"
+        },
+        {
+          "description": "Optional. Overrides the User-Agent header the CLI sends to the NAS.",
+          "name": "SYNOLOGY_USER_AGENT"
+        },
+        {
+          "description": "Optional. Set to 1 to keep no local copy of NAS answers: reads go to the NAS live, the response cache is off, and sync and fleet sync refuse to run (so the fleet reports have no mirror to read). Leave blank to keep the local store.",
+          "name": "SYNOLOGY_NO_LOCAL_DATA"
+        },
+        {
+          "description": "Not used by this connector (no tenant-gated client profiles); leave unset.",
+          "name": "PRINTING_PRESS_CLIENT_PROFILE"
+        }
+      ],
+      "fileSha256": "47f6dd6b7874e6c2493087bf177d3875d9b47a25495683e2c7a30cc0a417a7ff",
+      "identifier": "https://github.com/Servosity/msp-skills/releases/download/synology-v0.1.2/synology-mcp.mcpb",
+      "registryType": "mcpb",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.2"
+    }
+  ],
+  "provenance": {
+    "identity_key": "34e2f4e56a",
+    "published_at": "2026-11-10T00:07:44.413114Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Servosity/synology-mcp",
+    "server_version": "0.1.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-10T00:07:44.413114Z"
+  },
+  "title": "Synology MCP",
+  "type": "mcp_server",
+  "version": "0.1.2"
+}

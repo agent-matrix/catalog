@@ -1,0 +1,75 @@
+{
+  "description": "A hub that puts coding agents and remote agent backends in touch, over MCP and A2A.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:36+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-kubed-hotline.stdio.91c36c1873",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/kubed-io/hotline",
+    "homepage": "https://github.com/kubed-io/hotline",
+    "repository": "https://github.com/kubed-io/hotline"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "docker.io/kubed/hotline:v0.7.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.kubed/hotline",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "The connections to remote agents, as a JSON array; an entry's kind names a backend.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "HOTLINE_BACKENDS",
+          "placeholder": "[{\"name\":\"n8n\",\"kind\":\"openai_responses\",\"url\":\"https://example.com/{agent_id}/responses\"}]"
+        },
+        {
+          "description": "The agents the hub fronts, as a JSON array; each names a backend.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "HOTLINE_AGENTS",
+          "placeholder": "[{\"name\":\"assistant\",\"backend\":\"n8n\",\"params\":{\"agent_id\":\"abc123\"}}]"
+        }
+      ],
+      "identifier": "docker.io/kubed/hotline:v0.7.2",
+      "packageArguments": [
+        {
+          "name": "--transport",
+          "type": "named",
+          "value": "stdio"
+        }
+      ],
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "91c36c1873",
+    "published_at": "2026-12-17T19:55:06.716049Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.kubed/hotline",
+    "server_version": "0.7.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-17T19:55:06.716049Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "0.7.2"
+}

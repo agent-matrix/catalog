@@ -1,0 +1,92 @@
+{
+  "description": "Knowledge graph memory for agents: every fact cites its evidence. Self-hosted, one Rust binary.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:00+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-dieron-mygraph.stdio.74d0f8ee93",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/dieron/mygraph",
+    "homepage": "https://github.com/dieron/mygraph",
+    "repository": "https://github.com/dieron/mygraph"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Docker volume (or host folder) that keeps the graphs between runs",
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{volume}:/data",
+            "variables": {
+              "volume": {
+                "default": "mygraph-data",
+                "description": "Volume name or absolute host path for the data",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/dieron/mygraph:0.3.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.dieron/mygraph",
+  "packages": [
+    {
+      "identifier": "ghcr.io/dieron/mygraph:0.3.1",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        },
+        {
+          "name": "--data-dir",
+          "type": "named",
+          "value": "/data"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Docker volume (or host folder) that keeps the graphs between runs",
+          "isRequired": true,
+          "name": "-v",
+          "type": "named",
+          "value": "{volume}:/data",
+          "variables": {
+            "volume": {
+              "default": "mygraph-data",
+              "description": "Volume name or absolute host path for the data",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "74d0f8ee93",
+    "published_at": "2026-11-21T05:09:39.590462Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.dieron/mygraph",
+    "server_version": "0.3.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-21T05:09:39.590462Z"
+  },
+  "title": "MyGraph",
+  "type": "mcp_server",
+  "version": "0.3.1"
+}

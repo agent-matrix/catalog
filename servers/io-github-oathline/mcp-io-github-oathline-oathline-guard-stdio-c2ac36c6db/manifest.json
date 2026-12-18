@@ -1,0 +1,88 @@
+{
+  "description": "Wraps a stdio MCP server: reads pass, every other tool call waits for a person's coded yes.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:13+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-oathline-oathline-guard.stdio.c2ac36c6db",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/oathline/oathline-guard",
+    "homepage": "https://github.com/oathline/oathline-guard",
+    "repository": "https://github.com/oathline/oathline-guard"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "oathline-guard==0.3.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.oathline/oathline-guard",
+  "packages": [
+    {
+      "identifier": "oathline-guard",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "run"
+        },
+        {
+          "description": "A short name for the guarded server; the approve window uses the same name",
+          "isRequired": true,
+          "name": "--server",
+          "type": "named"
+        },
+        {
+          "description": "A JSON file listing the tools that pass without a yes; without it nothing passes",
+          "isRequired": true,
+          "name": "--reads",
+          "type": "named"
+        },
+        {
+          "description": "The person whose typed code runs a held call",
+          "isRequired": true,
+          "name": "--human",
+          "type": "named"
+        },
+        {
+          "type": "positional",
+          "value": "--"
+        },
+        {
+          "description": "The real MCP server's command and its arguments",
+          "isRepeated": true,
+          "isRequired": true,
+          "type": "positional",
+          "valueHint": "server_command"
+        }
+      ],
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.3.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "c2ac36c6db",
+    "published_at": "2026-12-16T14:17:23.210224Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.oathline/oathline-guard",
+    "server_version": "0.3.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-16T14:17:23.210224Z"
+  },
+  "title": "Oathline Guard",
+  "type": "mcp_server",
+  "version": "0.3.0"
+}

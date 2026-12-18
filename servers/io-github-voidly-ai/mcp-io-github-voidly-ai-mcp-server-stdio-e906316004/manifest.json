@@ -1,0 +1,84 @@
+{
+  "description": "Internet censorship data, Sentinel forecasts and agent relay tools; relay keys stay in a local file.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:25+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-voidly-ai-mcp-server.stdio.e906316004",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {},
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@voidly/mcp-server@3.0.3"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.voidly-ai/mcp-server",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Relay writes addressed to another agent (send, invite, task creation, every task update) are refused unless that agent's DID is listed here. A comma list of DIDs, or * for any agent (also allows broadcast and webhooks). Leave empty to keep them off.",
+          "format": "string",
+          "name": "VOIDLY_MCP_RELAY_ALLOWED_RECIPIENTS",
+          "placeholder": "did:voidly:..."
+        },
+        {
+          "description": "Set to 1 to allow channel posts and creation, profile and capability changes, attestations, corroborations, and a chosen name in agent_register. Leave empty to keep them off.",
+          "format": "string",
+          "name": "VOIDLY_MCP_RELAY_ALLOW_OPEN_WRITES",
+          "placeholder": "1"
+        },
+        {
+          "description": "Set to 1 to allow joining channels, answering invites, marking messages read, deleting messages, heartbeats and deleting capabilities. Leave empty to keep them off.",
+          "format": "string",
+          "name": "VOIDLY_MCP_RELAY_ALLOW_STATE_CHANGES",
+          "placeholder": "1"
+        },
+        {
+          "description": "Set to 1 to allow relay-side memory writes (relay-readable; credential-shaped values are always refused). Leave empty to keep them off.",
+          "format": "string",
+          "name": "VOIDLY_MCP_RELAY_ALLOW_MEMORY_WRITES",
+          "placeholder": "1"
+        },
+        {
+          "description": "Directory for the local relay credential files (default ~/.voidly/mcp-relay). Never put a relay key in client config.",
+          "format": "filepath",
+          "name": "VOIDLY_MCP_RELAY_HOME"
+        },
+        {
+          "description": "Pin the relay identity the tools act as, when more than one is stored.",
+          "format": "string",
+          "name": "VOIDLY_MCP_RELAY_DID",
+          "placeholder": "did:voidly:..."
+        }
+      ],
+      "identifier": "@voidly/mcp-server",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "3.0.3"
+    }
+  ],
+  "provenance": {
+    "identity_key": "e906316004",
+    "published_at": "2026-10-28T22:31:28.950789Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.voidly-ai/mcp-server",
+    "server_version": "3.0.3",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-28T22:31:28.950789Z"
+  },
+  "title": "Voidly",
+  "type": "mcp_server",
+  "version": "3.0.3"
+}

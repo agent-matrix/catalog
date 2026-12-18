@@ -1,0 +1,92 @@
+{
+  "description": "Free, local check before an AI agent acts: your rules return ACT, BLOCK or ESCALATE.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:10+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-flowinfosystems-index-abe.stdio.33e681cdd2",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/flowinfosystems-index/abe",
+    "homepage": "https://github.com/flowinfosystems-index/abe",
+    "repository": "https://github.com/flowinfosystems-index/abe"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          {
+            "name": "--from",
+            "type": "named",
+            "value": "abe-ai[mcp,flow]==0.2.3"
+          },
+          "abe-ai==0.2.3"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.flowinfosystems-index/abe",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Absolute path to your abe-policy.yaml (create one with: uvx abe-ai init)",
+          "format": "filepath",
+          "isRequired": true,
+          "name": "ABE_POLICY"
+        },
+        {
+          "choices": [
+            "none",
+            "flow"
+          ],
+          "default": "none",
+          "description": "Set to flow to send escalations to Flow (needs FLOW_API_KEY). Default: none, nothing leaves your machine.",
+          "name": "ABE_RESOLVER"
+        },
+        {
+          "description": "Flow Resolver key (fjp_live_...), only with ABE_RESOLVER=flow. https://fjp.flowinfo.co/credits",
+          "isSecret": true,
+          "name": "FLOW_API_KEY"
+        }
+      ],
+      "identifier": "abe-ai",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "registryType": "pypi",
+      "runtimeArguments": [
+        {
+          "name": "--from",
+          "type": "named",
+          "value": "abe-ai[mcp,flow]==0.2.3"
+        }
+      ],
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.2.3"
+    }
+  ],
+  "provenance": {
+    "identity_key": "33e681cdd2",
+    "published_at": "2026-10-13T19:36:56.927088Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.flowinfosystems-index/abe",
+    "server_version": "0.2.3",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-13T19:36:56.927088Z"
+  },
+  "title": "Abe",
+  "type": "mcp_server",
+  "version": "0.2.3"
+}

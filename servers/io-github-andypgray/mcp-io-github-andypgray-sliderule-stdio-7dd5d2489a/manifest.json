@@ -1,0 +1,72 @@
+{
+  "description": "A .NET architecture checker that enforces one C# spec and renders the same rules for coding agents.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:17+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-andypgray-sliderule.stdio.7dd5d2489a",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/andypgray/sliderule",
+    "homepage": "https://github.com/andypgray/sliderule",
+    "repository": "https://github.com/andypgray/sliderule"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "dnx",
+          "SlideRule.Cli==0.3.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.andypgray/sliderule",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "The solution to check when no solution argument is passed. A config generated from this manifest passes no argument, so set this at install time where the server's walk finds no solution. A committed sliderule.json at the repository root binds the same repository with no install-time setting. A server left unbound still starts, and its session works from the CLI alone. That CLI is spelled through dotnet dnx, because this launch installs no sliderule command.",
+          "format": "filepath",
+          "name": "SLIDERULE_SOLUTION_PATH"
+        }
+      ],
+      "identifier": "SlideRule.Cli",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        },
+        {
+          "description": "The solution file to check. When it is omitted, the server reads SLIDERULE_SOLUTION_PATH and then walks up from its working directory. A solution passed here beats both. The walk stops at the first directory holding a sliderule.json or exactly one .sln, .slnf or .slnx file. A .slnf next to a .sln or .slnx is not counted. Without a sliderule.json, a solution under src/ is not found, and a directory holding several is passed over. A config generated from this manifest passes none, so where the walk finds no solution, commit a sliderule.json at the repository root. Otherwise give the solution here or in SLIDERULE_SOLUTION_PATH at install time. A server that cannot bind still starts, answers every tool call with the reason, and names the CLI command that reads the same model. That command is spelled through dotnet dnx, because this launch installs no sliderule command.",
+          "format": "filepath",
+          "type": "positional",
+          "valueHint": "solution"
+        }
+      ],
+      "registryBaseUrl": "https://api.nuget.org/v3/index.json",
+      "registryType": "nuget",
+      "runtimeHint": "dnx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.3.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "7dd5d2489a",
+    "published_at": "2026-11-04T20:07:05.47766Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.andypgray/sliderule",
+    "server_version": "0.3.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-04T20:07:05.47766Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "0.3.0"
+}

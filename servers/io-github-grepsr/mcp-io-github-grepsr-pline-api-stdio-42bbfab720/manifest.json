@@ -1,0 +1,133 @@
+{
+  "description": "Scrape, crawl, batch-scrape, map, and search the web through the hosted pline.ai API.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:17+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-grepsr-pline-api.stdio.42bbfab720",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/grepsr/pline-api",
+    "homepage": "https://github.com/grepsr/pline-api",
+    "repository": "https://github.com/grepsr/pline-api"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Run a container from the image.",
+            "type": "positional",
+            "value": "run"
+          },
+          {
+            "description": "Keep stdin open so the MCP client can talk to the server over stdio.",
+            "name": "-i",
+            "type": "named"
+          },
+          {
+            "description": "Remove the container when the MCP client disconnects.",
+            "name": "--rm",
+            "type": "named"
+          },
+          {
+            "description": "Pass the pline.ai API base URL from the client environment into the container.",
+            "isRepeated": true,
+            "name": "-e",
+            "type": "named",
+            "value": "PLINE_BASE_URL"
+          },
+          {
+            "description": "Pass the caller's pline.ai API key from the client environment into the container.",
+            "isRepeated": true,
+            "name": "-e",
+            "type": "named",
+            "value": "PLINE_API_KEY"
+          },
+          "ghcr.io/grepsr/pline-mcp:0.3.8"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.grepsr/pline-api",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "https://apix.pline.ai/v1",
+          "description": "pline.ai API base URL. Optional; defaults to https://apix.pline.ai/v1.",
+          "format": "string",
+          "name": "PLINE_BASE_URL"
+        },
+        {
+          "description": "Your own pline.ai API key. Sent to the API as the x-api-key header.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "PLINE_API_KEY"
+        }
+      ],
+      "identifier": "ghcr.io/grepsr/pline-mcp:0.3.8",
+      "packageArguments": [
+        {
+          "description": "Serve MCP over stdio instead of the image's default Streamable HTTP listener.",
+          "name": "--stdio",
+          "type": "named"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Run a container from the image.",
+          "type": "positional",
+          "value": "run"
+        },
+        {
+          "description": "Keep stdin open so the MCP client can talk to the server over stdio.",
+          "name": "-i",
+          "type": "named"
+        },
+        {
+          "description": "Remove the container when the MCP client disconnects.",
+          "name": "--rm",
+          "type": "named"
+        },
+        {
+          "description": "Pass the pline.ai API base URL from the client environment into the container.",
+          "isRepeated": true,
+          "name": "-e",
+          "type": "named",
+          "value": "PLINE_BASE_URL"
+        },
+        {
+          "description": "Pass the caller's pline.ai API key from the client environment into the container.",
+          "isRepeated": true,
+          "name": "-e",
+          "type": "named",
+          "value": "PLINE_API_KEY"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "42bbfab720",
+    "published_at": "2026-10-14T09:30:39.804399Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.grepsr/pline-api",
+    "server_version": "0.3.8",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-14T09:30:39.804399Z"
+  },
+  "title": "pline.ai",
+  "type": "mcp_server",
+  "version": "0.3.8"
+}

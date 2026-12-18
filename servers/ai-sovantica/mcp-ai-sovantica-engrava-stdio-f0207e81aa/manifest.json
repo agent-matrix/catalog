@@ -1,0 +1,74 @@
+{
+  "description": "MindQL queries, hybrid search, and a thought graph - read/write memory for AI agents.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:18:11+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.ai-sovantica-engrava.stdio.f0207e81aa",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/sovantica/engrava-mcp",
+    "homepage": "https://github.com/sovantica/engrava-mcp",
+    "repository": "https://github.com/sovantica/engrava-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "engrava-mcp==0.8.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "ai.sovantica/engrava",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Absolute path to the SQLite database file. A read-write server creates it if missing (its directory must exist); a read-only server refuses a missing file. Enough on its own: full-text search, the graph and MindQL work, but vector search needs ENGRAVA_MCP_CONFIG.",
+          "format": "filepath",
+          "isRequired": true,
+          "name": "ENGRAVA_DB_PATH"
+        },
+        {
+          "description": "Absolute path to an engrava.yaml, for an embedding provider (vector search) and the thought/edge journal. When set, it takes precedence and ENGRAVA_DB_PATH is not read.",
+          "format": "filepath",
+          "name": "ENGRAVA_MCP_CONFIG"
+        },
+        {
+          "description": "Set to true to register no write tools and open the database read-only: it is never created or migrated, and a database behind this version's schema is refused.",
+          "format": "boolean",
+          "name": "ENGRAVA_MCP_READ_ONLY"
+        },
+        {
+          "description": "Set to true for detailed store startup diagnostics and to turn off path redaction in the server's logs. Off by default, since paths and configuration values can contain secrets.",
+          "format": "boolean",
+          "name": "ENGRAVA_MCP_DEBUG"
+        }
+      ],
+      "identifier": "engrava-mcp",
+      "registryType": "pypi",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.8.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "f0207e81aa",
+    "published_at": "2026-12-05T02:06:27.897514Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "ai.sovantica/engrava",
+    "server_version": "0.8.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-05T02:06:27.897514Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "0.8.0"
+}

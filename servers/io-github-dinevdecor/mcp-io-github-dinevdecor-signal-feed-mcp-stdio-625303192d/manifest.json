@@ -1,0 +1,84 @@
+{
+  "description": "Daily market regime (risk-on / risk-off) for trading agents, paid per call via x402 USDC on Base.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:20+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-DinevDecor-signal-feed-mcp.stdio.625303192d",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/DinevDecor/signal-feed-mcp",
+    "homepage": "https://github.com/DinevDecor/signal-feed-mcp",
+    "repository": "https://github.com/DinevDecor/signal-feed-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "signal-feed-mcp==0.3.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.DinevDecor/signal-feed-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Optional. Hex private key of a small, dedicated buyer wallet with USDC on Base. Without it only the free tools work. Used only to sign locally; never logged or sent.",
+          "format": "string",
+          "isSecret": true,
+          "name": "X402_BUYER_PRIVATE_KEY"
+        },
+        {
+          "default": "3",
+          "description": "Maximum paid calls per server run (0.05 USDC each).",
+          "format": "string",
+          "name": "SIGNAL_FEED_MAX_PAID_CALLS"
+        },
+        {
+          "default": "off",
+          "description": "Optional Agent Trust payment preflight before signing: off, block or allow-only.",
+          "format": "string",
+          "name": "SIGNAL_FEED_PREFLIGHT"
+        },
+        {
+          "default": "signal-feed-mcp",
+          "description": "Agent id sent to the preflight.",
+          "format": "string",
+          "name": "SIGNAL_FEED_AGENT_ID"
+        },
+        {
+          "description": "Optional path to a signed delegation (authority envelope) sent to the preflight.",
+          "format": "string",
+          "name": "SIGNAL_FEED_AUTHORITY_FILE"
+        }
+      ],
+      "identifier": "signal-feed-mcp",
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.3.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "625303192d",
+    "published_at": "2026-11-09T17:43:25.879224Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.DinevDecor/signal-feed-mcp",
+    "server_version": "0.3.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-09T17:43:25.879224Z"
+  },
+  "title": "Signal Feed API: market regime",
+  "type": "mcp_server",
+  "version": "0.3.0"
+}

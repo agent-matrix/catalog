@@ -1,0 +1,81 @@
+{
+  "description": "Independent MIT multi-agent task queue & MCP control plane (not affiliated with Anthropic).",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:02+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-slashman413-cowork.stdio.584e2e72c4",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/slashman413/cowork",
+    "homepage": "https://github.com/slashman413/cowork",
+    "repository": "https://github.com/slashman413/cowork"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "name": "-p",
+            "type": "named",
+            "value": "6868:6868"
+          },
+          {
+            "name": "-v",
+            "type": "named",
+            "value": "cowork-data:/data"
+          },
+          "ghcr.io/slashman413/cowork:1.0.3"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.slashman413/cowork",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Bearer key required on /api and /mcp. If unset, a key is generated on first start, saved to /data/api-key and printed once in the container log.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "COWORK_API_KEY"
+        }
+      ],
+      "identifier": "ghcr.io/slashman413/cowork:1.0.3",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "name": "-p",
+          "type": "named",
+          "value": "6868:6868"
+        },
+        {
+          "name": "-v",
+          "type": "named",
+          "value": "cowork-data:/data"
+        }
+      ],
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:6868/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "584e2e72c4",
+    "published_at": "2026-11-24T17:45:05.591497Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.slashman413/cowork",
+    "server_version": "1.0.3",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-24T17:45:05.591497Z"
+  },
+  "title": "Cowork MCP \u2014 Self-Hosted Multi-Agent Task Queue & MCP Control Plane",
+  "type": "mcp_server",
+  "version": "1.0.3"
+}

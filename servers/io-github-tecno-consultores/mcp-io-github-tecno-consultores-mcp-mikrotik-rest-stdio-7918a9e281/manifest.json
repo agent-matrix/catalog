@@ -1,0 +1,94 @@
+{
+  "description": "Zero-trust RouterOS v7 HTTPS REST MCP server: Safe Mode 60s, 36 CIS rules & NVD CVE intel.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:10+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-tecno-consultores-mcp-mikrotik-rest.stdio.7918a9e281",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/tecno-consultores/mcp-mikrotik-rest",
+    "homepage": "https://github.com/tecno-consultores/mcp-mikrotik-rest",
+    "repository": "https://github.com/tecno-consultores/mcp-mikrotik-rest"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@sinfallas/mcp-mikrotik-rest@1.2.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.tecno-consultores/mcp-mikrotik-rest",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Target MikroTik RouterOS v7.13+ HTTPS host or URL (single-router mode).",
+          "name": "MIKROTIK_HOST",
+          "placeholder": "https://192.168.88.1"
+        },
+        {
+          "description": "Least-privilege RouterOS REST API username.",
+          "name": "MIKROTIK_USERNAME",
+          "placeholder": "mcp-ro"
+        },
+        {
+          "description": "RouterOS REST API password (kept strictly in process memory).",
+          "isSecret": true,
+          "name": "MIKROTIK_PASSWORD"
+        },
+        {
+          "description": "Path to 0600 JSON or YAML multi-router fleet inventory file using password_env references.",
+          "name": "MIKROTIK_INVENTORY_FILE",
+          "placeholder": "~/.config/mcp-mikrotik-rest/routers.yaml"
+        },
+        {
+          "description": "SHA-256 TOFU TLS certificate fingerprint pin (64 hex chars, colons allowed) for RouterOS HTTPS.",
+          "name": "MIKROTIK_TLS_FINGERPRINT_SHA256",
+          "placeholder": "a1b2c3... (64 hex chars)"
+        },
+        {
+          "choices": [
+            "false",
+            "true"
+          ],
+          "default": "false",
+          "description": "Fail-closed global mutation gate (default false).",
+          "name": "MIKROTIK_ENABLE_MUTATIONS"
+        },
+        {
+          "default": "1",
+          "description": "Number of trusted reverse-proxy hops when resolving rightmost X-Forwarded-For IP in HTTP mode (1..10, default 1).",
+          "name": "MCP_HTTP_TRUSTED_PROXY_HOPS"
+        }
+      ],
+      "identifier": "@sinfallas/mcp-mikrotik-rest",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.2.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "7918a9e281",
+    "published_at": "2026-12-07T17:17:23.858673Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.tecno-consultores/mcp-mikrotik-rest",
+    "server_version": "1.2.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-07T17:17:23.858673Z"
+  },
+  "title": "MikroTik RouterOS v7 REST MCP",
+  "type": "mcp_server",
+  "version": "1.2.0"
+}

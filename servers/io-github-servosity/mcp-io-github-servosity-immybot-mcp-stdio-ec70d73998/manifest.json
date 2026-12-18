@@ -1,0 +1,112 @@
+{
+  "description": "Every ImmyBot endpoint typed, plus a local SQLite mirror that answers the cross-tenant questions",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:57+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Servosity-immybot-mcp.stdio.ec70d73998",
+  "lifecycle": {
+    "reason": "Missing required package metadata (runtimeHint not provided and registryType='mcpb' not in the inference table)",
+    "status": "disabled"
+  },
+  "links": {
+    "documentation": "https://github.com/servosity/msp-skills",
+    "homepage": "https://github.com/servosity/msp-skills",
+    "repository": "https://github.com/servosity/msp-skills"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Servosity/immybot-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Full API base URL. Leave blank: the CLI builds it from IMMYBOT_SUBDOMAIN. Set it only to point at a different host.",
+          "name": "IMMYBOT_BASE_URL"
+        },
+        {
+          "description": "Set the IMMYBOT_CLIENT_ID credential for the ImmyBot MCP server.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "IMMYBOT_CLIENT_ID"
+        },
+        {
+          "description": "Set the IMMYBOT_CLIENT_SECRET credential for the ImmyBot MCP server.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "IMMYBOT_CLIENT_SECRET"
+        },
+        {
+          "description": "Set the IMMYBOT_SUBDOMAIN credential for the ImmyBot MCP server.",
+          "isRequired": true,
+          "name": "IMMYBOT_SUBDOMAIN"
+        },
+        {
+          "description": "Set the IMMYBOT_TENANT_ID credential for the ImmyBot MCP server.",
+          "isRequired": true,
+          "name": "IMMYBOT_TENANT_ID"
+        },
+        {
+          "default": "https://login.microsoftonline.com/common/oauth2/v2.0/token",
+          "description": "Token endpoint the client-credentials exchange posts to. Leave the prefilled default unless your tenant uses a different token endpoint.",
+          "name": "IMMYBOT_TOKEN_URL"
+        },
+        {
+          "description": "Overrides the User-Agent the CLI sends on ImmyBot requests. Leave blank to use the CLI's own built-in User-Agent.",
+          "name": "IMMYBOT_USER_AGENT"
+        },
+        {
+          "description": "Binds this MCP server to one tenant-gated client profile, so every call answers for that customer. Leave blank to use the profile configured as default_client_profile.",
+          "name": "PRINTING_PRESS_CLIENT_PROFILE"
+        },
+        {
+          "description": "Set to 1 to keep credentials off disk. The token cache becomes a no-op, so the connector mints a fresh token each run instead of writing one to config.toml. Leave blank for the default cached behaviour.",
+          "name": "IMMYBOT_NO_CONFIG_WRITE"
+        },
+        {
+          "description": "Optional. Set to exactly 1 to expose only read-only tools and refuse any state-changing call.",
+          "name": "IMMYBOT_MCP_READ_ONLY"
+        },
+        {
+          "description": "Optional. Set to 1 to save no API data locally: sync and workflow archive are refused and the response cache is off.",
+          "name": "IMMYBOT_NO_LOCAL_DATA"
+        },
+        {
+          "description": "Required only when running the MCP server with --transport http. Not needed for the default local stdio transport.",
+          "isSecret": true,
+          "name": "IMMYBOT_MCP_HTTP_TOKEN"
+        },
+        {
+          "description": "Optional. Has no effect: this release's MCP server refuses every upload and never opens a local path. Run uploads with immybot-cli.",
+          "name": "IMMYBOT_MCP_UPLOAD_ROOT"
+        }
+      ],
+      "fileSha256": "80505fe6770aedcb15c93c47a73231083dfd0dde7d6f09066453c1ef8926d8e4",
+      "identifier": "https://github.com/Servosity/msp-skills/releases/download/immybot-v0.1.15/immybot-mcp.mcpb",
+      "registryType": "mcpb",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.15"
+    }
+  ],
+  "provenance": {
+    "identity_key": "ec70d73998",
+    "published_at": "2026-11-11T11:16:35.075137Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Servosity/immybot-mcp",
+    "server_version": "0.1.15",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-11T11:16:35.075137Z"
+  },
+  "title": "ImmyBot MCP",
+  "type": "mcp_server",
+  "version": "0.1.15"
+}

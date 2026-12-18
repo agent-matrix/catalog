@@ -1,0 +1,76 @@
+{
+  "description": "Inspect and manage IONOS CLOUD infrastructure via MCP. Writes are opt-in and off by default.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:28+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-ionos-cloud-ionoscloud-mcp.stdio.8d41a47c54",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/ionos-cloud/ionoscloud-mcp",
+    "homepage": "https://github.com/ionos-cloud/ionoscloud-mcp",
+    "repository": "https://github.com/ionos-cloud/ionoscloud-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/ionos-cloud/ionoscloud-mcp:1.1.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.ionos-cloud/ionoscloud-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "IONOS CLOUD API token (required for all products except Object Storage)",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "IONOS_TOKEN"
+        },
+        {
+          "description": "S3 access key for IONOS Object Storage",
+          "isSecret": true,
+          "name": "IONOS_S3_ACCESS_KEY"
+        },
+        {
+          "description": "S3 secret key for IONOS Object Storage",
+          "isSecret": true,
+          "name": "IONOS_S3_SECRET_KEY"
+        },
+        {
+          "description": "Tool registration strategy (the --load-mode flag overrides this). 'eager' (default): register all tools at startup. 'lazy': defer Compute and Object Storage behind 'ionos_load_compute_tools' / 'ionos_load_objectstorage_tools' sentinel tools (requires MCP client support for notifications/tools/list_changed). 'dynamic' (alias 'search'): expose only the ionos_search_tools / ionos_describe_tools / ionos_call_tool meta-tools and browse the full catalog through them \u2014 for clients with hard tool caps and no tool search of their own (Cursor, Windsurf).",
+          "name": "IONOS_MCP_LOAD_MODE"
+        },
+        {
+          "description": "Opt in to write operations. Unset (default) leaves the server read-only: only list_/get_/head_ tools are registered. 'write' additionally registers create_/update_ tools and the non-disruptive actions (start_, resume_, attach_, assign_); 'destructive' also registers delete_ and the disruptive actions (stop_, reboot_, suspend_, upgrade_, restore_, detach_, recreate_, import_) and implies 'write'. Comma-separated, case-insensitive, hierarchical; unrecognised values stay read-only. WARNING: enabling this lets an AI model provision, modify and delete billable resources in a live IONOS CLOUD account. Every create and delete requires a two-phase confirmation, but that cannot stop a client configured to approve tool calls automatically. Leave unset unless writes are needed.",
+          "name": "IONOS_MCP_TOOL_SCOPE"
+        }
+      ],
+      "identifier": "ghcr.io/ionos-cloud/ionoscloud-mcp:1.1.2",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "8d41a47c54",
+    "published_at": "2026-10-22T06:49:16.624776Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.ionos-cloud/ionoscloud-mcp",
+    "server_version": "1.1.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-22T06:49:16.624776Z"
+  },
+  "title": "IONOS CLOUD MCP Server",
+  "type": "mcp_server",
+  "version": "1.1.2"
+}

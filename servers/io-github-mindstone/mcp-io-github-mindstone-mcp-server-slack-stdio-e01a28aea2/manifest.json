@@ -1,0 +1,105 @@
+{
+  "description": "Slack MCP server: channels, messages, threads, reactions, users, files, and scheduled messages",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:58+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-mindstone-mcp-server-slack.stdio.e01a28aea2",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/mindstone/mcp-servers",
+    "homepage": "https://github.com/mindstone/mcp-servers",
+    "repository": "https://github.com/mindstone/mcp-servers"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@mindstone/mcp-server-slack@0.3.11"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.mindstone/mcp-server-slack",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Path to the host-managed Slack config directory",
+          "format": "filepath",
+          "isRequired": true,
+          "name": "SLACK_CONFIG_PATH"
+        },
+        {
+          "description": "Slack workspace team ID (one process per workspace)",
+          "format": "string",
+          "isRequired": true,
+          "name": "SLACK_TEAM_ID"
+        },
+        {
+          "description": "Slack OAuth Connected App client ID. Only required to refresh a rotating token; saved non-rotating tokens authorize the Slack API without it.",
+          "format": "string",
+          "name": "SLACK_CLIENT_ID"
+        },
+        {
+          "description": "Slack OAuth Connected App client secret. Only required to refresh a rotating token; saved non-rotating tokens authorize the Slack API without it.",
+          "format": "string",
+          "isSecret": true,
+          "name": "SLACK_CLIENT_SECRET"
+        },
+        {
+          "description": "Set to 1 to disable token refresh on this surface (cloud surface)",
+          "format": "string",
+          "name": "SLACK_DISABLE_REFRESH"
+        },
+        {
+          "description": "Optional host renewal coordinator state file containing a local port and bearer token",
+          "format": "filepath",
+          "name": "SLACK_RENEWAL_COORDINATOR_STATE"
+        },
+        {
+          "default": "60000",
+          "description": "Override the upstream timeout (max 300000ms = 5 min)",
+          "format": "number",
+          "name": "SLACK_REQUEST_TIMEOUT_MS"
+        },
+        {
+          "default": "2",
+          "description": "Retries on transient failures (0-20), with backoff capped at 5 s. Rate limits are not retried.",
+          "format": "number",
+          "name": "SLACK_MAX_RETRIES"
+        },
+        {
+          "description": "Workspace directory upload_slack_file reads are constrained to (defaults to the system temp dir when unset)",
+          "format": "filepath",
+          "name": "MCP_WORKSPACE_PATH"
+        }
+      ],
+      "identifier": "@mindstone/mcp-server-slack",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.3.11"
+    }
+  ],
+  "provenance": {
+    "identity_key": "e01a28aea2",
+    "published_at": "2026-12-02T05:31:52.652278Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.mindstone/mcp-server-slack",
+    "server_version": "0.3.11",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-02T05:31:52.652278Z"
+  },
+  "title": "Slack",
+  "type": "mcp_server",
+  "version": "0.3.11"
+}

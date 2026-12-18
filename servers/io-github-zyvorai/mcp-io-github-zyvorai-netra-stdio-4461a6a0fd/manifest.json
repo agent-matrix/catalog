@@ -1,0 +1,73 @@
+{
+  "description": "eBPF network observability and safe emergency control for Linux and Kubernetes.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:36+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-zyvorai-netra.stdio.4461a6a0fd",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/zyvorai/zyvor-netra",
+    "homepage": "https://github.com/zyvorai/zyvor-netra",
+    "repository": "https://github.com/zyvorai/zyvor-netra"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/zyvorai/netra-mcp:0.32.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.zyvorai/netra",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Base URL of the Netra controller API, e.g. https://netra.example:30870.",
+          "isRequired": true,
+          "name": "NETRA_URL"
+        },
+        {
+          "description": "Bearer token for the controller API.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "NETRA_API_KEY"
+        },
+        {
+          "default": "false",
+          "description": "Set to \"true\" to expose the opt-in mutating tools. Off by default; mutations remain plan-token and lease bounded.",
+          "name": "NETRA_MCP_ALLOW_MUTATIONS"
+        },
+        {
+          "default": "mcp:hermes",
+          "description": "Actor name recorded in the Netra audit trail for calls made through this server.",
+          "name": "NETRA_MCP_ACTOR"
+        }
+      ],
+      "identifier": "ghcr.io/zyvorai/netra-mcp:0.32.0",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "4461a6a0fd",
+    "published_at": "2026-10-19T05:41:19.74447Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.zyvorai/netra",
+    "server_version": "0.32.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-19T05:41:19.74447Z"
+  },
+  "title": "Netra",
+  "type": "mcp_server",
+  "version": "0.32.0"
+}

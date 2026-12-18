@@ -1,0 +1,89 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/ivgenich/coach-mcp-for-garmin:1.2.6"
+      }
+    }
+  ],
+  "description": "Self-hosted MCP server: your Garmin Connect data and a rule-based training coach",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:29+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/ivgenich/coach-mcp-for-garmin",
+  "id": "tool.io-github-ivgenich-coach-mcp-for-garmin.86b46b817a",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/ivgenich/coach-mcp-for-garmin",
+    "homepage": "https://github.com/ivgenich/coach-mcp-for-garmin",
+    "repository": "https://github.com/ivgenich/coach-mcp-for-garmin"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Self-hosted MCP server: your Garmin Connect data and a rule-based training coach",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.ivgenich/coach-mcp-for-garmin",
+      "request_type": "POST",
+      "url": "https://github.com/ivgenich/coach-mcp-for-garmin"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "The server listens on port 8080",
+            "name": "-p",
+            "type": "named",
+            "value": "127.0.0.1:8080:8080"
+          },
+          {
+            "description": "All the server keeps (the Garmin login and the sign-ins) lives on the /data volume",
+            "name": "-v",
+            "type": "named",
+            "value": "coach-data:/data"
+          },
+          "ghcr.io/ivgenich/coach-mcp-for-garmin:1.2.6"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.ivgenich/coach-mcp-for-garmin",
+  "provenance": {
+    "identity_key": "1140950aa4",
+    "promoted_from": "mcp.io-github-ivgenich-coach-mcp-for-garmin.stdio.1140950aa4",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.ivgenich/coach-mcp-for-garmin",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-ivgenich-coach-mcp-for-garmin.stdio.1140950aa4",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/ivgenich/coach-mcp-for-garmin",
+  "summary": "Self-hosted MCP server: your Garmin Connect data and a rule-based training coach",
+  "tags": [
+    "based",
+    "coach",
+    "connect",
+    "data",
+    "garmin",
+    "hosted",
+    "rule",
+    "self"
+  ],
+  "title": "Coach MCP for Garmin",
+  "type": "tool",
+  "version": "1.2.6"
+}

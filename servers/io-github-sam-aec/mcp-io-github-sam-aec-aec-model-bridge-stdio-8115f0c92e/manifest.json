@@ -1,0 +1,110 @@
+{
+  "description": "Revit MCP server: 200+ tools to read and edit BIM models, every change human-approved.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:55+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Sam-AEC-aec-model-bridge.stdio.8115f0c92e",
+  "lifecycle": {
+    "reason": "Missing required package metadata (runtimeHint not provided and registryType='mcpb' not in the inference table)",
+    "status": "disabled"
+  },
+  "links": {
+    "documentation": "https://github.com/Sam-AEC/aec-model-bridge",
+    "homepage": "https://github.com/Sam-AEC/aec-model-bridge",
+    "repository": "https://github.com/Sam-AEC/aec-model-bridge"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Sam-AEC/aec-model-bridge",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Workspace root directory for server file operations.",
+          "format": "string",
+          "isRequired": true,
+          "name": "MCP_REVIT_WORKSPACE_DIR"
+        },
+        {
+          "description": "Semicolon-delimited allow-list of directories the server can access.",
+          "format": "string",
+          "isRequired": true,
+          "name": "MCP_REVIT_ALLOWED_DIRECTORIES"
+        },
+        {
+          "default": "bridge",
+          "description": "Server mode: mock or bridge.",
+          "format": "string",
+          "name": "MCP_REVIT_MODE"
+        },
+        {
+          "default": "http://127.0.0.1:3000",
+          "description": "Bridge URL, for example http://127.0.0.1:3000 (required when MCP_REVIT_MODE=bridge).",
+          "format": "string",
+          "name": "MCP_REVIT_BRIDGE_URL"
+        },
+        {
+          "description": "Path to the audit log file.",
+          "format": "string",
+          "name": "MCP_REVIT_AUDIT_LOG"
+        },
+        {
+          "description": "Python log level, for example INFO or DEBUG.",
+          "format": "string",
+          "name": "MCP_REVIT_LOG_LEVEL"
+        },
+        {
+          "default": "required",
+          "description": "Approval gate for write tools. \"required\" (default) blocks every model change until a human approves a plan; do not relax this unless you understand the risk.",
+          "format": "string",
+          "name": "MCP_REVIT_APPROVAL_MODE"
+        },
+        {
+          "default": "false",
+          "description": "Set to true to load user-written modules from the workspace. Off by default.",
+          "format": "boolean",
+          "name": "MCP_REVIT_ENABLE_USER_MODULES"
+        },
+        {
+          "default": "false",
+          "description": "Set to true to allow module commands that declare the python.host permission to run. Off by default.",
+          "format": "boolean",
+          "name": "MCP_REVIT_ALLOW_PYTHON_HOST"
+        },
+        {
+          "description": "Optional Anthropic API key, used only by the built-in agent chat in the Revit panel. Not needed for MCP use.",
+          "format": "string",
+          "isSecret": true,
+          "name": "MCP_REVIT_ANTHROPIC_API_KEY"
+        }
+      ],
+      "fileSha256": "362996d0cfa08ff129e8066542a8ba6b10c8f3fe3b2f4f92ed8d7fa78d9ca7e0",
+      "identifier": "https://github.com/Sam-AEC/aec-model-bridge/releases/download/v1.3.2/aec-model-bridge-1.3.2.mcpb",
+      "registryType": "mcpb",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.3.2"
+    }
+  ],
+  "provenance": {
+    "identity_key": "8115f0c92e",
+    "published_at": "2026-10-09T09:22:07.861604Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Sam-AEC/aec-model-bridge",
+    "server_version": "1.3.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-09T09:22:07.861604Z"
+  },
+  "title": "AEC Model Bridge",
+  "type": "mcp_server",
+  "version": "1.3.2"
+}

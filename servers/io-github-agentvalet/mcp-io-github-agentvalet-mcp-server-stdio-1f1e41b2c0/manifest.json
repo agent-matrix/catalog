@@ -1,0 +1,85 @@
+{
+  "description": "AgentValet is a credential broker for AI agents and MCP servers. Your agents never hold your keys.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:05+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-AgentValet-mcp-server.stdio.1f1e41b2c0",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/AgentValet/AgentValet",
+    "homepage": "https://github.com/AgentValet/AgentValet",
+    "repository": "https://github.com/AgentValet/AgentValet"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@agentvalet/mcp-server@1.22.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.AgentValet/mcp-server",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Agent ID from AgentValet registration (agt_...). Required to make platform calls; tool discovery works without it.",
+          "isRequired": true,
+          "name": "AGENT_ID"
+        },
+        {
+          "description": "Owner ID (UUID) from AgentValet registration.",
+          "isRequired": true,
+          "name": "OWNER_ID"
+        },
+        {
+          "default": "https://api.agentvalet.ai",
+          "description": "AgentValet proxy base URL. Leave as the default.",
+          "name": "PROXY_URL"
+        },
+        {
+          "description": "Path to the agent's RS256 PKCS#8 PEM private key file. Provide exactly one of AGENT_PRIVATE_KEY_PATH, AGENT_PRIVATE_KEY, or AGENT_PRIVATE_KEY_B64.",
+          "isSecret": true,
+          "name": "AGENT_PRIVATE_KEY_PATH"
+        },
+        {
+          "description": "RS256 PKCS#8 private key as raw or \\n-escaped PEM (alternative to AGENT_PRIVATE_KEY_PATH).",
+          "isSecret": true,
+          "name": "AGENT_PRIVATE_KEY"
+        },
+        {
+          "description": "Base64-encoded RS256 PKCS#8 PEM (alternative to AGENT_PRIVATE_KEY_PATH).",
+          "isSecret": true,
+          "name": "AGENT_PRIVATE_KEY_B64"
+        }
+      ],
+      "identifier": "@agentvalet/mcp-server",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.22.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "1f1e41b2c0",
+    "published_at": "2026-12-16T06:19:35.973435Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.AgentValet/mcp-server",
+    "server_version": "1.22.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-16T06:19:35.973435Z"
+  },
+  "title": "AgentValet",
+  "type": "mcp_server",
+  "version": "1.22.1"
+}

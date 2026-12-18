@@ -1,0 +1,77 @@
+{
+  "description": "Read-only Petra Security MCP: M365 compromise incidents, failed attacks, posture, tenants, usage.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:05+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-WYRE-AI-petra-mcp.stdio.1b280a04c0",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/WYRE-AI/petra-mcp",
+    "homepage": "https://github.com/WYRE-AI/petra-mcp",
+    "repository": "https://github.com/WYRE-AI/petra-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/wyre-ai/petra-mcp:v1.0.4"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.WYRE-AI/petra-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Petra Security API key, created by a Petra Admin under Settings > API Keys at app.petrasecurity.com. Shown only once at creation.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "PETRA_API_KEY"
+        },
+        {
+          "default": "stdio",
+          "description": "Transport mode for the server. Set to 'stdio' for local CLI use; the image defaults to 'http' for gateway hosting.",
+          "format": "string",
+          "name": "MCP_TRANSPORT"
+        },
+        {
+          "default": "env",
+          "description": "Credential source: 'env' reads vars locally, 'gateway' expects header injection from the WYRE MCP Gateway.",
+          "format": "string",
+          "name": "AUTH_MODE"
+        },
+        {
+          "default": "info",
+          "description": "Log verbosity: debug, info, warn, error",
+          "format": "string",
+          "name": "LOG_LEVEL"
+        }
+      ],
+      "identifier": "ghcr.io/wyre-ai/petra-mcp:v1.0.4",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "1b280a04c0",
+    "published_at": "2026-12-14T17:04:14.311067Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.WYRE-AI/petra-mcp",
+    "server_version": "1.0.4",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-14T17:04:14.311067Z"
+  },
+  "title": "Petra Security",
+  "type": "mcp_server",
+  "version": "1.0.4"
+}

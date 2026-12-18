@@ -1,0 +1,233 @@
+{
+  "description": "Wallet infrastructure for Ai agents. EVM + Solana. x402 payments. No KYC.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:23+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-hifriendbot-agentwallet.stdio.4009580429",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/hifriendbot/agentwallet-mcp",
+    "homepage": "https://github.com/hifriendbot/agentwallet-mcp",
+    "repository": "https://github.com/hifriendbot/agentwallet-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "agentwallet-mcp@1.14.16"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.hifriendbot/agentwallet",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Hosted mode: your hifriendbot.com username",
+          "format": "string",
+          "name": "AGENTWALLET_USER"
+        },
+        {
+          "description": "Hosted mode: an AgentWallet application password from hifriendbot.com/wallet/",
+          "format": "string",
+          "isSecret": true,
+          "name": "AGENTWALLET_PASS"
+        },
+        {
+          "description": "Hosted mode: the API base (default https://hifriendbot.com/wp-json/agentwallet/v1); must be https, or http on localhost",
+          "format": "string",
+          "name": "AGENTWALLET_API_URL"
+        },
+        {
+          "description": "Hosted mode: wallet id that pays hosted billing 402s automatically (POST /wallets, /sign, /send only); unset means never",
+          "format": "string",
+          "name": "AGENTWALLET_WALLET_ID"
+        },
+        {
+          "description": "Hosted mode: dashboard link shown in tool text",
+          "format": "string",
+          "name": "AGENTWALLET_DASHBOARD_URL"
+        },
+        {
+          "description": "Local (self-custody) mode: 0x-prefixed EVM private key; signing then happens in this process",
+          "format": "string",
+          "isSecret": true,
+          "name": "AGENTWALLET_PRIVATE_KEY"
+        },
+        {
+          "description": "Local mode: path of a file holding the EVM private key (instead of AGENTWALLET_PRIVATE_KEY; not both)",
+          "format": "string",
+          "name": "AGENTWALLET_KEYFILE"
+        },
+        {
+          "description": "Local mode for Solana: secret key as a JSON array, base58 or base64",
+          "format": "string",
+          "isSecret": true,
+          "name": "AGENTWALLET_SOLANA_KEY"
+        },
+        {
+          "description": "Local mode for Solana: path of a key file (instead of AGENTWALLET_SOLANA_KEY; not both)",
+          "format": "string",
+          "name": "AGENTWALLET_SOLANA_KEYFILE"
+        },
+        {
+          "description": "Local mode: one EVM RPC for every chain",
+          "format": "string",
+          "name": "AGENTWALLET_RPC_URL"
+        },
+        {
+          "description": "Local mode: EVM RPC per chain, e.g. AGENTWALLET_RPC_8453; eth_chainId is checked",
+          "format": "string",
+          "name": "AGENTWALLET_RPC_<chainId>"
+        },
+        {
+          "description": "Local mode: one Solana RPC for every cluster",
+          "format": "string",
+          "name": "AGENTWALLET_SOLANA_RPC"
+        },
+        {
+          "description": "Local mode: Solana RPC per cluster (900 mainnet, 901 devnet, 902 testnet); the genesis hash is checked",
+          "format": "string",
+          "name": "AGENTWALLET_SOLANA_RPC_<chainId>"
+        },
+        {
+          "description": "Local mode: default EVM chain when a call names none (default 8453)",
+          "format": "string",
+          "name": "AGENTWALLET_CHAIN_ID"
+        },
+        {
+          "description": "Local mode: per-transaction ceiling in native units",
+          "format": "string",
+          "name": "AGENTWALLET_MAX_TX_NATIVE"
+        },
+        {
+          "description": "Local mode: per-transaction ceiling for ERC-20 and SPL transfers and approvals, in token units",
+          "format": "string",
+          "name": "AGENTWALLET_MAX_TX_TOKEN"
+        },
+        {
+          "description": "Local mode: per-transaction ceiling in SOL (also charged for a recipient token account the send creates)",
+          "format": "string",
+          "name": "AGENTWALLET_MAX_TX_SOL"
+        },
+        {
+          "description": "Local mode: 1 lets calldata the token cap cannot price reach a token contract (refused by default)",
+          "format": "string",
+          "name": "AGENTWALLET_ALLOW_UNKNOWN_TOKEN_CALLS"
+        },
+        {
+          "description": "1 lets an unlimited ERC-20 allowance or an NFT operator grant through while no spend policy is set (refused by default, and always refused under a policy)",
+          "format": "string",
+          "name": "AGENTWALLET_ALLOW_UNLIMITED_APPROVAL"
+        },
+        {
+          "description": "Pin decimals for tokens outside the registry, e.g. 8453:0x<token>=6,<mint>=9; used for amounts and caps instead of the RPC answer",
+          "format": "string",
+          "name": "AGENTWALLET_TOKEN_DECIMALS"
+        },
+        {
+          "description": "Per-payment x402 ceiling in stablecoin units (default 1); the agent cannot raise it",
+          "format": "string",
+          "name": "AGENTWALLET_MAX_AUTOPAY"
+        },
+        {
+          "description": "Hosted mode: how many internal 402 auto-payments an hour (default 20; 0 disables)",
+          "format": "string",
+          "name": "AGENTWALLET_MAX_AUTOPAY_PER_HOUR"
+        },
+        {
+          "description": "Assets pay_x402 may pay in beyond registry stablecoins, e.g. 8453:native,0x<token>",
+          "format": "string",
+          "name": "AGENTWALLET_AUTOPAY_ASSETS"
+        },
+        {
+          "description": "Longest x402 authorization window in seconds (default 3600; 60 to 31536000)",
+          "format": "string",
+          "name": "AGENTWALLET_X402_MAX_TIMEOUT"
+        },
+        {
+          "description": "Hosted mode: 0 disables emailing the wallet owner for an over-cap payment",
+          "format": "string",
+          "name": "AGENTWALLET_APPROVALS"
+        },
+        {
+          "description": "Hosted mode: 1 approves exactly an upto payment maximum to Permit2 for registry stablecoins",
+          "format": "string",
+          "name": "AGENTWALLET_PERMIT2_AUTO_APPROVE"
+        },
+        {
+          "description": "0 skips the GoPlus lookup approve_token performs",
+          "format": "string",
+          "name": "AGENTWALLET_TOKEN_RISK"
+        },
+        {
+          "description": "Comma-separated https origins whose legacy-shaped 402 may be paid by an on-chain transfer proved by hash (the API host always may)",
+          "format": "string",
+          "name": "AGENTWALLET_LEGACY_PAYWALL_ORIGINS"
+        },
+        {
+          "description": "Local mode: the most a transaction may burn in fees (gas x max fee per gas), in native units; default 0.01",
+          "format": "string",
+          "name": "AGENTWALLET_MAX_FEE_NATIVE"
+        },
+        {
+          "description": "Path of a spend policy JSON file: rolling dollar and native budgets, host, recipient, chain, asset and tool lists, and a human-approval threshold, enforced from a hash-chained ledger",
+          "format": "string",
+          "name": "AGENTWALLET_POLICY"
+        },
+        {
+          "description": "Path of the append-only ledger the policy is enforced from (default: agentwallet-ledger.jsonl beside the policy file)",
+          "format": "string",
+          "name": "AGENTWALLET_LEDGER"
+        },
+        {
+          "description": "https URL (or http on localhost) that receives every ledger line as it is written",
+          "format": "string",
+          "name": "AGENTWALLET_WEBHOOK_URL"
+        },
+        {
+          "description": "HMAC-SHA256 key for the X-AgentWallet-Signature header on webhook posts",
+          "format": "string",
+          "isSecret": true,
+          "name": "AGENTWALLET_WEBHOOK_SECRET"
+        },
+        {
+          "description": "Passphrase that opens an encrypted keyfile (made with `agentwallet-mcp encrypt-keyfile`)",
+          "format": "string",
+          "isSecret": true,
+          "name": "AGENTWALLET_KEYFILE_PASSPHRASE"
+        },
+        {
+          "description": "Path of a file holding the keyfile passphrase (instead of AGENTWALLET_KEYFILE_PASSPHRASE; not both)",
+          "format": "string",
+          "name": "AGENTWALLET_KEYFILE_PASSPHRASE_FILE"
+        }
+      ],
+      "identifier": "agentwallet-mcp",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.14.16"
+    }
+  ],
+  "provenance": {
+    "identity_key": "4009580429",
+    "published_at": "2026-11-28T15:50:04.089872Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.hifriendbot/agentwallet",
+    "server_version": "1.14.16",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-28T15:50:04.089872Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "1.14.16"
+}

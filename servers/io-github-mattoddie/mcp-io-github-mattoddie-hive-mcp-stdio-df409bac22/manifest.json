@@ -1,0 +1,121 @@
+{
+  "description": "Check and control Hive smart heating: thermostats, radiator valves, hot water and holiday mode",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:50+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-mattoddie-hive-mcp.stdio.df409bac22",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/mattoddie/hive-mcp",
+    "homepage": "https://github.com/mattoddie/hive-mcp",
+    "repository": "https://github.com/mattoddie/hive-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "default": "hive-data:/data",
+            "description": "Docker volume for the login (tokens and the remembered device), so it survives restarts. Use the same volume for `hive-mcp login`.",
+            "isRequired": true,
+            "name": "-v",
+            "type": "named"
+          },
+          "ghcr.io/mattoddie/hive-mcp:0.3.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.mattoddie/hive-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Serve MCP over stdio (the image defaults to HTTP).",
+          "name": "MCP_TRANSPORT",
+          "value": "stdio"
+        },
+        {
+          "description": "The email address you log in to the Hive app with.",
+          "isRequired": true,
+          "name": "HIVE_USERNAME"
+        },
+        {
+          "description": "Your Hive password, used to log in and to log in again by itself as a remembered device.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "HIVE_PASSWORD"
+        },
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "default": "true",
+          "description": "Let the assistant log in for you with an SMS code (hive_auth_start and hive_auth_complete).",
+          "format": "boolean",
+          "name": "HIVE_ALLOW_LOGIN_TOOLS"
+        },
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "default": "false",
+          "description": "Allow changes to your home: heating, boosts, hot water, holiday mode, plugs and lights. Off means read-only.",
+          "format": "boolean",
+          "name": "HIVE_ALLOW_WRITES"
+        },
+        {
+          "default": "25",
+          "description": "The highest heating target the assistant may set, in \u00b0C: 5 to 32 in steps of 0.5.",
+          "format": "number",
+          "name": "HIVE_MAX_TEMP"
+        },
+        {
+          "description": "Optional comma-separated toolsets to expose fewer tools, e.g. home,heating,hotwater. Empty means all but raw.",
+          "name": "HIVE_TOOLSETS",
+          "placeholder": "home,heating,hotwater"
+        },
+        {
+          "description": "Optional audit log of every change and login: stderr, or a file on the volume such as /data/audit.jsonl.",
+          "name": "HIVE_AUDIT_LOG",
+          "placeholder": "/data/audit.jsonl"
+        }
+      ],
+      "identifier": "ghcr.io/mattoddie/hive-mcp:0.3.2",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "default": "hive-data:/data",
+          "description": "Docker volume for the login (tokens and the remembered device), so it survives restarts. Use the same volume for `hive-mcp login`.",
+          "isRequired": true,
+          "name": "-v",
+          "type": "named"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "df409bac22",
+    "published_at": "2026-11-13T23:55:58.646508Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.mattoddie/hive-mcp",
+    "server_version": "0.3.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-13T23:55:58.646508Z"
+  },
+  "title": "Hive heating",
+  "type": "mcp_server",
+  "version": "0.3.2"
+}

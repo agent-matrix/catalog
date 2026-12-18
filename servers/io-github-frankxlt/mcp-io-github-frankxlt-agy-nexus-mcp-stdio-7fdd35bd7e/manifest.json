@@ -1,0 +1,76 @@
+{
+  "description": "Two-doorway MCP server to steer your IDE from Gemini, track quota % left, and route helper models.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:25+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-FrankXLT-agy-nexus-mcp.stdio.7fdd35bd7e",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/FrankXLT/agy-nexus-mcp",
+    "homepage": "https://github.com/FrankXLT/agy-nexus-mcp",
+    "repository": "https://github.com/FrankXLT/agy-nexus-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/frankxlt/agy-nexus-mcp:5.2.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.FrankXLT/agy-nexus-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Optional Studio IP-gated recovery password (or set 64-hex SHA-256 AGY_RECOVERY_PASSWORD_HASH). Zero plaintext secrets are required in --stdio mode; external HTTP defaults to Passkey-only unless the client IP matches AGY_RECOVERY_ALLOWED_IPS.",
+          "format": "string",
+          "isSecret": true,
+          "name": "AGY_RECOVERY_PASSWORD"
+        },
+        {
+          "description": "Optional comma-separated client IPs or CIDRs permitted to use Studio recovery password login. Empty/unset enforces Passkey-only external default and rejects password attempts with 403.",
+          "format": "string",
+          "name": "AGY_RECOVERY_ALLOWED_IPS"
+        },
+        {
+          "description": "Optional comma-separated reverse-proxy IPs or CIDRs trusted to supply X-Forwarded-For or CF-Connecting-IP headers when resolving client IP for Studio recovery gating.",
+          "format": "string",
+          "name": "AGY_TRUSTED_PROXIES"
+        }
+      ],
+      "identifier": "ghcr.io/frankxlt/agy-nexus-mcp:5.2.1",
+      "packageArguments": [
+        {
+          "description": "Run AGY-Nexus MCP over standard input/output without HTTP or PATH_SECRET.",
+          "isRequired": true,
+          "type": "positional",
+          "value": "--stdio"
+        }
+      ],
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "7fdd35bd7e",
+    "published_at": "2026-12-09T12:10:59.23738Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.FrankXLT/agy-nexus-mcp",
+    "server_version": "5.2.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-09T12:10:59.23738Z"
+  },
+  "title": "AGY-Nexus MCP",
+  "type": "mcp_server",
+  "version": "5.2.1"
+}

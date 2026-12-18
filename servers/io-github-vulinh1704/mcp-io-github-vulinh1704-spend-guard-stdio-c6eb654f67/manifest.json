@@ -1,0 +1,106 @@
+{
+  "description": "Budgets, payee allowlists, price-spike checks and human approval for agents paying x402 paywalls",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:24:25+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-vulinh1704-spend-guard.stdio.c6eb654f67",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/vulinh1704/spend-guard",
+    "homepage": "https://github.com/vulinh1704/spend-guard",
+    "repository": "https://github.com/vulinh1704/spend-guard"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@vulinh1704/spend-guard@0.2.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.vulinh1704/spend-guard",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Policy JSON file: networks, budgets, approval amount, spike ratio, known services and their payees. Without one, every payment waits for your approval.",
+          "format": "filepath",
+          "name": "SPEND_GUARD_POLICY"
+        },
+        {
+          "default": "mock",
+          "description": "How to pay: mock (pays nothing), near, arc, gateway, or a comma list. arc and gateway need ARC_PRIVATE_KEY, near needs NEAR_ACCOUNT_ID and NEAR_PRIVATE_KEY.",
+          "name": "SPEND_GUARD_RAILS"
+        },
+        {
+          "description": "Decisions file, read back on start so a restart keeps today's spend; servers on one file share one budget. Default ~/.spend-guard/ledger.jsonl; off keeps it in memory.",
+          "format": "filepath",
+          "name": "SPEND_GUARD_LEDGER"
+        },
+        {
+          "default": "4400",
+          "description": "Port of the approval dashboard on 127.0.0.1. 0 picks a free one; off means no dashboard, and payments that need approval are declined.",
+          "name": "SPEND_GUARD_DASHBOARD_PORT"
+        },
+        {
+          "default": "55",
+          "description": "Seconds a payment waits for your answer before it is declined. Raise it together with your client's tool timeout.",
+          "format": "number",
+          "name": "SPEND_GUARD_APPROVAL_TIMEOUT"
+        },
+        {
+          "default": "near-testnet",
+          "description": "Network the mock rail pretends to pay on.",
+          "name": "SPEND_GUARD_MOCK_NETWORK"
+        },
+        {
+          "description": "Agent key for the arc and gateway rails. Testnet keys only.",
+          "isSecret": true,
+          "name": "ARC_PRIVATE_KEY"
+        },
+        {
+          "description": "Agent account for the near rail (testnet).",
+          "name": "NEAR_ACCOUNT_ID"
+        },
+        {
+          "description": "Agent key for the near rail. Testnet keys only.",
+          "isSecret": true,
+          "name": "NEAR_PRIVATE_KEY"
+        }
+      ],
+      "identifier": "@vulinh1704/spend-guard",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.2.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "c6eb654f67",
+    "published_at": "2026-10-31T09:19:37.221151Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.vulinh1704/spend-guard",
+    "server_version": "0.2.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-10-31T09:19:37.221151Z"
+  },
+  "title": "Spend Guard",
+  "type": "mcp_server",
+  "version": "0.2.0"
+}

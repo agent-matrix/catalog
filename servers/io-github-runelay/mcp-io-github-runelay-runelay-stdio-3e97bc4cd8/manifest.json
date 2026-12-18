@@ -1,0 +1,72 @@
+{
+  "description": "Self-hosted MCP gateway: one endpoint for your agents' accounts, skills and shared memory.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:51+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-runelay-runelay.stdio.3e97bc4cd8",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/runelay/runelay",
+    "homepage": "https://github.com/runelay/runelay",
+    "repository": "https://github.com/runelay/runelay"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/runelay/runelay:1.2.3"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.runelay/runelay",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Secret of 32+ characters that encrypts tokens and settings.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "RUNELAY_SECRET"
+        },
+        {
+          "default": "http://localhost:4312",
+          "description": "Public base URL of this gateway, used for OAuth callbacks.",
+          "format": "string",
+          "name": "PUBLIC_URL"
+        },
+        {
+          "default": "4312",
+          "description": "Port the gateway listens on.",
+          "format": "number",
+          "name": "PORT"
+        }
+      ],
+      "identifier": "ghcr.io/runelay/runelay:1.2.3",
+      "registryType": "oci",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:{PORT}/v1/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "3e97bc4cd8",
+    "published_at": "2026-12-11T21:11:02.753092Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.runelay/runelay",
+    "server_version": "1.2.3",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-11T21:11:02.753092Z"
+  },
+  "title": "runelay",
+  "type": "mcp_server",
+  "version": "1.2.3"
+}

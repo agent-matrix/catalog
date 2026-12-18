@@ -1,0 +1,112 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/mechubsec/rustunifimcp:0.6.13"
+      }
+    }
+  ],
+  "description": "UniFi Network MCP server: scoped tools, audited two-person change control. Rust.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:22:55+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/mechubsec/rustunifimcp",
+  "id": "tool.io-github-mechubsec-rustunifimcp.102d9321e0",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/mechubsec/rustunifimcp",
+    "homepage": "https://github.com/mechubsec/rustunifimcp",
+    "repository": "https://github.com/mechubsec/rustunifimcp"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "UniFi Network MCP server: scoped tools, audited two-person change control. Rust.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.mechubsec/rustunifimcp",
+      "request_type": "POST",
+      "url": "https://github.com/mechubsec/rustunifimcp"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "isRequired": true,
+            "type": "positional",
+            "value": "--rm"
+          },
+          {
+            "isRequired": true,
+            "type": "positional",
+            "value": "-i"
+          },
+          {
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{config_dir}:/etc/unifimcp:ro",
+            "variables": {
+              "config_dir": {
+                "description": "Absolute host directory with controllers.json and the controller API key file (owned by UID 65532, mode 0600); api_key_file in controllers.json must be the in-container path, e.g. /etc/unifimcp/api.key",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{state_dir}:/var/lib/unifimcp",
+            "variables": {
+              "state_dir": {
+                "description": "Absolute host directory for persistent state (change sets, audit HMAC key); must be writable by UID 65532",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/mechubsec/rustunifimcp:0.6.13"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.mechubsec/rustunifimcp",
+  "provenance": {
+    "identity_key": "aac1947d52",
+    "promoted_from": "mcp.io-github-mechubsec-rustunifimcp.stdio.aac1947d52",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.mechubsec/rustunifimcp",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-mechubsec-rustunifimcp.stdio.aac1947d52",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/mechubsec/rustunifimcp",
+  "summary": "UniFi Network MCP server: scoped tools, audited two-person change control. Rust.",
+  "tags": [
+    "audited",
+    "network",
+    "person",
+    "rustunifimcp",
+    "scoped",
+    "tools",
+    "unifi"
+  ],
+  "title": "rustunifimcp",
+  "type": "tool",
+  "version": "0.6.13"
+}

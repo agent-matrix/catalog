@@ -1,0 +1,107 @@
+{
+  "description": "Europe PMC search, search analytics, full text, enrichment, PICO, MeSH, data links, export, auth",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:20:33+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-JonasHeinickeBio-pyeuropepmc.stdio.0fc5181d06",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/JonasHeinickeBio/pyEuropePMC",
+    "homepage": "https://github.com/JonasHeinickeBio/pyEuropePMC",
+    "repository": "https://github.com/JonasHeinickeBio/pyEuropePMC"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "pyeuropepmc==4.7.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.JonasHeinickeBio/pyeuropepmc",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "choices": [
+            "DEBUG",
+            "INFO",
+            "WARNING",
+            "ERROR"
+          ],
+          "default": "INFO",
+          "description": "Log level, written to stderr: DEBUG, INFO, WARNING or ERROR.",
+          "format": "string",
+          "name": "PYEUROPEPMC_MCP_LOG_LEVEL"
+        },
+        {
+          "description": "Optional. Raises the Semantic Scholar rate limit used by citation_snowball, the semantic_scholar source of unified_search and the DOI route of download_papers_pdf; without it requests are throttled and may get HTTP 429.",
+          "format": "string",
+          "isSecret": true,
+          "name": "SEMANTIC_SCHOLAR_API_KEY"
+        },
+        {
+          "description": "Optional. Enables the LLM-powered tools (analyze_citations, literature_review, paper_screening, ...) with any OpenAI-compatible API. Needs the agentic extra.",
+          "format": "string",
+          "isSecret": true,
+          "name": "OPENAI_API_KEY"
+        },
+        {
+          "description": "Optional. Base URL of an OpenAI-compatible API for the LLM tools.",
+          "format": "string",
+          "name": "OPENAI_BASE_URL"
+        },
+        {
+          "default": "gpt-4o-mini",
+          "description": "Optional. Model for the LLM tools.",
+          "format": "string",
+          "name": "OPENAI_MODEL"
+        },
+        {
+          "description": "Optional. Your contact e-mail address, sent with each Unpaywall request (their terms ask for one). Used by the find_open_access and download_papers_pdf tools (without it download_papers_pdf skips the Unpaywall source); there is no default.",
+          "format": "string",
+          "name": "UNPAYWALL_EMAIL"
+        },
+        {
+          "description": "Optional. Folder where the download_papers_pdf tool saves PDFs on the machine running the server. Default: ~/Downloads/pyeuropepmc.",
+          "format": "string",
+          "name": "PYEUROPEPMC_MCP_DOWNLOAD_DIR"
+        }
+      ],
+      "identifier": "pyeuropepmc",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp",
+          "valueHint": "command"
+        }
+      ],
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "4.7.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "0fc5181d06",
+    "published_at": "2026-11-06T22:16:01.549196Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.JonasHeinickeBio/pyeuropepmc",
+    "server_version": "4.7.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-11-06T22:16:01.549196Z"
+  },
+  "title": "PyEuropePMC",
+  "type": "mcp_server",
+  "version": "4.7.1"
+}

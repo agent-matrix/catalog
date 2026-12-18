@@ -1,0 +1,97 @@
+{
+  "description": "Read-only foundU workforce data: employees, rosters, shifts, timesheets, leave, and reports.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:05+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-WYRE-AI-foundu-mcp.stdio.82cfe1c32d",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/WYRE-AI/foundu-mcp",
+    "homepage": "https://github.com/WYRE-AI/foundu-mcp",
+    "repository": "https://github.com/WYRE-AI/foundu-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/wyre-ai/foundu-mcp:v1.0.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.WYRE-AI/foundu-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Per-vendor S2S secret provisioned by the WYRE MCP Gateway (openssl rand -hex 32). The image refuses to start without a real one.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "CONDUIT_S2S_SECRET"
+        },
+        {
+          "default": "8080",
+          "description": "Port the HTTP transport listens on inside the container.",
+          "format": "number",
+          "name": "MCP_HTTP_PORT"
+        },
+        {
+          "description": "Optional comma-separated Host header allowlist for /mcp.",
+          "format": "string",
+          "name": "MCP_ALLOWED_HOSTS"
+        },
+        {
+          "default": "read",
+          "description": "Comma-separated tool tiers. read is the only tier (every tool is read-only). The X-Conduit-Tool-Tiers request header can only narrow this set.",
+          "format": "string",
+          "name": "FOUNDU_TOOL_TIERS"
+        },
+        {
+          "default": "info",
+          "description": "Log verbosity: debug, info, warn, error",
+          "format": "string",
+          "name": "LOG_LEVEL"
+        }
+      ],
+      "identifier": "ghcr.io/wyre-ai/foundu-mcp:v1.0.1",
+      "registryType": "oci",
+      "transport": {
+        "headers": [
+          {
+            "description": "Service-to-service proof, t=<unix seconds>,v1=<hex HMAC-SHA256 of 't=<unix seconds>' keyed with CONDUIT_S2S_SECRET>, minted per request by the WYRE MCP Gateway. Requests without a valid, fresh proof get 401.",
+            "isRequired": true,
+            "isSecret": true,
+            "name": "X-Gateway-S2S"
+          },
+          {
+            "description": "The tenant's short-lived foundU OAuth2 access token, without a 'Bearer ' prefix. Read per request in AUTH_MODE=gateway (the image default); this server never refreshes it.",
+            "isRequired": true,
+            "isSecret": true,
+            "name": "X-FoundU-Access-Token"
+          }
+        ],
+        "type": "streamable-http",
+        "url": "http://localhost:{MCP_HTTP_PORT}/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "82cfe1c32d",
+    "published_at": "2026-12-07T15:42:26.395493Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.WYRE-AI/foundu-mcp",
+    "server_version": "1.0.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-07T15:42:26.395493Z"
+  },
+  "title": "foundU",
+  "type": "mcp_server",
+  "version": "1.0.1"
+}

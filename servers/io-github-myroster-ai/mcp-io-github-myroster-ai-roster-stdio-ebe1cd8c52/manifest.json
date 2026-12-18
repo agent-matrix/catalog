@@ -1,0 +1,113 @@
+{
+  "description": "One self-hosted MCP server for many named accounts per app, with approval before every write.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:23:07+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-myroster-ai-roster.stdio.ebe1cd8c52",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/myroster-ai/roster",
+    "homepage": "https://github.com/myroster-ai/roster",
+    "repository": "https://github.com/myroster-ai/roster"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Publish port 8080 on this machine only. The image listens on 8080 and speaks plain HTTP; docs/deployment.md binds the same way.",
+            "isRequired": true,
+            "name": "-p",
+            "type": "named",
+            "value": "127.0.0.1:8080:8080"
+          },
+          "ghcr.io/myroster-ai/roster:0.2.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.myroster-ai/roster",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Postgres connection for the gateway, as the roster_app role. The image refuses to start without it. Run migrate first, as the database owner (ROSTER_MIGRATE_DATABASE_URL); the running gateway is never given that login. See docs/deployment.md.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "DATABASE_URL"
+        },
+        {
+          "description": "Postgres connection as the roster_refresher role. Required with a roster_app DATABASE_URL: that role cannot refresh tokens, and the gateway then refuses to start. A role that can already read across owners may omit it.",
+          "isSecret": true,
+          "name": "ROSTER_REFRESHER_DATABASE_URL"
+        },
+        {
+          "description": "Base64 32-byte key that encrypts every stored OAuth token (openssl rand -base64 32). The gateway requires this or ROSTER_KMS_KEY, and refuses to start if both are set.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "ROSTER_MASTER_KEY"
+        },
+        {
+          "description": "Who may sign in. Comma-separated name:sha256:<hash> lines, as printed by the token command. Hashes only, so this is not the API token. The gateway requires this or ROSTER_TOKEN.",
+          "isRequired": true,
+          "name": "ROSTER_TOKENS"
+        },
+        {
+          "description": "One API token in plain form (rst_...), for a host that cannot run the token command. Optional. It can stand in for ROSTER_TOKENS, or sit beside it under another name (ROSTER_TOKEN_NAME, default me). The same token must not appear in both.",
+          "isSecret": true,
+          "name": "ROSTER_TOKEN"
+        }
+      ],
+      "identifier": "ghcr.io/myroster-ai/roster:0.2.1",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Publish port 8080 on this machine only. The image listens on 8080 and speaks plain HTTP; docs/deployment.md binds the same way.",
+          "isRequired": true,
+          "name": "-p",
+          "type": "named",
+          "value": "127.0.0.1:8080:8080"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "headers": [
+          {
+            "description": "Bearer and the API token the token command printed (rst_ and 43 characters). Put that token here, not in ROSTER_TOKENS: that variable holds only its hash.",
+            "isRequired": true,
+            "isSecret": true,
+            "name": "Authorization",
+            "value": "Bearer {roster_token}",
+            "variables": {
+              "roster_token": {
+                "description": "The rst_ token printed by: docker run --rm ghcr.io/myroster-ai/roster token <name>",
+                "isRequired": true,
+                "isSecret": true
+              }
+            }
+          }
+        ],
+        "type": "streamable-http",
+        "url": "http://localhost:8080/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "ebe1cd8c52",
+    "published_at": "2026-12-01T17:07:11.972507Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.myroster-ai/roster",
+    "server_version": "0.2.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-01T17:07:11.972507Z"
+  },
+  "title": "Roster",
+  "type": "mcp_server",
+  "version": "0.2.1"
+}

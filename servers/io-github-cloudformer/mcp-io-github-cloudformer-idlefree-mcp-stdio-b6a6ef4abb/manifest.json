@@ -1,0 +1,100 @@
+{
+  "description": "Read-only checks of AWS, Cloudflare and GitHub for agents; PyPI name check and register.",
+  "harvest": {
+    "last_seen_at": "2026-12-18T14:21:39+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-cloudformer-idlefree-mcp.stdio.b6a6ef4abb",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/cloudformer/idlefree-mcp",
+    "homepage": "https://github.com/cloudformer/idlefree-mcp",
+    "repository": "https://github.com/cloudformer/idlefree-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "idlefree-mcp==0.2.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.cloudformer/idlefree-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Your GitHub user/org \u2014 a registered name's page links github.com/<owner>/<name>; also tells 'already registered by you' from 'taken'",
+          "format": "string",
+          "name": "IDLEFREE_OWNER"
+        },
+        {
+          "description": "Author on the placeholder (defaults to the owner)",
+          "format": "string",
+          "name": "IDLEFREE_AUTHOR"
+        },
+        {
+          "description": "Optional path to a reserved.yaml ledger of registers and refusals",
+          "format": "string",
+          "name": "IDLEFREE_RESERVED_LOG"
+        },
+        {
+          "description": "PyPI upload token (falls back to the [pypi] password in ~/.pypirc)",
+          "format": "string",
+          "isSecret": true,
+          "name": "PYPI_TOKEN"
+        },
+        {
+          "description": "Read-only Cloudflare API token for the cf group (Zone Analytics: Read, Access Audit Logs: Read)",
+          "format": "string",
+          "isSecret": true,
+          "name": "CLOUDFLARE_API_TOKEN"
+        },
+        {
+          "description": "GitHub token for the github group (Contents: Read is enough)",
+          "format": "string",
+          "isSecret": true,
+          "name": "GITHUB_TOKEN"
+        }
+      ],
+      "identifier": "idlefree-mcp",
+      "packageArguments": [
+        {
+          "description": "run the stdio MCP server",
+          "type": "positional",
+          "value": "mcp"
+        },
+        {
+          "description": "Tool groups to expose besides pypi, comma-separated: aws,cf,github (aws needs the package's [aws] extra for boto3)",
+          "format": "string",
+          "name": "--groups",
+          "type": "named"
+        }
+      ],
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.2.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "b6a6ef4abb",
+    "published_at": "2026-12-13T07:27:34.980219Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.cloudformer/idlefree-mcp",
+    "server_version": "0.2.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-13T07:27:34.980219Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "0.2.0"
+}
