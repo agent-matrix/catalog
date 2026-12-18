@@ -71,3 +71,21 @@ class SyncWorkflowTests(unittest.TestCase):
             self.assertIn("catalog-updated", step["run"])
         on = load("notify-db.yml")[True]
         self.assertEqual(on["push"]["paths"], ["index.json"])
+
+
+class SubmissionWorkflowTests(unittest.TestCase):
+    def test_issue_text_never_reaches_shell_or_script_source(self):
+        text = (WF / "add-server-from-issue.yml").read_text()
+        for expr in ("github.event.issue.body", "github.event.issue.title", "inputs.issue_number }}'"):
+            self.assertNotIn("${{ " + expr, text.replace("${{ inputs.issue_number }}\n", ""))
+        steps = {s["name"]: s for s in load("add-server-from-issue.yml")["jobs"]["submission"]["steps"]}
+        for name, step in steps.items():
+            for field in (step.get("run") or "", (step.get("with") or {}).get("script") or ""):
+                self.assertNotIn("github.event.issue", field, name)
+
+    def test_never_merges_and_validates_with_the_shared_script(self):
+        text = (WF / "add-server-from-issue.yml").read_text()
+        self.assertNotIn("pulls.merge", text)
+        self.assertIn("scripts/submission.py from-issue", text)
+        self.assertIn("scripts/submission.py validate", (WF / "validate-manifest.yml").read_text())
+

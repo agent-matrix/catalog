@@ -1,89 +1,108 @@
-name: "Add MCP server"
-description: "Submit your MCP server to the Matrix Hub catalog (no fork needed)."
+name: "Add an MCP server"
+description: "Submit an MCP server to MatrixHub (no fork needed)."
+title: "Add server: "
 labels: ["submission", "mcp"]
-title: "Add server: <short name>"
 body:
+  - type: markdown
+    attributes:
+      value: |
+        Fill in what you can; a bot checks the submission within a minute and either opens a pull request
+        for review or comments with what is missing. Edit the issue to fix anything and it re-checks.
+
+        **Already in the [official MCP Registry](https://registry.modelcontextprotocol.io)?** Then you do not
+        need this form: MatrixHub imports the registry every week, including new versions.
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      placeholder: "Weather MCP"
+    validations:
+      required: true
   - type: input
     id: slug
     attributes:
       label: Folder slug
-      description: "A unique identifier used in the URL. Will create `servers/<slug>/`. Use lowercase letters, numbers, and hyphens."
-      placeholder: "my-awesome-mcp"
-    validations:
-      required: true
-
-  - type: input
-    id: id
-    attributes:
-      label: Server ID
-      description: "The unique identifier for the server."
-      placeholder: "repo-agent"
-    validations:
-      required: true
-
-  - type: input
-    id: name
-    attributes:
-      label: Server Name
-      description: "The human-readable name of the server."
-      placeholder: "Repo Agent"
-    validations:
-      required: true
-
+      description: "Optional. Lowercase letters, digits and hyphens. Defaults to the name."
+      placeholder: "my-project"
   - type: input
     id: version
     attributes:
       label: Version
-      description: "The version number of your server (e.g., SemVer)."
-      placeholder: "0.1.0"
+      placeholder: "1.0.0"
     validations:
       required: true
-
-  - type: dropdown
-    id: transport
-    attributes:
-      label: Transport
-      description: "The communication protocol the server uses."
-      options:
-        - "SSE"
-        - "STDIO"
-    validations:
-      required: true
-
   - type: input
-    id: url
-    attributes:
-      label: Server URL (SSE)
-      description: "**Required only if you selected the `SSE` transport.**"
-      placeholder: "http://127.0.0.1:6288/sse"
-
-  - type: input
-    id: repo
-    attributes:
-      label: Repo (git)
-      description: "**Required only if you selected the `STDIO` transport.** The git repository URL."
-      placeholder: "https://github.com/you/your-mcp.git"
-
-  - type: input
-    id: ref
-    attributes:
-      label: Ref (tag or commit SHA)
-      description: "**Required only if you selected the `STDIO` transport.**"
-      placeholder: "v0.1.0 or f01c4503..."
-
-  - type: textarea
     id: summary
     attributes:
       label: Summary
-      description: "A brief, one-sentence summary of what your server does."
-
+      description: "One sentence, at most 240 characters."
+      placeholder: "Get forecasts and alerts for any city."
+    validations:
+      required: true
   - type: textarea
     id: description
     attributes:
       label: Description
-      description: "A more detailed description of your server. You can use Markdown."
-
-  - type: markdown
+      description: "What it does, what it needs (accounts, keys) and anything users should know."
+  - type: dropdown
+    id: connection
     attributes:
-      value: |
-        **Pro tip:** If you used the `/publish` page, it can also open a prefilled issue that already contains `manifest.json` and `index.json` in code blocks. The bot supports both the form above and the prefilled JSON body.
+      label: Connection
+      options:
+        - "Remote — Streamable HTTP"
+        - "Remote — SSE (legacy)"
+        - "Local — stdio package"
+    validations:
+      required: true
+  - type: input
+    id: remote_url
+    attributes:
+      label: Remote URL
+      description: "For remote connections: the public https endpoint."
+      placeholder: "https://example.com/mcp"
+  - type: input
+    id: package
+    attributes:
+      label: Package
+      description: "For local connections: how to run it."
+      placeholder: "npx -y @scope/package · uvx package · pypi: package · ghcr.io/org/image:1.0.0"
+  - type: input
+    id: repository
+    attributes:
+      label: Source repository
+      placeholder: "https://github.com/you/project"
+  - type: input
+    id: homepage
+    attributes:
+      label: Homepage
+      placeholder: "https://example.com"
+  - type: input
+    id: documentation
+    attributes:
+      label: Documentation
+      placeholder: "https://example.com/docs"
+  - type: dropdown
+    id: auth
+    attributes:
+      label: Authentication
+      options:
+        - "None"
+        - "API key"
+        - "OAuth"
+        - "Account required"
+  - type: input
+    id: registry_name
+    attributes:
+      label: Official MCP Registry name
+      description: "Optional, if it is published there (for example io.github.you/project)."
+  - type: input
+    id: tags
+    attributes:
+      label: Tags
+      description: "Optional, comma-separated."
+      placeholder: "search, developer-tools"
+  - type: input
+    id: license
+    attributes:
+      label: License
+      placeholder: "MIT"

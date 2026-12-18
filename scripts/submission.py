@@ -69,7 +69,7 @@ ALIASES: dict[str, tuple[str, ...]] = {
     "package": ("package", "package name", "npm package", "pypi package", "docker image", "install command"),
     "package_registry": ("package registry", "registry type"),
     "auth": ("authentication", "auth"),
-    "registry_name": ("official mcp registry", "official registry", "registry name", "mcp registry name"),
+    "registry_name": ("official mcp registry", "official mcp registry name", "official registry", "registry name", "mcp registry name"),
     "tags": ("tags", "category", "categories", "keywords"),
     "license": ("license",),
 }
@@ -180,10 +180,12 @@ def _normalize_transport(v: str, remote_url: str, package: str) -> str:
     v = (v or "").lower()
     if "stream" in v or v in {"http", "https", "streamable"}:
         return "streamable-http"
-    if "sse" in v:
-        # The old form only offered SSE for remote servers; most of those
+    if v == "sse":
+        # The old form only offered "SSE" for remote servers; most of those
         # endpoints are Streamable HTTP (…/mcp). Keep SSE only for …/sse URLs.
         return "sse" if remote_url.rstrip("/").endswith("/sse") else "streamable-http"
+    if "sse" in v:                      # new form: "Remote — SSE (legacy)"
+        return "sse"
     if "stdio" in v or "local" in v:
         return "stdio"
     if remote_url:
