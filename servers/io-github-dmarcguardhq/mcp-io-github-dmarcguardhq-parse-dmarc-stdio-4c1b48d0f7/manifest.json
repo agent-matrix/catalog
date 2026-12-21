@@ -1,0 +1,86 @@
+{
+  "description": "Query your DMARC aggregate reports: compliance, sending IPs, SPF and DKIM results.",
+  "harvest": {
+    "last_seen_at": "2026-12-21T08:54:17+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-dmarcguardhq-parse-dmarc.stdio.4c1b48d0f7",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/dmarcguardhq/parse-dmarc",
+    "homepage": "https://github.com/dmarcguardhq/parse-dmarc",
+    "repository": "https://github.com/dmarcguardhq/parse-dmarc"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "The volume a running Parse DMARC instance writes its database to",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=volume,src={data_volume},dst=/data",
+            "variables": {
+              "data_volume": {
+                "default": "parse-dmarc",
+                "description": "Docker volume holding the database",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/dmarcguardhq/parse-dmarc:v1.8.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.dmarcguardhq/parse-dmarc",
+  "packages": [
+    {
+      "identifier": "ghcr.io/dmarcguardhq/parse-dmarc:v1.8.0",
+      "packageArguments": [
+        {
+          "name": "--mcp",
+          "type": "named"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "The volume a running Parse DMARC instance writes its database to",
+          "isRequired": true,
+          "name": "--mount",
+          "type": "named",
+          "value": "type=volume,src={data_volume},dst=/data",
+          "variables": {
+            "data_volume": {
+              "default": "parse-dmarc",
+              "description": "Docker volume holding the database",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "4c1b48d0f7",
+    "published_at": "2026-12-20T05:28:14.030146Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.dmarcguardhq/parse-dmarc",
+    "server_version": "1.8.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-20T05:28:14.030146Z"
+  },
+  "title": "Parse DMARC",
+  "type": "mcp_server",
+  "version": "1.8.0"
+}

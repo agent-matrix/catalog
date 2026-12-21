@@ -1,0 +1,97 @@
+{
+  "description": "Install and set up Cinevia, the home film server: check machine, install, find, pair",
+  "harvest": {
+    "last_seen_at": "2026-12-21T08:53:57+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-cinevia-app-cinevia-setup.stdio.b7b649903a",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/cinevia-app/cinevia-setup",
+    "homepage": "https://github.com/cinevia-app/cinevia-setup",
+    "repository": "https://github.com/cinevia-app/cinevia-setup"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Bonjour/mDNS on the local network (find_servers); optional, ssh works without it",
+            "name": "--network",
+            "type": "named",
+            "value": "host"
+          },
+          {
+            "description": "Your SSH keys and ~/.ssh/config (read only), to reach the machine that will run Cinevia",
+            "name": "-v",
+            "type": "named",
+            "value": "{ssh_dir}:/home/node/.ssh:ro",
+            "variables": {
+              "ssh_dir": {
+                "description": "Your .ssh folder, e.g. /home/you/.ssh or /Users/you/.ssh",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/cinevia-app/cinevia-setup:1.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.cinevia-app/cinevia-setup",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Other source for install.sh and archives (default: latest GitHub release)",
+          "name": "CINEVIA_SETUP_URL"
+        }
+      ],
+      "identifier": "ghcr.io/cinevia-app/cinevia-setup:1.1.0",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Bonjour/mDNS on the local network (find_servers); optional, ssh works without it",
+          "name": "--network",
+          "type": "named",
+          "value": "host"
+        },
+        {
+          "description": "Your SSH keys and ~/.ssh/config (read only), to reach the machine that will run Cinevia",
+          "name": "-v",
+          "type": "named",
+          "value": "{ssh_dir}:/home/node/.ssh:ro",
+          "variables": {
+            "ssh_dir": {
+              "description": "Your .ssh folder, e.g. /home/you/.ssh or /Users/you/.ssh",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "b7b649903a",
+    "published_at": "2026-12-18T17:17:22.445898Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.cinevia-app/cinevia-setup",
+    "server_version": "1.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-18T17:17:22.445898Z"
+  },
+  "title": "Cinevia Setup",
+  "type": "mcp_server",
+  "version": "1.1.0"
+}

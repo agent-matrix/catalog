@@ -1,0 +1,82 @@
+{
+  "description": "Local-first MCP gateway: token-budgeted code recall, shared memory, GDPR firewall, safe CLI runner.",
+  "harvest": {
+    "last_seen_at": "2026-12-21T08:52:36+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-BiscuitMandatory-clavis-mcp.stdio.25fb6a5a4a",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/BiscuitMandatory/clavis-mcp",
+    "homepage": "https://github.com/BiscuitMandatory/clavis-mcp",
+    "repository": "https://github.com/BiscuitMandatory/clavis-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "clavis-mcp==0.2.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.BiscuitMandatory/clavis-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Directory for all Clavis state (index, memory, OAuth state). Defaults to ~/.clavis.",
+          "format": "filepath",
+          "name": "CLAVIS_HOME"
+        },
+        {
+          "description": "Approval PIN for the OAuth consent page. Defaults to a random 8-digit PIN per start.",
+          "format": "string",
+          "isSecret": true,
+          "name": "CLAVIS_PIN"
+        },
+        {
+          "description": "Comma-separated additions to the command allowlist of the CLI runner.",
+          "format": "string",
+          "name": "CLAVIS_ALLOWED_COMMANDS"
+        },
+        {
+          "description": "JSON object of extra redaction patterns, mapping a kind name to a regular expression.",
+          "format": "string",
+          "name": "CLAVIS_FIREWALL_PATTERNS"
+        }
+      ],
+      "identifier": "clavis-mcp",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "serve"
+        }
+      ],
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://127.0.0.1:7625/mcp"
+      },
+      "version": "0.2.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "25fb6a5a4a",
+    "published_at": "2026-12-19T14:57:53.730047Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.BiscuitMandatory/clavis-mcp",
+    "server_version": "0.2.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-19T14:57:53.730047Z"
+  },
+  "title": "Clavis MCP",
+  "type": "mcp_server",
+  "version": "0.2.1"
+}

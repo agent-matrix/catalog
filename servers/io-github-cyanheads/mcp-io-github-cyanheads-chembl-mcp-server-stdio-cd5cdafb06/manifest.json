@@ -1,0 +1,146 @@
+{
+  "description": "Link compounds to protein targets, rank bioactivity, and look up drug mechanisms and indications.",
+  "harvest": {
+    "last_seen_at": "2026-12-21T08:54:02+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-cyanheads-chembl-mcp-server.stdio.cd5cdafb06",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/cyanheads/chembl-mcp-server",
+    "homepage": "https://github.com/cyanheads/chembl-mcp-server",
+    "repository": "https://github.com/cyanheads/chembl-mcp-server"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@cyanheads/chembl-mcp-server@0.7.3"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.cyanheads/chembl-mcp-server",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Selects the HTTP transport.",
+          "format": "string",
+          "name": "MCP_TRANSPORT_TYPE",
+          "value": "http"
+        },
+        {
+          "default": "127.0.0.1",
+          "description": "The hostname for the HTTP server.",
+          "format": "string",
+          "name": "MCP_HTTP_HOST"
+        },
+        {
+          "default": "3010",
+          "description": "The port to run the HTTP server on.",
+          "format": "string",
+          "name": "MCP_HTTP_PORT"
+        },
+        {
+          "default": "/mcp",
+          "description": "The endpoint path for the MCP server.",
+          "format": "string",
+          "name": "MCP_HTTP_ENDPOINT_PATH"
+        },
+        {
+          "default": "none",
+          "description": "Authentication mode to use: 'none', 'jwt', or 'oauth'.",
+          "format": "string",
+          "name": "MCP_AUTH_MODE"
+        },
+        {
+          "default": "info",
+          "description": "Sets the minimum log level for output (e.g., 'debug', 'info', 'warn').",
+          "format": "string",
+          "name": "MCP_LOG_LEVEL"
+        },
+        {
+          "default": "duckdb",
+          "description": "DataCanvas provider for the bioactivity spill and the chembl_dataframe_* SQL tools; DuckDB is the default. Set to 'none' to disable it: large bioactivity sets then inline a preview but never spill.",
+          "format": "string",
+          "name": "CANVAS_PROVIDER_TYPE"
+        },
+        {
+          "default": "https://www.ebi.ac.uk/chembl/api/data",
+          "description": "Base URL for the ChEMBL REST data API. Override for a private mirror or pinned host.",
+          "format": "string",
+          "name": "CHEMBL_API_BASE_URL"
+        },
+        {
+          "default": "30000",
+          "description": "Per-attempt timeout in milliseconds for an upstream ChEMBL request, capped by what is left of the call's time budget (45 s for most calls, CHEMBL_SPILL_DEADLINE_MS for a bioactivity spill). Once the budget has no room for another full attempt, the request runs to the budget's end instead, and a second one goes out beside it when this timeout passes. A spill page is cut at the timeout instead, unless it is the first and a page slot is free for that second request.",
+          "format": "string",
+          "name": "CHEMBL_REQUEST_TIMEOUT_MS"
+        },
+        {
+          "default": "1000",
+          "description": "Rows per upstream ChEMBL page (max 1000). The bioactivity spill walks pages of this size; an inline bioactivity page requests its limit, capped at this size.",
+          "format": "string",
+          "name": "CHEMBL_MAX_PAGE_SIZE"
+        },
+        {
+          "default": "25",
+          "description": "Default result limit applied when callers omit it.",
+          "format": "string",
+          "name": "CHEMBL_DEFAULT_LIMIT"
+        },
+        {
+          "default": "50000",
+          "description": "Ceiling on rows chembl_get_bioactivities stages to a DataCanvas table, and so on the upstream page walk behind it. Over the cap the response reports truncated: true and truncated_by: \"row_cap\".",
+          "format": "string",
+          "name": "CHEMBL_MAX_SPILL_ROWS"
+        },
+        {
+          "default": "4",
+          "description": "Most chembl_get_bioactivities spill-page requests in flight at once (1\u20136), shared by every call on the server.",
+          "format": "string",
+          "name": "CHEMBL_MAX_CONCURRENT_PAGES"
+        },
+        {
+          "default": "45000",
+          "description": "Time budget in milliseconds for one chembl_get_bioactivities spill, its count and page walk (10000\u2013600000). At expiry the rows fetched so far stage with truncated: true and truncated_by: \"time_budget\".",
+          "format": "string",
+          "name": "CHEMBL_SPILL_DEADLINE_MS"
+        },
+        {
+          "default": "false",
+          "description": "Set to 'true' to register the opt-in chembl_dataframe_drop tool (absent from tools/list when off).",
+          "format": "string",
+          "name": "CHEMBL_DATAFRAME_DROP_ENABLED"
+        }
+      ],
+      "identifier": "@cyanheads/chembl-mcp-server",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:3010/mcp"
+      },
+      "version": "0.7.3"
+    }
+  ],
+  "provenance": {
+    "identity_key": "cd5cdafb06",
+    "published_at": "2026-12-18T15:17:22.179469Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.cyanheads/chembl-mcp-server",
+    "server_version": "0.7.3",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-18T15:17:22.179469Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "0.7.3"
+}

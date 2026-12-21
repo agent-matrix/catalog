@@ -1,0 +1,130 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/mechubsec/rustpanosmcp:0.18.0"
+      }
+    }
+  ],
+  "description": "PAN-OS firewall MCP server: scoped, audited, two-person change control. Rust.",
+  "harvest": {
+    "last_seen_at": "2026-12-21T08:55:04+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/mechubsec/rustpanosmcp",
+  "id": "tool.io-github-mechubsec-rustpanosmcp.3caf710726",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/mechubsec/rustpanosmcp",
+    "homepage": "https://github.com/mechubsec/rustpanosmcp",
+    "repository": "https://github.com/mechubsec/rustpanosmcp"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "PAN-OS firewall MCP server: scoped, audited, two-person change control. Rust.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.mechubsec/rustpanosmcp",
+      "request_type": "POST",
+      "url": "https://github.com/mechubsec/rustpanosmcp"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "isRequired": true,
+            "type": "positional",
+            "value": "--rm"
+          },
+          {
+            "isRequired": true,
+            "type": "positional",
+            "value": "-i"
+          },
+          {
+            "isRequired": true,
+            "name": "--user",
+            "type": "named",
+            "value": "65532:65532"
+          },
+          {
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{devices_file}:/etc/rust-panosmcp/devices.json:ro",
+            "variables": {
+              "devices_file": {
+                "description": "Absolute host path to devices.json. Credential material stays in environment variables or separate files named by that inventory, not in this manifest.",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{state_dir}:/var/lib/rust-panosmcp",
+            "variables": {
+              "state_dir": {
+                "description": "Absolute host directory for persistent state (change sets, audit HMAC key); must be writable by UID 65532",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "isRepeated": true,
+            "name": "-e",
+            "type": "named",
+            "value": "{credential_env}",
+            "variables": {
+              "credential_env": {
+                "description": "Environment variable name referenced by devices.json (api_key type env). Pass the name only, as in docker -e NAME, so the value is not written into this argument.",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/mechubsec/rustpanosmcp:0.18.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.mechubsec/rustpanosmcp",
+  "provenance": {
+    "identity_key": "a55f5767fa",
+    "promoted_from": "mcp.io-github-mechubsec-rustpanosmcp.stdio.a55f5767fa",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.mechubsec/rustpanosmcp",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-mechubsec-rustpanosmcp.stdio.a55f5767fa",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/mechubsec/rustpanosmcp",
+  "summary": "PAN-OS firewall MCP server: scoped, audited, two-person change control. Rust.",
+  "tags": [
+    "audited",
+    "change",
+    "control",
+    "firewall",
+    "person",
+    "rustpanosmcp",
+    "scoped"
+  ],
+  "title": "rust-panosmcp",
+  "type": "tool",
+  "version": "0.18.0"
+}

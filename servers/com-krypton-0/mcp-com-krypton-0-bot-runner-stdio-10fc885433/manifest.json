@@ -1,0 +1,107 @@
+{
+  "description": "Let your AI read messages that call your bot and reply in end-to-end encrypted Krypton chats",
+  "harvest": {
+    "last_seen_at": "2026-12-21T08:51:16+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.com-krypton-0-bot-runner.stdio.10fc885433",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {},
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "name": "--publish",
+            "type": "named",
+            "value": "127.0.0.1:8081:8081"
+          },
+          {
+            "name": "--volume",
+            "type": "named",
+            "value": "{key_file}:/key:ro",
+            "variables": {
+              "key_file": {
+                "description": "Path to the krypton-bot-<name>.key file exported from the Krypton app (Settings > Bots)",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "name": "--volume",
+            "type": "named",
+            "value": "krypton-bot-data:/data"
+          },
+          "ghcr.io/krypton-zero/bot-runner:0.3.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "com.krypton-0/bot-runner",
+  "packages": [
+    {
+      "identifier": "ghcr.io/krypton-zero/bot-runner:0.3.0",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "name": "--publish",
+          "type": "named",
+          "value": "127.0.0.1:8081:8081"
+        },
+        {
+          "name": "--volume",
+          "type": "named",
+          "value": "{key_file}:/key:ro",
+          "variables": {
+            "key_file": {
+              "description": "Path to the krypton-bot-<name>.key file exported from the Krypton app (Settings > Bots)",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        },
+        {
+          "name": "--volume",
+          "type": "named",
+          "value": "krypton-bot-data:/data"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer {bot_token}",
+            "variables": {
+              "bot_token": {
+                "description": "The token field inside the bot key file",
+                "isRequired": true,
+                "isSecret": true
+              }
+            }
+          }
+        ],
+        "type": "streamable-http",
+        "url": "http://127.0.0.1:8081/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "10fc885433",
+    "published_at": "2026-12-19T18:40:56.122934Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "com.krypton-0/bot-runner",
+    "server_version": "0.3.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-19T18:40:56.122934Z"
+  },
+  "title": "Krypton Bot",
+  "type": "mcp_server",
+  "version": "0.3.0"
+}

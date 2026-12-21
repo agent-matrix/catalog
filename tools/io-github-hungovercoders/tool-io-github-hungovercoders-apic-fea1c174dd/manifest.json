@@ -1,0 +1,90 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/hungovercoders/apic:0.4.0"
+      }
+    }
+  ],
+  "description": "Run a project's .http request files as MCP tools: list, describe, run, flows, features, validate.",
+  "harvest": {
+    "last_seen_at": "2026-12-21T08:54:39+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/hungovercoders/apic",
+  "id": "tool.io-github-hungovercoders-apic.fea1c174dd",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/hungovercoders/apic",
+    "homepage": "https://github.com/hungovercoders/apic",
+    "repository": "https://github.com/hungovercoders/apic"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Run a project's .http request files as MCP tools: list, describe, run, flows, features, validate.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.hungovercoders/apic",
+      "request_type": "POST",
+      "url": "https://github.com/hungovercoders/apic"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Mount the project, the directory holding apic.yaml or the .http files, at /work, the image's working directory.",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={project},dst=/work",
+            "variables": {
+              "project": {
+                "description": "The project directory on the host.",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/hungovercoders/apic:0.4.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.hungovercoders/apic",
+  "provenance": {
+    "identity_key": "c32673d9a6",
+    "promoted_from": "mcp.io-github-hungovercoders-apic.stdio.c32673d9a6",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.hungovercoders/apic",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-hungovercoders-apic.stdio.c32673d9a6",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/hungovercoders/apic",
+  "summary": "Run a project's .http request files as MCP tools: list, describe, run, flows, features, validate.",
+  "tags": [
+    "apic",
+    "files",
+    "http",
+    "list",
+    "project",
+    "request",
+    "tools"
+  ],
+  "title": "apic",
+  "type": "tool",
+  "version": "0.4.0"
+}

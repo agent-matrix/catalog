@@ -1,0 +1,100 @@
+{
+  "description": "Manage JMAP mail, attachments, calendars and contacts with OAuth sign-in",
+  "harvest": {
+    "last_seen_at": "2026-12-21T08:54:49+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-kOlapsis-jmap-mcp.stdio.f41b788b31",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/kOlapsis/jmap-mcp",
+    "homepage": "https://github.com/kOlapsis/jmap-mcp",
+    "repository": "https://github.com/kOlapsis/jmap-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "type": "positional",
+            "value": "-i"
+          },
+          {
+            "description": "Named volume keeping the connected accounts between runs",
+            "name": "--volume",
+            "type": "named",
+            "value": "jmap-mcp-data:/data"
+          },
+          "ghcr.io/kolapsis/jmap-mcp:0.4.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.kOlapsis/jmap-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "default": "false",
+          "description": "Allow sending email with approval per message or sender",
+          "name": "JMAP_MCP_ENABLE_SEND"
+        },
+        {
+          "choices": [
+            "debug",
+            "info",
+            "warn",
+            "error"
+          ],
+          "default": "info",
+          "description": "Log level",
+          "name": "JMAP_MCP_LOG_LEVEL"
+        }
+      ],
+      "identifier": "ghcr.io/kolapsis/jmap-mcp:0.4.0",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "stdio"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "type": "positional",
+          "value": "-i"
+        },
+        {
+          "description": "Named volume keeping the connected accounts between runs",
+          "name": "--volume",
+          "type": "named",
+          "value": "jmap-mcp-data:/data"
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "f41b788b31",
+    "published_at": "2026-12-19T23:11:08.340521Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.kOlapsis/jmap-mcp",
+    "server_version": "0.4.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-19T23:11:08.340521Z"
+  },
+  "title": "JMAP mail",
+  "type": "mcp_server",
+  "version": "0.4.0"
+}

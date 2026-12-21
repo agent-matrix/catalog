@@ -1,0 +1,104 @@
+{
+  "description": "Create and manage short links with immediate or timed redirects.",
+  "harvest": {
+    "last_seen_at": "2026-12-21T08:55:46+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-psyb0t-linksosmol.stdio.7aeca13609",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/psyb0t/linksosmol",
+    "homepage": "https://github.com/psyb0t/linksosmol",
+    "repository": "https://github.com/psyb0t/linksosmol"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "name": "--publish",
+            "type": "named",
+            "value": "127.0.0.1:8080:8080"
+          },
+          {
+            "name": "--volume",
+            "type": "named",
+            "value": "linksosmol-mcp-data:/data"
+          },
+          "docker.io/psyb0t/linksosmol:v0.2.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.psyb0t/linksosmol",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "name": "LINKSOSMOL_LISTEN_ADDRESS",
+          "value": "0.0.0.0:8080"
+        },
+        {
+          "name": "LINKSOSMOL_SQLITE_PATH",
+          "value": "/data/linksosmol.db"
+        },
+        {
+          "description": "Set a generated administrator key and use it in the X-API-Key header.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "LINKSOSMOL_API_KEY"
+        }
+      ],
+      "identifier": "docker.io/psyb0t/linksosmol:v0.2.0",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "run"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "name": "--publish",
+          "type": "named",
+          "value": "127.0.0.1:8080:8080"
+        },
+        {
+          "name": "--volume",
+          "type": "named",
+          "value": "linksosmol-mcp-data:/data"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "headers": [
+          {
+            "description": "Use the same value as LINKSOSMOL_API_KEY.",
+            "isRequired": true,
+            "isSecret": true,
+            "name": "X-API-Key"
+          }
+        ],
+        "type": "streamable-http",
+        "url": "http://localhost:8080/v1/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "7aeca13609",
+    "published_at": "2026-12-18T19:41:29.58524Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.psyb0t/linksosmol",
+    "server_version": "0.2.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-18T19:41:29.58524Z"
+  },
+  "title": "linksosmol",
+  "type": "mcp_server",
+  "version": "0.2.0"
+}

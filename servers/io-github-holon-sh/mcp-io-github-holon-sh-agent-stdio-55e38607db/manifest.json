@@ -1,0 +1,64 @@
+{
+  "description": "Runs a model over the app tools its caller lists, for whoever started the run.",
+  "harvest": {
+    "last_seen_at": "2026-12-21T08:54:37+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-holon-sh-agent.stdio.55e38607db",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {},
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "docker.io/holonlabs/agent@sha256:23e677457bd6a9c936ec8040dd5381c8dce732938c010911747ff50a2891c1bb"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.holon-sh/agent",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Model API endpoint: https://api.anthropic.com/v1/messages",
+          "isRequired": true,
+          "name": "MODEL_URL"
+        },
+        {
+          "description": "Model for calls that name none",
+          "name": "MODEL"
+        },
+        {
+          "description": "API key sent with every model request",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "MODEL_API_KEY"
+        }
+      ],
+      "identifier": "docker.io/holonlabs/agent@sha256:23e677457bd6a9c936ec8040dd5381c8dce732938c010911747ff50a2891c1bb",
+      "registryType": "oci",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:3000/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "55e38607db",
+    "published_at": "2026-12-20T03:56:47.349446Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.holon-sh/agent",
+    "server_version": "0.0.1-dev.3",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-20T03:56:47.349446Z"
+  },
+  "title": "Agent",
+  "type": "mcp_server",
+  "version": "0.0.1-dev.3"
+}

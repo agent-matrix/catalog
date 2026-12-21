@@ -1,0 +1,167 @@
+{
+  "description": "XRechnung e-invoices (UBL/CII) from Magento 2 invoices and credit memos, checked with KoSIT.",
+  "harvest": {
+    "last_seen_at": "2026-12-21T08:52:43+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-DASTA-GmbH-magento-erechnung-mcp.stdio.5edb6cc6f4",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/DASTA-GmbH/magento-erechnung-mcp",
+    "homepage": "https://github.com/DASTA-GmbH/magento-erechnung-mcp",
+    "repository": "https://github.com/DASTA-GmbH/magento-erechnung-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/dasta-gmbh/magento-erechnung-mcp:0.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.DASTA-GmbH/magento-erechnung-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Shop URL, e.g. https://shop.example.com",
+          "format": "string",
+          "isRequired": true,
+          "name": "MAGENTO_BASE_URL"
+        },
+        {
+          "description": "Access token of a Magento integration (read invoices, credit memos, orders)",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "MAGENTO_TOKEN"
+        },
+        {
+          "default": "default",
+          "description": "Store code in the REST path",
+          "format": "string",
+          "name": "MAGENTO_STORE_CODE"
+        },
+        {
+          "description": "Seller legal name",
+          "format": "string",
+          "isRequired": true,
+          "name": "SELLER_NAME"
+        },
+        {
+          "description": "Seller street and number",
+          "format": "string",
+          "isRequired": true,
+          "name": "SELLER_STREET"
+        },
+        {
+          "description": "Seller postcode",
+          "format": "string",
+          "isRequired": true,
+          "name": "SELLER_POSTCODE"
+        },
+        {
+          "description": "Seller city",
+          "format": "string",
+          "isRequired": true,
+          "name": "SELLER_CITY"
+        },
+        {
+          "default": "DE",
+          "description": "Seller country (ISO 3166-1 alpha-2)",
+          "format": "string",
+          "name": "SELLER_COUNTRY"
+        },
+        {
+          "description": "Seller e-mail, used as electronic address and contact",
+          "format": "string",
+          "isRequired": true,
+          "name": "SELLER_EMAIL"
+        },
+        {
+          "description": "Seller contact person or department",
+          "format": "string",
+          "isRequired": true,
+          "name": "SELLER_CONTACT_NAME"
+        },
+        {
+          "description": "Seller contact phone",
+          "format": "string",
+          "isRequired": true,
+          "name": "SELLER_PHONE"
+        },
+        {
+          "description": "Seller VAT ID (or set SELLER_TAX_NUMBER)",
+          "format": "string",
+          "name": "SELLER_VAT_ID"
+        },
+        {
+          "description": "Seller tax number, if no VAT ID",
+          "format": "string",
+          "name": "SELLER_TAX_NUMBER"
+        },
+        {
+          "description": "IBAN for invoices not yet paid (SEPA credit transfer)",
+          "format": "string",
+          "name": "SELLER_IBAN"
+        },
+        {
+          "description": "BIC (optional)",
+          "format": "string",
+          "name": "SELLER_BIC"
+        },
+        {
+          "description": "Additional legal information, e.g. register court and managing directors",
+          "format": "string",
+          "name": "SELLER_LEGAL_INFO"
+        },
+        {
+          "default": "/out",
+          "description": "Folder for the XML files inside the container; mount a volume there",
+          "format": "string",
+          "name": "OUTPUT_DIR"
+        },
+        {
+          "description": "Order attribute holding the buyer reference / Leitweg-ID (default: order number)",
+          "format": "string",
+          "name": "BUYER_REFERENCE_FIELD"
+        },
+        {
+          "default": "14",
+          "description": "Days until due for unpaid invoices",
+          "format": "string",
+          "name": "PAYMENT_TERMS_DAYS"
+        },
+        {
+          "default": "false",
+          "description": "true enables the tool that adds internal comments in Magento",
+          "format": "string",
+          "name": "MAGENTO_ALLOW_COMMENTS"
+        }
+      ],
+      "identifier": "ghcr.io/dasta-gmbh/magento-erechnung-mcp:0.1.0",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "5edb6cc6f4",
+    "published_at": "2026-12-20T22:20:43.149843Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.DASTA-GmbH/magento-erechnung-mcp",
+    "server_version": "0.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-20T22:20:43.149843Z"
+  },
+  "title": "Magento XRechnung",
+  "type": "mcp_server",
+  "version": "0.1.0"
+}

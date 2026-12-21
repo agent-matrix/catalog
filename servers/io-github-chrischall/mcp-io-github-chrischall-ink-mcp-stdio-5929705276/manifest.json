@@ -1,0 +1,154 @@
+{
+  "description": "Ink Cards for Claude \u2014 browse and personalize cards on your own account (read/prepare only)",
+  "harvest": {
+    "last_seen_at": "2026-12-21T08:53:55+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-chrischall-ink-mcp.stdio.5929705276",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/chrischall/ink-mcp",
+    "homepage": "https://github.com/chrischall/ink-mcp",
+    "repository": "https://github.com/chrischall/ink-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "ink-mcp@0.7.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.chrischall/ink-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Email to onboard with. Used with INK_PASSWORD to mint a uid + device_id, which is kept for later runs. Set both, or instead set a minted INK_UID + INK_DEVICE_ID directly.",
+          "format": "string",
+          "name": "INK_EMAIL"
+        },
+        {
+          "description": "Password to onboard with. Used only to mint a device session; this server never writes it to disk. Set together with INK_EMAIL.",
+          "format": "string",
+          "isSecret": true,
+          "name": "INK_PASSWORD"
+        },
+        {
+          "description": "A previously-minted account/device uid. Set together with INK_DEVICE_ID to skip the email/password mint. A live credential.",
+          "format": "string",
+          "isSecret": true,
+          "name": "INK_UID"
+        },
+        {
+          "description": "Optional captured legacy session_key. Not required \u2014 the signer authenticates with the uid alone \u2014 and sent only when set.",
+          "format": "string",
+          "isSecret": true,
+          "name": "INK_SESSION_KEY"
+        },
+        {
+          "description": "A previously-minted device_id (a UUID), paired with INK_UID.",
+          "format": "string",
+          "isSecret": true,
+          "name": "INK_DEVICE_ID"
+        },
+        {
+          "description": "Hosted capture: the minted {uid, device_id} principal JSON (set by the host after onboarding; local installs use INK_UID + INK_DEVICE_ID instead).",
+          "format": "string",
+          "isSecret": true,
+          "name": "INK_PRINCIPAL"
+        },
+        {
+          "description": "The `sign` request-signing key for Ink Cards build 8214. Required; not included with this server.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "INK_SIGN_KEY"
+        },
+        {
+          "description": "The `signv2` request-signing key for Ink Cards build 8214. Required; not included with this server.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "INK_SIGNV2_KEY"
+        },
+        {
+          "description": "Optional ux_key UUID from the app, included in request params when set.",
+          "format": "string",
+          "isSecret": true,
+          "name": "INK_UX_KEY"
+        },
+        {
+          "description": "Optional Amplitude device id from the app, included when set.",
+          "format": "string",
+          "isSecret": true,
+          "name": "INK_AMP_DEVICE_ID"
+        },
+        {
+          "description": "Override the reported device osversion string (default: the captured iPad profile).",
+          "format": "string",
+          "name": "INK_OSVERSION"
+        },
+        {
+          "description": "Override the reported device model string (default: the captured iPad profile).",
+          "format": "string",
+          "name": "INK_DEVICE_TYPE"
+        },
+        {
+          "description": "Optional promo/special_codes value, included in request params when set.",
+          "format": "string",
+          "name": "INK_SPECIAL_CODES"
+        },
+        {
+          "description": "Set to false to stop keeping the minted uid + device_id on disk between runs (default true). Off, every restart registers another device.",
+          "format": "string",
+          "name": "INK_SESSION_CACHE"
+        },
+        {
+          "description": "Where the minted uid + device_id is kept (default ~/.ink-mcp/session.json, or $MCP_DATA_DIR/.ink-mcp/session.json when the host sets MCP_DATA_DIR).",
+          "format": "string",
+          "name": "INK_SESSION_FILE"
+        },
+        {
+          "description": "Per-request timeout in milliseconds (default 30000). Junk values fall back to the default.",
+          "format": "string",
+          "name": "INK_REQUEST_TIMEOUT_MS"
+        },
+        {
+          "description": "Log every request/response to stderr (credentials redacted). Diagnostic only.",
+          "format": "string",
+          "name": "INK_DEBUG_LOG"
+        },
+        {
+          "description": "The only folder card photos are read from on a local install (default ~/Downloads/ink-mcp).",
+          "format": "string",
+          "name": "INK_UPLOAD_DIR"
+        }
+      ],
+      "identifier": "ink-mcp",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.7.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "5929705276",
+    "published_at": "2026-12-18T20:48:35.326154Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.chrischall/ink-mcp",
+    "server_version": "0.7.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-18T20:48:35.326154Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "0.7.0"
+}

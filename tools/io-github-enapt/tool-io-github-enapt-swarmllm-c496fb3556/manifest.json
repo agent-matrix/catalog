@@ -1,0 +1,99 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/enapt/swarmllm:0.3.353-alpha"
+      }
+    }
+  ],
+  "description": "Open LLMs on your computer and a peer-to-peer swarm: chat, compare models, fan out prompts",
+  "harvest": {
+    "last_seen_at": "2026-12-21T08:54:21+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/enapt/SwarmLLM",
+  "id": "tool.io-github-enapt-swarmllm.c496fb3556",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/enapt/SwarmLLM",
+    "homepage": "https://github.com/enapt/SwarmLLM",
+    "repository": "https://github.com/enapt/SwarmLLM"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Open LLMs on your computer and a peer-to-peer swarm: chat, compare models, fan out prompts",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.enapt/swarmllm",
+      "request_type": "POST",
+      "url": "https://github.com/enapt/SwarmLLM"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "The HTTP API, the dashboard and the MCP endpoint",
+            "name": "-p",
+            "type": "named",
+            "value": "8800:8800"
+          },
+          {
+            "description": "Peer-to-peer connections (TCP)",
+            "name": "-p",
+            "type": "named",
+            "value": "8810:8810"
+          },
+          {
+            "description": "Peer-to-peer connections (QUIC)",
+            "name": "-p",
+            "type": "named",
+            "value": "8800:8800/udp"
+          },
+          {
+            "description": "Models, settings and the node's identity, kept between runs",
+            "name": "-v",
+            "type": "named",
+            "value": "swarmllm-data:/data"
+          },
+          "ghcr.io/enapt/swarmllm:0.3.353-alpha"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.enapt/swarmllm",
+  "provenance": {
+    "identity_key": "3cc7261065",
+    "promoted_from": "mcp.io-github-enapt-swarmllm.stdio.3cc7261065",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.enapt/swarmllm",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-enapt-swarmllm.stdio.3cc7261065",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/enapt/SwarmLLM",
+  "summary": "Open LLMs on your computer and a peer-to-peer swarm: chat, compare models, fan out prompts",
+  "tags": [
+    "chat",
+    "computer",
+    "llms",
+    "peer",
+    "swarm",
+    "swarmllm"
+  ],
+  "title": "SwarmLLM",
+  "type": "tool",
+  "version": "0.3.353-alpha"
+}

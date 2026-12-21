@@ -1,0 +1,93 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/krypton-zero/bot-runner:112"
+      }
+    }
+  ],
+  "description": "Read and send messages in end-to-end encrypted Krypton group chats through your own bot",
+  "harvest": {
+    "last_seen_at": "2026-12-21T08:51:16+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "tool.com-krypton-0-bot-runner.15b83b795b",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {},
+  "mcp_registration": {
+    "tool": {
+      "description": "Read and send messages in end-to-end encrypted Krypton group chats through your own bot",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "com.krypton-0/bot-runner",
+      "request_type": "POST",
+      "url": "mcp+stdio://oci/ghcr.io/krypton-zero/bot-runner:112"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "name": "--publish",
+            "type": "named",
+            "value": "127.0.0.1:8081:8081"
+          },
+          {
+            "name": "--volume",
+            "type": "named",
+            "value": "{key_file}:/key:ro",
+            "variables": {
+              "key_file": {
+                "description": "Path to the krypton-bot-<name>.key file exported from the Krypton app (Settings > Bots)",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "name": "--volume",
+            "type": "named",
+            "value": "krypton-bot-data:/data"
+          },
+          "ghcr.io/krypton-zero/bot-runner:112"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "com.krypton-0/bot-runner",
+  "provenance": {
+    "identity_key": "f7ecd97604",
+    "promoted_from": "mcp.com-krypton-0-bot-runner.stdio.f7ecd97604",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "com.krypton-0/bot-runner",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.com-krypton-0-bot-runner.stdio.f7ecd97604",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "summary": "Read and send messages in end-to-end encrypted Krypton group chats through your own bot",
+  "tags": [
+    "bot",
+    "encrypted",
+    "group",
+    "krypton",
+    "messages",
+    "read",
+    "runner",
+    "send"
+  ],
+  "title": "Krypton Bot",
+  "type": "tool",
+  "version": "0.2.0"
+}

@@ -1,0 +1,97 @@
+{
+  "description": "Read-only database access for AI apps, with column hiding and an audit log. MySQL, MariaDB, Postgres",
+  "harvest": {
+    "last_seen_at": "2026-12-21T08:53:02+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-NegusDev-dbask.stdio.c5f093cb11",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/NegusDev/dbask",
+    "homepage": "https://github.com/NegusDev/dbask",
+    "repository": "https://github.com/NegusDev/dbask"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@negusdev/dbask@0.2.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.NegusDev/dbask",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Connection URL for a read-only database account, for example mysql://user:pass@host:3306/db or postgres://user:pass@host:5432/db. Alternatively set DB_DRIVER, DB_HOST, DB_PORT, DB_NAME, DB_USER and DB_PASSWORD.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "DATABASE_URL"
+        },
+        {
+          "description": "Comma-separated table.column entries the connected app must never see, for example users.email,users.password_hash.",
+          "format": "string",
+          "name": "DBASK_DENY"
+        },
+        {
+          "description": "Comma-separated table or table.column entries the connected app may see. Everything else is hidden. Deny wins over allow.",
+          "format": "string",
+          "name": "DBASK_ALLOW"
+        },
+        {
+          "description": "Path of a JSON access policy file with deny and allow lists. The server refuses to start if the file is invalid.",
+          "format": "string",
+          "name": "DBASK_POLICY_FILE"
+        },
+        {
+          "description": "Set to on to offer your dbask.md to the connected app as the get_business_context tool. Off by default, because the file is sent to the app's model.",
+          "format": "string",
+          "name": "DBASK_MCP_CONTEXT"
+        },
+        {
+          "description": "Full path of the business context file. Set it when DBASK_MCP_CONTEXT is on, since MCP clients often start servers in their own folder.",
+          "format": "string",
+          "name": "DBASK_CONTEXT_FILE"
+        },
+        {
+          "description": "Path of a JSON Lines file that records every tool call. Off unless set.",
+          "format": "string",
+          "name": "DBASK_AUDIT_LOG"
+        }
+      ],
+      "identifier": "@negusdev/dbask",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.2.2"
+    }
+  ],
+  "provenance": {
+    "identity_key": "c5f093cb11",
+    "published_at": "2026-12-20T19:31:15.648055Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.NegusDev/dbask",
+    "server_version": "0.2.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-20T19:31:15.648055Z"
+  },
+  "title": "dbask",
+  "type": "mcp_server",
+  "version": "0.2.2"
+}

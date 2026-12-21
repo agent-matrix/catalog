@@ -1,0 +1,128 @@
+{
+  "description": "Self-hosted film library on your home network: search, matching, converter jobs, setup and diagnosis",
+  "harvest": {
+    "last_seen_at": "2026-12-21T08:53:57+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-cinevia-app-cinevia.stdio.2233fb013d",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/cinevia-app/cinevia",
+    "homepage": "https://github.com/cinevia-app/cinevia",
+    "repository": "https://github.com/cinevia-app/cinevia"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "HTTPS port for app, browser and MCP",
+            "name": "-p",
+            "type": "named",
+            "value": "8443:8443"
+          },
+          {
+            "description": "Catalog, access and settings",
+            "name": "-v",
+            "type": "named",
+            "value": "cinevia_data:/data"
+          },
+          {
+            "description": "Folder with your films (read only)",
+            "name": "-v",
+            "type": "named",
+            "value": "{films}:/films:ro",
+            "variables": {
+              "films": {
+                "description": "Folder with the films on the host, e.g. /srv/films",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/cinevia-app/cinevia-server:2.0.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.cinevia-app/cinevia",
+  "packages": [
+    {
+      "identifier": "ghcr.io/cinevia-app/cinevia-server:2.0.0",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "start"
+        },
+        {
+          "name": "--data",
+          "type": "named",
+          "value": "/data"
+        },
+        {
+          "name": "--source",
+          "type": "named",
+          "value": "/films"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "HTTPS port for app, browser and MCP",
+          "name": "-p",
+          "type": "named",
+          "value": "8443:8443"
+        },
+        {
+          "description": "Catalog, access and settings",
+          "name": "-v",
+          "type": "named",
+          "value": "cinevia_data:/data"
+        },
+        {
+          "description": "Folder with your films (read only)",
+          "name": "-v",
+          "type": "named",
+          "value": "{films}:/films:ro",
+          "variables": {
+            "films": {
+              "description": "Folder with the films on the host, e.g. /srv/films",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "headers": [
+          {
+            "description": "Bearer token created on the server after setup in the browser (https://localhost:8443/web/)",
+            "isRequired": true,
+            "isSecret": true,
+            "name": "Authorization"
+          }
+        ],
+        "type": "streamable-http",
+        "url": "https://localhost:8443/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "2233fb013d",
+    "published_at": "2026-12-18T17:33:36.304184Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.cinevia-app/cinevia",
+    "server_version": "2.0.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-18T17:33:36.304184Z"
+  },
+  "title": "Cinevia",
+  "type": "mcp_server",
+  "version": "2.0.0"
+}

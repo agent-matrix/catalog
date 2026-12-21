@@ -1,0 +1,65 @@
+{
+  "description": "Self-hosted database backups and monitors: list, trigger and verify backups, read status.",
+  "harvest": {
+    "last_seen_at": "2026-12-21T08:54:34+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-hamzasgd-dbbackup.sse.d1488ed72b",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/hamzasgd/DbBackup",
+    "homepage": "https://github.com/hamzasgd/DbBackup",
+    "repository": "https://github.com/hamzasgd/DbBackup"
+  },
+  "mcp_registration": {
+    "server": {
+      "transport": "SSE",
+      "url": "https://{dbbackup_host}/mcp"
+    }
+  },
+  "name": "io.github.hamzasgd/dbbackup",
+  "provenance": {
+    "identity_key": "d1488ed72b",
+    "published_at": "2026-12-18T20:17:49.240713Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.hamzasgd/dbbackup",
+    "server_version": "1.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-18T20:17:49.240713Z"
+  },
+  "remotes": [
+    {
+      "headers": [
+        {
+          "description": "An MCP API key from Settings, AI/MCP in your DbBackup; the agent gets that key's scope (read, write or admin)",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "Authorization",
+          "value": "Bearer {api_key}",
+          "variables": {
+            "api_key": {
+              "description": "DbBackup MCP API key",
+              "isRequired": true,
+              "isSecret": true,
+              "placeholder": "dbbk_mcp_..."
+            }
+          }
+        }
+      ],
+      "type": "streamable-http",
+      "url": "https://{dbbackup_host}/mcp",
+      "variables": {
+        "dbbackup_host": {
+          "description": "Host name of your own DbBackup install (each one is self-hosted, so the endpoint is yours)",
+          "isRequired": true,
+          "placeholder": "backups.example.com"
+        }
+      }
+    }
+  ],
+  "title": "DbBackup",
+  "type": "mcp_server",
+  "version": "1.1.0"
+}

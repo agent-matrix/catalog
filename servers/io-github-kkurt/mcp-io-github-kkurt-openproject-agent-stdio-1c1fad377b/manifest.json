@@ -1,0 +1,92 @@
+{
+  "description": "OpenProject work packages for AI agents: find, read, comment, update and log time, with dry runs.",
+  "harvest": {
+    "last_seen_at": "2026-12-21T08:54:53+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-kkurt-openproject-agent.stdio.1c1fad377b",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/kkurt/openproject-mcp",
+    "homepage": "https://github.com/kkurt/openproject-mcp",
+    "repository": "https://github.com/kkurt/openproject-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "openproject-agent@0.4.4"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.kkurt/openproject-agent",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Base URL of your OpenProject instance, e.g. https://openproject.example.com",
+          "format": "string",
+          "isRequired": true,
+          "name": "OPENPROJECT_URL"
+        },
+        {
+          "description": "OpenProject API key (My account > Access tokens > API)",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "OPENPROJECT_API_KEY"
+        },
+        {
+          "default": "false",
+          "description": "true refuses every write; dry runs still work",
+          "format": "boolean",
+          "name": "OPENPROJECT_READONLY"
+        },
+        {
+          "default": "Closed,Rejected",
+          "description": "Comma-separated statuses whose transitions always need a human; an empty value protects none",
+          "format": "string",
+          "name": "OPENPROJECT_PROTECTED_TRANSITIONS"
+        },
+        {
+          "default": "In progress",
+          "description": "Status that start_work_package moves a work package to",
+          "format": "string",
+          "name": "OPENPROJECT_START_STATUS"
+        }
+      ],
+      "identifier": "openproject-agent",
+      "packageArguments": [
+        {
+          "description": "Start the MCP server (the package also ships a CLI).",
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.4.4"
+    }
+  ],
+  "provenance": {
+    "identity_key": "1c1fad377b",
+    "published_at": "2026-12-21T08:40:04.105788Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.kkurt/openproject-agent",
+    "server_version": "0.4.4",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-21T08:40:04.105788Z"
+  },
+  "title": "OpenProject Agent",
+  "type": "mcp_server",
+  "version": "0.4.4"
+}

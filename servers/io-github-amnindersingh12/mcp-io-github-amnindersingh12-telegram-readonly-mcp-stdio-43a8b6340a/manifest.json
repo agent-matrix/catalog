@@ -1,0 +1,88 @@
+{
+  "description": "Read-only access to your own Telegram: list chats, read and search messages.",
+  "harvest": {
+    "last_seen_at": "2026-12-21T08:53:37+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-amnindersingh12-telegram-readonly-mcp.stdio.43a8b6340a",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/amnindersingh12/telegram-readonly-mcp",
+    "homepage": "https://github.com/amnindersingh12/telegram-readonly-mcp",
+    "repository": "https://github.com/amnindersingh12/telegram-readonly-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Volume holding the Telegram session created by login.py (see README)",
+            "name": "-v",
+            "type": "named",
+            "value": "tg-mcp-data:/data"
+          },
+          "ghcr.io/amnindersingh12/telegram-readonly-mcp:0.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.amnindersingh12/telegram-readonly-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Must be stdio for local MCP clients",
+          "name": "TG_MCP_TRANSPORT",
+          "value": "stdio"
+        },
+        {
+          "description": "Your Telegram API ID from https://my.telegram.org",
+          "isRequired": true,
+          "name": "TG_API_ID"
+        },
+        {
+          "description": "Your Telegram API hash from https://my.telegram.org",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "TG_API_HASH"
+        },
+        {
+          "description": "Chats the server may read: comma-separated chat ids or @usernames, or * for all",
+          "isRequired": true,
+          "name": "TG_ALLOWED"
+        }
+      ],
+      "identifier": "ghcr.io/amnindersingh12/telegram-readonly-mcp:0.1.0",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Volume holding the Telegram session created by login.py (see README)",
+          "name": "-v",
+          "type": "named",
+          "value": "tg-mcp-data:/data"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "43a8b6340a",
+    "published_at": "2026-12-20T15:50:41.991862Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.amnindersingh12/telegram-readonly-mcp",
+    "server_version": "0.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-20T15:50:41.991862Z"
+  },
+  "title": "Telegram (read-only)",
+  "type": "mcp_server",
+  "version": "0.1.0"
+}

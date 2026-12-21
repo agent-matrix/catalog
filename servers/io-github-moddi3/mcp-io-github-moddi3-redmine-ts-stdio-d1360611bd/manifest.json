@@ -1,0 +1,106 @@
+{
+  "description": "Redmine for agents: read an issue in one call, change status by name, and reach any REST operation",
+  "harvest": {
+    "last_seen_at": "2026-12-21T08:55:07+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-moddi3-redmine-ts.stdio.d1360611bd",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/moddi3/redmine-ts",
+    "homepage": "https://github.com/moddi3/redmine-ts",
+    "repository": "https://github.com/moddi3/redmine-ts"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Starts the server without the image's --http default, so it speaks stdio",
+            "name": "--entrypoint",
+            "type": "named",
+            "value": "/opt/redmine-mcp/bin/redmine-mcp"
+          },
+          "ghcr.io/moddi3/redmine-ts:0.21.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.moddi3/redmine-ts",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Redmine's base URL as the container reaches it, such as https://tracker.example.com. A Redmine on the host is at http://host.docker.internal:<port>",
+          "format": "string",
+          "isRequired": true,
+          "name": "REDMINE_URL"
+        },
+        {
+          "description": "Your API key, from My account, API access key",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "REDMINE_API_KEY"
+        },
+        {
+          "choices": [
+            "full",
+            "no-delete",
+            "read-only"
+          ],
+          "default": "full",
+          "description": "full, no-delete, or read-only. no-delete hides every tool that deletes",
+          "format": "string",
+          "name": "REDMINE_MCP_ACCESS"
+        },
+        {
+          "choices": [
+            "common_mark",
+            "textile",
+            "none"
+          ],
+          "description": "Redmine's Text formatting setting. The tools then name only that syntax",
+          "format": "string",
+          "name": "REDMINE_MCP_TEXT_FORMATTING"
+        },
+        {
+          "description": "Comma-separated Redmine plugins to add tools for: checklists, for RedmineUP Checklists. Default none",
+          "format": "string",
+          "name": "REDMINE_MCP_PLUGINS"
+        }
+      ],
+      "identifier": "ghcr.io/moddi3/redmine-ts:0.21.0",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Starts the server without the image's --http default, so it speaks stdio",
+          "name": "--entrypoint",
+          "type": "named",
+          "value": "/opt/redmine-mcp/bin/redmine-mcp"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "d1360611bd",
+    "published_at": "2026-12-18T16:34:13.161867Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.moddi3/redmine-ts",
+    "server_version": "0.21.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-18T16:34:13.161867Z"
+  },
+  "title": "redmine-ts",
+  "type": "mcp_server",
+  "version": "0.21.0"
+}

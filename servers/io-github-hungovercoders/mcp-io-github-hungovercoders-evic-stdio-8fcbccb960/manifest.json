@@ -1,0 +1,89 @@
+{
+  "description": "Ask a running evic which events were published: filter, wait, check contracts, mock a publisher.",
+  "harvest": {
+    "last_seen_at": "2026-12-21T08:54:39+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-hungovercoders-evic.stdio.8fcbccb960",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/hungovercoders/evic",
+    "homepage": "https://github.com/hungovercoders/evic",
+    "repository": "https://github.com/hungovercoders/evic"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Name the host machine inside the container, so evic mcp can reach the evic serve running on it. Docker Desktop has the name already; on Linux this adds it.",
+            "isRequired": true,
+            "name": "--add-host",
+            "type": "named",
+            "value": "host.docker.internal:host-gateway"
+          },
+          "ghcr.io/hungovercoders/evic:0.1.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.hungovercoders/evic",
+  "packages": [
+    {
+      "identifier": "ghcr.io/hungovercoders/evic:0.1.1",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp",
+          "valueHint": "command"
+        },
+        {
+          "description": "Where evic serve is listening, as the container sees it.",
+          "isRequired": true,
+          "name": "--url",
+          "type": "named",
+          "value": "{evic_url}",
+          "variables": {
+            "evic_url": {
+              "default": "http://host.docker.internal:4010",
+              "description": "The address of the evic serve to ask. On Linux, start it with --addr 0.0.0.0:4010 so the container can reach it.",
+              "format": "string",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Name the host machine inside the container, so evic mcp can reach the evic serve running on it. Docker Desktop has the name already; on Linux this adds it.",
+          "isRequired": true,
+          "name": "--add-host",
+          "type": "named",
+          "value": "host.docker.internal:host-gateway"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "8fcbccb960",
+    "published_at": "2026-12-21T05:28:15.458133Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.hungovercoders/evic",
+    "server_version": "0.1.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-21T05:28:15.458133Z"
+  },
+  "title": "evic",
+  "type": "mcp_server",
+  "version": "0.1.1"
+}

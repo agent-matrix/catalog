@@ -1,0 +1,79 @@
+{
+  "description": "MCP proxy: holds risky tool calls for passkey approval; signed receipts you can check offline.",
+  "harvest": {
+    "last_seen_at": "2026-12-21T08:56:02+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-sipkigroup-witness.stdio.314798b95f",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/sipkigroup/witness",
+    "homepage": "https://github.com/sipkigroup/witness",
+    "repository": "https://github.com/sipkigroup/witness"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "deus-witness==0.2.117"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.sipkigroup/witness",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Agent key (dwk_...) created in your Deus Witness account.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "DEUS_WITNESS_KEY"
+        },
+        {
+          "default": "https://witness.sipkigroup.com",
+          "description": "Witness service URL.",
+          "name": "DEUS_WITNESS_URL"
+        }
+      ],
+      "identifier": "deus-witness",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "--",
+          "valueHint": "separator"
+        },
+        {
+          "description": "Command of the MCP server you want to put behind the witness, e.g. npx -y @modelcontextprotocol/server-filesystem /tmp/sandbox",
+          "isRepeated": true,
+          "isRequired": true,
+          "type": "positional",
+          "valueHint": "upstream_command"
+        }
+      ],
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.2.117"
+    }
+  ],
+  "provenance": {
+    "identity_key": "314798b95f",
+    "published_at": "2026-12-18T16:09:10.64932Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.sipkigroup/witness",
+    "server_version": "0.2.117",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-18T16:09:10.64932Z"
+  },
+  "title": "Deus Witness",
+  "type": "mcp_server",
+  "version": "0.2.117"
+}

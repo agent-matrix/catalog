@@ -1,0 +1,143 @@
+{
+  "description": "Give AI agents access to your Obsidian vault via local files or Self-hosted LiveSync.",
+  "harvest": {
+    "last_seen_at": "2026-12-21T08:54:22+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-es617-obsidian-sync-mcp.stdio.44fd732387",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/es617/obsidian-sync-mcp.git",
+    "homepage": "https://github.com/es617/obsidian-sync-mcp.git",
+    "repository": "https://github.com/es617/obsidian-sync-mcp.git"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "obsidian-sync-mcp@0.15.3"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.es617/obsidian-sync-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Path to your Obsidian vault directory (filesystem mode)",
+          "format": "string",
+          "name": "VAULT_PATH"
+        },
+        {
+          "description": "CouchDB server URL (CouchDB mode)",
+          "format": "string",
+          "name": "COUCHDB_URL"
+        },
+        {
+          "description": "CouchDB username",
+          "format": "string",
+          "name": "COUCHDB_USER"
+        },
+        {
+          "description": "CouchDB password (required in CouchDB mode)",
+          "format": "string",
+          "isSecret": true,
+          "name": "COUCHDB_PASSWORD"
+        },
+        {
+          "description": "CouchDB database name",
+          "format": "string",
+          "name": "COUCHDB_DATABASE"
+        },
+        {
+          "description": "LiveSync E2E encryption passphrase (must match plugin setting)",
+          "format": "string",
+          "isSecret": true,
+          "name": "COUCHDB_PASSPHRASE"
+        },
+        {
+          "description": "Set to 'true' if 'Obfuscate Properties' is enabled in LiveSync (obfuscates file paths, sizes, dates). Auto-detected from existing vaults at startup; only decides the format for a brand-new empty database",
+          "format": "string",
+          "name": "COUCHDB_OBFUSCATE_PROPERTIES"
+        },
+        {
+          "description": "LiveSync 'independent ID derivation' key, as the recovery code (sls-id-v1:...). Required to resolve note paths on vaults created with LiveSync 1.0.33+ and path obfuscation; leave unset for older passphrase-derived vaults. Get it from LiveSync's 'Show current recovery code'.",
+          "format": "string",
+          "isSecret": true,
+          "name": "COUCHDB_ID_DERIVATION_KEY"
+        },
+        {
+          "description": "Set to 'true' only if your LiveSync vault has 'Handle filenames as case-sensitive' enabled. Must match the vault, or obfuscated document IDs won't resolve and the server refuses to start. Defaults to false (the LiveSync default).",
+          "format": "string",
+          "name": "COUCHDB_CASE_SENSITIVE"
+        },
+        {
+          "description": "Vault name for deep links and index storage",
+          "format": "string",
+          "name": "VAULT_NAME"
+        },
+        {
+          "description": "Password for OAuth authentication",
+          "format": "string",
+          "isSecret": true,
+          "name": "MCP_AUTH_TOKEN"
+        },
+        {
+          "description": "Comma-separated extra Host/Origin values accepted in no-auth mode (e.g. '192.168.1.5,mybox.local'). Localhost is always allowed; ignored when MCP_AUTH_TOKEN is set.",
+          "format": "string",
+          "name": "MCP_ALLOWED_HOSTS"
+        },
+        {
+          "description": "Public URL for OAuth callbacks (required when using a tunnel)",
+          "format": "string",
+          "name": "BASE_URL"
+        },
+        {
+          "description": "HTTP port",
+          "format": "string",
+          "name": "PORT"
+        },
+        {
+          "description": "Set to 'true' to disable all write tools (write_note, edit_note, delete_note, move_note). Useful when exposing the server to multiple AI clients.",
+          "format": "string",
+          "name": "READ_ONLY"
+        },
+        {
+          "description": "Extra text appended to the MCP instructions string (the server-side system prompt). Use to bake vault-specific conventions (folder structure, naming rules, folders to avoid) so they apply across every MCP client.",
+          "format": "string",
+          "name": "MCP_INSTRUCTIONS"
+        },
+        {
+          "description": "Path to a file whose contents are appended to the MCP instructions. Easier than MCP_INSTRUCTIONS for multi-line conventions. File wins if both are set.",
+          "format": "string",
+          "name": "MCP_INSTRUCTIONS_FILE"
+        }
+      ],
+      "identifier": "obsidian-sync-mcp",
+      "registryType": "npm",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:8787/mcp"
+      },
+      "version": "0.15.3"
+    }
+  ],
+  "provenance": {
+    "identity_key": "44fd732387",
+    "published_at": "2026-12-20T01:41:31.74699Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.es617/obsidian-sync-mcp",
+    "server_version": "0.15.3",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-20T01:41:31.74699Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "0.15.3"
+}

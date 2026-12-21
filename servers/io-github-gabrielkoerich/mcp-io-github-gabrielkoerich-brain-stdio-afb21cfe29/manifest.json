@@ -1,0 +1,92 @@
+{
+  "description": "A knowledge base that you and your coding agents share, with notes, learnings, sessions and search",
+  "harvest": {
+    "last_seen_at": "2026-12-21T08:54:28+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-gabrielkoerich-brain.stdio.afb21cfe29",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/gabrielkoerich/brain",
+    "homepage": "https://github.com/gabrielkoerich/brain",
+    "repository": "https://github.com/gabrielkoerich/brain"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "name": "-p",
+            "type": "named",
+            "value": "127.0.0.1:8787:8787"
+          },
+          {
+            "description": "The volume that holds the vault and the index",
+            "name": "-v",
+            "type": "named",
+            "value": "brain-data:/srv/data/brain"
+          },
+          "ghcr.io/gabrielkoerich/brain:v0.1.22"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.gabrielkoerich/brain",
+  "packages": [
+    {
+      "identifier": "ghcr.io/gabrielkoerich/brain:v0.1.22",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "name": "-p",
+          "type": "named",
+          "value": "127.0.0.1:8787:8787"
+        },
+        {
+          "description": "The volume that holds the vault and the index",
+          "name": "-v",
+          "type": "named",
+          "value": "brain-data:/srv/data/brain"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "headers": [
+          {
+            "description": "A brain token, from brain token add inside the container",
+            "isRequired": true,
+            "isSecret": true,
+            "name": "Authorization",
+            "value": "Bearer {token}",
+            "variables": {
+              "token": {
+                "description": "A brain token",
+                "isRequired": true,
+                "isSecret": true
+              }
+            }
+          }
+        ],
+        "type": "streamable-http",
+        "url": "http://127.0.0.1:8787/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "afb21cfe29",
+    "published_at": "2026-12-20T10:39:34.135157Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.gabrielkoerich/brain",
+    "server_version": "0.1.22",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-20T10:39:34.135157Z"
+  },
+  "title": "brain",
+  "type": "mcp_server",
+  "version": "0.1.22"
+}

@@ -1,0 +1,83 @@
+{
+  "description": "Policy firewall for agent wallets: limits, allowlists, simulation, human approval, audit log",
+  "harvest": {
+    "last_seen_at": "2026-12-21T08:54:56+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-levyflux-txfence.stdio.314acba7c0",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/levyflux/txfence",
+    "homepage": "https://github.com/levyflux/txfence",
+    "repository": "https://github.com/levyflux/txfence"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "txfence@0.1.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.levyflux/txfence",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Private key of the wallet the policy protects (0x-prefixed). Never exposed to the agent.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "TXFENCE_PRIVATE_KEY"
+        }
+      ],
+      "identifier": "txfence",
+      "packageArguments": [
+        {
+          "description": "Path to the policy JSON file",
+          "format": "filepath",
+          "isRequired": true,
+          "name": "--policy",
+          "type": "named"
+        },
+        {
+          "description": "RPC endpoint per chain, as CHAIN_ID=URL, e.g. 196=https://xlayerrpc.okx.com",
+          "isRepeated": true,
+          "isRequired": true,
+          "name": "--rpc",
+          "type": "named"
+        },
+        {
+          "default": ".txfence",
+          "description": "Directory for budgets and the audit log",
+          "format": "filepath",
+          "name": "--state",
+          "type": "named"
+        }
+      ],
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "314acba7c0",
+    "published_at": "2026-12-20T07:34:02.581082Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.levyflux/txfence",
+    "server_version": "0.1.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-20T07:34:02.581082Z"
+  },
+  "title": "txfence",
+  "type": "mcp_server",
+  "version": "0.1.1"
+}

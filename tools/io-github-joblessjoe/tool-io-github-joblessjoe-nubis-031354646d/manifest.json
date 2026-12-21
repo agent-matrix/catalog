@@ -1,0 +1,93 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/joblessjoe/nubis:0.1.0"
+      }
+    }
+  ],
+  "description": "Search, read and OCR your own documents (Nextcloud or any folder), self-hosted",
+  "harvest": {
+    "last_seen_at": "2026-12-21T08:52:54+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/JoblessJoe/nubis",
+  "id": "tool.io-github-joblessjoe-nubis.031354646d",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/JoblessJoe/nubis",
+    "homepage": "https://github.com/JoblessJoe/nubis",
+    "repository": "https://github.com/JoblessJoe/nubis"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Search, read and OCR your own documents (Nextcloud or any folder), self-hosted",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.JoblessJoe/nubis",
+      "request_type": "POST",
+      "url": "https://github.com/JoblessJoe/nubis"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "name": "-v",
+            "type": "named",
+            "value": "{docs_path}:/docs:ro",
+            "variables": {
+              "docs_path": {
+                "description": "Folder with your documents (mounted read-only)",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "name": "-v",
+            "type": "named",
+            "value": "nubis-state:/state"
+          },
+          "ghcr.io/joblessjoe/nubis:0.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.JoblessJoe/nubis",
+  "provenance": {
+    "identity_key": "e5c62bc8bb",
+    "promoted_from": "mcp.io-github-JoblessJoe-nubis.stdio.e5c62bc8bb",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.JoblessJoe/nubis",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-JoblessJoe-nubis.stdio.e5c62bc8bb",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/JoblessJoe/nubis",
+  "summary": "Search, read and OCR your own documents (Nextcloud or any folder), self-hosted",
+  "tags": [
+    "documents",
+    "folder",
+    "nextcloud",
+    "nubis",
+    "read",
+    "search",
+    "self"
+  ],
+  "title": "Nubis",
+  "type": "tool",
+  "version": "0.1.0"
+}

@@ -1,0 +1,94 @@
+{
+  "description": "Your chatbot reports misses via REST or MCP; Kebivo groups and routes them. Self-hosted, no signup.",
+  "harvest": {
+    "last_seen_at": "2026-12-21T08:53:11+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-OCNAI-kebivo.stdio.e3cf3aef81",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/OCNAI/kebivo",
+    "homepage": "https://github.com/OCNAI/kebivo",
+    "repository": "https://github.com/OCNAI/kebivo"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Expose Kebivo on host loopback port 8000 only",
+            "name": "--publish",
+            "type": "named",
+            "value": "127.0.0.1:8000:8000"
+          },
+          {
+            "description": "Named volume for the SQLite database",
+            "name": "--volume",
+            "type": "named",
+            "value": "kebivo-data:/data"
+          },
+          "ghcr.io/ocnai/kebivo:0.6.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.OCNAI/kebivo",
+  "packages": [
+    {
+      "identifier": "ghcr.io/ocnai/kebivo:0.6.2",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Expose Kebivo on host loopback port 8000 only",
+          "name": "--publish",
+          "type": "named",
+          "value": "127.0.0.1:8000:8000"
+        },
+        {
+          "description": "Named volume for the SQLite database",
+          "name": "--volume",
+          "type": "named",
+          "value": "kebivo-data:/data"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "headers": [
+          {
+            "description": "Project token from your local Kebivo admin (select a project, then Project tokens); no external account needed",
+            "isRequired": true,
+            "isSecret": true,
+            "name": "Authorization",
+            "value": "Bearer {kebivo_token}",
+            "variables": {
+              "kebivo_token": {
+                "description": "Get a token in your local Kebivo admin: select a project, then Project tokens. No external account needed.",
+                "isRequired": true,
+                "isSecret": true
+              }
+            }
+          }
+        ],
+        "type": "streamable-http",
+        "url": "http://127.0.0.1:8000/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "e3cf3aef81",
+    "published_at": "2026-12-19T10:47:33.436822Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.OCNAI/kebivo",
+    "server_version": "0.6.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-19T10:47:33.436822Z"
+  },
+  "title": "Kebivo",
+  "type": "mcp_server",
+  "version": "0.6.2"
+}

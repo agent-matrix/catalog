@@ -1,0 +1,158 @@
+{
+  "description": "MCP server giving AI agents your mailboxes via benethos-mailbox-service, within its token's rights.",
+  "harvest": {
+    "last_seen_at": "2026-12-21T08:53:45+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-benethos-hub-benethos-mailbox-mcp.stdio.d53b0b71e3",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/benethos-hub/mailbox",
+    "homepage": "https://github.com/benethos-hub/mailbox",
+    "repository": "https://github.com/benethos-hub/mailbox"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "name": "-i",
+            "type": "named"
+          },
+          {
+            "name": "--rm",
+            "type": "named"
+          },
+          {
+            "name": "--no-healthcheck",
+            "type": "named"
+          },
+          {
+            "name": "--read-only",
+            "type": "named"
+          },
+          {
+            "name": "--tmpfs",
+            "type": "named",
+            "value": "/tmp"
+          },
+          {
+            "name": "--cap-drop",
+            "type": "named",
+            "value": "ALL"
+          },
+          {
+            "name": "--security-opt",
+            "type": "named",
+            "value": "no-new-privileges:true"
+          },
+          {
+            "name": "--add-host",
+            "type": "named",
+            "value": "host.docker.internal:host-gateway"
+          },
+          "ghcr.io/benethos-hub/benethos-mailbox-mcp:0.19.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.benethos-hub/benethos-mailbox-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "An API token of benethos-mailbox-service, made on a user's page in its UI. The server acts with that user's rights.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "MAILBOX_SERVICE_TOKEN"
+        },
+        {
+          "description": "The address of benethos-mailbox-service as the container reaches it, best over https. In the container 127.0.0.1 is the container itself. A service on this machine is http://host.docker.internal:8080 where it listens on more than 127.0.0.1, with MAILBOX_SERVICE_ALLOW_HTTP.",
+          "format": "string",
+          "isRequired": true,
+          "name": "MAILBOX_SERVICE_URL"
+        },
+        {
+          "default": "false",
+          "description": "Set to true to send the token over plain http, as to a service on this machine through host.docker.internal. Not needed for https.",
+          "format": "boolean",
+          "name": "MAILBOX_SERVICE_ALLOW_HTTP"
+        },
+        {
+          "description": "Comma-separated addresses the server may fetch a file to attach from, such as https://files.example.org/shared/. The port counts: without one, 80 for http and 443 for https. Not set: no URL is fetched. A file by its path needs a folder mounted read-only and MAILBOX_MCP_ATTACH_DIRS naming it, which this command does not hold.",
+          "format": "string",
+          "name": "MAILBOX_MCP_ATTACH_URLS"
+        }
+      ],
+      "identifier": "ghcr.io/benethos-hub/benethos-mailbox-mcp:0.19.0",
+      "packageArguments": [
+        {
+          "name": "--transport",
+          "type": "named",
+          "value": "stdio"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "name": "-i",
+          "type": "named"
+        },
+        {
+          "name": "--rm",
+          "type": "named"
+        },
+        {
+          "name": "--no-healthcheck",
+          "type": "named"
+        },
+        {
+          "name": "--read-only",
+          "type": "named"
+        },
+        {
+          "name": "--tmpfs",
+          "type": "named",
+          "value": "/tmp"
+        },
+        {
+          "name": "--cap-drop",
+          "type": "named",
+          "value": "ALL"
+        },
+        {
+          "name": "--security-opt",
+          "type": "named",
+          "value": "no-new-privileges:true"
+        },
+        {
+          "name": "--add-host",
+          "type": "named",
+          "value": "host.docker.internal:host-gateway"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "d53b0b71e3",
+    "published_at": "2026-12-20T13:07:12.58745Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.benethos-hub/benethos-mailbox-mcp",
+    "server_version": "0.19.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-20T13:07:12.58745Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "0.19.0"
+}

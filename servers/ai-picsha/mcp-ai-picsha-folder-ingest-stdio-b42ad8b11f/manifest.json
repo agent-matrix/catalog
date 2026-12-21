@@ -1,0 +1,75 @@
+{
+  "description": "Upload folders from your computer into a Picsha library; folders become collections and tags.",
+  "harvest": {
+    "last_seen_at": "2026-12-21T08:50:22+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.ai-picsha-folder-ingest.stdio.b42ad8b11f",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/picsha-ai/mcp-server-folder-ingest",
+    "homepage": "https://github.com/picsha-ai/mcp-server-folder-ingest",
+    "repository": "https://github.com/picsha-ai/mcp-server-folder-ingest"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@picsha-ai/mcp-ingest-folder@0.1.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "ai.picsha/folder-ingest",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Optional: a Picsha API key (sk_...). Leave it out to sign in from the assistant with the sign_in tool",
+          "format": "string",
+          "isSecret": true,
+          "name": "PICSHA_API_KEY"
+        }
+      ],
+      "identifier": "@picsha-ai/mcp-ingest-folder",
+      "packageArguments": [
+        {
+          "description": "Runs the MCP server (the package is also a command-line tool)",
+          "isRequired": true,
+          "type": "positional",
+          "value": "mcp"
+        },
+        {
+          "description": "An absolute path to a folder the server may import from. Give more than one to allow several",
+          "format": "filepath",
+          "isRepeated": true,
+          "isRequired": true,
+          "type": "positional",
+          "valueHint": "folder"
+        }
+      ],
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.2"
+    }
+  ],
+  "provenance": {
+    "identity_key": "b42ad8b11f",
+    "published_at": "2026-12-21T02:09:25.18831Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "ai.picsha/folder-ingest",
+    "server_version": "0.1.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-21T02:09:25.18831Z"
+  },
+  "title": "Picsha Folder Ingest",
+  "type": "mcp_server",
+  "version": "0.1.2"
+}

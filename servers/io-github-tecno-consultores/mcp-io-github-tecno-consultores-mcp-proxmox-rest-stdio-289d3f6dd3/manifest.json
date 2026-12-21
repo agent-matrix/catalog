@@ -1,0 +1,135 @@
+{
+  "description": "Zero-trust Proxmox VE/PBS/PDM HTTPS REST MCP: 26 tools, 30 CIS, Safe Mode, OIDC JWKS & SARIF.",
+  "harvest": {
+    "last_seen_at": "2026-12-21T08:56:10+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-tecno-consultores-mcp-proxmox-rest.stdio.289d3f6dd3",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/tecno-consultores/mcp-proxmox-rest",
+    "homepage": "https://github.com/tecno-consultores/mcp-proxmox-rest",
+    "repository": "https://github.com/tecno-consultores/mcp-proxmox-rest"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@sinfallas/mcp-proxmox-rest@1.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.tecno-consultores/mcp-proxmox-rest",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Path to chmod 0600 YAML/JSON fleet inventory referencing secrets by token_secret_env.",
+          "name": "PROXMOX_INVENTORY_FILE",
+          "placeholder": "~/.config/mcp-proxmox-rest/proxmox.yaml"
+        },
+        {
+          "choices": [
+            "full",
+            "sre-ro",
+            "secops-audit",
+            "pbs-backup",
+            "vmware-migration"
+          ],
+          "default": "sre-ro",
+          "description": "Scoped MCP toolset profile (full, sre-ro, secops-audit, pbs-backup, vmware-migration).",
+          "name": "PROXMOX_TOOLSET_PROFILE"
+        },
+        {
+          "choices": [
+            "false",
+            "true"
+          ],
+          "default": "false",
+          "description": "Fail-closed global mutation lock (default false; per-target allow_writes and RBAC scope also required).",
+          "name": "PROXMOX_ALLOW_WRITES"
+        },
+        {
+          "choices": [
+            "code-only",
+            "elicitation-required",
+            "auto"
+          ],
+          "default": "code-only",
+          "description": "Safe Mode approval gate (code-only, elicitation-required, auto).",
+          "name": "PROXMOX_APPROVAL_MODE"
+        },
+        {
+          "choices": [
+            "false",
+            "true"
+          ],
+          "default": "false",
+          "description": "Disable external HTTPS calls (NVD CVE feed, remote OIDC JWKS) for air-gapped environments.",
+          "name": "PROXMOX_OFFLINE"
+        },
+        {
+          "description": "Optional comma-separated IPv4 CIDR/host allowlist enforced by the SSRF guard.",
+          "name": "PROXMOX_ALLOWED_CIDRS",
+          "placeholder": "10.10.0.0/24,192.168.10.0/24"
+        },
+        {
+          "description": "Optional >=32-char static bearer token for Stateless Streamable HTTP transport.",
+          "isSecret": true,
+          "name": "PROXMOX_HTTP_TOKEN"
+        },
+        {
+          "description": "Optional HTTPS OIDC JWKS endpoint for multi-tenant ES256/RS256 JWT verification.",
+          "name": "PROXMOX_OIDC_JWKS_URL",
+          "placeholder": "https://idp.example.com/.well-known/jwks.json"
+        },
+        {
+          "description": "Expected JWT issuer (iss) when PEM or OIDC JWKS authentication is enabled.",
+          "name": "PROXMOX_JWT_ISSUER",
+          "placeholder": "https://idp.example.com"
+        },
+        {
+          "description": "Expected JWT audience (aud) when PEM or OIDC JWKS authentication is enabled.",
+          "name": "PROXMOX_JWT_AUDIENCE",
+          "placeholder": "mcp-proxmox-rest"
+        },
+        {
+          "description": "Optional HTTPS base URL of ansible-semaphore-compose REST API.",
+          "name": "SEMAPHORE_URL",
+          "placeholder": "https://semaphore.internal:3000"
+        },
+        {
+          "description": "Optional Semaphore REST API token (kept strictly in process memory).",
+          "isSecret": true,
+          "name": "SEMAPHORE_API_TOKEN"
+        }
+      ],
+      "identifier": "@sinfallas/mcp-proxmox-rest",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.1.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "289d3f6dd3",
+    "published_at": "2026-12-20T21:33:26.467721Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.tecno-consultores/mcp-proxmox-rest",
+    "server_version": "1.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-20T21:33:26.467721Z"
+  },
+  "title": "Proxmox VE & PBS REST MCP",
+  "type": "mcp_server",
+  "version": "1.1.0"
+}

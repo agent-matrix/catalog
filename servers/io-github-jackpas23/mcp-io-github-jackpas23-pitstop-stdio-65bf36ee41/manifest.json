@@ -1,0 +1,92 @@
+{
+  "description": "Check a local Claude Code task queue and handoff progress without loading the chat history.",
+  "harvest": {
+    "last_seen_at": "2026-12-21T08:54:43+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-jackpas23-pitstop.stdio.65bf36ee41",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/jackpas23/pitstop",
+    "homepage": "https://github.com/jackpas23/pitstop",
+    "repository": "https://github.com/jackpas23/pitstop"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          {
+            "name": "--python",
+            "type": "named",
+            "value": "3.13"
+          },
+          {
+            "name": "--with",
+            "type": "named",
+            "value": "mcp==2.4.0"
+          },
+          "pitstop-queue==0.4.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.jackpas23/pitstop",
+  "packages": [
+    {
+      "identifier": "pitstop-queue",
+      "packageArguments": [
+        {
+          "name": "--root",
+          "type": "named",
+          "value": "{project}",
+          "variables": {
+            "project": {
+              "description": "Absolute path of the local Pitstop project containing .pitstop/run.json",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        },
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "registryType": "pypi",
+      "runtimeArguments": [
+        {
+          "name": "--python",
+          "type": "named",
+          "value": "3.13"
+        },
+        {
+          "name": "--with",
+          "type": "named",
+          "value": "mcp==2.4.0"
+        }
+      ],
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.4.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "65bf36ee41",
+    "published_at": "2026-12-19T00:38:46.870383Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.jackpas23/pitstop",
+    "server_version": "0.4.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-19T00:38:46.870383Z"
+  },
+  "title": "Pitstop for Claude Code",
+  "type": "mcp_server",
+  "version": "0.4.0"
+}

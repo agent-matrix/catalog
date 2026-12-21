@@ -1,0 +1,107 @@
+{
+  "description": "Inspect Kairon VMs, network policy and VM-edge flows from an agent. Read-only by default.",
+  "harvest": {
+    "last_seen_at": "2026-12-21T08:56:33+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-zyvorai-kairon.stdio.6648076d1c",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/zyvorai/zyvor-kairon",
+    "homepage": "https://github.com/zyvorai/zyvor-kairon",
+    "repository": "https://github.com/zyvorai/zyvor-kairon"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/zyvorai/kairon-mcp:v0.10.14"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.zyvorai/kairon",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Kubernetes API server URL, e.g. https://k8s.example:6443. The server only offers read tools unless --allow-write is appended to the container arguments; the image never sets it.",
+          "isRequired": true,
+          "name": "KAIRON_KUBE_URL"
+        },
+        {
+          "description": "Bearer token for the Kubernetes API. Bind it to a Role with only the verbs the agent needs (get/list on machines for read-only use).",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "KAIRON_KUBE_TOKEN"
+        },
+        {
+          "description": "Path, inside the container, of the CA bundle for the Kubernetes API (mount it). Leave unset to use system roots.",
+          "name": "KAIRON_KUBE_CA"
+        },
+        {
+          "default": "false",
+          "description": "Set to \"true\" to skip TLS verification of the Kubernetes API. Lab use only.",
+          "name": "KAIRON_KUBE_INSECURE"
+        },
+        {
+          "description": "Base URL of kairon-ui; needed by the machine_network tool (network flows, drops, capture sessions).",
+          "name": "KAIRON_UI_URL"
+        },
+        {
+          "description": "Bearer token for kairon-ui.",
+          "isSecret": true,
+          "name": "KAIRON_UI_TOKEN"
+        },
+        {
+          "description": "Path, inside the container, of the CA certificate for a self-signed kairon-ui (mount it).",
+          "name": "KAIRON_UI_CA"
+        },
+        {
+          "default": "false",
+          "description": "Set to \"true\" to skip TLS verification of kairon-ui. Lab use only.",
+          "name": "KAIRON_UI_INSECURE"
+        },
+        {
+          "description": "OpenAI-compatible endpoint for the optional ask tool and the summary in diagnose.",
+          "name": "KAIRON_LLM_URL"
+        },
+        {
+          "description": "Model name sent to KAIRON_LLM_URL.",
+          "name": "KAIRON_LLM_MODEL"
+        },
+        {
+          "description": "API key for KAIRON_LLM_URL.",
+          "isSecret": true,
+          "name": "KAIRON_LLM_API_KEY"
+        },
+        {
+          "description": "Scope the claim tools, diagnose and ask to this tenant.",
+          "name": "KAIRON_MCP_TENANT"
+        }
+      ],
+      "identifier": "ghcr.io/zyvorai/kairon-mcp:v0.10.14",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "6648076d1c",
+    "published_at": "2026-12-18T21:50:56.29946Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.zyvorai/kairon",
+    "server_version": "0.10.14",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-18T21:50:56.29946Z"
+  },
+  "title": "Kairon",
+  "type": "mcp_server",
+  "version": "0.10.14"
+}

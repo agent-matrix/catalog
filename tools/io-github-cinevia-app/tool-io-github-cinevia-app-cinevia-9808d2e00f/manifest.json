@@ -1,0 +1,101 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/cinevia-app/cinevia-server:2.0.0"
+      }
+    }
+  ],
+  "description": "Self-hosted film library on your home network: search, matching, converter jobs, setup and diagnosis",
+  "harvest": {
+    "last_seen_at": "2026-12-21T08:53:57+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/cinevia-app/cinevia",
+  "id": "tool.io-github-cinevia-app-cinevia.9808d2e00f",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/cinevia-app/cinevia",
+    "homepage": "https://github.com/cinevia-app/cinevia",
+    "repository": "https://github.com/cinevia-app/cinevia"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Self-hosted film library on your home network: search, matching, converter jobs, setup and diagnosis",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.cinevia-app/cinevia",
+      "request_type": "POST",
+      "url": "https://github.com/cinevia-app/cinevia"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "HTTPS port for app, browser and MCP",
+            "name": "-p",
+            "type": "named",
+            "value": "8443:8443"
+          },
+          {
+            "description": "Catalog, access and settings",
+            "name": "-v",
+            "type": "named",
+            "value": "cinevia_data:/data"
+          },
+          {
+            "description": "Folder with your films (read only)",
+            "name": "-v",
+            "type": "named",
+            "value": "{films}:/films:ro",
+            "variables": {
+              "films": {
+                "description": "Folder with the films on the host, e.g. /srv/films",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/cinevia-app/cinevia-server:2.0.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.cinevia-app/cinevia",
+  "provenance": {
+    "identity_key": "2233fb013d",
+    "promoted_from": "mcp.io-github-cinevia-app-cinevia.stdio.2233fb013d",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.cinevia-app/cinevia",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-cinevia-app-cinevia.stdio.2233fb013d",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/cinevia-app/cinevia",
+  "summary": "Self-hosted film library on your home network: search, matching, converter jobs, setup and diagnosis",
+  "tags": [
+    "cinevia",
+    "film",
+    "home",
+    "hosted",
+    "library",
+    "network",
+    "self"
+  ],
+  "title": "Cinevia",
+  "type": "tool",
+  "version": "2.0.0"
+}

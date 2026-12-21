@@ -1,0 +1,121 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/aliasunder/vault-cortex:1.7.3"
+      }
+    }
+  ],
+  "description": "Standalone MCP server for Obsidian vaults \u2014 hybrid search, notes & files, memory, tasks, OAuth 2.1",
+  "harvest": {
+    "last_seen_at": "2026-12-21T08:53:35+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/aliasunder/vault-cortex",
+  "id": "tool.io-github-aliasunder-vault-cortex.744d92ece1",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/aliasunder/vault-cortex",
+    "homepage": "https://github.com/aliasunder/vault-cortex",
+    "repository": "https://github.com/aliasunder/vault-cortex"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Standalone MCP server for Obsidian vaults \u2014 hybrid search, notes & files, memory, tasks, OAuth 2.1",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.aliasunder/vault-cortex",
+      "request_type": "POST",
+      "url": "https://github.com/aliasunder/vault-cortex"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Publish the container's port 8000 on the host's loopback address, so only this machine can reach it. Use 8000:8000 to reach it from other machines.",
+            "name": "-p",
+            "type": "named",
+            "value": "127.0.0.1:8000:8000"
+          },
+          {
+            "description": "Bind-mount your Obsidian vault into the container at /vault. Docker refuses to create the container when the folder is missing, instead of creating an empty one.",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={VAULT_PATH},dst=/vault",
+            "variables": {
+              "VAULT_PATH": {
+                "description": "Absolute path to your Obsidian vault on the host machine. It must not contain a comma.",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "description": "Named volume for persistent state under /data \u2014 search index, OAuth token DB, search models, and any log files. Keeps OAuth sessions alive across container restarts.",
+            "name": "-v",
+            "type": "named",
+            "value": "vault-cortex-data:/data"
+          },
+          {
+            "description": "Write the container's log as JSON files, which Docker can rotate.",
+            "name": "--log-driver",
+            "type": "named",
+            "value": "json-file"
+          },
+          {
+            "description": "Start a new log file when the current one reaches 10 MB.",
+            "name": "--log-opt",
+            "type": "named",
+            "value": "max-size=10m"
+          },
+          {
+            "description": "Keep at most three log files, so the container's log never grows past 30 MB.",
+            "name": "--log-opt",
+            "type": "named",
+            "value": "max-file=3"
+          },
+          "ghcr.io/aliasunder/vault-cortex:1.7.3"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.aliasunder/vault-cortex",
+  "provenance": {
+    "identity_key": "5f912738a6",
+    "promoted_from": "mcp.io-github-aliasunder-vault-cortex.stdio.5f912738a6",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.aliasunder/vault-cortex",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-aliasunder-vault-cortex.stdio.5f912738a6",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/aliasunder/vault-cortex",
+  "summary": "Standalone MCP server for Obsidian vaults \u2014 hybrid search, notes & files, memory, tasks, OAuth 2.1",
+  "tags": [
+    "cortex",
+    "hybrid",
+    "notes",
+    "obsidian",
+    "search",
+    "standalone",
+    "vault",
+    "vaults"
+  ],
+  "title": "Vault Cortex",
+  "type": "tool",
+  "version": "1.7.3"
+}

@@ -1,0 +1,83 @@
+{
+  "description": "Headless render server for AI agents: films, images, 3D, audio and docs with Blender and FFmpeg.",
+  "harvest": {
+    "last_seen_at": "2026-12-21T08:50:37+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.app-superdirector-render-box.stdio.2a9bd473fe",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/enlightenanimation/render-box",
+    "homepage": "https://github.com/enlightenanimation/render-box",
+    "repository": "https://github.com/enlightenanimation/render-box"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "render-box-engine==0.2.7"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "app.superdirector/render-box",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "8080",
+          "description": "Port the engine listens on (127.0.0.1).",
+          "format": "number",
+          "name": "RENDER_PORT"
+        }
+      ],
+      "identifier": "render-box-engine",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "serve"
+        }
+      ],
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "headers": [
+          {
+            "description": "The engine's key: run `uvx render-box-engine key`.",
+            "isRequired": true,
+            "name": "Authorization",
+            "value": "Bearer {render_key}",
+            "variables": {
+              "render_key": {
+                "description": "Key printed by `uvx render-box-engine key`.",
+                "isRequired": true,
+                "isSecret": true
+              }
+            }
+          }
+        ],
+        "type": "streamable-http",
+        "url": "http://127.0.0.1:{RENDER_PORT}/render/mcp"
+      },
+      "version": "0.2.7"
+    }
+  ],
+  "provenance": {
+    "identity_key": "2a9bd473fe",
+    "published_at": "2026-12-20T10:40:48.856499Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "app.superdirector/render-box",
+    "server_version": "0.2.7",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-20T10:40:48.856499Z"
+  },
+  "title": "Render Box",
+  "type": "mcp_server",
+  "version": "0.2.7"
+}

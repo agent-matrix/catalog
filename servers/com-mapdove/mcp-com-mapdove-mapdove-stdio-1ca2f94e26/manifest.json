@@ -1,0 +1,94 @@
+{
+  "description": "Places, brands and markets: modeled foot traffic, trade areas, demographics and site selection.",
+  "harvest": {
+    "last_seen_at": "2026-12-21T08:51:23+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.com-mapdove-mapdove.stdio.1ca2f94e26",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/mapdove/developers",
+    "homepage": "https://github.com/mapdove/developers",
+    "repository": "https://github.com/mapdove/developers"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@mapdove/mcp@0.3.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "com.mapdove/mapdove",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "MapDove API key (ms_live_\u2026) from Settings \u2192 API keys; needs a plan with API access.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "MAPDOVE_API_KEY"
+        },
+        {
+          "default": "https://api.mapdove.com",
+          "description": "API origin; change it only for a self-hosted MapDove install.",
+          "name": "MAPDOVE_API_URL"
+        },
+        {
+          "description": "Optional: when set, every request to the local server must send Authorization: Bearer <token>.",
+          "isSecret": true,
+          "name": "MAPDOVE_LOCAL_TOKEN"
+        }
+      ],
+      "identifier": "@mapdove/mcp",
+      "packageArguments": [
+        {
+          "description": "Serve MCP over Streamable HTTP instead of stdio.",
+          "type": "positional",
+          "value": "--http",
+          "valueHint": "http"
+        },
+        {
+          "default": "3333",
+          "description": "Port to listen on (loopback only).",
+          "format": "number",
+          "name": "--port",
+          "type": "named"
+        }
+      ],
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "headers": [
+          {
+            "description": "Bearer <MAPDOVE_LOCAL_TOKEN>, only when a local token is set.",
+            "isSecret": true,
+            "name": "Authorization"
+          }
+        ],
+        "type": "streamable-http",
+        "url": "http://127.0.0.1:{--port}/mcp"
+      },
+      "version": "0.3.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "1ca2f94e26",
+    "published_at": "2026-12-19T16:14:25.759423Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "com.mapdove/mapdove",
+    "server_version": "0.3.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-19T16:14:25.759423Z"
+  },
+  "title": "MapDove",
+  "type": "mcp_server",
+  "version": "0.3.1"
+}

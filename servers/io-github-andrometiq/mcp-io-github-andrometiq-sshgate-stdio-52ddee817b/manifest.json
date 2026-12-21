@@ -1,0 +1,61 @@
+{
+  "description": "SSHGate MCP client half; reads free, writes need approval. Needs signer daemon + gate (INSTALL.md).",
+  "harvest": {
+    "last_seen_at": "2026-12-21T08:53:37+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-andrometiq-sshgate.stdio.52ddee817b",
+  "lifecycle": {
+    "reason": "Missing required package metadata (runtimeHint not provided and registryType='mcpb' not in the inference table)",
+    "status": "disabled"
+  },
+  "links": {
+    "documentation": "https://github.com/andrometiq/sshgate",
+    "homepage": "https://github.com/andrometiq/sshgate",
+    "repository": "https://github.com/andrometiq/sshgate"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.andrometiq/sshgate",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "/run/sshgatesigner/sock",
+          "description": "Unix socket of the local SSHGate signer daemon (default /run/sshgatesigner/sock). The MCP server dials it to get a human Telegram approval for writes; reads never touch it.",
+          "name": "SSHGATE_SIGNER_SOCK"
+        },
+        {
+          "description": "Optional Unix socket of the Linux sshgate-executor user service (default $XDG_RUNTIME_DIR/sshgate/executor.sock). Async writes (async:true) require this Linux service; without it async returns executor_unavailable while synchronous tools work normally.",
+          "name": "SSHGATE_EXECUTOR_SOCK"
+        }
+      ],
+      "fileSha256": "d0a0fe1b1e60e01404a67d74a3df705b025248d0d88fc28ad6ff89e539a0a6a5",
+      "identifier": "https://github.com/andrometiq/sshgate/releases/download/v0.2.0/sshgate-mcp.mcpb",
+      "registryType": "mcpb",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.2.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "52ddee817b",
+    "published_at": "2026-12-21T00:56:13.886706Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.andrometiq/sshgate",
+    "server_version": "0.2.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-21T00:56:13.886706Z"
+  },
+  "title": "SSHGate",
+  "type": "mcp_server",
+  "version": "0.2.0"
+}

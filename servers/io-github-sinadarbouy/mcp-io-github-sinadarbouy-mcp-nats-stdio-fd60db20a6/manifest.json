@@ -1,0 +1,210 @@
+{
+  "description": "MCP server for NATS messaging, JetStream, Key-Value, and Object Store.",
+  "harvest": {
+    "last_seen_at": "2026-12-21T08:56:02+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-sinadarbouy-mcp-nats.stdio.fd60db20a6",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/sinadarbouy/mcp-nats",
+    "homepage": "https://github.com/sinadarbouy/mcp-nats",
+    "repository": "https://github.com/sinadarbouy/mcp-nats"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Keep STDIN open for MCP stdio transport",
+            "type": "positional",
+            "value": "-i"
+          },
+          {
+            "description": "Remove the container after it exits",
+            "type": "positional",
+            "value": "--rm"
+          },
+          {
+            "description": "Use an init process to reap child NATS CLI processes",
+            "type": "positional",
+            "value": "--init"
+          },
+          {
+            "description": "Mount an NKey seed or TLS file into the container. Set the matching NATS_NKEY, NATS_CERT, NATS_KEY, or NATS_CA value to target_path.",
+            "isRepeated": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={source_path},dst={target_path},readonly",
+            "variables": {
+              "source_path": {
+                "description": "Host path to the NKey seed, TLS certificate, private key, or CA file",
+                "format": "filepath",
+                "isRequired": true
+              },
+              "target_path": {
+                "default": "/creds/file",
+                "description": "Path inside the container; use this same path in the matching NATS_* environment variable",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/sinadarbouy/mcp-nats:0.1.5"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.sinadarbouy/mcp-nats",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "NATS server URL, for example nats://localhost:4222 or tls://localhost:4222",
+          "isRequired": true,
+          "name": "NATS_URL",
+          "placeholder": "nats://localhost:4222"
+        },
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "default": "false",
+          "description": "Set to true to allow anonymous connections without credentials",
+          "format": "boolean",
+          "name": "NATS_NO_AUTHENTICATION"
+        },
+        {
+          "description": "NATS username or token for user/password authentication",
+          "name": "NATS_USER"
+        },
+        {
+          "description": "NATS password for user/password authentication",
+          "isSecret": true,
+          "name": "NATS_PASSWORD"
+        },
+        {
+          "description": "Container path to an NKey seed file; mount the host file into the container first",
+          "format": "filepath",
+          "isSecret": true,
+          "name": "NATS_NKEY"
+        },
+        {
+          "description": "Container path to a TLS client certificate; must be set together with NATS_KEY and mounted into the container",
+          "format": "filepath",
+          "name": "NATS_CERT"
+        },
+        {
+          "description": "Container path to a TLS client private key; must be set together with NATS_CERT and mounted into the container",
+          "format": "filepath",
+          "isSecret": true,
+          "name": "NATS_KEY"
+        },
+        {
+          "description": "Container path to a TLS CA chain; mount the host file into the container first",
+          "format": "filepath",
+          "name": "NATS_CA"
+        },
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "default": "false",
+          "description": "Set to true to perform the TLS handshake before expecting the server greeting",
+          "format": "boolean",
+          "name": "NATS_TLS_FIRST"
+        },
+        {
+          "description": "Base64-encoded NATS credentials for the SYS account. Additional accounts use NATS_<ACCOUNT>_CREDS, for example NATS_A_CREDS.",
+          "isSecret": true,
+          "name": "NATS_SYS_CREDS"
+        },
+        {
+          "description": "Base64-encoded NATS credentials for the A account. Additional accounts use NATS_<ACCOUNT>_CREDS.",
+          "isSecret": true,
+          "name": "NATS_A_CREDS"
+        },
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "default": "false",
+          "description": "Set to true to omit mutating MCP tools",
+          "format": "boolean",
+          "name": "MCP_NATS_READ_ONLY"
+        }
+      ],
+      "identifier": "ghcr.io/sinadarbouy/mcp-nats:0.1.5",
+      "packageArguments": [
+        {
+          "description": "Run the MCP server over stdio",
+          "name": "--transport",
+          "type": "named",
+          "value": "stdio"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Keep STDIN open for MCP stdio transport",
+          "type": "positional",
+          "value": "-i"
+        },
+        {
+          "description": "Remove the container after it exits",
+          "type": "positional",
+          "value": "--rm"
+        },
+        {
+          "description": "Use an init process to reap child NATS CLI processes",
+          "type": "positional",
+          "value": "--init"
+        },
+        {
+          "description": "Mount an NKey seed or TLS file into the container. Set the matching NATS_NKEY, NATS_CERT, NATS_KEY, or NATS_CA value to target_path.",
+          "isRepeated": true,
+          "name": "--mount",
+          "type": "named",
+          "value": "type=bind,src={source_path},dst={target_path},readonly",
+          "variables": {
+            "source_path": {
+              "description": "Host path to the NKey seed, TLS certificate, private key, or CA file",
+              "format": "filepath",
+              "isRequired": true
+            },
+            "target_path": {
+              "default": "/creds/file",
+              "description": "Path inside the container; use this same path in the matching NATS_* environment variable",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "fd60db20a6",
+    "published_at": "2026-12-19T20:52:28.070066Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.sinadarbouy/mcp-nats",
+    "server_version": "0.1.5",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-19T20:52:28.070066Z"
+  },
+  "title": "NATS",
+  "type": "mcp_server",
+  "version": "0.1.5"
+}

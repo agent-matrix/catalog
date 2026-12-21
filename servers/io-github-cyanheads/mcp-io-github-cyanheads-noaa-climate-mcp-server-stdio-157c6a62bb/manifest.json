@@ -1,0 +1,133 @@
+{
+  "description": "Search NOAA climate stations and datasets, fetch historical weather observations.",
+  "harvest": {
+    "last_seen_at": "2026-12-21T08:54:06+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-cyanheads-noaa-climate-mcp-server.stdio.157c6a62bb",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/cyanheads/noaa-climate-mcp-server",
+    "homepage": "https://github.com/cyanheads/noaa-climate-mcp-server",
+    "repository": "https://github.com/cyanheads/noaa-climate-mcp-server"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@cyanheads/noaa-climate-mcp-server@0.10.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.cyanheads/noaa-climate-mcp-server",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "choices": [
+            "none",
+            "duckdb"
+          ],
+          "default": "none",
+          "description": "Set duckdb to stage multi-page daily summaries for SQL on this server. Use none for paging only.",
+          "format": "string",
+          "name": "CANVAS_PROVIDER_TYPE"
+        },
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "default": "false",
+          "description": "Set true to allow deletion of a staged daily series by canvas ID. Requires DuckDB.",
+          "format": "string",
+          "name": "NOAA_ENABLE_DATAFRAME_DROP"
+        },
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "default": "true",
+          "description": "Clamp page limits and accept up to 1000 normals IDs, querying the first 50 distinct IDs. Set false to reject oversized pages and more than 50 input IDs.",
+          "format": "string",
+          "name": "NOAA_CLAMP_LIMITS"
+        },
+        {
+          "description": "Selects the HTTP transport.",
+          "format": "string",
+          "name": "MCP_TRANSPORT_TYPE",
+          "value": "http"
+        },
+        {
+          "description": "NOAA CDO API token. Obtain free at https://www.ncdc.noaa.gov/cdo-web/token.",
+          "format": "string",
+          "isRequired": true,
+          "name": "NOAA_CDO_TOKEN"
+        },
+        {
+          "default": "127.0.0.1",
+          "description": "The hostname for the HTTP server.",
+          "format": "string",
+          "name": "MCP_HTTP_HOST"
+        },
+        {
+          "default": "3010",
+          "description": "The port to run the HTTP server on.",
+          "format": "string",
+          "name": "MCP_HTTP_PORT"
+        },
+        {
+          "default": "/mcp",
+          "description": "The endpoint path for the MCP server.",
+          "format": "string",
+          "name": "MCP_HTTP_ENDPOINT_PATH"
+        },
+        {
+          "description": "Public origin override for deployments behind a reverse proxy (e.g. https://mcp.example.com).",
+          "format": "string",
+          "name": "MCP_PUBLIC_URL"
+        },
+        {
+          "default": "none",
+          "description": "Authentication mode to use: 'none', 'jwt', or 'oauth'.",
+          "format": "string",
+          "name": "MCP_AUTH_MODE"
+        },
+        {
+          "default": "info",
+          "description": "Sets the minimum log level for output (e.g., 'debug', 'info', 'warn').",
+          "format": "string",
+          "name": "MCP_LOG_LEVEL"
+        }
+      ],
+      "identifier": "@cyanheads/noaa-climate-mcp-server",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:3010/mcp"
+      },
+      "version": "0.10.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "157c6a62bb",
+    "published_at": "2026-12-20T02:47:44.592824Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.cyanheads/noaa-climate-mcp-server",
+    "server_version": "0.10.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-20T02:47:44.592824Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "0.10.0"
+}

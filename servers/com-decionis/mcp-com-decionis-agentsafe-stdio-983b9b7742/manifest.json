@@ -1,0 +1,99 @@
+{
+  "description": "Puts another MCP server's tools behind authority you delegate; each call leaves a verifiable record.",
+  "harvest": {
+    "last_seen_at": "2026-12-21T08:51:01+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.com-decionis-agentsafe.stdio.983b9b7742",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/decionis/agent-safe-pipeline",
+    "homepage": "https://github.com/decionis/agent-safe-pipeline",
+    "repository": "https://github.com/decionis/agent-safe-pipeline"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@decionis/agentsafe@0.11.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "com.decionis/agentsafe",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "The Decionis workspace key; without one, a local demo authority decides with a synthetic policy",
+          "isSecret": true,
+          "name": "DECIONIS_API_KEY"
+        },
+        {
+          "description": "The Decionis organization the key belongs to",
+          "name": "DECIONIS_TENANT_ID"
+        }
+      ],
+      "identifier": "@decionis/agentsafe",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        },
+        {
+          "choices": [
+            "SHADOW",
+            "ENFORCEMENT"
+          ],
+          "default": "SHADOW",
+          "description": "SHADOW forwards every call and records the verdict; ENFORCEMENT forwards only what Decionis allows",
+          "isRequired": true,
+          "name": "--mode",
+          "type": "named"
+        },
+        {
+          "description": "The MCP Tool Profile (agent-safe.profile.mcp/1) of the tools Decionis governs",
+          "format": "filepath",
+          "isRequired": true,
+          "name": "--profile",
+          "type": "named"
+        },
+        {
+          "description": "A tool forwarded without a decision; any tool neither governed nor read is hidden and refused",
+          "isRepeated": true,
+          "name": "--read",
+          "type": "named"
+        },
+        {
+          "description": "The MCP server to govern, by its streamable-HTTP endpoint; or end the arguments with -- and the command that starts it",
+          "name": "--upstream",
+          "type": "named"
+        }
+      ],
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.11.2"
+    }
+  ],
+  "provenance": {
+    "identity_key": "983b9b7742",
+    "published_at": "2026-12-18T21:06:05.678089Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "com.decionis/agentsafe",
+    "server_version": "0.11.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-18T21:06:05.678089Z"
+  },
+  "title": "AgentSafe",
+  "type": "mcp_server",
+  "version": "0.11.2"
+}

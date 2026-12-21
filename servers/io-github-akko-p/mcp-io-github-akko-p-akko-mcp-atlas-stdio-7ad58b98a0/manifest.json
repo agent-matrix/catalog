@@ -1,0 +1,104 @@
+{
+  "description": "Read-only MCP server for Apache Atlas: the catalogue read as the verified user; Ranger decides.",
+  "harvest": {
+    "last_seen_at": "2026-12-21T08:52:25+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-AKKO-p-akko-mcp-atlas.stdio.7ad58b98a0",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/AKKO-p/akko-mcp-atlas",
+    "homepage": "https://github.com/AKKO-p/akko-mcp-atlas",
+    "repository": "https://github.com/AKKO-p/akko-mcp-atlas"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "akko-mcp-atlas==0.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.AKKO-p/akko-mcp-atlas",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Atlas address, https (or the Knox gateway's Atlas URL); comma-separated for a high-availability pair",
+          "isRequired": true,
+          "name": "ATLAS_URL"
+        },
+        {
+          "description": "JWKS endpoint of the OIDC provider",
+          "isRequired": true,
+          "name": "MCP_JWKS_URL"
+        },
+        {
+          "description": "Expected token issuer",
+          "isRequired": true,
+          "name": "MCP_OIDC_ISSUER"
+        },
+        {
+          "description": "The audience of tokens issued for this server (never Atlas's)",
+          "isRequired": true,
+          "name": "MCP_OIDC_AUDIENCE"
+        },
+        {
+          "description": "jwt (default: token exchange for each caller), impersonation (the server's Kerberos account and doAs), or service (one account)",
+          "name": "ATLAS_IDENTITY_MODE"
+        },
+        {
+          "description": "Token endpoint for OAuth 2.0 Token Exchange (jwt mode)",
+          "name": "ATLAS_TOKEN_EXCHANGE_URL"
+        },
+        {
+          "description": "This server's client at the provider (jwt mode)",
+          "name": "ATLAS_TOKEN_EXCHANGE_CLIENT_ID"
+        },
+        {
+          "description": "Its secret (jwt mode)",
+          "isSecret": true,
+          "name": "ATLAS_TOKEN_EXCHANGE_CLIENT_SECRET"
+        },
+        {
+          "description": "The audience Atlas (Knox) accepts (jwt mode)",
+          "name": "ATLAS_TOKEN_EXCHANGE_AUDIENCE"
+        },
+        {
+          "description": "JSON map of Trino catalogs to Atlas clusters, for describe_catalog_table, such as {\"lakehouse\": \"primary\"}",
+          "name": "ATLAS_CLUSTERS"
+        },
+        {
+          "description": "The user's bearer token, issued for this server (stdio transport)",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "MCP_USER_TOKEN"
+        }
+      ],
+      "identifier": "akko-mcp-atlas",
+      "registryType": "pypi",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "7ad58b98a0",
+    "published_at": "2026-12-18T17:31:11.375338Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.AKKO-p/akko-mcp-atlas",
+    "server_version": "0.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-18T17:31:11.375338Z"
+  },
+  "title": "AKKO MCP server for Apache Atlas",
+  "type": "mcp_server",
+  "version": "0.1.0"
+}

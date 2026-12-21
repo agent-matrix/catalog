@@ -1,0 +1,139 @@
+{
+  "description": "Browse and query the EIA API v2 \u2014 electricity, petroleum, natural gas, coal, forecasts via MCP.",
+  "harvest": {
+    "last_seen_at": "2026-12-21T08:54:03+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-cyanheads-eia-energy-mcp-server.stdio.7d5a2ac73a",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/cyanheads/eia-energy-mcp-server",
+    "homepage": "https://github.com/cyanheads/eia-energy-mcp-server",
+    "repository": "https://github.com/cyanheads/eia-energy-mcp-server"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@cyanheads/eia-energy-mcp-server@0.6.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.cyanheads/eia-energy-mcp-server",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Selects the HTTP transport.",
+          "format": "string",
+          "name": "MCP_TRANSPORT_TYPE",
+          "value": "http"
+        },
+        {
+          "description": "Free API key from api.eia.gov. Required \u2014 all requests use this as the api_key query parameter.",
+          "format": "string",
+          "isRequired": true,
+          "name": "EIA_API_KEY"
+        },
+        {
+          "default": "86400",
+          "description": "Sliding per-dataframe TTL in seconds, extended by every query that references the dataframe. At most 31536000 (365 days).",
+          "format": "string",
+          "name": "EIA_DATASET_TTL_SECONDS"
+        },
+        {
+          "default": "false",
+          "description": "Set to 'true' to expose eia_dataframe_drop for manual canvas cleanup. Has no effect with CANVAS_PROVIDER_TYPE=none.",
+          "format": "string",
+          "name": "EIA_DATAFRAME_DROP_ENABLED"
+        },
+        {
+          "default": "25000",
+          "description": "Cumulative row ceiling for eia_query_route DataCanvas staging on a stage: true call. Five requests at EIA's 5000-row-per-request ceiling. At most 250000.",
+          "format": "string",
+          "name": "EIA_CANVAS_MAX_ROWS"
+        },
+        {
+          "default": "50",
+          "description": "Default page size per facet when eia_describe_route omits values_limit. At most 1000. Use values_offset to page and values_query to narrow the list.",
+          "format": "string",
+          "name": "EIA_FACET_VALUE_CAP"
+        },
+        {
+          "default": "true",
+          "description": "Lower an over-cap eia_query_route length, eia_dataframe_query row_limit or preview, eia_search_routes limit, or eia_describe_route values_limit to its cap with a notice. 'false' advertises and enforces each cap as a schema maximum instead.",
+          "format": "string",
+          "name": "EIA_CLAMP_LIMITS"
+        },
+        {
+          "default": "duckdb",
+          "description": "DataCanvas provider. 'duckdb', the default, registers eia_dataframe_describe and eia_dataframe_query and lets eia_query_route stage rows when called with stage: true; eia_dataframe_drop also requires EIA_DATAFRAME_DROP_ENABLED=true. 'none' disables DataCanvas.",
+          "format": "string",
+          "name": "CANVAS_PROVIDER_TYPE"
+        },
+        {
+          "default": "127.0.0.1",
+          "description": "The hostname for the HTTP server.",
+          "format": "string",
+          "name": "MCP_HTTP_HOST"
+        },
+        {
+          "default": "3010",
+          "description": "The port to run the HTTP server on.",
+          "format": "string",
+          "name": "MCP_HTTP_PORT"
+        },
+        {
+          "default": "/mcp",
+          "description": "The endpoint path for the MCP server.",
+          "format": "string",
+          "name": "MCP_HTTP_ENDPOINT_PATH"
+        },
+        {
+          "description": "Public origin override for deployments behind a TLS-terminating reverse proxy (e.g. https://mcp.example.com).",
+          "format": "string",
+          "name": "MCP_PUBLIC_URL"
+        },
+        {
+          "default": "none",
+          "description": "Authentication mode to use: 'none', 'jwt', or 'oauth'.",
+          "format": "string",
+          "name": "MCP_AUTH_MODE"
+        },
+        {
+          "default": "info",
+          "description": "Sets the minimum log level for output (e.g., 'debug', 'info', 'warn').",
+          "format": "string",
+          "name": "MCP_LOG_LEVEL"
+        }
+      ],
+      "identifier": "@cyanheads/eia-energy-mcp-server",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:3010/mcp"
+      },
+      "version": "0.6.2"
+    }
+  ],
+  "provenance": {
+    "identity_key": "7d5a2ac73a",
+    "published_at": "2026-12-20T18:56:24.53537Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.cyanheads/eia-energy-mcp-server",
+    "server_version": "0.6.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-20T18:56:24.53537Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "0.6.2"
+}

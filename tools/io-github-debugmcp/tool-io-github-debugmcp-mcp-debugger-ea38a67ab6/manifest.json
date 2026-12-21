@@ -1,0 +1,90 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "docker.io/debugmcp/mcp-debugger:0.27.2"
+      }
+    }
+  ],
+  "description": "Step-through debugging for AI agents: breakpoints, stepping and live variables in ten languages",
+  "harvest": {
+    "last_seen_at": "2026-12-21T08:54:13+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/debugmcp/mcp-debugger",
+  "id": "tool.io-github-debugmcp-mcp-debugger.ea38a67ab6",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/debugmcp/mcp-debugger",
+    "homepage": "https://github.com/debugmcp/mcp-debugger",
+    "repository": "https://github.com/debugmcp/mcp-debugger"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Step-through debugging for AI agents: breakpoints, stepping and live variables in ten languages",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.debugmcp/mcp-debugger",
+      "request_type": "POST",
+      "url": "https://github.com/debugmcp/mcp-debugger"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Mount the project to debug at /workspace; the container resolves source paths under it",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={workspace_path},dst=/workspace",
+            "variables": {
+              "workspace_path": {
+                "description": "Host directory containing the code to debug",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "docker.io/debugmcp/mcp-debugger:0.27.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.debugmcp/mcp-debugger",
+  "provenance": {
+    "identity_key": "a289089f4c",
+    "promoted_from": "mcp.io-github-debugmcp-mcp-debugger.stdio.a289089f4c",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.debugmcp/mcp-debugger",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-debugmcp-mcp-debugger.stdio.a289089f4c",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/debugmcp/mcp-debugger",
+  "summary": "Step-through debugging for AI agents: breakpoints, stepping and live variables in ten languages",
+  "tags": [
+    "agents",
+    "breakpoints",
+    "debugger",
+    "debugging",
+    "step",
+    "stepping",
+    "through"
+  ],
+  "title": "mcp-debugger",
+  "type": "tool",
+  "version": "0.27.2"
+}

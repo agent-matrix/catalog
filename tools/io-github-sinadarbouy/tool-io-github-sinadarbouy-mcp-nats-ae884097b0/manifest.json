@@ -1,0 +1,110 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/sinadarbouy/mcp-nats:0.1.5"
+      }
+    }
+  ],
+  "description": "MCP server for NATS messaging, JetStream, Key-Value, and Object Store.",
+  "harvest": {
+    "last_seen_at": "2026-12-21T08:56:02+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/sinadarbouy/mcp-nats",
+  "id": "tool.io-github-sinadarbouy-mcp-nats.ae884097b0",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/sinadarbouy/mcp-nats",
+    "homepage": "https://github.com/sinadarbouy/mcp-nats",
+    "repository": "https://github.com/sinadarbouy/mcp-nats"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "MCP server for NATS messaging, JetStream, Key-Value, and Object Store.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.sinadarbouy/mcp-nats",
+      "request_type": "POST",
+      "url": "https://github.com/sinadarbouy/mcp-nats"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Keep STDIN open for MCP stdio transport",
+            "type": "positional",
+            "value": "-i"
+          },
+          {
+            "description": "Remove the container after it exits",
+            "type": "positional",
+            "value": "--rm"
+          },
+          {
+            "description": "Use an init process to reap child NATS CLI processes",
+            "type": "positional",
+            "value": "--init"
+          },
+          {
+            "description": "Mount an NKey seed or TLS file into the container. Set the matching NATS_NKEY, NATS_CERT, NATS_KEY, or NATS_CA value to target_path.",
+            "isRepeated": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={source_path},dst={target_path},readonly",
+            "variables": {
+              "source_path": {
+                "description": "Host path to the NKey seed, TLS certificate, private key, or CA file",
+                "format": "filepath",
+                "isRequired": true
+              },
+              "target_path": {
+                "default": "/creds/file",
+                "description": "Path inside the container; use this same path in the matching NATS_* environment variable",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/sinadarbouy/mcp-nats:0.1.5"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.sinadarbouy/mcp-nats",
+  "provenance": {
+    "identity_key": "fd60db20a6",
+    "promoted_from": "mcp.io-github-sinadarbouy-mcp-nats.stdio.fd60db20a6",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.sinadarbouy/mcp-nats",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-sinadarbouy-mcp-nats.stdio.fd60db20a6",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/sinadarbouy/mcp-nats",
+  "summary": "MCP server for NATS messaging, JetStream, Key-Value, and Object Store.",
+  "tags": [
+    "jetstream",
+    "messaging",
+    "nats",
+    "object",
+    "store",
+    "value"
+  ],
+  "title": "NATS",
+  "type": "tool",
+  "version": "0.1.5"
+}

@@ -1,0 +1,91 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/dmarcguardhq/parse-dmarc:v1.8.0"
+      }
+    }
+  ],
+  "description": "Query your DMARC aggregate reports: compliance, sending IPs, SPF and DKIM results.",
+  "harvest": {
+    "last_seen_at": "2026-12-21T08:54:17+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/dmarcguardhq/parse-dmarc",
+  "id": "tool.io-github-dmarcguardhq-parse-dmarc.b1e0704e09",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/dmarcguardhq/parse-dmarc",
+    "homepage": "https://github.com/dmarcguardhq/parse-dmarc",
+    "repository": "https://github.com/dmarcguardhq/parse-dmarc"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Query your DMARC aggregate reports: compliance, sending IPs, SPF and DKIM results.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.dmarcguardhq/parse-dmarc",
+      "request_type": "POST",
+      "url": "https://github.com/dmarcguardhq/parse-dmarc"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "The volume a running Parse DMARC instance writes its database to",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=volume,src={data_volume},dst=/data",
+            "variables": {
+              "data_volume": {
+                "default": "parse-dmarc",
+                "description": "Docker volume holding the database",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/dmarcguardhq/parse-dmarc:v1.8.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.dmarcguardhq/parse-dmarc",
+  "provenance": {
+    "identity_key": "4c1b48d0f7",
+    "promoted_from": "mcp.io-github-dmarcguardhq-parse-dmarc.stdio.4c1b48d0f7",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.dmarcguardhq/parse-dmarc",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-dmarcguardhq-parse-dmarc.stdio.4c1b48d0f7",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/dmarcguardhq/parse-dmarc",
+  "summary": "Query your DMARC aggregate reports: compliance, sending IPs, SPF and DKIM results.",
+  "tags": [
+    "aggregate",
+    "compliance",
+    "dkim",
+    "dmarc",
+    "parse",
+    "query",
+    "reports",
+    "sending"
+  ],
+  "title": "Parse DMARC",
+  "type": "tool",
+  "version": "1.8.0"
+}

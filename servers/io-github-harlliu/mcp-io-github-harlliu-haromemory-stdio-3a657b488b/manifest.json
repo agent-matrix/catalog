@@ -1,0 +1,79 @@
+{
+  "description": "Vectorless long-term memory MCP server for AI agents in Rust with single-file SQLite storage.",
+  "harvest": {
+    "last_seen_at": "2026-12-21T08:54:34+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-harlliu-haromemory.stdio.3a657b488b",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/harlliu/HaroMemory",
+    "homepage": "https://github.com/harlliu/HaroMemory",
+    "repository": "https://github.com/harlliu/HaroMemory"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/harlliu/haromemory:0.3.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.harlliu/haromemory",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "OpenAI-compatible LLM API base URL (e.g. https://api.deepseek.com/v1 or http://host.docker.internal:11434/v1).",
+          "isRequired": true,
+          "name": "HARO_BASE_URL",
+          "placeholder": "https://api.deepseek.com/v1"
+        },
+        {
+          "description": "Bearer API key for the LLM endpoint (optional for local Ollama/oMLX servers).",
+          "isSecret": true,
+          "name": "HARO_API_KEY"
+        },
+        {
+          "description": "LLM model name used for memory extraction and recall (e.g. deepseek-chat or qwen3.5).",
+          "isRequired": true,
+          "name": "HARO_WRITER_MODEL",
+          "placeholder": "deepseek-chat"
+        },
+        {
+          "description": "Optional lighter LLM model for keyword routing and fallback scan (defaults to HARO_WRITER_MODEL).",
+          "name": "HARO_COMPARE_MODEL"
+        },
+        {
+          "default": "default",
+          "description": "Optional isolation namespace for multi-agent or multi-tenant memory.",
+          "name": "HARO_NAMESPACE"
+        }
+      ],
+      "identifier": "ghcr.io/harlliu/haromemory:0.3.2",
+      "registryType": "oci",
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "3a657b488b",
+    "published_at": "2026-12-19T14:57:41.226454Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.harlliu/haromemory",
+    "server_version": "0.3.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-19T14:57:41.226454Z"
+  },
+  "title": "HaroMemory",
+  "type": "mcp_server",
+  "version": "0.3.2"
+}

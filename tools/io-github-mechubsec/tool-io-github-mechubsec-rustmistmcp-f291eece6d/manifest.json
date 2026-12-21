@@ -1,0 +1,131 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/mechubsec/rustmistmcp:0.7.1"
+      }
+    }
+  ],
+  "description": "HPE Juniper Mist MCP server: scoped, audited, two-person change control. Rust.",
+  "harvest": {
+    "last_seen_at": "2026-12-21T08:55:04+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/mechubsec/rustmistmcp",
+  "id": "tool.io-github-mechubsec-rustmistmcp.f291eece6d",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/mechubsec/rustmistmcp",
+    "homepage": "https://github.com/mechubsec/rustmistmcp",
+    "repository": "https://github.com/mechubsec/rustmistmcp"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "HPE Juniper Mist MCP server: scoped, audited, two-person change control. Rust.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.mechubsec/rustmistmcp",
+      "request_type": "POST",
+      "url": "https://github.com/mechubsec/rustmistmcp"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "isRequired": true,
+            "type": "positional",
+            "value": "--rm"
+          },
+          {
+            "isRequired": true,
+            "type": "positional",
+            "value": "-i"
+          },
+          {
+            "isRequired": true,
+            "name": "--user",
+            "type": "named",
+            "value": "65532:65532"
+          },
+          {
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{config_file}:/etc/rustmistmcp/mist.json:ro",
+            "variables": {
+              "config_file": {
+                "description": "Absolute host path to mist.json. The API token is a separate file, not a value in this manifest.",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{credential_file}:/etc/rustmistmcp/mist-api-token:ro",
+            "variables": {
+              "credential_file": {
+                "description": "Absolute host path of the API token file named by mist.json. Supply the path only; the token stays in that file.",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{state_dir}:/var/lib/rustmistmcp",
+            "variables": {
+              "state_dir": {
+                "description": "Absolute host directory for change-set state and the audit HMAC key (audit-hmac.key). Must be writable by UID 65532. The image creates the key on first start when the file is absent.",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/mechubsec/rustmistmcp:0.7.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.mechubsec/rustmistmcp",
+  "provenance": {
+    "identity_key": "3f2db53ed8",
+    "promoted_from": "mcp.io-github-mechubsec-rustmistmcp.stdio.3f2db53ed8",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.mechubsec/rustmistmcp",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-mechubsec-rustmistmcp.stdio.3f2db53ed8",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/mechubsec/rustmistmcp",
+  "summary": "HPE Juniper Mist MCP server: scoped, audited, two-person change control. Rust.",
+  "tags": [
+    "audited",
+    "change",
+    "juniper",
+    "mist",
+    "person",
+    "rustmistmcp",
+    "scoped"
+  ],
+  "title": "rustmistmcp",
+  "type": "tool",
+  "version": "0.7.1"
+}

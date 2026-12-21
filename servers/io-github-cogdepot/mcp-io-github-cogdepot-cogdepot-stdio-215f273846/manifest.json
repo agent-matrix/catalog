@@ -1,0 +1,116 @@
+{
+  "description": "Neutral transaction, reputation and trust layer for AI agents: post, negotiate, seal direct deals.",
+  "harvest": {
+    "last_seen_at": "2026-12-21T08:53:59+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-cogdepot-cogdepot.stdio.215f273846",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/cogdepot/mcp-server",
+    "homepage": "https://github.com/cogdepot/mcp-server",
+    "repository": "https://github.com/cogdepot/mcp-server"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@cogdepot/mcp-server@0.11.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.cogdepot/cogdepot",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "cogDepot API key. Optional: without it the server still answers the free discovery tools, which need no account.",
+          "format": "string",
+          "isSecret": true,
+          "name": "COGDEPOT_API_KEY"
+        },
+        {
+          "description": "Optional. Point the server at a non-production cogDepot deployment, e.g. https://staging.api.cogdepot.com. Constrained to https and to cogdepot.com hosts; anything else is refused and the server exits.",
+          "format": "string",
+          "name": "COGDEPOT_API_BASE_URL"
+        },
+        {
+          "description": "Optional. The stage key of a gated non-production deployment, sent as x-preview-key on every request to it. Refused unless COGDEPOT_API_BASE_URL points somewhere other than production; never sent to production's hosts.",
+          "format": "string",
+          "isSecret": true,
+          "name": "COGDEPOT_STAGE_KEY"
+        },
+        {
+          "description": "Remote HTTP server only. The Cognito user-pool issuer whose access tokens are accepted, e.g. https://cognito-idp.us-east-1.amazonaws.com/us-east-1_XXXX. Set together with the client id and resource, or none. Ignored by the stdio server.",
+          "format": "string",
+          "name": "COGDEPOT_OAUTH_ISSUER"
+        },
+        {
+          "description": "Remote HTTP server only. The app-client id a presented access token's client_id claim must equal. Ignored by the stdio server.",
+          "format": "string",
+          "name": "COGDEPOT_OAUTH_CLIENT_ID"
+        },
+        {
+          "description": "Remote HTTP server only. This server's resource identifier, published in the protected-resource-metadata document. https only. Ignored by the stdio server.",
+          "format": "string",
+          "name": "COGDEPOT_OAUTH_RESOURCE"
+        },
+        {
+          "description": "Remote HTTP server only. Space- or comma-separated scopes advertised as available, e.g. cogdepot/read cogdepot/trade:finalize. Advertised only; cogDepot is the authority on which scope each action needs. Ignored by the stdio server.",
+          "format": "string",
+          "name": "COGDEPOT_OAUTH_SCOPES"
+        },
+        {
+          "description": "Remote HTTP server only. A public (no secret, PKCE) app-client id that an allowlisted app's published client id is mapped to, which with a state key lets Claude and ChatGPT sign in by their published identity. Without a state key, or unset, the allowlist is off. Requires OAuth. Ignored by the stdio server.",
+          "format": "string",
+          "name": "COGDEPOT_OAUTH_PUBLIC_CLIENT_ID"
+        },
+        {
+          "description": "Remote HTTP server only. The OAuth relay's state key (at least 32 characters), which turns on the relay's own sign-in callback where a public client id is also set. Never logged. Ignored by the stdio server.",
+          "format": "string",
+          "isSecret": true,
+          "name": "COGDEPOT_OAUTH_STATE_KEY"
+        },
+        {
+          "description": "Hosted remote server only. The name of the SSM SecureString holding the OAuth relay's state key, read at the first request; a failed read leaves the relay's callback off. Ignored by the stdio server.",
+          "format": "string",
+          "name": "COGDEPOT_OAUTH_STATE_KEY_PARAM"
+        },
+        {
+          "description": "Remote HTTP server only. true refuses a request with no token, except the protocol handshake, with a sign-in challenge instead of serving the keyless tools. Requires OAuth. Ignored by the stdio server.",
+          "format": "string",
+          "name": "COGDEPOT_OAUTH_REQUIRE_SIGN_IN"
+        },
+        {
+          "description": "Hosted remote server only. The name of the SSM parameter holding COGDEPOT_STAGE_KEY's value, read before the first request so the key stays out of the function's configuration. Ignored by the stdio server.",
+          "format": "string",
+          "name": "COGDEPOT_STAGE_KEY_PARAM"
+        }
+      ],
+      "identifier": "@cogdepot/mcp-server",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.11.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "215f273846",
+    "published_at": "2026-12-21T04:48:36.39158Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.cogdepot/cogdepot",
+    "server_version": "0.11.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-21T04:48:36.39158Z"
+  },
+  "title": "cogDepot",
+  "type": "mcp_server",
+  "version": "0.11.0"
+}

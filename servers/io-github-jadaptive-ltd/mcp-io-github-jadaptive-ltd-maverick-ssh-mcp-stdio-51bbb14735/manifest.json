@@ -1,0 +1,109 @@
+{
+  "description": "Provides SSH and SFTP access through an MCP server with local authentication.",
+  "harvest": {
+    "last_seen_at": "2026-12-21T08:54:43+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-jadaptive-ltd-maverick-ssh-mcp.stdio.51bbb14735",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/jadaptive-ltd/maverick-ssh-mcp",
+    "homepage": "https://github.com/jadaptive-ltd/maverick-ssh-mcp",
+    "repository": "https://github.com/jadaptive-ltd/maverick-ssh-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "name": "--rm",
+            "type": "named"
+          },
+          {
+            "name": "--name",
+            "type": "named",
+            "value": "maverick-ssh-mcp"
+          },
+          {
+            "name": "-p",
+            "type": "named",
+            "value": "127.0.0.1:7693:7693"
+          },
+          {
+            "name": "-v",
+            "type": "named",
+            "value": "maverick-ssh-mcp-state:/root/.maverick-ssh-mcp"
+          },
+          {
+            "name": "-e",
+            "type": "named",
+            "value": "MCP_TOKEN"
+          },
+          "docker.io/jadaptive/maverick-ssh-mcp:0.10.0-129"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.jadaptive-ltd/maverick-ssh-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Optional bearer token; managed access is used when it is unset.",
+          "isSecret": true,
+          "name": "MCP_TOKEN"
+        }
+      ],
+      "identifier": "docker.io/jadaptive/maverick-ssh-mcp:0.10.0-129",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "name": "--rm",
+          "type": "named"
+        },
+        {
+          "name": "--name",
+          "type": "named",
+          "value": "maverick-ssh-mcp"
+        },
+        {
+          "name": "-p",
+          "type": "named",
+          "value": "127.0.0.1:7693:7693"
+        },
+        {
+          "name": "-v",
+          "type": "named",
+          "value": "maverick-ssh-mcp-state:/root/.maverick-ssh-mcp"
+        },
+        {
+          "name": "-e",
+          "type": "named",
+          "value": "MCP_TOKEN"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://127.0.0.1:7693/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "51bbb14735",
+    "published_at": "2026-12-18T15:28:39.017744Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.jadaptive-ltd/maverick-ssh-mcp",
+    "server_version": "0.10.0-129",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-18T15:28:39.017744Z"
+  },
+  "title": "Maverick SSH MCP",
+  "type": "mcp_server",
+  "version": "0.10.0-129"
+}

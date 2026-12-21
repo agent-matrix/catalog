@@ -1,0 +1,88 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/akevdev/akev:0.1.4"
+      }
+    }
+  ],
+  "description": "Read, search, mock and replay HTTP(S) traffic captured by Akev, the debugging proxy",
+  "harvest": {
+    "last_seen_at": "2026-12-21T08:53:34+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/akevdev/akev",
+  "id": "tool.io-github-akevdev-akev.d793c99156",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/akevdev/akev",
+    "homepage": "https://github.com/akevdev/akev",
+    "repository": "https://github.com/akevdev/akev"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Read, search, mock and replay HTTP(S) traffic captured by Akev, the debugging proxy",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.akevdev/akev",
+      "request_type": "POST",
+      "url": "https://github.com/akevdev/akev"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Publish Akev's proxy port, so programs on this machine can send their traffic through it",
+            "name": "-p",
+            "type": "named",
+            "value": "127.0.0.1:8000:8000"
+          },
+          {
+            "description": "Keep Akev's CA, settings and rules between runs",
+            "name": "-v",
+            "type": "named",
+            "value": "akev-data:/data"
+          },
+          "ghcr.io/akevdev/akev:0.1.4"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.akevdev/akev",
+  "provenance": {
+    "identity_key": "f47604a596",
+    "promoted_from": "mcp.io-github-akevdev-akev.stdio.f47604a596",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.akevdev/akev",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-akevdev-akev.stdio.f47604a596",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/akevdev/akev",
+  "summary": "Read, search, mock and replay HTTP(S) traffic captured by Akev, the debugging proxy",
+  "tags": [
+    "akev",
+    "http",
+    "mock",
+    "read",
+    "replay",
+    "search",
+    "traffic"
+  ],
+  "title": "Akev",
+  "type": "tool",
+  "version": "0.1.4"
+}

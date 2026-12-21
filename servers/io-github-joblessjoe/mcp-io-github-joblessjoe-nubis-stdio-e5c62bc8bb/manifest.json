@@ -1,0 +1,92 @@
+{
+  "description": "Search, read and OCR your own documents (Nextcloud or any folder), self-hosted",
+  "harvest": {
+    "last_seen_at": "2026-12-21T08:52:54+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-JoblessJoe-nubis.stdio.e5c62bc8bb",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/JoblessJoe/nubis",
+    "homepage": "https://github.com/JoblessJoe/nubis",
+    "repository": "https://github.com/JoblessJoe/nubis"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "name": "-v",
+            "type": "named",
+            "value": "{docs_path}:/docs:ro",
+            "variables": {
+              "docs_path": {
+                "description": "Folder with your documents (mounted read-only)",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "name": "-v",
+            "type": "named",
+            "value": "nubis-state:/state"
+          },
+          "ghcr.io/joblessjoe/nubis:0.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.JoblessJoe/nubis",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Folders below the docs folder that are never indexed, comma-separated",
+          "name": "EXCLUDE_DIRS"
+        }
+      ],
+      "identifier": "ghcr.io/joblessjoe/nubis:0.1.0",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "name": "-v",
+          "type": "named",
+          "value": "{docs_path}:/docs:ro",
+          "variables": {
+            "docs_path": {
+              "description": "Folder with your documents (mounted read-only)",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        },
+        {
+          "name": "-v",
+          "type": "named",
+          "value": "nubis-state:/state"
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "e5c62bc8bb",
+    "published_at": "2026-12-20T10:45:25.019013Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.JoblessJoe/nubis",
+    "server_version": "0.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-20T10:45:25.019013Z"
+  },
+  "title": "Nubis",
+  "type": "mcp_server",
+  "version": "0.1.0"
+}

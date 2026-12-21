@@ -1,0 +1,125 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/mechubsec/rustproxmoxmcp:1.1.0"
+      }
+    }
+  ],
+  "description": "Proxmox VE MCP server for many clusters: guest protection, plan/approve/apply change control. Rust.",
+  "harvest": {
+    "last_seen_at": "2026-12-21T08:55:04+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/mechubsec/rustproxmoxmcp",
+  "id": "tool.io-github-mechubsec-rustproxmoxmcp.f7eca71e2f",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/mechubsec/rustproxmoxmcp",
+    "homepage": "https://github.com/mechubsec/rustproxmoxmcp",
+    "repository": "https://github.com/mechubsec/rustproxmoxmcp"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Proxmox VE MCP server for many clusters: guest protection, plan/approve/apply change control. Rust.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.mechubsec/rustproxmoxmcp",
+      "request_type": "POST",
+      "url": "https://github.com/mechubsec/rustproxmoxmcp"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "isRequired": true,
+            "type": "positional",
+            "value": "--rm"
+          },
+          {
+            "isRequired": true,
+            "type": "positional",
+            "value": "-i"
+          },
+          {
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{clusters_file}:/etc/proxmoxmcp/clusters.json:ro",
+            "variables": {
+              "clusters_file": {
+                "description": "Absolute host path to clusters.json (canonical devices envelope; mode 0600, owned by UID 65532)",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{secrets_dir}:/etc/proxmoxmcp/secrets:ro",
+            "variables": {
+              "secrets_dir": {
+                "description": "Absolute host directory holding the Proxmox API token secret files referenced by clusters.json",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{state_dir}:/var/lib/proxmoxmcp",
+            "variables": {
+              "state_dir": {
+                "description": "Absolute host directory for persistent state (change sets, audit HMAC key); must be writable by UID 65532",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/mechubsec/rustproxmoxmcp:1.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.mechubsec/rustproxmoxmcp",
+  "provenance": {
+    "identity_key": "4c843f6ee8",
+    "promoted_from": "mcp.io-github-mechubsec-rustproxmoxmcp.stdio.4c843f6ee8",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.mechubsec/rustproxmoxmcp",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-mechubsec-rustproxmoxmcp.stdio.4c843f6ee8",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/mechubsec/rustproxmoxmcp",
+  "summary": "Proxmox VE MCP server for many clusters: guest protection, plan/approve/apply change control. Rust.",
+  "tags": [
+    "clusters",
+    "guest",
+    "many",
+    "plan",
+    "protection",
+    "proxmox",
+    "rustproxmoxmcp"
+  ],
+  "title": "rust-proxmoxmcp",
+  "type": "tool",
+  "version": "1.1.0"
+}

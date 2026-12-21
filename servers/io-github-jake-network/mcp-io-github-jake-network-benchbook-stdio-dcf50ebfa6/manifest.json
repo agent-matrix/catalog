@@ -1,0 +1,79 @@
+{
+  "description": "Shared ledger for agent swarms: workers record results by tool, and the lead reads a brief and SQL",
+  "harvest": {
+    "last_seen_at": "2026-12-21T08:52:53+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Jake-Network-benchbook.stdio.dcf50ebfa6",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/Jake-Network/benchbook",
+    "homepage": "https://github.com/Jake-Network/benchbook",
+    "repository": "https://github.com/Jake-Network/benchbook"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          {
+            "description": "uv may otherwise pick a free-threaded Python, for which the embedded Postgres has no wheel",
+            "name": "--python",
+            "type": "named",
+            "value": "3.13"
+          },
+          "benchbook==0.4.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Jake-Network/benchbook",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "A shared Postgres; without it benchbook runs an embedded one on this machine",
+          "isSecret": true,
+          "name": "BENCHBOOK_DATABASE_URL"
+        }
+      ],
+      "identifier": "benchbook",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "registryType": "pypi",
+      "runtimeArguments": [
+        {
+          "description": "uv may otherwise pick a free-threaded Python, for which the embedded Postgres has no wheel",
+          "name": "--python",
+          "type": "named",
+          "value": "3.13"
+        }
+      ],
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.4.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "dcf50ebfa6",
+    "published_at": "2026-12-19T14:02:38.449509Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Jake-Network/benchbook",
+    "server_version": "0.4.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-19T14:02:38.449509Z"
+  },
+  "title": "benchbook",
+  "type": "mcp_server",
+  "version": "0.4.0"
+}

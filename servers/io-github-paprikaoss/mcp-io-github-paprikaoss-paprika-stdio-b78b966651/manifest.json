@@ -1,0 +1,73 @@
+{
+  "description": "Local design canvas and MCP server where humans and AI agents draw, lint, and export UI together.",
+  "harvest": {
+    "last_seen_at": "2026-12-21T08:55:23+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-paprikaoss-paprika.stdio.b78b966651",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/paprikaoss/paprika",
+    "homepage": "https://github.com/paprikaoss/paprika",
+    "repository": "https://github.com/paprikaoss/paprika"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/paprikaoss/paprika:2.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.paprikaoss/paprika",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Per-agent bearer token (ppk_...) created in Settings \u203a Agents",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "PAPRIKA_AGENT_TOKEN"
+        }
+      ],
+      "identifier": "ghcr.io/paprikaoss/paprika:2.1.0",
+      "packageArguments": [
+        {
+          "description": "Proxy stdio MCP requests to a running Paprika server",
+          "type": "positional",
+          "value": "mcp",
+          "valueHint": "subcommand"
+        },
+        {
+          "description": "HTTP MCP endpoint of the running Paprika server",
+          "name": "--url",
+          "type": "named",
+          "value": "http://127.0.0.1:4777/mcp"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "b78b966651",
+    "published_at": "2026-12-20T14:20:35.793273Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.paprikaoss/paprika",
+    "server_version": "2.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-20T14:20:35.793273Z"
+  },
+  "title": "Paprika",
+  "type": "mcp_server",
+  "version": "2.1.0"
+}

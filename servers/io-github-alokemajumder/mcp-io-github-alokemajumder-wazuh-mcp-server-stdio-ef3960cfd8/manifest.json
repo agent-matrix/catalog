@@ -1,0 +1,122 @@
+{
+  "description": "Wazuh SIEM for MCP clients: alerts, vulnerabilities, compliance and active response.",
+  "harvest": {
+    "last_seen_at": "2026-12-21T08:53:36+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-alokemajumder-wazuh-mcp-server.stdio.ef3960cfd8",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/alokemajumder/Wazuh-MCP-Server",
+    "homepage": "https://github.com/alokemajumder/Wazuh-MCP-Server",
+    "repository": "https://github.com/alokemajumder/Wazuh-MCP-Server"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Publish the server's port on the loopback interface",
+            "name": "-p",
+            "type": "named",
+            "value": "127.0.0.1:3000:3000"
+          },
+          "ghcr.io/alokemajumder/wazuh-mcp-server:5.2.4"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.alokemajumder/wazuh-mcp-server",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Wazuh Manager hostname or IP",
+          "isRequired": true,
+          "name": "WAZUH_HOST"
+        },
+        {
+          "description": "Wazuh Manager API user",
+          "isRequired": true,
+          "name": "WAZUH_USER"
+        },
+        {
+          "description": "Wazuh Manager API password",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "WAZUH_PASS"
+        },
+        {
+          "default": "55000",
+          "description": "Wazuh Manager API port",
+          "name": "WAZUH_PORT"
+        },
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "default": "true",
+          "description": "Verify the Manager's TLS certificate",
+          "name": "WAZUH_VERIFY_SSL"
+        },
+        {
+          "description": "Wazuh Indexer hostname or IP (needed for alerts and vulnerabilities, and for most tools on Wazuh 5.x)",
+          "name": "WAZUH_INDEXER_HOST"
+        },
+        {
+          "description": "Wazuh Indexer user",
+          "name": "WAZUH_INDEXER_USER"
+        },
+        {
+          "description": "Wazuh Indexer password",
+          "isSecret": true,
+          "name": "WAZUH_INDEXER_PASS"
+        },
+        {
+          "description": "Client API key: wazuh_ followed by 43 URL-safe characters",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "MCP_API_KEY"
+        },
+        {
+          "description": "Secret that signs tokens, at least 32 characters",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "AUTH_SECRET_KEY"
+        }
+      ],
+      "identifier": "ghcr.io/alokemajumder/wazuh-mcp-server:5.2.4",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Publish the server's port on the loopback interface",
+          "name": "-p",
+          "type": "named",
+          "value": "127.0.0.1:3000:3000"
+        }
+      ],
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:3000/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "ef3960cfd8",
+    "published_at": "2026-12-19T07:26:14.786229Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.alokemajumder/wazuh-mcp-server",
+    "server_version": "5.2.4",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-19T07:26:14.786229Z"
+  },
+  "title": "Wazuh MCP Server",
+  "type": "mcp_server",
+  "version": "5.2.4"
+}

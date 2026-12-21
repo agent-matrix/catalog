@@ -1,0 +1,202 @@
+{
+  "description": "Read, search, organise and send Proton Mail through Proton Mail Bridge, with safe modes",
+  "harvest": {
+    "last_seen_at": "2026-12-21T08:53:37+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-amodelaweb-proton-mail-mcp.stdio.111fc06a15",
+  "lifecycle": {
+    "reason": "Missing required package metadata (runtimeHint not provided and registryType='mcpb' not in the inference table)",
+    "status": "disabled"
+  },
+  "links": {
+    "documentation": "https://github.com/amodelaweb/proton-mail-mcp",
+    "homepage": "https://github.com/amodelaweb/proton-mail-mcp",
+    "repository": "https://github.com/amodelaweb/proton-mail-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.amodelaweb/proton-mail-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Your full Proton Mail email address",
+          "isRequired": true,
+          "name": "PROTONMAIL_USERNAME"
+        },
+        {
+          "description": "Proton Bridge's own password (Bridge app -> account -> Mailbox details) \u2014 not your Proton account password",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "PROTONMAIL_PASSWORD"
+        },
+        {
+          "default": "127.0.0.1",
+          "description": "Where Proton Bridge listens for IMAP. Leave the default unless Bridge runs on another host.",
+          "name": "PROTONMAIL_IMAP_HOST"
+        },
+        {
+          "default": "1143",
+          "description": "Bridge Settings -> IMAP port. Bridge's default is 1143, but Bridge picks another port when 1143 is taken.",
+          "format": "number",
+          "name": "PROTONMAIL_IMAP_PORT"
+        },
+        {
+          "default": "127.0.0.1",
+          "description": "Where Proton Bridge listens for SMTP. Leave the default unless Bridge runs on another host.",
+          "name": "PROTONMAIL_SMTP_HOST"
+        },
+        {
+          "default": "1025",
+          "description": "Bridge Settings -> SMTP port. Bridge's default is 1025, but Bridge picks another port when 1025 is taken.",
+          "format": "number",
+          "name": "PROTONMAIL_SMTP_PORT"
+        },
+        {
+          "choices": [
+            "read-only",
+            "drafts",
+            "assisted",
+            "full"
+          ],
+          "description": "Optional. One of: read-only (browse and search only), drafts (also write drafts and flag mail, never send or move), assisted (everything except permanent delete; every send asks for confirmation), full. drafts is the recommended start. Leave empty to use the two settings below. A mode is a floor: the settings below can make it stricter, never looser.",
+          "name": "PROTONMAIL_MODE"
+        },
+        {
+          "default": "false",
+          "description": "Block every tool that changes the mailbox (flags, moves, deletes, drafts on the server). Also turn off \"Allow sending\" below: an explicit \"Allow sending\" overrides read-only.",
+          "format": "boolean",
+          "name": "PROTONMAIL_READ_ONLY"
+        },
+        {
+          "default": "true",
+          "description": "Let Claude send, reply and forward mail. Turn off to make sending impossible (drafts can still be created).",
+          "format": "boolean",
+          "name": "PROTONMAIL_ALLOW_SEND"
+        },
+        {
+          "description": "Plain text appended to messages sent with send_email, reply_to_email, reply_all_email and forward_email. Leave empty for none.",
+          "name": "PROTONMAIL_SIGNATURE"
+        },
+        {
+          "description": "Optional JSON array of extra Proton addresses, e.g. [{\"address\":\"me@pm.me\",\"password\":\"<bridge password>\"}]. Contains passwords, so it is stored as a secret.",
+          "isSecret": true,
+          "name": "PROTONMAIL_ACCOUNTS_JSON"
+        },
+        {
+          "description": "Where the local search index, drafts and audit log are kept. Must be an absolute path.",
+          "format": "filepath",
+          "name": "PROTONMAIL_DATA_DIR"
+        },
+        {
+          "description": "Folder that save_attachment and export_email may write into. Leave empty to disable saving to disk.",
+          "format": "filepath",
+          "name": "PROTONMAIL_ALLOW_FILE_DOWNLOAD_DIR"
+        },
+        {
+          "choices": [
+            "full",
+            "core"
+          ],
+          "default": "full",
+          "description": "\"full\" exposes every tool; \"core\" exposes a smaller set to save context.",
+          "name": "PROTONMAIL_TOOL_TIER"
+        },
+        {
+          "choices": [
+            "full",
+            "core",
+            "reader"
+          ],
+          "description": "Optional. One of: full (every tool), core (a smaller everyday set), reader (only tools that change nothing in the mailbox). Leave empty to use the tool tier above. A profile only hides tools; it never allows more than the safety settings do.",
+          "name": "PROTONMAIL_TOOLSET"
+        },
+        {
+          "choices": [
+            "off",
+            "elicit",
+            "require"
+          ],
+          "default": "off",
+          "description": "One of: off, elicit (the app asks you before a send or delete goes out, if it can ask), require (the same, and refuse when the app cannot ask).",
+          "name": "PROTONMAIL_APPROVAL"
+        },
+        {
+          "default": "120",
+          "description": "How long to wait for your answer when approval is on; no answer counts as no.",
+          "format": "number",
+          "name": "PROTONMAIL_APPROVAL_TIMEOUT_SECONDS"
+        },
+        {
+          "choices": [
+            "off",
+            "on"
+          ],
+          "default": "off",
+          "description": "One of: off, on. With on, a send that a grant covers goes out without asking again. Grants are made by you at a terminal with the grant-create command.",
+          "name": "PROTONMAIL_DELEGATION"
+        },
+        {
+          "default": "true",
+          "description": "Wrap the text of every email Claude reads in markers that say it was written by someone else, so instructions hidden in a message are not followed. Leave on.",
+          "format": "boolean",
+          "name": "PROTONMAIL_UNTRUSTED_MARKING"
+        },
+        {
+          "description": "Optional program (run as '<command> <image file> stdout', like tesseract) that reads text from images and scanned PDF pages. Leave empty for none.",
+          "name": "PROTONMAIL_OCR_COMMAND"
+        },
+        {
+          "description": "Optional: full path of the Chrome, Chromium, Edge or Brave program file used to export mail as PDF, if it is not installed in the usual place. Leave empty to find it automatically.",
+          "name": "PROTONMAIL_PDF_BROWSER"
+        },
+        {
+          "default": "false",
+          "description": "Also put the text of PDF and Office attachments into the local search index.",
+          "format": "boolean",
+          "name": "PROTONMAIL_INDEX_ATTACHMENTS"
+        },
+        {
+          "description": "Optional URL of an embeddings server (for example a local Ollama) that turns on search by meaning. Leave empty to keep it off.",
+          "name": "PROTONMAIL_EMBEDDINGS_URL"
+        },
+        {
+          "description": "Model name to ask the embeddings server for. Leave empty for the default (nomic-embed-text).",
+          "name": "PROTONMAIL_EMBEDDINGS_MODEL"
+        },
+        {
+          "default": "false",
+          "description": "Mail text is sent to the embeddings server. Leave off unless it runs on another machine you trust.",
+          "format": "boolean",
+          "name": "PROTONMAIL_EMBEDDINGS_ALLOW_REMOTE"
+        }
+      ],
+      "fileSha256": "0ea65ee1d4cb3b41c8c98606f6bd324ea8a415deed3fd8e47e74fe90a7f85aaa",
+      "identifier": "https://github.com/amodelaweb/proton-mail-mcp/releases/download/v1.5.6/proton-mail-mcp-linux-arm64.mcpb",
+      "registryType": "mcpb",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "111fc06a15",
+    "published_at": "2026-12-20T19:40:43.16656Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.amodelaweb/proton-mail-mcp",
+    "server_version": "1.5.6",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-20T19:40:43.16656Z"
+  },
+  "title": "Proton Mail MCP",
+  "type": "mcp_server",
+  "version": "1.5.6"
+}
