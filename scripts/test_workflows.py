@@ -41,7 +41,20 @@ class SyncWorkflowTests(unittest.TestCase):
             for flag in ("--sha", "--base-sha", "--branch"):
                 self.assertIn(flag, merge["run"])
             self.assertIn("github.ref == 'refs/heads/main'", merge["if"])
-            self.assertIn("pull-request-head-sha", merge["env"]["SHA"])
+            self.assertIn("steps.located.outputs.sha", merge["env"]["SHA"])
+            # A server error while creating the pull request must not stop the run.
+            create = s["Create or refresh catalog pull request"]
+            self.assertTrue(create["continue-on-error"])
+            find = s["Find the pull request of this run"]
+            self.assertIn("steps.catalog_pr.outcome == 'failure'", find["if"])
+            self.assertIn("sync_pr.py locate", find["run"])
+            self.assertEqual(find["shell"], "bash")   # pipefail for the tee
+            self.assertIn("git hash-object index.json", s["Check for changes"]["run"])
+            order = list(s)
+            self.assertLess(order.index("Create or refresh catalog pull request"),
+                            order.index("Find the pull request of this run"))
+            self.assertLess(order.index("Find the pull request of this run"),
+                            order.index("Merge the validated revision"))
             q = s["Quarantine an obsolete sync pull request"]
             self.assertIn("has_changes == 'false'", q["if"])
             self.assertIn("sync_pr.py quarantine", q["run"])

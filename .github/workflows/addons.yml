@@ -168,6 +168,7 @@ jobs:
         shell: bash
         run: |
           if [[ -n $(git status --porcelain) ]]; then
+            echo "index_blob=$(git hash-object index.json)" >> "$GITHUB_OUTPUT"
             echo "has_changes=true"  >> "$GITHUB_OUTPUT"
           else
             echo "has_changes=false" >> "$GITHUB_OUTPUT"
@@ -191,8 +192,11 @@ jobs:
           git checkout -- .
           git clean -fd
 
+      # GitHub creates a very large pull request but often answers with a
+      # server error; the next step finds out what really happened.
       - name: Create or refresh catalog pull request
         id: catalog_pr
+        continue-on-error: true
         if: steps.changes.outputs.has_changes == 'true' && env.DRY_RUN != 'true'
         uses: peter-evans/create-pull-request@271a8d0340265f705b14b6d32b9829c1cb33d45e # v7.0.8
         with:
@@ -211,21 +215,33 @@ jobs:
             removed ${{ steps.sync.outputs.removed }}, skipped ${{ steps.sync.outputs.skipped_collisions }}.
             Source `${{ env.SOURCE_REPO }}@${{ env.SOURCE_REF }}`. Pruning `${{ env.PRUNE_REMOVED }}`.
 
+      - name: Find the pull request of this run
+        id: located
+        if: steps.catalog_pr.outcome == 'failure' || steps.catalog_pr.outputs.pull-request-number != ''
+        shell: bash   # pipefail: a failed lookup must fail the job, not tee
+        env:
+          GH_TOKEN: ${{ env.EFFECTIVE_TOKEN }}
+          INDEX_BLOB: ${{ steps.changes.outputs.index_blob }}
+        run: |
+          python -B scripts/sync_pr.py locate --repo "$GITHUB_REPOSITORY" --branch "$SYNC_BRANCH" \
+            --base-sha "$BASE_SHA" --index-blob "$INDEX_BLOB" \
+            --title "chore(sync): IBM/mcp-context-forge catalog update" | tee -a "$GITHUB_OUTPUT"
+
       # Auto-merge is disabled on the repository and checks never start for
       # PRs pushed with GITHUB_TOKEN, so the validation above is the gate.
       # sync_pr.py merges exactly the generated SHA while main is unchanged.
       - name: Merge the validated revision
         id: merge
         if: |
-          steps.catalog_pr.outputs.pull-request-number != ''
+          steps.located.outputs.number != ''
           && github.ref == 'refs/heads/main'
           && github.event_name == 'schedule'
           && steps.sync.outputs.skipped_collisions == '0'
           && steps.sync.outputs.removed == '0'
         env:
           GH_TOKEN: ${{ env.EFFECTIVE_TOKEN }}
-          PR: ${{ steps.catalog_pr.outputs.pull-request-number }}
-          SHA: ${{ steps.catalog_pr.outputs.pull-request-head-sha }}
+          PR: ${{ steps.located.outputs.number }}
+          SHA: ${{ steps.located.outputs.sha }}
         run: |
           test -n "$SHA"
           out=$(python -B scripts/sync_pr.py merge --repo "$GITHUB_REPOSITORY" --pr "$PR" \
