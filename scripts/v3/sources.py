@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import logging
 import os
 from pathlib import Path
 from typing import Any, NamedTuple
@@ -15,6 +16,19 @@ class Listing(NamedTuple):
     root: Path                                  # directory the manifest paths are relative to
     entries: list[tuple[str, str]]              # (manifest_path, status)
     cursor: dict[str, Any]
+    skipped: frozenset[str] = frozenset()       # servers that are listed but could not be processed
+
+
+class _Skipped(logging.Handler):
+    """The harvester logs a server it cannot process and carries on. Without this, that server would look deleted."""
+
+    def __init__(self) -> None:
+        super().__init__(logging.ERROR)
+        self.names: set[str] = set()
+
+    def emit(self, record: logging.LogRecord) -> None:
+        if str(record.msg).startswith("Failed to process server") and record.args:
+            self.names.add(str(record.args[0]))
 
 
 def mcp_registry(work: Path, base_url: str) -> Listing:
@@ -34,14 +48,17 @@ def mcp_registry(work: Path, base_url: str) -> Listing:
                     count += 1
                     yield entry
 
+    skipped = _Skipped()
+    harvest.log.addHandler(skipped)
     original, harvest.RegistryClient = harvest.RegistryClient, Recorder
     try:
         out = work / "harvest"
         harvest.harvest_registry(registry_base_url=base_url, out_dir=out)
     finally:
         harvest.RegistryClient = original
+        harvest.log.removeHandler(skipped)
     entries, _ = c.read_tree(out)
-    return Listing(out, entries, {"listed_at": listed, "registry_entries": count})
+    return Listing(out, entries, {"listed_at": listed, "registry_entries": count}, frozenset(skipped.names))
 
 
 def harvested(out: Path) -> Listing:

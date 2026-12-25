@@ -352,6 +352,40 @@ def test_harvester_output_is_read_with_raw_answers(tmp_path, monkeypatch):
     assert harvest.RegistryClient.__name__ == "RegistryClient"
 
 
+def test_a_server_the_harvester_cannot_process_is_kept_and_reported(base, tmp_path, monkeypatch, capsys):
+    """The real harvester skips it and carries on. In the workflow this also guards the message it logs."""
+    harvest = pytest.importorskip("mcp_ingest.registry.harvest")
+    store, real = stores.LocalStore(base), harvest.normalize_registry_server
+    broken = {f"io.github.b/s{i}" for i in range(2)}
+    monkeypatch.setattr(harvest.RegistryClient, "iter_servers_latest", lambda self, **k: iter([
+        {"server": {"name": f"io.github.b/s{i}", "version": "1.0.0", "description": "A long enough description here",
+                    "remotes": [{"type": "sse", "url": f"https://x{i}.example/sse"}]},
+         "_meta": {"io.modelcontextprotocol.registry/official": {"status": "active"}}} for i in range(count)]))
+
+    def go(n):
+        work = tmp_path / f"real{n}"
+        work.mkdir()
+        return sync.run(store, store, {c.REGISTRY: sources.mcp_registry(work, "https://registry.example")}, work,
+                        max_delete_pct=100, min_deletes=100)
+
+    count = 12
+    first = go(1)
+    assert first["skipped_servers"] == 0 and first["inserts"] >= 12
+
+    def normalize(srv, url):
+        if srv["server"]["name"] in broken:
+            raise ValueError("cannot process")
+        return real(srv, url)
+
+    monkeypatch.setattr(harvest, "normalize_registry_server", normalize)
+    count = 11                                  # s0 and s1 fail, s11 is really gone
+    second = go(2)
+    left = {r["source_id"] for r in rows(base).values()}
+    assert second["skipped_servers"] == 2 and broken <= left and "io.github.b/s11" not in left
+    assert "could not process io.github.b/s0" in capsys.readouterr().out
+    assert problems(base) == []
+
+
 # --- workflow -------------------------------------------------------------
 
 def test_workflow_is_safe():
