@@ -186,7 +186,7 @@ def run(reader, writer, listings: dict[str, sources.Listing], work: Path, *,
     parent = reader.head()
     state, meta, old = load_state(reader)
     p = plan(state, listings, max_delete_pct=max_delete_pct, min_deletes=min_deletes)
-    report = {"seq": old["seq"], "published": False,
+    report = {"seq": old["seq"], "committed": False,
               **{k: len(p[k]) for k in ("inserts", "updates", "touched", "deletes")},
               "quarantined": len(p["quarantine"]), "records": len(p["target"]),
               "by_source": dict(sorted(Counter(r["source"] for r in p["target"].values()).items()))}
@@ -215,7 +215,7 @@ def run(reader, writer, listings: dict[str, sources.Listing], work: Path, *,
     # Only now, and the state last: bucket writes are not transactional.
     writer.put_bucket(extra)
     writer.put_bucket({c.STATE_PATH: state_file})
-    return {**report, "seq": seq, "published": True, "commit": commit, "message": message,
+    return {**report, "seq": seq, "committed": True, "commit": commit, "message": message,
             "files": len(new["files"]), "bytes": sum((out / f).stat().st_size for f in new["files"]),
             "seconds": round(time.time() - started, 1)}
 
@@ -267,6 +267,9 @@ def main(argv: list[str] | None = None) -> int:
         except Abort as e:
             print(f"::error::{e}")
             return 1
+    if a.dry_run:                               # nothing was published, whatever it would have been
+        report["would_commit"] = report.pop("committed")
+        report.pop("commit", None)
     report["dry_run"] = a.dry_run
     print(json.dumps(report, indent=2))
     if os.environ.get("GITHUB_STEP_SUMMARY"):

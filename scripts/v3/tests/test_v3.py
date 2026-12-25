@@ -224,7 +224,7 @@ def test_a_new_version_takes_is_latest_from_the_old_one(base, tmp_path):
 def test_no_op_sync_makes_no_commit(base, tmp_path):
     store, before = Recorder(base), snapshot(base)
     r = do_sync(store, tmp_path, registry_files(seen="2026-12-25T10:00:00+00:00"))
-    assert not r["published"] and store.commits == []
+    assert not r["committed"] and store.commits == []
     after = snapshot(base)
     assert {k: after[k] for k in before} == before
     assert not list(base.glob("dataset/changes/*"))
@@ -260,7 +260,7 @@ def test_lost_state_write_is_repaired_without_a_second_commit(base, tmp_path):
         do_sync(store, tmp_path, files)
     assert len(store.commits) == 1                                # published, but the state is stale
     store.fail_state = False
-    assert not do_sync(store, tmp_path, files)["published"] and len(store.commits) == 1
+    assert not do_sync(store, tmp_path, files)["committed"] and len(store.commits) == 1
     (base / "bucket" / c.STATE_PATH).unlink()                     # lost altogether
     files["servers/io-github-a/new2/manifest.json"] = server(98)
     assert do_sync(store, tmp_path, files)["inserts"] == 1
