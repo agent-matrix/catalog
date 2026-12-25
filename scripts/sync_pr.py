@@ -6,6 +6,14 @@ The workflow regenerates the catalog from the current main, lets
 peter-evans/create-pull-request refresh that branch's single pull request,
 and then calls this helper.
 
+  locate      Print number=, sha= of the open pull request for the revision
+              this run generated. GitHub answers a pull request with tens of
+              thousands of files with a server error although it creates it,
+              so the workflow asks for the facts instead of trusting that
+              answer. The branch head must be based on the checked-out main
+              and hold this run's index.json (its shard checksums and
+              timestamp make it unique); a missing pull request is created.
+
   merge       Squash-merge the revision this run generated, and only that
               revision. Every condition below must hold, otherwise nothing is
               merged and the pull request stays open for the next run or a
@@ -34,6 +42,7 @@ import argparse
 import json
 import subprocess
 import sys
+import time
 from typing import Callable, List, Optional
 
 Runner = Callable[[List[str]], subprocess.CompletedProcess]
@@ -56,8 +65,28 @@ def open_pr(run: Runner, repo: str, branch: str) -> Optional[dict]:
     return prs[0] if prs else None
 
 
+def locate(run: Runner, *, repo: str, branch: str, base_sha: str, index_blob: str,
+           title: str, attempts: int = 6, sleep: Callable[[float], None] = time.sleep) -> dict:
+    """{'number', 'sha'} of the open pull request holding this run's revision."""
+    sha = _api(run, f"repos/{repo}/git/ref/heads/{branch}")["object"]["sha"]
+    parents = [p["sha"] for p in _api(run, f"repos/{repo}/git/commits/{sha}").get("parents", [])]
+    blob = _api(run, f"repos/{repo}/contents/index.json?ref={sha}").get("sha")
+    if parents != [base_sha] or blob != index_blob:
+        raise RuntimeError(f"{branch} is at {sha}, which this run did not generate")
+    for attempt in range(attempts):
+        pr = open_pr(run, repo, branch)
+        if pr and (pr.get("head") or {}).get("sha") == sha:
+            return {"number": pr["number"], "sha": sha}
+        if not pr and attempt == attempts // 2:
+            # The answer may be a server error again; the next lookup decides.
+            run(["gh", "api", "-X", "POST", f"repos/{repo}/pulls", "-f", f"title={title}",
+                 "-f", f"head={branch}", "-f", "base=main"])
+        sleep(10)
+    raise RuntimeError(f"no open pull request for {branch} at {sha}")
+
+
 def merge(run: Runner, *, repo: str, pr: int, sha: str, base_sha: str, branch: str,
-          title: str) -> str:
+          title: str, sleep: Callable[[float], None] = time.sleep) -> str:
     """Return 'merged' or 'skipped: <reason>'. Raise on unexpected API errors."""
     info = _api(run, f"repos/{repo}/pulls/{pr}")
     head = info.get("head") or {}
@@ -75,7 +104,7 @@ def merge(run: Runner, *, repo: str, pr: int, sha: str, base_sha: str, branch: s
     main_sha = _api(run, f"repos/{repo}/git/ref/heads/main")["object"]["sha"]
     if main_sha != base_sha:
         return "skipped: main moved since the generator read it; the next run refreshes the PR"
-    parents = [p["sha"] for p in _api(run, f"repos/{repo}/commits/{sha}").get("parents", [])]
+    parents = [p["sha"] for p in _api(run, f"repos/{repo}/git/commits/{sha}").get("parents", [])]
     if parents != [base_sha]:
         return "skipped: generated commit is not based on the checked-out main"
     if info.get("draft"):
@@ -85,9 +114,15 @@ def merge(run: Runner, *, repo: str, pr: int, sha: str, base_sha: str, branch: s
     res = run(["gh", "api", "-X", "PUT", f"repos/{repo}/pulls/{pr}/merge",
                "-f", "merge_method=squash", "-f", f"sha={sha}",
                "-f", f"commit_title={title} (#{pr})"])
-    if res.returncode != 0:
-        raise RuntimeError(f"merge of #{pr} at {sha} refused: {res.stderr.strip()[:300]}")
-    return "merged"
+    if res.returncode == 0:
+        return "merged"
+    # A large merge can time out on GitHub's side and still complete.
+    for _ in range(9):
+        now = _api(run, f"repos/{repo}/pulls/{pr}")
+        if now.get("merged"):
+            return "merged"
+        sleep(10)
+    raise RuntimeError(f"merge of #{pr} at {sha} refused: {res.stderr.strip()[:300]}")
 
 
 def quarantine(run: Runner, *, repo: str, branch: str) -> str:
@@ -115,10 +150,21 @@ def main(argv=None) -> int:
     m.add_argument("--base-sha", required=True)
     m.add_argument("--branch", required=True)
     m.add_argument("--title", required=True)
+    loc = sub.add_parser("locate")
+    loc.add_argument("--repo", required=True)
+    loc.add_argument("--branch", required=True)
+    loc.add_argument("--base-sha", required=True)
+    loc.add_argument("--index-blob", required=True)
+    loc.add_argument("--title", required=True)
     q = sub.add_parser("quarantine")
     q.add_argument("--repo", required=True)
     q.add_argument("--branch", required=True)
     args = ap.parse_args(argv)
+    if args.cmd == "locate":
+        found = locate(_run, repo=args.repo, branch=args.branch, base_sha=args.base_sha,
+                       index_blob=args.index_blob, title=args.title)
+        print(f"number={found['number']}\nsha={found['sha']}")
+        return 0
     if args.cmd == "merge":
         out = merge(_run, repo=args.repo, pr=args.pr, sha=args.sha, base_sha=args.base_sha,
                     branch=args.branch, title=args.title)
