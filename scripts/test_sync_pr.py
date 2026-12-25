@@ -8,33 +8,44 @@ import sync_pr
 
 REPO = "agent-matrix/catalog"
 BRANCH = "sync/registry"
-BASE, SHA = "b" * 40, "c" * 40
+BASE, SHA, BLOB = "b" * 40, "c" * 40, "a" * 40
 
 
 class FakeGh:
-    def __init__(self, *, pr=None, main=BASE, parents=(BASE,), open_prs=None, fail=()):
+    def __init__(self, *, pr=None, main=BASE, parents=(BASE,), open_prs=None, fail=(),
+                 blob=BLOB, merged_after=None, created=None):
         self.pr = {"number": 7, "state": "open", "draft": False, "base": {"ref": "main"},
                    "head": {"ref": BRANCH, "sha": SHA, "repo": {"full_name": REPO}}}
         self.pr.update(pr or {})
         self.main, self.parents = main, list(parents)
         self.open_prs = [self.pr] if open_prs is None else open_prs
         self.fail, self.calls = set(fail), []
+        self.blob, self.merged_after, self.created = blob, merged_after, created
 
     def __call__(self, args):
         self.calls.append(args)
         key = " ".join(args)
         out, code = "{}", 0
+        if "POST" in args and self.created:
+            self.open_prs = [self.created]      # created, whatever the answer says
         if any(f in key for f in self.fail):
             code = 1
         elif args[:2] == ["gh", "api"] and "-X" not in args:
             path = args[2]
             if path.startswith(f"repos/{REPO}/pulls?"):
                 out = json.dumps(self.open_prs)
+            elif path == f"repos/{REPO}/git/ref/heads/{BRANCH}":
+                out = json.dumps({"object": {"sha": SHA}})
+            elif path == f"repos/{REPO}/contents/index.json?ref={SHA}":
+                out = json.dumps({"sha": self.blob})
             elif path == f"repos/{REPO}/pulls/7":
+                if self.merged_after is not None and any("PUT" in c for c in self.calls):
+                    self.merged_after -= 1
+                    self.pr["merged"] = self.merged_after < 0
                 out = json.dumps(self.pr)
             elif path == f"repos/{REPO}/git/ref/heads/main":
                 out = json.dumps({"object": {"sha": self.main}})
-            elif path == f"repos/{REPO}/commits/{SHA}":
+            elif path == f"repos/{REPO}/git/commits/{SHA}":
                 out = json.dumps({"parents": [{"sha": p} for p in self.parents]})
         return subprocess.CompletedProcess(args, code, out, "refused" if code else "")
 
@@ -46,7 +57,36 @@ class FakeGh:
 
 
 def merge(gh):
-    return sync_pr.merge(gh, repo=REPO, pr=7, sha=SHA, base_sha=BASE, branch=BRANCH, title="t")
+    return sync_pr.merge(gh, repo=REPO, pr=7, sha=SHA, base_sha=BASE, branch=BRANCH, title="t",
+                         sleep=lambda s: None)
+
+
+def locate(gh):
+    return sync_pr.locate(gh, repo=REPO, branch=BRANCH, base_sha=BASE, index_blob=BLOB, title="t",
+                          sleep=lambda s: None)
+
+
+class LocateTests(unittest.TestCase):
+    """What the workflow does after GitHub answered the creation with a server error."""
+
+    def test_finds_the_pull_request_that_was_created_anyway(self):
+        gh = FakeGh()
+        self.assertEqual(locate(gh), {"number": 7, "sha": SHA})
+        self.assertFalse(gh.ran("POST"))
+
+    def test_creates_a_missing_pull_request_even_if_that_also_errors(self):
+        pr = FakeGh().pr
+        gh = FakeGh(open_prs=[], created=pr, fail={"-X POST"})
+        self.assertEqual(locate(gh)["number"], 7)
+
+    def test_gives_up_when_there_is_no_pull_request(self):
+        with self.assertRaisesRegex(RuntimeError, "no open pull request"):
+            locate(FakeGh(open_prs=[]))
+
+    def test_never_accepts_a_revision_of_an_earlier_run(self):
+        for gh in (FakeGh(blob="d" * 40), FakeGh(parents=("f" * 40,))):
+            with self.assertRaisesRegex(RuntimeError, "did not generate"):
+                locate(gh)
 
 
 class MergeTests(unittest.TestCase):
@@ -76,6 +116,9 @@ class MergeTests(unittest.TestCase):
         gh = FakeGh(pr={"draft": True})
         self.assertEqual(merge(gh), "merged")
         self.assertTrue(gh.ran("ready", "7"))
+
+    def test_merge_that_timed_out_but_completed_counts(self):
+        self.assertEqual(merge(FakeGh(fail={"-X PUT"}, merged_after=3)), "merged")
 
     def test_refused_merge_fails_the_job(self):
         with self.assertRaises(RuntimeError):
