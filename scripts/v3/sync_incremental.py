@@ -74,10 +74,11 @@ def plan(state: dict[str, dict[str, Any]], listings: dict[str, sources.Listing],
     c.finish(fresh, {i: s["updated_at"] for i, s in state.items()})
 
     target = {r["id"]: r for r in fresh}
-    # Skipped records stay as they are published; so does a source that was not listed.
+    # Skipped records and servers stay as they are published; so does a source that was not listed.
     held = {q["id"] for q in quarantine} | {q["manifest_path"] for q in quarantine}
     for i, s in state.items():
-        if i not in target and (s["source"] not in listings or i in held or s["manifest_path"] in held):
+        if i not in target and (s["source"] not in listings or i in held or s["manifest_path"] in held
+                                or s["source_id"] in listings[s["source"]].skipped):
             target[i] = dict(s)
     c.mark_latest(target.values())
 
@@ -188,12 +189,15 @@ def run(reader, writer, listings: dict[str, sources.Listing], work: Path, *,
     p = plan(state, listings, max_delete_pct=max_delete_pct, min_deletes=min_deletes)
     report = {"seq": old["seq"], "committed": False,
               **{k: len(p[k]) for k in ("inserts", "updates", "touched", "deletes")},
-              "quarantined": len(p["quarantine"]), "records": len(p["target"]),
+              "quarantined": len(p["quarantine"]), "skipped_servers": sum(len(x.skipped) for x in listings.values()),
+              "records": len(p["target"]),
               "by_source": dict(sorted(Counter(r["source"] for r in p["target"].values()).items()))}
     # Overwritten on every run: what was skipped and what the registry answered.
     c.write_json(work / "quarantine.json", p["quarantine"])
     extra = {"quarantine/latest.json": work / "quarantine.json",
              **{f"raw/{raw.name}": raw for raw in (work / "raw").glob("*")}}
+    for name in sorted(set().union(*(x.skipped for x in listings.values())))[:20]:
+        print(f"::warning::could not process {name}; what is published for it stays")
     for x in p["quarantine"][:20]:
         print(f"::warning::quarantined {x['manifest_path']}: {x['reason']}")
 
@@ -241,6 +245,8 @@ def main(argv: list[str] | None = None) -> int:
         ap.error(f"--sources must be some of {', '.join(SOURCES)}")
     if a.publish and (a.base or a.out):
         ap.error("--base and --out belong to --dry-run")
+    if a.publish and a.harvest_dir:
+        ap.error("--harvest-dir belongs to --dry-run: a finished harvest does not say which servers it skipped")
     if a.publish and not os.environ.get("HF_TOKEN"):
         ap.error("HF_TOKEN is not set")
     if a.dry_run and (not a.out or (a.out.exists() and any(a.out.iterdir()))):

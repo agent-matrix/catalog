@@ -88,6 +88,8 @@ Then, in the GitHub repository:
 
 - Every source is listed in full: the registry through `mcp_ingest`, Context Forge through the parsers of
   `sync_from_context_forge.py`, community entries from the Git checkout. If one listing fails, the run stops.
+- A registry server that is listed but can't be processed keeps what is published for it. The run reports it as
+  `skipped_servers`, with a warning.
 - A record changed when its manifest did, ignoring `harvest.last_seen_at` and `_source_synced_at`, which
   change on every run. An unchanged record keeps the manifest that is already published.
 - A record that is no longer listed is deleted. The run aborts when a source loses more than 10% of its
