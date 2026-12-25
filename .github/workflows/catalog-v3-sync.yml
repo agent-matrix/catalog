@@ -1,0 +1,83 @@
+name: Sync catalog v3 (Hugging Face)
+
+# Runs beside sync.yml and addons.yml and writes nothing to this repository.
+# Design: docs/catalog-v3-design.md. How to use it: docs/catalog-v3.md.
+#
+# The schedule does nothing until the repository variable CATALOG_V3_PUBLISH
+# is "true", because the first release is published by hand. A manual run is
+# a dry run unless "publish" is ticked.
+
+on:
+  schedule:
+    # Monday 04:15 UTC, two hours after the registry sync of the Git catalog.
+    - cron: "15 4 * * 1"
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Commit to the dataset (unticked: dry run)"
+        type: boolean
+        default: false
+      max_delete_pct:
+        description: "Abort when more than this share of a source would be deleted"
+        default: "10"
+
+concurrency:
+  group: catalog-v3-publish
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' || vars.CATALOG_V3_PUBLISH == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    environment: huggingface
+    steps:
+      - name: Checkout scripts and community entries only
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          filter: blob:none
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/
+            /.github/workflows/
+            /servers/*/manifest.json
+            /tools/*/manifest.json
+            /agents/*/manifest.json
+
+      - name: Checkout mcp_ingest
+        uses: actions/checkout@v4
+        with:
+          repository: agent-matrix/mcp_ingest
+          path: mcp_ingest_tool
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install
+        run: |
+          pip install -r scripts/v3/requirements.txt "./mcp_ingest_tool[harvester]"
+          rm -rf mcp_ingest_tool
+
+      - name: Test
+        run: python -B -m pytest -q -p no:cacheprovider scripts/v3/tests
+
+      - name: Sync
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+          PUBLISH: ${{ github.event_name == 'schedule' || inputs.publish }}
+          MAX_DELETE_PCT: ${{ inputs.max_delete_pct || '10' }}
+        run: |
+          args=(--max-delete-pct "$MAX_DELETE_PCT")
+          if [ "$PUBLISH" = true ]; then args+=(--publish)
+          else args+=(--dry-run --out "$RUNNER_TEMP/v3"); fi
+          python scripts/v3/sync_incremental.py "${args[@]}"
