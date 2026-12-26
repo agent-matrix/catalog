@@ -2,6 +2,7 @@
 import json
 import os
 import shutil
+import sys
 from pathlib import Path
 
 import pyarrow.parquet as pq
@@ -12,6 +13,7 @@ import catalog_index
 import common as c
 import export
 import rebuild_state
+import serve
 import sources
 import stores
 import sync_incremental as sync
@@ -384,6 +386,44 @@ def test_a_server_the_harvester_cannot_process_is_kept_and_reported(base, tmp_pa
     assert second["skipped_servers"] == 2 and broken <= left and "io.github.b/s11" not in left
     assert "could not process io.github.b/s0" in capsys.readouterr().out
     assert problems(base) == []
+
+
+# --- the bridge to programs that read the Git layout ----------------------
+
+def test_a_program_reading_the_git_catalog_gets_the_same_from_a_release(tree, base, tmp_path, monkeypatch):
+    reader = tmp_path / "reader.py"
+    reader.write_text("""
+import json, os, sys, urllib.error, urllib.request
+get = lambda u: urllib.request.urlopen(u).read()
+base = os.environ["CATALOG_RAW_BASE"]
+idx = json.loads(get(os.environ["CATALOG_INDEX_URL"]))
+out = {"items": idx["items"], "active": idx["manifests"], "source": os.environ["CATALOG_SOURCE"],
+       "manifests": {it["manifest_path"]: json.loads(get(base + it["manifest_path"])) for it in idx["items"]}}
+try:
+    get(base + "servers/../../etc/passwd")
+except urllib.error.HTTPError as e:
+    out["other"] = e.code
+json.dump(out, open(sys.argv[1], "w"))
+sys.exit(7)
+""")
+    result = tmp_path / "seen.json"
+    for name in ("CATALOG_SOURCE", "CATALOG_INDEX_URL", "CATALOG_RAW_BASE"):
+        monkeypatch.delenv(name, raising=False)
+    assert serve.main(["--dataset", str(base / "dataset"), "--", sys.executable, str(reader), str(result)]) == 7
+    got = json.loads(result.read_text())
+    entries, _ = c.read_tree(tree)
+    assert {(i["manifest_path"], i["status"]) for i in got["items"]} == set(entries)
+    assert got["active"] == sorted(p for p, s in entries if s == "active")
+    assert got["manifests"] == {p: json.loads((tree / p).read_text()) for p, _ in entries}
+    assert got["other"] == 404 and got["source"].endswith("/agent-matrix/catalog/main/index.json")
+
+
+def test_a_damaged_release_starts_nothing(base, tmp_path, capsys):
+    shard = next((base / "dataset/data/mcp_server").glob("*.parquet"))
+    shard.write_bytes(shard.read_bytes()[:-1] + b"x")
+    ran = tmp_path / "ran"
+    assert serve.main(["--dataset", str(base / "dataset"), "--", "touch", str(ran)]) == 1
+    assert not ran.exists() and "checksum mismatch" in capsys.readouterr().out
 
 
 # --- workflow -------------------------------------------------------------
