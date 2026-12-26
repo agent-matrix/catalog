@@ -17,7 +17,7 @@ from typing import Any
 import common as c
 
 
-def write_release(rows: list[dict[str, Any]], out: Path) -> dict[str, Any]:
+def write_release(rows: list[dict[str, Any]], out: Path, cursors: dict[str, Any] | None = None) -> dict[str, Any]:
     data, bucket = out / "dataset", out / "bucket"
     groups: dict[tuple[str, str], list] = {(t, s): [] for t in c.TYPES for s in c.SHARDS}
     for r in c.by_id(rows):
@@ -36,7 +36,7 @@ def write_release(rows: list[dict[str, Any]], out: Path) -> dict[str, Any]:
     c.write_json(data / "catalog.json", catalog)
     c.write_card(data / "README.md", 0)
     c.write_state(rows, bucket / c.STATE_PATH, seq=0,
-                  release_sha256=c.file_sha256(data / "catalog.json"), cursors={})
+                  release_sha256=c.file_sha256(data / "catalog.json"), cursors=cursors or {})
     return catalog
 
 

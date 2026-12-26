@@ -25,6 +25,7 @@ from pathlib import Path
 from typing import Any
 
 import common as c
+import export
 import sources
 from rebuild_state import rows_from_release
 from stores import HfStore, LocalStore
@@ -224,11 +225,46 @@ def run(reader, writer, listings: dict[str, sources.Listing], work: Path, *,
             "seconds": round(time.time() - started, 1)}
 
 
+def first_release(store, writer, listings: dict[str, sources.Listing], work: Path) -> dict[str, Any]:
+    """Fill an empty dataset with everything the sources list, in one commit."""
+    started = time.time()
+    parent = store.head()
+    quarantine: list[dict[str, Any]] = []
+    rows: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for name in SOURCES:
+        got = c.load_rows(listings[name].root, listings[name].entries, quarantine, seen)
+        if not got or any(r["source"] != name for r in got):
+            raise Abort(f"{name}: the listing is empty or holds records of another source; nothing was published")
+        if listings[name].skipped:              # nothing published yet that could be kept for them
+            print(f"::warning::{name}: {len(listings[name].skipped)} servers could not be processed and are missing")
+        rows += got
+    c.finish(rows)
+    c.mark_latest(rows)
+    release = work / "first"
+    catalog = export.write_release(rows, release, {n: x.cursor for n, x in listings.items()})
+    problems: list[str] = []
+    for e in catalog["shards"] + catalog["index"]:
+        check_file(release / "dataset", e, problems)
+    if problems:
+        raise Abort("verification failed: " + "; ".join(problems[:10]))
+    files = {p.relative_to(release / "dataset").as_posix(): p for p in (release / "dataset").rglob("*") if p.is_file()}
+    commit = writer.commit(files, "sync 0: first release", parent)
+    c.write_json(work / "quarantine.json", quarantine)
+    writer.put_bucket({"quarantine/latest.json": work / "quarantine.json",
+                       **{f"raw/{raw.name}": raw for raw in (work / "raw").glob("*")}})
+    writer.put_bucket({c.STATE_PATH: release / "bucket" / c.STATE_PATH})
+    return {"seq": 0, "committed": True, "commit": commit, "records": len(rows), "quarantined": len(quarantine),
+            "skipped_servers": sum(len(x.skipped) for x in listings.values()),
+            "by_source": catalog["counts"]["by_source"], "files": len(files), "seconds": round(time.time() - started, 1)}
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     mode = ap.add_mutually_exclusive_group(required=True)
     mode.add_argument("--dry-run", action="store_true", help="write the result to --out only")
     mode.add_argument("--publish", action="store_true", help="commit to the dataset and update the bucket")
+    ap.add_argument("--first-release", action="store_true", help="fill an empty dataset; refused if it has a release")
     ap.add_argument("--root", type=Path, default=c.SCRIPTS.parent, help="Git checkout with the community entries")
     ap.add_argument("--base", type=Path, help="dry run from this local release instead of Hugging Face")
     ap.add_argument("--out", type=Path, help="new or empty directory for a dry run")
@@ -243,6 +279,8 @@ def main(argv: list[str] | None = None) -> int:
     names = [s for s in a.sources.split(",") if s]
     if not names or set(names) - set(SOURCES):
         ap.error(f"--sources must be some of {', '.join(SOURCES)}")
+    if a.first_release and (a.base or set(names) != set(SOURCES)):
+        ap.error("--first-release needs all sources and an empty dataset, not --base")
     if a.publish and (a.base or a.out):
         ap.error("--base and --out belong to --dry-run")
     if a.publish and a.harvest_dir:
@@ -259,6 +297,9 @@ def main(argv: list[str] | None = None) -> int:
         writer = LocalStore(a.out) if a.dry_run else remote
         try:
             reader.head()                       # fail before a long harvest, not after it
+            if reader.released() == a.first_release:
+                raise Abort("the dataset already has a release; run without --first-release" if a.first_release
+                            else "the dataset is empty; publish the first release with --first-release")
             listings = {}
             if c.REGISTRY in names:
                 listings[c.REGISTRY] = (sources.harvested(a.harvest_dir) if a.harvest_dir
@@ -269,7 +310,8 @@ def main(argv: list[str] | None = None) -> int:
                 listings[c.COMMUNITY] = sources.community(a.root)
             if a.dry_run and a.base:            # the output is then a complete release
                 shutil.copytree(a.base, a.out, dirs_exist_ok=True)
-            report = run(reader, writer, listings, work, max_delete_pct=a.max_delete_pct)
+            report = (first_release(reader, writer, listings, work) if a.first_release
+                      else run(reader, writer, listings, work, max_delete_pct=a.max_delete_pct))
         except Abort as e:
             print(f"::error::{e}")
             return 1

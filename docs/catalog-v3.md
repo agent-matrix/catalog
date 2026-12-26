@@ -67,22 +67,19 @@ python -m pytest scripts/v3/tests
 
 ## First release
 
-By hand, after `verify.py` reports `"ok": true`. The dataset has fewer than 100 files, so check that the
-upload made one commit.
+Everything happens in the browser. The names must be exactly these.
 
-```bash
-hf repos create AgentMatrix/catalog --type dataset
-hf buckets create AgentMatrix/catalog-state --private
-hf upload AgentMatrix/catalog ./v3-out/dataset . --type dataset --commit-message "sync 0: first release"
-hf buckets sync ./v3-out/bucket hf://buckets/AgentMatrix/catalog-state
-```
+1. On Hugging Face, in the organization **AgentMatrix**, create an empty public dataset `catalog` and a private
+   bucket `catalog-state`.
+2. Create a fine-grained access token with write access to those two only.
+3. In this GitHub repository, open Settings → Environments, create `huggingface`, allow only the branch `main`,
+   and add the token as the secret `HF_TOKEN`.
+4. Open Actions → **Sync catalog v3** → Run workflow, tick `publish` and `first_release`. The run lists every
+   source and fills the dataset in one commit. It refuses a dataset that already has a release.
+5. Set the repository variable `CATALOG_V3_PUBLISH` to `true` to start the weekly schedule.
 
-Then, in the GitHub repository:
-
-1. Create an environment `huggingface`, restrict it to `main`, and add the secret `HF_TOKEN`: a
-   fine-grained token with write access to this dataset and this bucket only.
-2. Run **Sync catalog v3** by hand without `publish`, and read the summary.
-3. Set the repository variable `CATALOG_V3_PUBLISH` to `true` to start the weekly schedule.
+A run without `publish` is a dry run and changes nothing. `export.py` makes the same release from a full Git
+checkout; it is only needed to compare the two.
 
 ## How a sync decides
 

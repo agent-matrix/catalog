@@ -318,6 +318,29 @@ def test_the_mode_is_explicit_and_publishing_needs_the_token(monkeypatch, capsys
     assert "hf_secret_value" not in "".join(capsys.readouterr())
 
 
+def test_first_release_fills_an_empty_dataset_once(tree, base, tmp_path, monkeypatch, capsys):
+    hub = Recorder(tmp_path / "hub")
+    (tmp_path / "hub").mkdir()
+    monkeypatch.setattr(sync, "HfStore", lambda *a: hub)
+    monkeypatch.setenv("HF_TOKEN", "x")
+    entries, _ = c.read_tree(tree)
+    by = {n: [(p, s) for p, s in entries
+              if c.source_of(json.loads((tree / p).read_text()), p) == n] for n in sync.SOURCES}
+    listing = lambda n: sources.Listing(tree, by[n], {"listed_at": "now"})
+    monkeypatch.setattr(sources, "mcp_registry", lambda *a: listing(c.REGISTRY))
+    monkeypatch.setattr(sources, "context_forge", lambda *a: listing(c.CONTEXT_FORGE))
+    monkeypatch.setattr(sources, "community", lambda *a: listing(c.COMMUNITY))
+
+    assert sync.main(["--publish"]) == 1 and not hub.commits          # an ordinary sync has nothing to update
+    assert "--first-release" in capsys.readouterr().out
+    assert sync.main(["--publish", "--first-release"]) == 0
+    assert [m for _, m in hub.commits] == ["sync 0: first release"]
+    assert problems(hub.root) == []
+    assert rows(hub.root) == rows(base)                               # the same as an export of the Git tree
+    assert sync.main(["--publish", "--first-release"]) == 1 and len(hub.commits) == 1
+    assert sync.main(["--publish"]) == 0 and len(hub.commits) == 1    # the next sync continues from it
+
+
 def test_hugging_face_commit_is_single_and_pinned(tmp_path, monkeypatch):
     """The calls match the installed huggingface_hub, checked against its real signatures."""
     import inspect

@@ -1,6 +1,6 @@
 """Where a release is read from and written to: a local directory or Hugging Face.
 
-Both offer the same five calls, so a dry run follows the same code path as a
+Both offer the same six calls, so a dry run follows the same code path as a
 real sync up to the last step.
 """
 from __future__ import annotations
@@ -20,6 +20,9 @@ class LocalStore:
 
     def head(self) -> str | None:
         return None
+
+    def released(self) -> bool:
+        return (self.root / "dataset" / "catalog.json").is_file()
 
     def fetch(self, path: str) -> Path:
         return self.root / "dataset" / path
@@ -57,6 +60,9 @@ class HfStore:
         if self._head is None:
             self._head = self.api.dataset_info(self.dataset_id).sha
         return self._head
+
+    def released(self) -> bool:
+        return self.api.file_exists(self.dataset_id, "catalog.json", repo_type="dataset", revision=self.head())
 
     def fetch(self, path: str) -> Path:
         return Path(self.api.hf_hub_download(self.dataset_id, path, repo_type="dataset", revision=self.head(),
