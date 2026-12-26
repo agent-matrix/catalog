@@ -4,7 +4,7 @@ name: Sync catalog v3 (Hugging Face)
 # Design: docs/catalog-v3-design.md. How to use it: docs/catalog-v3.md.
 #
 # The schedule does nothing until the repository variable CATALOG_V3_PUBLISH
-# is "true", because the first release is published by hand. A manual run is
+# is "true", because the first release is started by hand. A manual run is
 # a dry run unless "publish" is ticked.
 
 on:
@@ -15,6 +15,10 @@ on:
     inputs:
       publish:
         description: "Commit to the dataset (unticked: dry run)"
+        type: boolean
+        default: false
+      first_release:
+        description: "The dataset is still empty: fill it (tick publish too)"
         type: boolean
         default: false
       max_delete_pct:
@@ -75,9 +79,11 @@ jobs:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           GITHUB_TOKEN: ${{ github.token }}
           PUBLISH: ${{ github.event_name == 'schedule' || inputs.publish }}
+          FIRST_RELEASE: ${{ inputs.first_release || false }}
           MAX_DELETE_PCT: ${{ inputs.max_delete_pct || '10' }}
         run: |
           args=(--max-delete-pct "$MAX_DELETE_PCT")
+          if [ "$FIRST_RELEASE" = true ]; then args+=(--first-release); fi
           if [ "$PUBLISH" = true ]; then args+=(--publish)
           else args+=(--dry-run --out "$RUNNER_TEMP/v3"); fi
           python scripts/v3/sync_incremental.py "${args[@]}"
