@@ -103,6 +103,25 @@ Then, in the GitHub repository:
 Context Forge entries that IBM removes are deleted here, while the Git sync keeps them unless
 `--prune-removed` is set. If that happens, the two sides differ by exactly those entries.
 
+## Importing MatrixHub's database from a release
+
+MatrixHub imports from the Git catalog today, and merging v3 does not change that. `serve.py` lets the same
+import read a release: it checks the whole release, serves it on `127.0.0.1` under the paths used in Git, and
+runs the unchanged import script against it.
+
+```bash
+AIVEN_URL=... python scripts/v3/serve.py -- python3 populate_aiven_from_catalog.py
+```
+
+Add `--revision` to import an earlier release, or `--dataset` for a local copy. To go back to Git, run the
+import without `serve.py`; both write the same rows.
+
+Before switching the scheduled import in matrixhub-db:
+
+- Let three weekly syncs pass in which Git and the release hold the same entries.
+- Start the import after the v3 sync (Monday 04:15 UTC), not at 03:00 UTC as today.
+- Keep the generated folders in Git. The Matrix CLI and Python SDK install from their raw GitHub addresses.
+
 ## Reading the dataset
 
 | Column | Meaning |
