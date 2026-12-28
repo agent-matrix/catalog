@@ -1,0 +1,79 @@
+{
+  "description": "Self-hosted artifact server with secret redaction, E2EE links, media, and native MCP server.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:51:15+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-undefined83-org-paste.stdio.ff0452db47",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/undefined83-org/paste",
+    "homepage": "https://github.com/undefined83-org/paste",
+    "repository": "https://github.com/undefined83-org/paste"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/undefined83-org/paste:0.1.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.undefined83-org/paste",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Signing secret for sessions and unlock cookies (at least 32 bytes).",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "SESSION_SECRET"
+        },
+        {
+          "description": "Optional token seeded as the first local admin API/MCP bearer token on startup.",
+          "isSecret": true,
+          "name": "PASTE_ADMIN_BOOTSTRAP_TOKEN"
+        },
+        {
+          "default": "http://localhost:8080",
+          "description": "Externally reachable base URL (set to your https:// origin behind a reverse proxy).",
+          "name": "PUBLIC_URL"
+        },
+        {
+          "default": "false",
+          "description": "Set to true when terminating TLS at a reverse proxy so X-Forwarded-* headers are honored.",
+          "name": "TRUST_PROXY"
+        },
+        {
+          "default": "true",
+          "description": "Scrub high-confidence secrets, API keys, and tokens from text pastes before storage.",
+          "name": "PASTE_SECRET_REDACTION_ENABLED"
+        }
+      ],
+      "identifier": "ghcr.io/undefined83-org/paste:0.1.2",
+      "registryType": "oci",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:8080/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "ff0452db47",
+    "published_at": "2026-12-27T05:38:56.534382Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.undefined83-org/paste",
+    "server_version": "0.1.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-27T05:38:56.534382Z"
+  },
+  "title": "Paste",
+  "type": "mcp_server",
+  "version": "0.1.2"
+}

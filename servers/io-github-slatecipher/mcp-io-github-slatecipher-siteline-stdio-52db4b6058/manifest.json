@@ -1,0 +1,94 @@
+{
+  "description": "Third-party UniFi server: network, cameras and internet health. Read-only by default.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:51:03+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-slatecipher-siteline.stdio.52db4b6058",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/slatecipher/siteline",
+    "homepage": "https://github.com/slatecipher/siteline",
+    "repository": "https://github.com/slatecipher/siteline"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "siteline-mcp==0.2.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.slatecipher/siteline",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "An API key: the console's own on your network, or one from unifi.ui.com through the cloud",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "UNIFI_API_KEY"
+        },
+        {
+          "description": "Through the cloud: auto for your only console, or its name or ID in Site Manager",
+          "name": "UNIFI_CLOUD_ID",
+          "placeholder": "auto"
+        },
+        {
+          "description": "Or on your network: the console's address",
+          "name": "UNIFI_HOST",
+          "placeholder": "192.168.1.1"
+        },
+        {
+          "description": "Needed with UNIFI_HOST: the console's key pin, which `siteline trust` prints",
+          "name": "UNIFI_KEY_PIN"
+        },
+        {
+          "default": "443",
+          "description": "The console's HTTPS port on your network",
+          "name": "UNIFI_PORT"
+        },
+        {
+          "default": "network",
+          "description": "The apps to serve, separated by commas: network, protect, site_manager",
+          "name": "SITELINE_APPS"
+        },
+        {
+          "default": "read",
+          "description": "What the tools may do: read, write or destructive, for every app or each: network=write,protect=read",
+          "name": "SITELINE_ACCESS"
+        },
+        {
+          "description": "To serve site_manager with a console on your network: a key from unifi.ui.com",
+          "isSecret": true,
+          "name": "UNIFI_SITE_MANAGER_KEY"
+        }
+      ],
+      "identifier": "siteline-mcp",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.2.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "52db4b6058",
+    "published_at": "2026-12-26T02:04:21.390674Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.slatecipher/siteline",
+    "server_version": "0.2.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-26T02:04:21.390674Z"
+  },
+  "title": "siteline for UniFi",
+  "type": "mcp_server",
+  "version": "0.2.0"
+}

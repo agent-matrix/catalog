@@ -1,7 +1,7 @@
 {
   "description": "Passive external attack-surface mapping: CT subdomains, DNS, TLS, HTTP posture, RDAP/WHOIS, Shodan.",
   "harvest": {
-    "last_seen_at": "2026-12-18T14:21:45+00:00",
+    "last_seen_at": "2026-12-28T09:49:34+00:00",
     "seen_in_latest_run": true
   },
   "id": "mcp.io-github-cyanheads-attack-surface-mcp-server.stdio.8d75da06b2",
@@ -30,34 +30,45 @@
     {
       "environmentVariables": [
         {
-          "description": "Selects the HTTP transport.",
+          "description": "Optional Shodan API key. Enables attacksurface_lookup_host; absent \u2192 that one tool returns source_unavailable and the rest of the server works.",
           "format": "string",
-          "name": "MCP_TRANSPORT_TYPE",
-          "value": "http"
+          "isSecret": true,
+          "name": "SHODAN_API_KEY"
         },
         {
-          "default": "127.0.0.1",
-          "description": "The hostname for the HTTP server.",
+          "description": "Optional Certspotter API key. Raises CT-fallback rate limits; absent \u2192 free unauthenticated tier.",
           "format": "string",
-          "name": "MCP_HTTP_HOST"
+          "isSecret": true,
+          "name": "CERTSPOTTER_API_KEY"
         },
         {
-          "default": "3010",
-          "description": "The port to run the HTTP server on.",
+          "default": "8.8.8.8,1.1.1.1,9.9.9.9",
+          "description": "Comma-separated default DNS resolver IPs for attacksurface_resolve_dns.",
           "format": "string",
-          "name": "MCP_HTTP_PORT"
+          "name": "ATTACKSURFACE_DEFAULT_RESOLVERS"
         },
         {
-          "default": "/mcp",
-          "description": "The endpoint path for the MCP server.",
+          "description": "Default User-Agent for attacksurface_probe_http (overridable per call).",
           "format": "string",
-          "name": "MCP_HTTP_ENDPOINT_PATH"
+          "name": "ATTACKSURFACE_HTTP_USER_AGENT"
         },
         {
-          "default": "none",
-          "description": "Authentication mode to use: 'none', 'jwt', or 'oauth'.",
+          "default": "200",
+          "description": "Map/snapshot resolution cap; enumeration also caps each page at 50 candidates.",
           "format": "string",
-          "name": "MCP_AUTH_MODE"
+          "name": "ATTACKSURFACE_MAX_SUBDOMAINS"
+        },
+        {
+          "default": "https://rdap.org",
+          "description": "RDAP bootstrap base URL; override for a private/mirrored RDAP.",
+          "format": "string",
+          "name": "ATTACKSURFACE_RDAP_BOOTSTRAP_URL"
+        },
+        {
+          "default": "false",
+          "description": "Set true to permit non-public target ranges for trusted internal-network assessment; URL and HTTP(S) scheme checks remain enforced.",
+          "format": "string",
+          "name": "ATTACKSURFACE_ALLOW_PRIVATE_TARGETS"
         },
         {
           "default": "info",
@@ -71,8 +82,7 @@
       "registryType": "npm",
       "runtimeHint": "npx",
       "transport": {
-        "type": "streamable-http",
-        "url": "http://localhost:3010/mcp"
+        "type": "stdio"
       },
       "version": "0.5.0"
     }

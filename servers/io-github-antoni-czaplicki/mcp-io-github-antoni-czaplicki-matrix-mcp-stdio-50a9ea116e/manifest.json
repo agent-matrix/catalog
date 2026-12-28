@@ -1,0 +1,133 @@
+{
+  "description": "Read, search and send Matrix chats, including encrypted rooms and bridged WhatsApp and Messenger.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:48:25+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Antoni-Czaplicki-matrix-mcp.stdio.50a9ea116e",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/Antoni-Czaplicki/matrix-mcp",
+    "homepage": "https://github.com/Antoni-Czaplicki/matrix-mcp",
+    "repository": "https://github.com/Antoni-Czaplicki/matrix-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Local port for the server",
+            "name": "-p",
+            "type": "named",
+            "value": "127.0.0.1:8080:8080"
+          },
+          {
+            "description": "Volume for the device keys and the search index",
+            "name": "-v",
+            "type": "named",
+            "value": "matrix-mcp-data:/data"
+          },
+          "ghcr.io/antoni-czaplicki/matrix-mcp:4e1a3dde7c793c2d66742cf7f72e3e07cce18c99"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Antoni-Czaplicki/matrix-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Homeserver URL",
+          "isRequired": true,
+          "name": "MATRIX_HOMESERVER",
+          "placeholder": "https://matrix.example.com"
+        },
+        {
+          "description": "Matrix account the server logs in as",
+          "isRequired": true,
+          "name": "MATRIX_USER_ID",
+          "placeholder": "@me:example.com"
+        },
+        {
+          "description": "Account password. Set this or MATRIX_ACCESS_TOKEN",
+          "isSecret": true,
+          "name": "MATRIX_PASSWORD"
+        },
+        {
+          "description": "Access token for a dedicated Matrix device. Set this or MATRIX_PASSWORD",
+          "isSecret": true,
+          "name": "MATRIX_ACCESS_TOKEN"
+        },
+        {
+          "description": "Recovery key, for verifying the device and reading older encrypted messages",
+          "isSecret": true,
+          "name": "MATRIX_RECOVERY_KEY"
+        },
+        {
+          "description": "Random secret that protects the Matrix session and keys. Keep the same value",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "PICKLE_KEY"
+        },
+        {
+          "description": "Random token for clients, at least 32 characters",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "MCP_BEARER_TOKEN"
+        },
+        {
+          "description": "Public HTTPS address. Turns on OAuth for Claude and ChatGPT connectors",
+          "name": "PUBLIC_URL",
+          "placeholder": "https://matrix-mcp.example.com"
+        }
+      ],
+      "identifier": "ghcr.io/antoni-czaplicki/matrix-mcp:4e1a3dde7c793c2d66742cf7f72e3e07cce18c99",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Local port for the server",
+          "name": "-p",
+          "type": "named",
+          "value": "127.0.0.1:8080:8080"
+        },
+        {
+          "description": "Volume for the device keys and the search index",
+          "name": "-v",
+          "type": "named",
+          "value": "matrix-mcp-data:/data"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "headers": [
+          {
+            "description": "Bearer followed by the MCP_BEARER_TOKEN value",
+            "isRequired": true,
+            "isSecret": true,
+            "name": "Authorization",
+            "value": "Bearer {MCP_BEARER_TOKEN}"
+          }
+        ],
+        "type": "streamable-http",
+        "url": "http://localhost:8080/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "50a9ea116e",
+    "published_at": "2026-12-26T15:38:16.082633Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Antoni-Czaplicki/matrix-mcp",
+    "server_version": "0.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-26T15:38:16.082633Z"
+  },
+  "title": "Matrix",
+  "type": "mcp_server",
+  "version": "0.1.0"
+}

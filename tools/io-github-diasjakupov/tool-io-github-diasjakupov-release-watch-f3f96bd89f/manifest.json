@@ -1,0 +1,119 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/diasjakupov/release-watch:0.1.0"
+      }
+    }
+  ],
+  "description": "Watches App Store and Google Play rollouts and Crashlytics crashes; rates each release GO/HOLD/HALT",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:49:44+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/diasjakupov/release-watch",
+  "id": "tool.io-github-diasjakupov-release-watch.f3f96bd89f",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/diasjakupov/release-watch",
+    "homepage": "https://github.com/diasjakupov/release-watch",
+    "repository": "https://github.com/diasjakupov/release-watch"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Watches App Store and Google Play rollouts and Crashlytics crashes; rates each release GO/HOLD/HALT",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.diasjakupov/release-watch",
+      "request_type": "POST",
+      "url": "https://github.com/diasjakupov/release-watch"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Folder with config.yaml (see config.example.yaml in the repository), mounted read-only",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={config_dir},dst=/config,readonly",
+            "variables": {
+              "config_dir": {
+                "description": "Folder on the host that holds config.yaml",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "description": "Folder with the Firebase, Play and App Store Connect key files, mounted read-only",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={keys_dir},dst=/keys,readonly",
+            "variables": {
+              "keys_dir": {
+                "description": "Folder on the host that holds the key files",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "description": "Writable folder for the SQLite history of checks and alerts",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={data_dir},dst=/data",
+            "variables": {
+              "data_dir": {
+                "description": "Folder on the host for release-watch data",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/diasjakupov/release-watch:0.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.diasjakupov/release-watch",
+  "provenance": {
+    "identity_key": "04624a9b36",
+    "promoted_from": "mcp.io-github-diasjakupov-release-watch.stdio.04624a9b36",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.diasjakupov/release-watch",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-diasjakupov-release-watch.stdio.04624a9b36",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/diasjakupov/release-watch",
+  "summary": "Watches App Store and Google Play rollouts and Crashlytics crashes; rates each release GO/HOLD/HALT",
+  "tags": [
+    "crashlytics",
+    "google",
+    "play",
+    "release",
+    "rollouts",
+    "store",
+    "watch",
+    "watches"
+  ],
+  "title": "release-watch",
+  "type": "tool",
+  "version": "0.1.0"
+}

@@ -1,0 +1,94 @@
+{
+  "description": "Fail-closed MCP firewall proxy: allow/block/approve tool calls, phone approvals, hash-chained audit",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:50:23+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-montweel-agent-gateway-sdk.stdio.52e7d9edf0",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/montweel/agent-gateway-sdk",
+    "homepage": "https://github.com/montweel/agent-gateway-sdk",
+    "repository": "https://github.com/montweel/agent-gateway-sdk"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "agent-gateway-sdk@2.4.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.montweel/agent-gateway-sdk",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Optional agk_ agent key or mws_ workspace key identifying this MCP client.",
+          "isSecret": true,
+          "name": "MONT_AGENT_KEY"
+        },
+        {
+          "description": "Optional Pro / Agency license key. Community features work without it.",
+          "isSecret": true,
+          "name": "MONT_LICENSE_KEY"
+        },
+        {
+          "description": "Optional policy mode: enforce (default) or monitor. Monitor is a dry run: default-deny and rule blocks are bypassed and only logged.",
+          "name": "MONT_MODE"
+        }
+      ],
+      "identifier": "agent-gateway-sdk",
+      "packageArguments": [
+        {
+          "description": "Run Mont as a stdio MCP proxy in front of another MCP server.",
+          "type": "positional",
+          "value": "mcp-stdio"
+        },
+        {
+          "description": "Absolute folder for rules.json, config.json and the SQLite audit log (share it between sessions).",
+          "name": "--data-dir",
+          "type": "named",
+          "valueHint": "/Users/you/.mont"
+        },
+        {
+          "description": "Separator: everything after it is the MCP server command Mont wraps.",
+          "type": "positional",
+          "value": "--"
+        },
+        {
+          "description": "The wrapped MCP server command and its arguments, e.g. npx -y @modelcontextprotocol/server-filesystem /data",
+          "isRepeated": true,
+          "isRequired": true,
+          "type": "positional",
+          "valueHint": "upstream_mcp_command"
+        }
+      ],
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "2.4.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "52e7d9edf0",
+    "published_at": "2026-12-27T11:37:25.004494Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.montweel/agent-gateway-sdk",
+    "server_version": "2.4.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-27T11:37:25.004494Z"
+  },
+  "title": "Mont Agent Gateway",
+  "type": "mcp_server",
+  "version": "2.4.1"
+}

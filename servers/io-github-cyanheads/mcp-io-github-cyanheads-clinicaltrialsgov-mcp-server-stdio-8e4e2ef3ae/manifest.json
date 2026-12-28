@@ -1,0 +1,85 @@
+{
+  "description": "Search ClinicalTrials.gov: find studies, retrieve results, match patients to candidate trials.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:49:34+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-cyanheads-clinicaltrialsgov-mcp-server.stdio.8e4e2ef3ae",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/cyanheads/clinicaltrialsgov-mcp-server",
+    "homepage": "https://github.com/cyanheads/clinicaltrialsgov-mcp-server",
+    "repository": "https://github.com/cyanheads/clinicaltrialsgov-mcp-server"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "clinicaltrialsgov-mcp-server@2.12.3"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.cyanheads/clinicaltrialsgov-mcp-server",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "https://clinicaltrials.gov/api/v2",
+          "description": "ClinicalTrials.gov API base URL.",
+          "format": "string",
+          "name": "CT_API_BASE_URL"
+        },
+        {
+          "default": "30000",
+          "description": "Timeout in milliseconds for each attempt at a ClinicalTrials.gov request; a positive integer. An attempt ends sooner when its tool call or resource read runs out of its 50-second budget, which covers every request, retry, and wait the call makes.",
+          "format": "string",
+          "name": "CT_REQUEST_TIMEOUT_MS"
+        },
+        {
+          "default": "1000",
+          "description": "Most studies one clinicaltrials_search_studies page returns; an integer of at least 1, values above 1000 clamp to 1000. Some fields lists take a fixed lower cap.",
+          "format": "string",
+          "name": "CT_MAX_PAGE_SIZE"
+        },
+        {
+          "default": "true",
+          "description": "Per-unit age bounds on clinicaltrials_find_eligible: true accepts age up to 120 years in its ageUnit (1440 months, 6171 weeks, 43200 days); false bounds it at 120 in every unit.",
+          "format": "string",
+          "name": "CT_UNIT_AGE_BOUNDS"
+        },
+        {
+          "default": "info",
+          "description": "Sets the minimum log level for output (e.g., 'debug', 'info', 'warn').",
+          "format": "string",
+          "name": "MCP_LOG_LEVEL"
+        }
+      ],
+      "identifier": "clinicaltrialsgov-mcp-server",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "2.12.3"
+    }
+  ],
+  "provenance": {
+    "identity_key": "8e4e2ef3ae",
+    "published_at": "2026-12-26T07:47:31.968737Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.cyanheads/clinicaltrialsgov-mcp-server",
+    "server_version": "2.12.3",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-26T07:47:31.968737Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "2.12.3"
+}

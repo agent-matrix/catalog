@@ -1,0 +1,124 @@
+{
+  "description": "Stock analysis MCP server with market data, technical indicators, and AI research tools.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:51:22+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-wshobson-maverick-mcp.stdio.d756a208bc",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/wshobson/maverick-mcp",
+    "homepage": "https://github.com/wshobson/maverick-mcp",
+    "repository": "https://github.com/wshobson/maverick-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Keeps the database and cache when the container is replaced.",
+            "name": "--mount",
+            "type": "named",
+            "value": "type=volume,source=maverick-data,target=/data"
+          },
+          "ghcr.io/wshobson/maverick-mcp:1.2.3"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.wshobson/maverick-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Optional database URL. Defaults to SQLite at sqlite:////data/maverick.db, inside the maverick-data volume. PostgreSQL is also supported.",
+          "name": "DATABASE_URL"
+        },
+        {
+          "description": "Optional Redis host for enhanced caching performance. Defaults to in-memory caching if not provided.",
+          "name": "REDIS_HOST"
+        },
+        {
+          "description": "Optional Redis port (default: 6379)",
+          "name": "REDIS_PORT"
+        },
+        {
+          "description": "Optional LLM provider for the research extra (e.g. anthropic, openai, openai_compatible). Required only to enable research agent tools; bring your own API key.",
+          "name": "LLM_PROVIDER"
+        },
+        {
+          "description": "Optional API key for the configured LLM_PROVIDER. Required only when LLM_PROVIDER is set.",
+          "isSecret": true,
+          "name": "LLM_API_KEY"
+        },
+        {
+          "description": "Optional model name for the configured LLM_PROVIDER. Required only when LLM_PROVIDER is set.",
+          "name": "LLM_MODEL"
+        },
+        {
+          "description": "Optional base URL override, required when LLM_PROVIDER=openai_compatible.",
+          "name": "LLM_BASE_URL"
+        },
+        {
+          "description": "Optional sampling temperature for the configured LLM_PROVIDER. Defaults to 0.0.",
+          "name": "LLM_TEMPERATURE"
+        },
+        {
+          "description": "Optional API key for Exa web search (research extra). Get at https://exa.ai",
+          "isSecret": true,
+          "name": "EXA_API_KEY"
+        },
+        {
+          "description": "Optional research search backend: exa (default) or searxng.",
+          "name": "RESEARCH_SEARCH_BACKEND"
+        },
+        {
+          "description": "Optional base URL of a self-hosted SearXNG instance with the JSON format enabled; used when RESEARCH_SEARCH_BACKEND=searxng.",
+          "name": "SEARXNG_BASE_URL"
+        }
+      ],
+      "identifier": "ghcr.io/wshobson/maverick-mcp:1.2.3",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "maverick-mcp"
+        },
+        {
+          "name": "--transport",
+          "type": "named",
+          "value": "stdio"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Keeps the database and cache when the container is replaced.",
+          "name": "--mount",
+          "type": "named",
+          "value": "type=volume,source=maverick-data,target=/data"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "d756a208bc",
+    "published_at": "2026-12-22T21:40:23.501157Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.wshobson/maverick-mcp",
+    "server_version": "1.2.3",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-22T21:40:23.501157Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "1.2.3"
+}

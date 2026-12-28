@@ -1,0 +1,74 @@
+{
+  "description": "Local MCP firewall (proxy): wraps any MCP server, YAML deny>ask>allow, fail-closed, audit.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:48:48+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-MmUu001-agentguard.stdio.593c6ff3e6",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/MmUu001/agentguard",
+    "homepage": "https://github.com/MmUu001/agentguard",
+    "repository": "https://github.com/MmUu001/agentguard"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@leeruu/agentguard@0.2.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.MmUu001/agentguard",
+  "packages": [
+    {
+      "identifier": "@leeruu/agentguard",
+      "packageArguments": [
+        {
+          "description": "YAML policy file. When omitted, AgentGuard denies every tool call (fail-closed).",
+          "format": "filepath",
+          "name": "--policy",
+          "placeholder": "~/.agentguard/policy.yaml",
+          "type": "named"
+        },
+        {
+          "type": "positional",
+          "value": "--"
+        },
+        {
+          "description": "The MCP server command AgentGuard should wrap and guard.",
+          "isRepeated": true,
+          "isRequired": true,
+          "placeholder": "npx -y @modelcontextprotocol/server-filesystem /projects",
+          "type": "positional",
+          "valueHint": "upstream_mcp_command"
+        }
+      ],
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.2.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "593c6ff3e6",
+    "published_at": "2026-12-25T06:02:57.241015Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.MmUu001/agentguard",
+    "server_version": "0.2.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-25T06:02:57.241015Z"
+  },
+  "title": "AgentGuard",
+  "type": "mcp_server",
+  "version": "0.2.1"
+}

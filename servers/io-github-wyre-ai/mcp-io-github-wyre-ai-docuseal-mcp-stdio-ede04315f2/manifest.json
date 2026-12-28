@@ -1,0 +1,93 @@
+{
+  "description": "MCP sidecar for the DocuSeal REST API (submissions, submitters, templates) via X-Auth-Token.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:49:07+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-WYRE-AI-docuseal-mcp.stdio.ede04315f2",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/WYRE-AI/docuseal-mcp",
+    "homepage": "https://github.com/WYRE-AI/docuseal-mcp",
+    "repository": "https://github.com/WYRE-AI/docuseal-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/wyre-ai/docuseal-mcp:v1.0.3"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.WYRE-AI/docuseal-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "DocuSeal API key. Sent upstream as X-Auth-Token.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "DOCUSEAL_API_KEY"
+        },
+        {
+          "default": "https://api.docuseal.com",
+          "description": "DocuSeal HTTPS base URL: https://api.docuseal.com (default), https://api.docuseal.eu, or a self-hosted origin that resolves only to public addresses.",
+          "format": "string",
+          "name": "DOCUSEAL_BASE_URL"
+        },
+        {
+          "default": "read,write,admin",
+          "description": "Comma-separated tool tiers: read, write, admin. Default read,write,admin. X-Conduit-Tool-Tiers can only narrow this set.",
+          "format": "string",
+          "name": "DOCUSEAL_TOOL_TIERS"
+        },
+        {
+          "default": "stdio",
+          "description": "Set to 'stdio' for local CLI use; the image defaults to 'http' for gateway hosting.",
+          "format": "string",
+          "isRequired": true,
+          "name": "MCP_TRANSPORT",
+          "value": "stdio"
+        },
+        {
+          "default": "env",
+          "description": "Credential source: 'env' reads DOCUSEAL_* credentials locally; 'gateway' expects X-Docuseal-* headers from the WYRE MCP Gateway.",
+          "format": "string",
+          "isRequired": true,
+          "name": "AUTH_MODE",
+          "value": "env"
+        },
+        {
+          "default": "info",
+          "description": "Log verbosity: debug, info, warn, error",
+          "format": "string",
+          "name": "LOG_LEVEL"
+        }
+      ],
+      "identifier": "ghcr.io/wyre-ai/docuseal-mcp:v1.0.3",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "ede04315f2",
+    "published_at": "2026-12-25T03:58:16.63786Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.WYRE-AI/docuseal-mcp",
+    "server_version": "1.0.3",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-25T03:58:16.63786Z"
+  },
+  "title": "DocuSeal",
+  "type": "mcp_server",
+  "version": "1.0.3"
+}

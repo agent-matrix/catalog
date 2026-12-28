@@ -1,7 +1,7 @@
 {
   "description": "Search and query the Eurostat catalogue \u2014 EU economy, demography, trade, and NUTS regional data.",
   "harvest": {
-    "last_seen_at": "2026-12-18T14:21:48+00:00",
+    "last_seen_at": "2026-12-28T09:49:35+00:00",
     "seen_in_latest_run": true
   },
   "id": "mcp.io-github-cyanheads-eurostat-mcp-server.stdio.a443504eed",
@@ -30,45 +30,10 @@
     {
       "environmentVariables": [
         {
-          "description": "Selects the HTTP transport.",
-          "format": "string",
-          "name": "MCP_TRANSPORT_TYPE",
-          "value": "http"
-        },
-        {
           "default": "true",
           "description": "Clamp positive integer preview/search/dimension limits to 500/100/1000 with a notice. False restores schemas rejecting over-cap inputs.",
           "format": "boolean",
           "name": "EUROSTAT_CLAMP_LIMITS"
-        },
-        {
-          "default": "127.0.0.1",
-          "description": "The hostname for the HTTP server.",
-          "format": "string",
-          "name": "MCP_HTTP_HOST"
-        },
-        {
-          "default": "3010",
-          "description": "The port to run the HTTP server on.",
-          "format": "string",
-          "name": "MCP_HTTP_PORT"
-        },
-        {
-          "default": "/mcp",
-          "description": "The endpoint path for the MCP server.",
-          "format": "string",
-          "name": "MCP_HTTP_ENDPOINT_PATH"
-        },
-        {
-          "description": "Public origin override for deployments behind a TLS-terminating reverse proxy (e.g. https://mcp.example.com).",
-          "format": "string",
-          "name": "MCP_PUBLIC_URL"
-        },
-        {
-          "default": "none",
-          "description": "Authentication mode to use: 'none', 'jwt', or 'oauth'.",
-          "format": "string",
-          "name": "MCP_AUTH_MODE"
         },
         {
           "default": "info",
@@ -153,8 +118,7 @@
       "registryType": "npm",
       "runtimeHint": "npx",
       "transport": {
-        "type": "streamable-http",
-        "url": "http://localhost:3010/mcp"
+        "type": "stdio"
       },
       "version": "0.11.3"
     }

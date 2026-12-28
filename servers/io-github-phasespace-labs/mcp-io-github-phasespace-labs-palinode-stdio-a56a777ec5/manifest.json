@@ -1,7 +1,7 @@
 {
   "description": "Git-versioned markdown memory for AI agents: save, search, compact, lint, and audit.",
   "harvest": {
-    "last_seen_at": "2026-12-18T14:23:19+00:00",
+    "last_seen_at": "2026-12-28T09:50:36+00:00",
     "seen_in_latest_run": true
   },
   "id": "mcp.io-github-phasespace-labs-palinode.stdio.a56a777ec5",
@@ -30,23 +30,13 @@
     {
       "environmentVariables": [
         {
-          "description": "Path to the markdown-memory directory",
+          "description": "Path to the markdown-memory directory (e.g. ~/.palinode). Created if missing.",
           "isRequired": true,
           "name": "PALINODE_DIR"
         },
         {
           "default": "127.0.0.1",
-          "description": "Bind host for the MCP HTTP server. Defaults to loopback; set to 0.0.0.0 only with intentional network exposure (paired with PALINODE_API_BIND_INTENT=public on the back-end).",
-          "name": "PALINODE_MCP_HTTP_HOST"
-        },
-        {
-          "default": "6341",
-          "description": "Port for the MCP HTTP server",
-          "name": "PALINODE_MCP_HTTP_PORT"
-        },
-        {
-          "default": "127.0.0.1",
-          "description": "Host where the back-end palinode-api is reachable",
+          "description": "Host where the back-end palinode-api process is reachable",
           "name": "PALINODE_API_HOST"
         },
         {
@@ -55,12 +45,12 @@
           "name": "PALINODE_API_PORT"
         },
         {
-          "description": "Bearer token enforced by palinode-api. Required when binding non-loopback. Generate with: python -c 'import secrets; print(secrets.token_urlsafe(32))'.",
+          "description": "Optional bearer token enforced on every palinode-api request other than /health. Required when PALINODE_API_BIND_INTENT=public. Generate with: python -c 'import secrets; print(secrets.token_urlsafe(32))'.",
           "isSecret": true,
           "name": "PALINODE_API_TOKEN"
         },
         {
-          "description": "Path to a file containing the bearer token (alternative to PALINODE_API_TOKEN)",
+          "description": "Path to a file containing the bearer token (alternative to PALINODE_API_TOKEN; for docker-secrets style deployments)",
           "isSecret": true,
           "name": "PALINODE_API_TOKEN_FILE"
         }
@@ -74,18 +64,17 @@
           "value": "palinode"
         },
         {
-          "description": "Console script for the long-running streamable-HTTP MCP server",
+          "description": "Console script for the stdio MCP server",
           "type": "positional",
-          "value": "palinode-mcp-sse",
-          "valueHint": "streamable-http entry point"
+          "value": "palinode-mcp",
+          "valueHint": "stdio entry point"
         }
       ],
       "registryBaseUrl": "https://pypi.org",
       "registryType": "pypi",
       "runtimeHint": "uvx",
       "transport": {
-        "type": "streamable-http",
-        "url": "http://127.0.0.1:6341/mcp/"
+        "type": "stdio"
       },
       "version": "0.12.0"
     }

@@ -1,7 +1,7 @@
 {
   "description": "MCP server for Oracle, MSSQL, PostgreSQL, MySQL, SQLite, MongoDB, and Qdrant vector search access.",
   "harvest": {
-    "last_seen_at": "2026-12-18T14:23:19+00:00",
+    "last_seen_at": "2026-12-28T09:50:36+00:00",
     "seen_in_latest_run": true
   },
   "id": "mcp.io-github-phatngoit-mcp-db-connect.stdio.b19ab94279",
@@ -39,22 +39,21 @@
       "packageArguments": [
         {
           "type": "positional",
-          "value": "serve-http"
+          "value": "start"
         },
         {
-          "default": "127.0.0.1",
-          "name": "--host",
+          "description": "Project directory used for config and .env discovery.",
+          "name": "--project",
           "type": "named"
         },
         {
-          "default": "3000",
-          "format": "number",
-          "name": "--port",
+          "description": "Path to YAML config file. Defaults to project mcp-db.local.yml or mcp-db.yml.",
+          "name": "--config",
           "type": "named"
         },
         {
-          "default": "/mcp",
-          "name": "--path",
+          "description": "Path to .env file.",
+          "name": "--env",
           "type": "named"
         }
       ],
@@ -62,8 +61,7 @@
       "registryType": "npm",
       "runtimeHint": "npx",
       "transport": {
-        "type": "streamable-http",
-        "url": "http://127.0.0.1:3000/mcp"
+        "type": "stdio"
       },
       "version": "0.1.21"
     }

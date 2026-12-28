@@ -1,0 +1,86 @@
+{
+  "description": "Find secrets your AI coding agent wrote into your repo's config files.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:48:14+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.dev-wuga-agentscan.stdio.1a2b6f80d3",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/blagawuga/agentscan",
+    "homepage": "https://github.com/blagawuga/agentscan",
+    "repository": "https://github.com/blagawuga/agentscan"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Repository to scan, mounted into the container",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={repo_path},dst=/scan",
+            "variables": {
+              "repo_path": {
+                "description": "Absolute path of the repository to scan",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/blagawuga/agentscan:0.2.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "dev.wuga/agentscan",
+  "packages": [
+    {
+      "identifier": "ghcr.io/blagawuga/agentscan:0.2.0",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Repository to scan, mounted into the container",
+          "isRequired": true,
+          "name": "--mount",
+          "type": "named",
+          "value": "type=bind,src={repo_path},dst=/scan",
+          "variables": {
+            "repo_path": {
+              "description": "Absolute path of the repository to scan",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "1a2b6f80d3",
+    "published_at": "2026-12-22T16:58:46.385064Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "dev.wuga/agentscan",
+    "server_version": "0.2.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-22T16:58:46.385064Z"
+  },
+  "title": "agentscan \u2014 find secrets your AI coding agent left in your repo",
+  "type": "mcp_server",
+  "version": "0.2.0"
+}

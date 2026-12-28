@@ -1,0 +1,94 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/cybrsoldier/quantum-check:0.14.1"
+      }
+    }
+  ],
+  "description": "Finds cryptography in your code that quantum computers could break. Runs on your computer.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:49:40+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/cybrsoldier/quantum-check",
+  "id": "tool.io-github-cybrsoldier-quantum-check.15b83cad89",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/cybrsoldier/quantum-check",
+    "homepage": "https://github.com/cybrsoldier/quantum-check",
+    "repository": "https://github.com/cybrsoldier/quantum-check"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Finds cryptography in your code that quantum computers could break. Runs on your computer.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.cybrsoldier/quantum-check",
+      "request_type": "POST",
+      "url": "https://github.com/cybrsoldier/quantum-check"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "name": "--network",
+            "type": "named",
+            "value": "none"
+          },
+          {
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={folder},dst=/src,readonly",
+            "variables": {
+              "folder": {
+                "description": "The folder with your code. It can only be read.",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/cybrsoldier/quantum-check:0.14.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.cybrsoldier/quantum-check",
+  "provenance": {
+    "identity_key": "95e94b70ae",
+    "promoted_from": "mcp.io-github-cybrsoldier-quantum-check.stdio.95e94b70ae",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.cybrsoldier/quantum-check",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-cybrsoldier-quantum-check.stdio.95e94b70ae",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/cybrsoldier/quantum-check",
+  "summary": "Finds cryptography in your code that quantum computers could break. Runs on your computer.",
+  "tags": [
+    "break",
+    "check",
+    "code",
+    "computers",
+    "could",
+    "cryptography",
+    "finds",
+    "quantum"
+  ],
+  "title": "Quantum Check",
+  "type": "tool",
+  "version": "0.14.1"
+}

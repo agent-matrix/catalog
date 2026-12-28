@@ -1,0 +1,94 @@
+{
+  "description": "Get US wholesale electricity prices, demand, forecasts, and generation by fuel.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:49:39+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-cyanheads-us-grid-mcp-server.stdio.ea99c06a65",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/cyanheads/us-grid-mcp-server",
+    "homepage": "https://github.com/cyanheads/us-grid-mcp-server",
+    "repository": "https://github.com/cyanheads/us-grid-mcp-server"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@cyanheads/us-grid-mcp-server@0.1.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.cyanheads/us-grid-mcp-server",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Free key from https://www.eia.gov/opendata/register.php. Adds the most recent hours, about the last two days, of demand and generation for areas without a public operator feed. Everything older works without it.",
+          "format": "string",
+          "isSecret": true,
+          "name": "EIA_API_KEY"
+        },
+        {
+          "description": "Your own PJM Data Miner 2 key. Turns on PJM prices. PJM limits non-members to internal use and bars republishing, so leave it unset on a server other people use.",
+          "format": "string",
+          "isSecret": true,
+          "name": "PJM_API_KEY"
+        },
+        {
+          "description": "Comma-separated operators to switch off: CAISO, ERCOT, MISO, NYISO, ISO-NE, SPP, PJM. Their demand and generation then come from EIA.",
+          "format": "string",
+          "name": "USGRID_DISABLED_MARKETS"
+        },
+        {
+          "default": "false",
+          "description": "true registers usgrid_dataframe_drop. Default false.",
+          "format": "boolean",
+          "name": "USGRID_DATAFRAME_DROP_ENABLED"
+        },
+        {
+          "choices": [
+            "duckdb",
+            "none"
+          ],
+          "default": "duckdb",
+          "description": "Framework setting; this server defaults it to duckdb. none turns staging off.",
+          "format": "string",
+          "name": "CANVAS_PROVIDER_TYPE"
+        },
+        {
+          "default": "info",
+          "description": "Sets the minimum log level for output (e.g., 'debug', 'info', 'warn').",
+          "format": "string",
+          "name": "MCP_LOG_LEVEL"
+        }
+      ],
+      "identifier": "@cyanheads/us-grid-mcp-server",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "ea99c06a65",
+    "published_at": "2026-12-24T13:05:05.36987Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.cyanheads/us-grid-mcp-server",
+    "server_version": "0.1.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-24T13:05:05.36987Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "0.1.1"
+}

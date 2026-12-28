@@ -1,0 +1,109 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/ptalati015/no2sql:1.2.0"
+      }
+    }
+  ],
+  "description": "No2SQL MCP server for inferring SQL schema and ER diagrams from MongoDB databases.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:48:56+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/Ptalati015/No2SQL",
+  "id": "tool.io-github-ptalati015-no2sql.ca54545985",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/Ptalati015/No2SQL",
+    "homepage": "https://github.com/Ptalati015/No2SQL",
+    "repository": "https://github.com/Ptalati015/No2SQL"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "No2SQL MCP server for inferring SQL schema and ER diagrams from MongoDB databases.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.Ptalati015/no2sql",
+      "request_type": "POST",
+      "url": "https://github.com/Ptalati015/No2SQL"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Keep stdin open: the MCP client talks to the server over stdin and stdout.",
+            "name": "-i",
+            "type": "named"
+          },
+          {
+            "description": "Remove the container when the client disconnects.",
+            "name": "--rm",
+            "type": "named"
+          },
+          {
+            "description": "The image defaults to HTTP mode; this runs it as a stdio server.",
+            "name": "-e",
+            "type": "named",
+            "value": "NO2SQL_TRANSPORT=stdio"
+          },
+          {
+            "description": "Passes NO2SQL_MONGO from the client's environment into the container without putting it on the command line.",
+            "name": "-e",
+            "type": "named",
+            "value": "NO2SQL_MONGO"
+          },
+          {
+            "description": "Passes NO2SQL_ALLOWED_DATABASES into the container when it is set.",
+            "name": "-e",
+            "type": "named",
+            "value": "NO2SQL_ALLOWED_DATABASES"
+          },
+          {
+            "description": "Passes NO2SQL_BLOCK_SYSTEM_DATABASES into the container when it is set.",
+            "name": "-e",
+            "type": "named",
+            "value": "NO2SQL_BLOCK_SYSTEM_DATABASES"
+          },
+          "ghcr.io/ptalati015/no2sql:1.2.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Ptalati015/no2sql",
+  "provenance": {
+    "identity_key": "523b6a43f0",
+    "promoted_from": "mcp.io-github-Ptalati015-no2sql.stdio.523b6a43f0",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Ptalati015/no2sql",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-Ptalati015-no2sql.stdio.523b6a43f0",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/Ptalati015/No2SQL",
+  "summary": "No2SQL MCP server for inferring SQL schema and ER diagrams from MongoDB databases.",
+  "tags": [
+    "databases",
+    "diagrams",
+    "inferring",
+    "mongodb",
+    "no2sql",
+    "schema"
+  ],
+  "title": "No2sql",
+  "type": "tool",
+  "version": "1.2.0"
+}

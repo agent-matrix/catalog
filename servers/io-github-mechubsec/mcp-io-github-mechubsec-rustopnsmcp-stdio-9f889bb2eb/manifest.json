@@ -1,0 +1,133 @@
+{
+  "description": "OPNsense MCP server: scoped tools, audited change sets with two-person approval. Rust.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:50:20+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-mechubsec-rustopnsmcp.stdio.9f889bb2eb",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/mechubsec/rustopnsmcp",
+    "homepage": "https://github.com/mechubsec/rustopnsmcp",
+    "repository": "https://github.com/mechubsec/rustopnsmcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "isRequired": true,
+            "type": "positional",
+            "value": "--rm"
+          },
+          {
+            "isRequired": true,
+            "type": "positional",
+            "value": "-i"
+          },
+          {
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{config_dir}:/etc/rustopnsmcp:ro",
+            "variables": {
+              "config_dir": {
+                "description": "Absolute host directory with devices.json and the API key and secret files it names (owned by UID 65532, mode 0600); paths in devices.json must be the in-container ones, e.g. /etc/rustopnsmcp/fw1.key",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{state_dir}:/var/lib/rustopnsmcp",
+            "variables": {
+              "state_dir": {
+                "description": "Absolute host directory for persistent state (change sets, device leases, audit HMAC key); must be writable by UID 65532",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/mechubsec/rustopnsmcp:1.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.mechubsec/rustopnsmcp",
+  "packages": [
+    {
+      "identifier": "ghcr.io/mechubsec/rustopnsmcp:1.1.0",
+      "packageArguments": [
+        {
+          "isRequired": true,
+          "name": "--transport",
+          "type": "named",
+          "value": "stdio"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "isRequired": true,
+          "type": "positional",
+          "value": "--rm"
+        },
+        {
+          "isRequired": true,
+          "type": "positional",
+          "value": "-i"
+        },
+        {
+          "isRequired": true,
+          "name": "-v",
+          "type": "named",
+          "value": "{config_dir}:/etc/rustopnsmcp:ro",
+          "variables": {
+            "config_dir": {
+              "description": "Absolute host directory with devices.json and the API key and secret files it names (owned by UID 65532, mode 0600); paths in devices.json must be the in-container ones, e.g. /etc/rustopnsmcp/fw1.key",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        },
+        {
+          "isRequired": true,
+          "name": "-v",
+          "type": "named",
+          "value": "{state_dir}:/var/lib/rustopnsmcp",
+          "variables": {
+            "state_dir": {
+              "description": "Absolute host directory for persistent state (change sets, device leases, audit HMAC key); must be writable by UID 65532",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "9f889bb2eb",
+    "published_at": "2026-12-25T18:42:28.398091Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.mechubsec/rustopnsmcp",
+    "server_version": "1.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-25T18:42:28.398091Z"
+  },
+  "title": "rustopnsmcp",
+  "type": "mcp_server",
+  "version": "1.1.0"
+}

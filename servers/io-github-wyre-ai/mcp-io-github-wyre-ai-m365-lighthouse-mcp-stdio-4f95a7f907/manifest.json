@@ -1,0 +1,87 @@
+{
+  "description": "Read-only MCP server for Microsoft 365 Lighthouse (Graph beta managedTenants).",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:49:07+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-WYRE-AI-m365-lighthouse-mcp.stdio.4f95a7f907",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/WYRE-AI/m365-lighthouse-mcp",
+    "homepage": "https://github.com/WYRE-AI/m365-lighthouse-mcp",
+    "repository": "https://github.com/WYRE-AI/m365-lighthouse-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/wyre-ai/m365-lighthouse-mcp:v1.0.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.WYRE-AI/m365-lighthouse-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Microsoft Graph delegated access token for the MSP managing tenant (ManagedTenants.Read.All). Short-lived; not refreshed.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "M365_LIGHTHOUSE_ACCESS_TOKEN"
+        },
+        {
+          "default": "read,admin",
+          "description": "Comma-separated tool tiers: read, admin. Default read,admin. X-Conduit-Tool-Tiers can only narrow this set.",
+          "format": "string",
+          "name": "M365_LIGHTHOUSE_TOOL_TIERS"
+        },
+        {
+          "default": "stdio",
+          "description": "Set to 'stdio' for local CLI use; the image defaults to 'http' for gateway hosting.",
+          "format": "string",
+          "isRequired": true,
+          "name": "MCP_TRANSPORT",
+          "value": "stdio"
+        },
+        {
+          "default": "env",
+          "description": "Credential source: 'env' reads M365_LIGHTHOUSE_ACCESS_TOKEN locally; 'gateway' expects X-M365-Lighthouse-Access-Token from the WYRE MCP Gateway.",
+          "format": "string",
+          "isRequired": true,
+          "name": "AUTH_MODE",
+          "value": "env"
+        },
+        {
+          "default": "info",
+          "description": "Log verbosity: debug, info, warn, error",
+          "format": "string",
+          "name": "LOG_LEVEL"
+        }
+      ],
+      "identifier": "ghcr.io/wyre-ai/m365-lighthouse-mcp:v1.0.2",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "4f95a7f907",
+    "published_at": "2026-12-25T03:59:08.136089Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.WYRE-AI/m365-lighthouse-mcp",
+    "server_version": "1.0.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-25T03:59:08.136089Z"
+  },
+  "title": "Microsoft 365 Lighthouse",
+  "type": "mcp_server",
+  "version": "1.0.2"
+}

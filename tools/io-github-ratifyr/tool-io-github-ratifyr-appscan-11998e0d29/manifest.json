@@ -1,0 +1,93 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/ratifyr/appscan:v1.1.1"
+      }
+    }
+  ],
+  "description": "Checks your running web app: open routes, OWASP ZAP, Lighthouse and phone-screen layout.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:50:53+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/ratifyr/images",
+  "id": "tool.io-github-ratifyr-appscan.11998e0d29",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/ratifyr/images",
+    "homepage": "https://github.com/ratifyr/images",
+    "repository": "https://github.com/ratifyr/images"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Checks your running web app: open routes, OWASP ZAP, Lighthouse and phone-screen layout.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.ratifyr/appscan",
+      "request_type": "POST",
+      "url": "https://github.com/ratifyr/images"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "How appscan reaches your app. host on Linux: the app is at http://localhost:<port>. bridge with Docker Desktop (Windows, macOS): the app is at http://host.docker.internal:<port>.",
+            "name": "--network",
+            "type": "named",
+            "value": "{network}",
+            "variables": {
+              "network": {
+                "choices": [
+                  "bridge",
+                  "host"
+                ],
+                "default": "bridge",
+                "description": "host on Linux, bridge with Docker Desktop",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/ratifyr/appscan:v1.1.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.ratifyr/appscan",
+  "provenance": {
+    "identity_key": "21b2486a31",
+    "promoted_from": "mcp.io-github-ratifyr-appscan.stdio.21b2486a31",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.ratifyr/appscan",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-ratifyr-appscan.stdio.21b2486a31",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/ratifyr/images",
+  "summary": "Checks your running web app: open routes, OWASP ZAP, Lighthouse and phone-screen layout.",
+  "tags": [
+    "appscan",
+    "checks",
+    "lighthouse",
+    "owasp",
+    "phone",
+    "routes",
+    "running"
+  ],
+  "title": "ratifyr appscan",
+  "type": "tool",
+  "version": "1.1.1"
+}

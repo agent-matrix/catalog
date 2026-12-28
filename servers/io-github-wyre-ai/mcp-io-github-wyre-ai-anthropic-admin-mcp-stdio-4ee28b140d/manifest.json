@@ -1,0 +1,83 @@
+{
+  "description": "Read-only MCP server for the Anthropic Admin API: members, workspaces, key metadata, usage/cost.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:49:07+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-WYRE-AI-anthropic-admin-mcp.stdio.4ee28b140d",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/WYRE-AI/anthropic-admin-mcp",
+    "homepage": "https://github.com/WYRE-AI/anthropic-admin-mcp",
+    "repository": "https://github.com/WYRE-AI/anthropic-admin-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/wyre-ai/anthropic-admin-mcp:v1.0.4"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.WYRE-AI/anthropic-admin-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Anthropic Admin API key (starts with sk-ant-admin; Claude Console > Settings > Admin keys). Standard API keys are rejected.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "ANTHROPIC_ADMIN_KEY"
+        },
+        {
+          "default": "read",
+          "description": "Comma-separated tool tiers. Every tool is read-only, so the only valid value is read (the default). The X-Conduit-Tool-Tiers request header can only narrow this set.",
+          "format": "string",
+          "name": "ANTHROPIC_ADMIN_TOOL_TIERS"
+        },
+        {
+          "default": "stdio",
+          "description": "Set to 'stdio' for local CLI use; the image defaults to 'http' for gateway hosting.",
+          "format": "string",
+          "name": "MCP_TRANSPORT"
+        },
+        {
+          "default": "env",
+          "description": "Credential source: 'env' reads ANTHROPIC_ADMIN_KEY locally; 'gateway' expects the X-Anthropic-Admin-Key header from the WYRE MCP Gateway and never reads env.",
+          "format": "string",
+          "name": "AUTH_MODE"
+        },
+        {
+          "default": "info",
+          "description": "Log verbosity: debug, info, warn, error",
+          "format": "string",
+          "name": "LOG_LEVEL"
+        }
+      ],
+      "identifier": "ghcr.io/wyre-ai/anthropic-admin-mcp:v1.0.4",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "4ee28b140d",
+    "published_at": "2026-12-24T16:56:58.985774Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.WYRE-AI/anthropic-admin-mcp",
+    "server_version": "1.0.4",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-24T16:56:58.985774Z"
+  },
+  "title": "Anthropic Admin",
+  "type": "mcp_server",
+  "version": "1.0.4"
+}

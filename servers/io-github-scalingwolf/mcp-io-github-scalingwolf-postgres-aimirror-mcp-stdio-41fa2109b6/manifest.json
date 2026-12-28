@@ -1,0 +1,122 @@
+{
+  "description": "Watch AI agents work in your PostgreSQL or Supabase database, live in 3D. Read-only by default.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:50:59+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-scalingwolf-postgres-aimirror-mcp.stdio.41fa2109b6",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/scalingwolf/postgres-aimirror-mcp",
+    "homepage": "https://github.com/scalingwolf/postgres-aimirror-mcp",
+    "repository": "https://github.com/scalingwolf/postgres-aimirror-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/scalingwolf/postgres-aimirror-mcp:4.0.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.scalingwolf/postgres-aimirror-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "PostgreSQL connection string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "DATABASE_URL"
+        },
+        {
+          "choices": [
+            "false",
+            "approve",
+            "true"
+          ],
+          "default": "false",
+          "description": "false: read-only. approve: a person confirms every change. true: all write tools",
+          "name": "ALLOW_WRITE"
+        },
+        {
+          "default": "30000",
+          "description": "Per-statement timeout in milliseconds",
+          "format": "number",
+          "name": "STATEMENT_TIMEOUT_MS"
+        },
+        {
+          "default": "false",
+          "description": "Set to true to hide emails, phones, cards, Aadhaar, PAN and GSTIN in results",
+          "format": "boolean",
+          "name": "MASK_PII"
+        },
+        {
+          "description": "Block queries whose estimated planner cost is above this number",
+          "format": "number",
+          "name": "MAX_QUERY_COST"
+        },
+        {
+          "description": "\"stderr\" or a file path: records every tool call",
+          "name": "AUDIT_LOG"
+        },
+        {
+          "description": "Most rows a query returns",
+          "format": "number",
+          "name": "MAX_ROWS"
+        },
+        {
+          "description": "Most tool calls per minute",
+          "format": "number",
+          "name": "RATE_LIMIT_PER_MINUTE"
+        },
+        {
+          "description": "Refuse all calls after this time, e.g. 2027-01-31T18:00:00Z",
+          "format": "string",
+          "name": "ACCESS_EXPIRES_AT"
+        },
+        {
+          "default": "false",
+          "description": "Set to true to watch the agent live in 3D",
+          "format": "boolean",
+          "name": "MIRROR"
+        },
+        {
+          "description": "Key for opening the mirror",
+          "isSecret": true,
+          "name": "MIRROR_KEY"
+        }
+      ],
+      "identifier": "ghcr.io/scalingwolf/postgres-aimirror-mcp:4.0.0",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "--stdio"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "41fa2109b6",
+    "published_at": "2026-12-23T22:14:58.363647Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.scalingwolf/postgres-aimirror-mcp",
+    "server_version": "4.0.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-23T22:14:58.363647Z"
+  },
+  "title": "Postgres AI Mirror MCP",
+  "type": "mcp_server",
+  "version": "4.0.0"
+}

@@ -1,7 +1,7 @@
 {
   "description": "Local design canvas and MCP server where humans and AI agents draw, lint, and export UI together.",
   "harvest": {
-    "last_seen_at": "2026-12-18T14:23:17+00:00",
+    "last_seen_at": "2026-12-28T09:50:35+00:00",
     "seen_in_latest_run": true
   },
   "id": "mcp.io-github-paprikaoss-paprika.stdio.a061f326ee",
@@ -19,6 +19,12 @@
         "cmd": [
           "docker",
           {
+            "description": "Bind the canvas and MCP server to host loopback port 4777",
+            "name": "-p",
+            "type": "named",
+            "value": "127.0.0.1:4777:4777"
+          },
+          {
             "description": "Persist workspaces in a Docker volume",
             "name": "-v",
             "type": "named",
@@ -34,22 +40,22 @@
   "name": "io.github.paprikaoss/paprika",
   "packages": [
     {
-      "identifier": "ghcr.io/paprikaoss/paprika:1.8.0",
-      "packageArguments": [
+      "environmentVariables": [
         {
-          "description": "Run Paprika as a stdio MCP server",
-          "type": "positional",
-          "value": "mcp",
-          "valueHint": "subcommand"
-        },
-        {
-          "description": "Disable the embedded HTTP canvas listener when running over stdio",
-          "name": "--no-ui",
-          "type": "named"
+          "description": "Optional bearer token required on /mcp, /api, /ws, and the web app",
+          "isSecret": true,
+          "name": "PAPRIKA_TOKEN"
         }
       ],
+      "identifier": "ghcr.io/paprikaoss/paprika:1.8.0",
       "registryType": "oci",
       "runtimeArguments": [
+        {
+          "description": "Bind the canvas and MCP server to host loopback port 4777",
+          "name": "-p",
+          "type": "named",
+          "value": "127.0.0.1:4777:4777"
+        },
         {
           "description": "Persist workspaces in a Docker volume",
           "name": "-v",
@@ -59,7 +65,8 @@
       ],
       "runtimeHint": "docker",
       "transport": {
-        "type": "stdio"
+        "type": "streamable-http",
+        "url": "http://127.0.0.1:4777/mcp"
       }
     }
   ],

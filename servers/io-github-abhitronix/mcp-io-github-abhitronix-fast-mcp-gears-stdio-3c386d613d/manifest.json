@@ -1,0 +1,124 @@
+{
+  "description": "Video tools for AI agents: watch, edit, package and stream video. Fast, local, no cloud.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:49:10+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-abhiTronix-fast-mcp-gears.stdio.3c386d613d",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/abhiTronix/fast-mcp-gears",
+    "homepage": "https://github.com/abhiTronix/fast-mcp-gears",
+    "repository": "https://github.com/abhiTronix/fast-mcp-gears"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "name": "--init",
+            "type": "named"
+          },
+          {
+            "description": "Media folder, read-only",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={media},dst=/media,readonly",
+            "variables": {
+              "media": {
+                "description": "Folder the server may read media from",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "description": "Output folder",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={output},dst=/output",
+            "variables": {
+              "output": {
+                "description": "Existing folder for the results",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/abhitronix/fast-mcp-gears:0.2.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.abhiTronix/fast-mcp-gears",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "inspect,frames,edit",
+          "description": "Tool groups to turn on, separated by commas: inspect, frames, edit, live, serve, network",
+          "name": "FMM_TOOLSETS"
+        }
+      ],
+      "identifier": "ghcr.io/abhitronix/fast-mcp-gears:0.2.2",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "name": "--init",
+          "type": "named"
+        },
+        {
+          "description": "Media folder, read-only",
+          "isRequired": true,
+          "name": "--mount",
+          "type": "named",
+          "value": "type=bind,src={media},dst=/media,readonly",
+          "variables": {
+            "media": {
+              "description": "Folder the server may read media from",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        },
+        {
+          "description": "Output folder",
+          "isRequired": true,
+          "name": "--mount",
+          "type": "named",
+          "value": "type=bind,src={output},dst=/output",
+          "variables": {
+            "output": {
+              "description": "Existing folder for the results",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "3c386d613d",
+    "published_at": "2026-12-27T12:01:50.544346Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.abhiTronix/fast-mcp-gears",
+    "server_version": "0.2.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-27T12:01:50.544346Z"
+  },
+  "title": "Fast MCP Gears",
+  "type": "mcp_server",
+  "version": "0.2.2"
+}

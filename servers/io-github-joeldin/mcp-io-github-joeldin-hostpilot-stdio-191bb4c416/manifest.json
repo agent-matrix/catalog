@@ -1,0 +1,170 @@
+{
+  "description": "Inspect Linux and Windows servers over SSH: health, logs, services, updates, backups. Writes opt-in.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:48:43+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-JoelDin-hostpilot.stdio.191bb4c416",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/JoelDin/hostpilot",
+    "homepage": "https://github.com/JoelDin/hostpilot",
+    "repository": "https://github.com/JoelDin/hostpilot"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "hostpilot config directory (hostpilot.conf, hosts.conf), mounted read-only",
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{config_dir}:/home/hostpilot/.config/hostpilot:ro",
+            "variables": {
+              "config_dir": {
+                "description": "Absolute path of your hostpilot config directory",
+                "format": "filepath",
+                "isRequired": true,
+                "placeholder": "/home/me/.config/hostpilot"
+              }
+            }
+          },
+          {
+            "description": "SSH keys and known_hosts, mounted read-only",
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{ssh_dir}:/home/hostpilot/.ssh:ro",
+            "variables": {
+              "ssh_dir": {
+                "description": "Absolute path of your ~/.ssh directory",
+                "format": "filepath",
+                "isRequired": true,
+                "placeholder": "/home/me/.ssh"
+              }
+            }
+          },
+          {
+            "description": "Data directory: run logs, audit log and backups (writable)",
+            "name": "-v",
+            "type": "named",
+            "value": "{data_dir}:/home/hostpilot/.local/share/hostpilot",
+            "variables": {
+              "data_dir": {
+                "description": "Absolute path of the hostpilot data directory",
+                "format": "filepath",
+                "placeholder": "/home/me/.local/share/hostpilot"
+              }
+            }
+          },
+          "ghcr.io/joeldin/hostpilot-mcp:1.2.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.JoelDin/hostpilot",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "all",
+          "description": "Target expression of the hosts the server may see at all (e.g. 'all', 'web01,db01', 'tag:prod')",
+          "name": "HOSTPILOT_MCP_TARGETS"
+        },
+        {
+          "choices": [
+            "0",
+            "1"
+          ],
+          "default": "0",
+          "description": "Set to 1 to register the state-changing tools (services, updates, reboot, backups). Off by default.",
+          "format": "boolean",
+          "name": "HOSTPILOT_MCP_ALLOW_WRITE"
+        },
+        {
+          "description": "Target expression of the hosts the write tools may touch (defaults to HOSTPILOT_MCP_TARGETS)",
+          "name": "HOSTPILOT_MCP_WRITE_TARGETS"
+        },
+        {
+          "choices": [
+            "0",
+            "1"
+          ],
+          "default": "1",
+          "description": "Set to 0 for headless clients that cannot show the confirmation dialog: writes then need only the plan + confirmation token. On by default.",
+          "format": "boolean",
+          "name": "HOSTPILOT_MCP_CONFIRM_DIALOG"
+        }
+      ],
+      "identifier": "ghcr.io/joeldin/hostpilot-mcp:1.2.0",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "hostpilot config directory (hostpilot.conf, hosts.conf), mounted read-only",
+          "isRequired": true,
+          "name": "-v",
+          "type": "named",
+          "value": "{config_dir}:/home/hostpilot/.config/hostpilot:ro",
+          "variables": {
+            "config_dir": {
+              "description": "Absolute path of your hostpilot config directory",
+              "format": "filepath",
+              "isRequired": true,
+              "placeholder": "/home/me/.config/hostpilot"
+            }
+          }
+        },
+        {
+          "description": "SSH keys and known_hosts, mounted read-only",
+          "isRequired": true,
+          "name": "-v",
+          "type": "named",
+          "value": "{ssh_dir}:/home/hostpilot/.ssh:ro",
+          "variables": {
+            "ssh_dir": {
+              "description": "Absolute path of your ~/.ssh directory",
+              "format": "filepath",
+              "isRequired": true,
+              "placeholder": "/home/me/.ssh"
+            }
+          }
+        },
+        {
+          "description": "Data directory: run logs, audit log and backups (writable)",
+          "name": "-v",
+          "type": "named",
+          "value": "{data_dir}:/home/hostpilot/.local/share/hostpilot",
+          "variables": {
+            "data_dir": {
+              "description": "Absolute path of the hostpilot data directory",
+              "format": "filepath",
+              "placeholder": "/home/me/.local/share/hostpilot"
+            }
+          }
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "191bb4c416",
+    "published_at": "2026-12-23T07:05:02.165043Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.JoelDin/hostpilot",
+    "server_version": "1.2.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-23T07:05:02.165043Z"
+  },
+  "title": "hostpilot",
+  "type": "mcp_server",
+  "version": "1.2.0"
+}

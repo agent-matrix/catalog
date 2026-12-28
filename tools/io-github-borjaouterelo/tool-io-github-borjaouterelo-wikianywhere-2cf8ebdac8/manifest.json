@@ -1,0 +1,90 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/borjaouterelo/wikianywhere:0.2.0"
+      }
+    }
+  ],
+  "description": "Your LLM wiki in Markdown, self-hosted. Claude reads and edits it from the web, phone and desktop.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:48:28+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/BorjaOuterelo/wikianywhere",
+  "id": "tool.io-github-borjaouterelo-wikianywhere.2cf8ebdac8",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/BorjaOuterelo/wikianywhere",
+    "homepage": "https://github.com/BorjaOuterelo/wikianywhere",
+    "repository": "https://github.com/BorjaOuterelo/wikianywhere"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Your LLM wiki in Markdown, self-hosted. Claude reads and edits it from the web, phone and desktop.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.BorjaOuterelo/wikianywhere",
+      "request_type": "POST",
+      "url": "https://github.com/BorjaOuterelo/wikianywhere"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "The folder that holds your wiki. Create a new wiki in it first with the init command.",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={vault},dst=/vault",
+            "variables": {
+              "vault": {
+                "description": "Full path of the vault folder. User ID 1000 must be able to write to it.",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/borjaouterelo/wikianywhere:0.2.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.BorjaOuterelo/wikianywhere",
+  "provenance": {
+    "identity_key": "7a41701705",
+    "promoted_from": "mcp.io-github-BorjaOuterelo-wikianywhere.stdio.7a41701705",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.BorjaOuterelo/wikianywhere",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-BorjaOuterelo-wikianywhere.stdio.7a41701705",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/BorjaOuterelo/wikianywhere",
+  "summary": "Your LLM wiki in Markdown, self-hosted. Claude reads and edits it from the web, phone and desktop.",
+  "tags": [
+    "claude",
+    "hosted",
+    "markdown",
+    "reads",
+    "self",
+    "wiki",
+    "wikianywhere"
+  ],
+  "title": "wikianywhere",
+  "type": "tool",
+  "version": "0.2.0"
+}

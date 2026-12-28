@@ -1,0 +1,121 @@
+{
+  "description": "Search arXiv, fetch paper metadata, and read full-text content.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:49:34+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-cyanheads-arxiv-mcp-server.stdio.a45af6a4bd",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/cyanheads/arxiv-mcp-server",
+    "homepage": "https://github.com/cyanheads/arxiv-mcp-server",
+    "repository": "https://github.com/cyanheads/arxiv-mcp-server"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@cyanheads/arxiv-mcp-server@1.9.4"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.cyanheads/arxiv-mcp-server",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "https://export.arxiv.org/api",
+          "description": "arXiv API base URL.",
+          "format": "string",
+          "name": "ARXIV_API_BASE_URL"
+        },
+        {
+          "default": "3000",
+          "description": "Minimum delay between arXiv API requests (ms).",
+          "format": "string",
+          "name": "ARXIV_REQUEST_DELAY_MS"
+        },
+        {
+          "default": "30000",
+          "description": "Timeout for paper body fetches \u2014 HTML renders and PDF downloads (ms).",
+          "format": "string",
+          "name": "ARXIV_CONTENT_TIMEOUT_MS"
+        },
+        {
+          "default": "15000",
+          "description": "Timeout for API search/metadata requests (ms).",
+          "format": "string",
+          "name": "ARXIV_API_TIMEOUT_MS"
+        },
+        {
+          "default": "50000",
+          "description": "Time budget for one arxiv_read_paper call or one arxiv_get_metadata call with include_versions \u2014 the metadata lookup, every request and retry after it, and PDF text extraction (ms).",
+          "format": "string",
+          "name": "ARXIV_READ_TIMEOUT_MS"
+        },
+        {
+          "default": "true",
+          "description": "Fold category codes written in another case to their taxonomy spelling. Set false to treat them as written.",
+          "format": "boolean",
+          "name": "ARXIV_NORMALIZE_CATEGORY_CASE"
+        },
+        {
+          "default": "true",
+          "description": "Accept arXiv DOIs and ar5iv URLs as paper IDs. Set false to reject them as invalid IDs.",
+          "format": "boolean",
+          "name": "ARXIV_ACCEPT_DOI_AND_AR5IV_IDS"
+        },
+        {
+          "default": "true",
+          "description": "Serve a max_results above the page cap (500) at the cap and take up to 1000 paper_ids, looking up the first 100. Set false to reject a max_results above 500 and a paper_ids list over 100.",
+          "format": "boolean",
+          "name": "ARXIV_CLAMP_LIMITS"
+        },
+        {
+          "default": "true",
+          "description": "Let arxiv_search_papers run on its filters alone, with no query. Set false to require a query.",
+          "format": "boolean",
+          "name": "ARXIV_OPTIONAL_QUERY"
+        },
+        {
+          "default": "true",
+          "description": "Use the default for an empty sort_by or sort_order. Set false to reject empty strings.",
+          "format": "boolean",
+          "name": "ARXIV_ACCEPT_BLANK_SORT"
+        },
+        {
+          "default": "info",
+          "description": "Sets the minimum log level for output (e.g., 'debug', 'info', 'warn').",
+          "format": "string",
+          "name": "MCP_LOG_LEVEL"
+        }
+      ],
+      "identifier": "@cyanheads/arxiv-mcp-server",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.9.4"
+    }
+  ],
+  "provenance": {
+    "identity_key": "a45af6a4bd",
+    "published_at": "2026-12-23T07:34:25.984967Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.cyanheads/arxiv-mcp-server",
+    "server_version": "1.9.4",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-23T07:34:25.984967Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "1.9.4"
+}

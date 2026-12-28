@@ -1,0 +1,100 @@
+{
+  "description": "Local read-only SQLite finance register, portfolio backtester & US retirement tax MCP server.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:49:47+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-ebenezermoneyllc-ebenezer.stdio.a95045599a",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/ebenezermoneyllc/ebenezer",
+    "homepage": "https://github.com/ebenezermoneyllc/ebenezer",
+    "repository": "https://github.com/ebenezermoneyllc/ebenezer"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Mount the local SQLite household data volume at /data.",
+            "name": "-v",
+            "type": "named",
+            "value": "ebenezer_data:/data"
+          },
+          "ghcr.io/ebenezermoneyllc/ebenezer:0.12.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.ebenezermoneyllc/ebenezer",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "/data",
+          "description": "Directory storing local SQLite household files (defaults to /data in Docker).",
+          "name": "EBENEZER_DATA_DIR"
+        },
+        {
+          "default": "0",
+          "description": "Set to 1 to disable all outbound Yahoo Finance quote requests.",
+          "name": "EBENEZER_OFFLINE_MARKET_DATA"
+        }
+      ],
+      "identifier": "ghcr.io/ebenezermoneyllc/ebenezer:0.12.0",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "python"
+        },
+        {
+          "type": "positional",
+          "value": "-m"
+        },
+        {
+          "type": "positional",
+          "value": "ebenezer"
+        },
+        {
+          "type": "positional",
+          "value": "--mcp"
+        },
+        {
+          "description": "Mask payees, memos, CapEx notes, person names, and 4+ digit account numbers.",
+          "name": "--mcp-redact-details",
+          "type": "named"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Mount the local SQLite household data volume at /data.",
+          "name": "-v",
+          "type": "named",
+          "value": "ebenezer_data:/data"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "a95045599a",
+    "published_at": "2026-12-28T01:51:32.844045Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.ebenezermoneyllc/ebenezer",
+    "server_version": "0.12.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-28T01:51:32.844045Z"
+  },
+  "title": "Ebenezer Money",
+  "type": "mcp_server",
+  "version": "0.12.0"
+}

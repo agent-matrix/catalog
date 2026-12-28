@@ -1,0 +1,125 @@
+{
+  "description": "Get US wholesale electricity prices, demand, and generation by fuel from grid operators and EIA.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:49:39+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-cyanheads-us-grid-mcp-server.stdio.a364e8f04c",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/cyanheads/us-grid-mcp-server",
+    "homepage": "https://github.com/cyanheads/us-grid-mcp-server",
+    "repository": "https://github.com/cyanheads/us-grid-mcp-server"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@cyanheads/us-grid-mcp-server@0.2.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.cyanheads/us-grid-mcp-server",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Free key from https://www.eia.gov/opendata/register.php. Adds the most recent hours, about the last two days, of demand and generation for areas without a public operator feed. Everything older works without it.",
+          "format": "string",
+          "isSecret": true,
+          "name": "EIA_API_KEY"
+        },
+        {
+          "description": "Your own PJM Data Miner 2 key. Turns on PJM prices. PJM limits non-members to internal use and bars republishing, so leave it unset on a server other people use.",
+          "format": "string",
+          "isSecret": true,
+          "name": "PJM_API_KEY"
+        },
+        {
+          "description": "Comma-separated operators to switch off: CAISO, ERCOT, MISO, NYISO, ISO-NE, SPP, PJM. Their demand and generation then come from EIA.",
+          "format": "string",
+          "name": "USGRID_DISABLED_MARKETS"
+        },
+        {
+          "default": "false",
+          "description": "true registers usgrid_dataframe_drop. Default false.",
+          "format": "boolean",
+          "name": "USGRID_DATAFRAME_DROP_ENABLED"
+        },
+        {
+          "choices": [
+            "duckdb",
+            "none"
+          ],
+          "default": "duckdb",
+          "description": "Table engine behind stage: duckdb (the default), or none to turn off staged tables and the usgrid_dataframe_* tools.",
+          "format": "string",
+          "name": "CANVAS_PROVIDER_TYPE"
+        },
+        {
+          "description": "Selects the HTTP transport.",
+          "format": "string",
+          "name": "MCP_TRANSPORT_TYPE",
+          "value": "http"
+        },
+        {
+          "default": "127.0.0.1",
+          "description": "The hostname for the HTTP server.",
+          "format": "string",
+          "name": "MCP_HTTP_HOST"
+        },
+        {
+          "default": "3010",
+          "description": "The port to run the HTTP server on.",
+          "format": "string",
+          "name": "MCP_HTTP_PORT"
+        },
+        {
+          "default": "/mcp",
+          "description": "The endpoint path for the MCP server.",
+          "format": "string",
+          "name": "MCP_HTTP_ENDPOINT_PATH"
+        },
+        {
+          "default": "none",
+          "description": "Authentication mode to use: 'none', 'jwt', or 'oauth'.",
+          "format": "string",
+          "name": "MCP_AUTH_MODE"
+        },
+        {
+          "default": "info",
+          "description": "Sets the minimum log level for output (e.g., 'debug', 'info', 'warn').",
+          "format": "string",
+          "name": "MCP_LOG_LEVEL"
+        }
+      ],
+      "identifier": "@cyanheads/us-grid-mcp-server",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:3010/mcp"
+      },
+      "version": "0.2.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "a364e8f04c",
+    "published_at": "2026-12-24T22:06:27.186152Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.cyanheads/us-grid-mcp-server",
+    "server_version": "0.2.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-24T22:06:27.186152Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "0.2.0"
+}

@@ -1,0 +1,109 @@
+{
+  "description": "Self-hosted OAuth bridge for Infomaniak kSuite Mail, Calendar, Contacts, kChat and kDrive.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:51:22+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-xdubois-infomaniak-mcp-bridge.stdio.011bfe5a98",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/xdubois/infomaniak-mcp-bridge",
+    "homepage": "https://github.com/xdubois/infomaniak-mcp-bridge",
+    "repository": "https://github.com/xdubois/infomaniak-mcp-bridge"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "type": "positional",
+            "value": "--init"
+          },
+          {
+            "name": "--publish",
+            "type": "named",
+            "value": "127.0.0.1:3000:3000"
+          },
+          {
+            "name": "--volume",
+            "type": "named",
+            "value": "infomaniak-mcp-bridge-local:/data"
+          },
+          "ghcr.io/xdubois/infomaniak-mcp-bridge@sha256:1c070aad1eee9dada3824de130be3b8fdb1d35d3a6f3bbdeebfd99e7ae789902"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.xdubois/infomaniak-mcp-bridge",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "name": "PUBLIC_URL",
+          "value": "http://localhost:3000"
+        },
+        {
+          "name": "TRUST_PROXY",
+          "value": "false"
+        },
+        {
+          "description": "Infomaniak OAuth app ID. Register http://localhost:3000/auth/infomaniak/callback first.",
+          "isRequired": true,
+          "name": "INFOMANIAK_CLIENT_ID"
+        },
+        {
+          "description": "Client secret from the same Infomaniak OAuth application.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "INFOMANIAK_CLIENT_SECRET"
+        },
+        {
+          "description": "Generate once with openssl rand -base64 32. Reuse this key with the same data volume.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "BRIDGE_ENCRYPTION_KEY"
+        }
+      ],
+      "identifier": "ghcr.io/xdubois/infomaniak-mcp-bridge@sha256:1c070aad1eee9dada3824de130be3b8fdb1d35d3a6f3bbdeebfd99e7ae789902",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "type": "positional",
+          "value": "--init"
+        },
+        {
+          "name": "--publish",
+          "type": "named",
+          "value": "127.0.0.1:3000:3000"
+        },
+        {
+          "name": "--volume",
+          "type": "named",
+          "value": "infomaniak-mcp-bridge-local:/data"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:3000/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "011bfe5a98",
+    "published_at": "2026-12-26T13:36:23.084619Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.xdubois/infomaniak-mcp-bridge",
+    "server_version": "0.2.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-26T13:36:23.084619Z"
+  },
+  "title": "Infomaniak MCP Bridge (Unofficial)",
+  "type": "mcp_server",
+  "version": "0.2.1"
+}

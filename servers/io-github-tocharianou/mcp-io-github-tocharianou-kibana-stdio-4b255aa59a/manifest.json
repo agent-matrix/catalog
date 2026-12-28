@@ -1,7 +1,7 @@
 {
   "description": "Kibana MCP Server with dynamic API discovery and comprehensive Elastic Stack integration",
   "harvest": {
-    "last_seen_at": "2026-12-18T14:21:01+00:00",
+    "last_seen_at": "2026-12-28T09:49:04+00:00",
     "seen_in_latest_run": true
   },
   "id": "mcp.io-github-TocharianOU-kibana.stdio.4b255aa59a",
@@ -30,24 +30,7 @@
     {
       "environmentVariables": [
         {
-          "choices": [
-            "stdio",
-            "http"
-          ],
-          "default": "http",
-          "description": "Transport mode selection",
-          "format": "string",
-          "isRequired": true,
-          "name": "MCP_TRANSPORT"
-        },
-        {
-          "default": "3000",
-          "description": "HTTP server port",
-          "format": "number",
-          "name": "MCP_HTTP_PORT"
-        },
-        {
-          "description": "Your Kibana instance URL",
+          "description": "Your Kibana instance URL (e.g., http://localhost:5601)",
           "format": "string",
           "isRequired": true,
           "name": "KIBANA_URL"
@@ -59,12 +42,12 @@
           "name": "KIBANA_API_KEY"
         },
         {
-          "description": "Kibana username",
+          "description": "Kibana username for basic authentication",
           "format": "string",
           "name": "KIBANA_USERNAME"
         },
         {
-          "description": "Kibana password",
+          "description": "Kibana password for basic authentication",
           "format": "string",
           "isSecret": true,
           "name": "KIBANA_PASSWORD"
@@ -74,8 +57,7 @@
       "registryBaseUrl": "https://registry.npmjs.org",
       "registryType": "npm",
       "transport": {
-        "type": "streamable-http",
-        "url": "http://localhost:{MCP_HTTP_PORT}/mcp"
+        "type": "stdio"
       },
       "version": "0.10.0"
     }

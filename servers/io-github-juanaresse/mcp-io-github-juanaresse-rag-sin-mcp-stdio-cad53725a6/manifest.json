@@ -1,0 +1,92 @@
+{
+  "description": "Verifiable Spanish RAG over Santa Fe public regulations with cited passages.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:48:44+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-JuanAresse-rag-sin-mcp.stdio.cad53725a6",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/JuanAresse/rag-sin",
+    "homepage": "https://github.com/JuanAresse/rag-sin",
+    "repository": "https://github.com/JuanAresse/rag-sin"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "rag-sin-mcp==0.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.JuanAresse/rag-sin-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Qdrant endpoint with the rag-sin index (for example http://127.0.0.1:6333).",
+          "name": "SIN_QDRANT_URL"
+        },
+        {
+          "description": "Local Qdrant storage path when no Qdrant URL is used.",
+          "name": "SIN_QDRANT_PATH"
+        },
+        {
+          "description": "Optional API key for a remote Qdrant instance.",
+          "isSecret": true,
+          "name": "SIN_QDRANT_API_KEY"
+        },
+        {
+          "description": "Qdrant alias or collection of the versioned rag-sin index (default sin_judicial_activo).",
+          "name": "SIN_INDEX_ALIAS"
+        },
+        {
+          "description": "0 forces lexical search; 1 requires the dense collection; unset auto-detects fastembed and the dense revision.",
+          "name": "SIN_HYBRID_SEARCH"
+        },
+        {
+          "description": "Generation provider for responder_con_citas: opencode_go, deepseek or fake (deterministic, no key).",
+          "name": "SIN_PROVIDER"
+        },
+        {
+          "description": "OpenCode Go API key when SIN_PROVIDER is opencode_go.",
+          "isSecret": true,
+          "name": "OPENCODE_API_KEY"
+        },
+        {
+          "description": "DeepSeek API key when SIN_PROVIDER is deepseek.",
+          "isSecret": true,
+          "name": "DEEPSEEK_API_KEY"
+        },
+        {
+          "description": "Generation model for responder_con_citas (default deepseek-v4.1-flash on OpenCode Go or fake).",
+          "name": "SIN_GENERATION_MODEL"
+        }
+      ],
+      "identifier": "rag-sin-mcp",
+      "registryType": "pypi",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "cad53725a6",
+    "published_at": "2026-12-22T18:52:44.680773Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.JuanAresse/rag-sin-mcp",
+    "server_version": "0.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-22T18:52:44.680773Z"
+  },
+  "title": "Santa Fe Regulatory RAG",
+  "type": "mcp_server",
+  "version": "0.1.0"
+}

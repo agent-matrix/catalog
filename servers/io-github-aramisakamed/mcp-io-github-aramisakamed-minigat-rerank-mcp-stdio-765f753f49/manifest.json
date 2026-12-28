@@ -1,0 +1,88 @@
+{
+  "description": "1.12 MB ONNX graph-aware RAG & agent-memory MCP server with abstention gate (CPU, zero PyTorch).",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:49:16+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-aramisakamed-minigat-rerank-mcp.stdio.765f753f49",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/aramisakamed/minigat-rerank",
+    "homepage": "https://github.com/aramisakamed/minigat-rerank",
+    "repository": "https://github.com/aramisakamed/minigat-rerank"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          {
+            "name": "--from",
+            "type": "named",
+            "value": "minigat-rerank[mcp]"
+          },
+          "minigat-rerank==0.1.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.aramisakamed/minigat-rerank-mcp",
+  "packages": [
+    {
+      "identifier": "minigat-rerank",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "minigat-rerank-mcp"
+        },
+        {
+          "default": "./.minigat/graph.sqlite",
+          "description": "Path to single-file SQLite WAL knowledge graph database",
+          "isRequired": true,
+          "name": "--db",
+          "type": "named"
+        },
+        {
+          "description": "Path to local ONNX bundle directory (or downloaded Hugging Face bundle)",
+          "isRequired": true,
+          "name": "--model-bundle",
+          "type": "named"
+        },
+        {
+          "description": "Allowlisted workspace directory for safe code/SQL/SBOM/docs indexing",
+          "name": "--workspace",
+          "type": "named"
+        }
+      ],
+      "registryType": "pypi",
+      "runtimeArguments": [
+        {
+          "name": "--from",
+          "type": "named",
+          "value": "minigat-rerank[mcp]"
+        }
+      ],
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.2"
+    }
+  ],
+  "provenance": {
+    "identity_key": "765f753f49",
+    "published_at": "2026-12-23T02:29:24.068287Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.aramisakamed/minigat-rerank-mcp",
+    "server_version": "0.1.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-23T02:29:24.068287Z"
+  },
+  "title": "MiniGAT-Rerank MCP",
+  "type": "mcp_server",
+  "version": "0.1.2"
+}

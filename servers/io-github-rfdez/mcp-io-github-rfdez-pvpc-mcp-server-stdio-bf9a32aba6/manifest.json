@@ -1,7 +1,7 @@
 {
   "description": "Retrieve daily PVPC electricity tariffs for 2.0 TD consumers, published by Red El\u00e9ctrica.",
   "harvest": {
-    "last_seen_at": "2026-12-18T14:23:48+00:00",
+    "last_seen_at": "2026-12-28T09:50:54+00:00",
     "seen_in_latest_run": true
   },
   "id": "mcp.io-github-rfdez-pvpc-mcp-server.stdio.bf9a32aba6",
@@ -31,15 +31,16 @@
       "identifier": "@rfdez/pvpc-mcp-server",
       "packageArguments": [
         {
-          "description": "Use HTTP transport type for MCP server",
+          "description": "Use stdio transport type for MCP server",
           "name": "--transport",
           "type": "named",
-          "value": "http"
+          "value": "stdio"
         },
         {
-          "default": "8080",
-          "description": "Port for HTTP transport",
-          "name": "--port",
+          "description": "ESIOS API key for authentication",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "--api-key",
           "type": "named"
         }
       ],
@@ -47,16 +48,7 @@
       "registryType": "npm",
       "runtimeHint": "npx",
       "transport": {
-        "headers": [
-          {
-            "description": "ESIOS API key for authentication",
-            "isRequired": true,
-            "isSecret": true,
-            "name": "X-API-Key"
-          }
-        ],
-        "type": "streamable-http",
-        "url": "http://127.0.0.1:8080/mcp"
+        "type": "stdio"
       },
       "version": "3.2.3"
     }

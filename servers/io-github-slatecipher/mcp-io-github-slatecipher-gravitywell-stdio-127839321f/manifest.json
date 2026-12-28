@@ -1,0 +1,93 @@
+{
+  "description": "Third-party Pi-hole v6 server: see why a site is blocked and check health. Read-only by default.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:51:03+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-slatecipher-gravitywell.stdio.127839321f",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/slatecipher/gravitywell",
+    "homepage": "https://github.com/slatecipher/gravitywell",
+    "repository": "https://github.com/slatecipher/gravitywell"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "gravitywell-mcp==0.12.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.slatecipher/gravitywell",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "The Pi-hole's URL",
+          "isRequired": true,
+          "name": "PIHOLE_URL",
+          "placeholder": "http://pi.hole"
+        },
+        {
+          "description": "An application password, from Settings \u203a Web interface / API in the Pi-hole's web interface",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "PIHOLE_PASSWORD"
+        },
+        {
+          "choices": [
+            "read",
+            "write",
+            "destructive"
+          ],
+          "default": "read",
+          "description": "What the tools may do: read changes nothing, write also adds, destructive allows everything",
+          "name": "GRAVITYWELL_ACCESS"
+        },
+        {
+          "description": "For https:// with the Pi-hole's own certificate: the pin `gravitywell trust` prints",
+          "name": "PIHOLE_KEY_PIN"
+        },
+        {
+          "description": "A second Pi-hole's URL, if you run two",
+          "name": "PIHOLE_SECONDARY_URL"
+        },
+        {
+          "description": "The second Pi-hole's application password",
+          "isSecret": true,
+          "name": "PIHOLE_SECONDARY_PASSWORD"
+        },
+        {
+          "description": "The second Pi-hole's key pin, for https:// with its own certificate",
+          "name": "PIHOLE_SECONDARY_KEY_PIN"
+        }
+      ],
+      "identifier": "gravitywell-mcp",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.12.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "127839321f",
+    "published_at": "2026-12-25T16:43:18.752847Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.slatecipher/gravitywell",
+    "server_version": "0.12.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-25T16:43:18.752847Z"
+  },
+  "title": "gravitywell for Pi-hole",
+  "type": "mcp_server",
+  "version": "0.12.0"
+}

@@ -1,0 +1,82 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "docker.io/avnersib/mcp-gateway:6.0"
+      }
+    }
+  ],
+  "description": "Self-hosted gateway for MCP servers: sign-in, access per group, data-loss prevention and audit.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:47:11+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "tool.co-mcp-gateway-gateway.1a0be97cfc",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {},
+  "mcp_registration": {
+    "tool": {
+      "description": "Self-hosted gateway for MCP servers: sign-in, access per group, data-loss prevention and audit.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "co.mcp-gateway/gateway",
+      "request_type": "POST",
+      "url": "mcp+stdio://oci/docker.io/avnersib/mcp-gateway:6.0"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Publish the gateway on this machine only; put a TLS proxy in front to share it",
+            "name": "-p",
+            "type": "named",
+            "value": "127.0.0.1:8120:8120"
+          },
+          {
+            "description": "Keep the credential key and package caches",
+            "name": "-v",
+            "type": "named",
+            "value": "mcpgw-data:/app/data"
+          },
+          "docker.io/avnersib/mcp-gateway:6.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "co.mcp-gateway/gateway",
+  "provenance": {
+    "identity_key": "ed0ce7996d",
+    "promoted_from": "mcp.co-mcp-gateway-gateway.stdio.ed0ce7996d",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "co.mcp-gateway/gateway",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.co-mcp-gateway-gateway.stdio.ed0ce7996d",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "summary": "Self-hosted gateway for MCP servers: sign-in, access per group, data-loss prevention and audit.",
+  "tags": [
+    "access",
+    "gateway",
+    "group",
+    "hosted",
+    "self",
+    "servers",
+    "sign"
+  ],
+  "title": "Lian MCP Gateway",
+  "type": "tool",
+  "version": "6.0.0"
+}

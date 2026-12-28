@@ -1,0 +1,96 @@
+{
+  "description": "Read BAS/1C catalogs, documents, registers and metadata. Read-only by default.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:50:12+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-kzavrazhnyi-mcbp-ai.stdio.65c89139fc",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/kzavrazhnyi/mcbp-mcp-server",
+    "homepage": "https://github.com/kzavrazhnyi/mcbp-mcp-server",
+    "repository": "https://github.com/kzavrazhnyi/mcbp-mcp-server"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "mcbp==0.2.9"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.kzavrazhnyi/mcbp-ai",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Base URL of the BAS publication, up to the service name: http(s)://<host>/<base>/hs/mcbp_ai (without the /ai/v1 suffix \u2014 the client appends it)",
+          "format": "string",
+          "isRequired": true,
+          "name": "ONEC_BASE_URL"
+        },
+        {
+          "description": "HTTP Basic user of the BAS publication",
+          "format": "string",
+          "isRequired": true,
+          "name": "ONEC_USER"
+        },
+        {
+          "description": "Password of the BAS user. May be an empty string (some demo bases have no password), but the variable itself must be set",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "ONEC_PASSWORD"
+        },
+        {
+          "default": "30",
+          "description": "HTTP request timeout in seconds",
+          "format": "number",
+          "name": "ONEC_TIMEOUT"
+        },
+        {
+          "default": "10",
+          "description": "Maximum number of pooled HTTP connections",
+          "format": "number",
+          "name": "ONEC_POOL_MAX"
+        },
+        {
+          "default": "1",
+          "description": "Verify the TLS certificate; set to 0 for self-signed intranet publications",
+          "format": "string",
+          "name": "ONEC_VERIFY_SSL"
+        },
+        {
+          "default": "0",
+          "description": "Set to 1 to also register the write tools (write_object, patch_object, set_register_record, save_context, set_function_status, upsert_function, upsert_idea, upsert_task_status, upsert_function_task, upsert_project, upsert_bug, set_bug_status). Off by default \u2014 the server is read-only unless this is enabled",
+          "format": "string",
+          "name": "MCP_ALLOW_WRITE"
+        }
+      ],
+      "identifier": "mcbp",
+      "registryType": "pypi",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.2.9"
+    }
+  ],
+  "provenance": {
+    "identity_key": "65c89139fc",
+    "published_at": "2026-12-22T16:36:01.916922Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.kzavrazhnyi/mcbp-ai",
+    "server_version": "0.2.9",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-22T16:36:01.916922Z"
+  },
+  "title": "BAS / 1C (MCBP+)",
+  "type": "mcp_server",
+  "version": "0.2.9"
+}

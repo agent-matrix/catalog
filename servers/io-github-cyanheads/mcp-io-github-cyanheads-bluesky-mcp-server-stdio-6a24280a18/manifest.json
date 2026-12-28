@@ -1,7 +1,7 @@
 {
   "description": "Search posts, profiles, feeds, threads, and trending topics on Bluesky.",
   "harvest": {
-    "last_seen_at": "2026-12-18T14:21:45+00:00",
+    "last_seen_at": "2026-12-28T09:49:34+00:00",
     "seen_in_latest_run": true
   },
   "id": "mcp.io-github-cyanheads-bluesky-mcp-server.stdio.6a24280a18",
@@ -30,12 +30,6 @@
     {
       "environmentVariables": [
         {
-          "description": "Selects the HTTP transport.",
-          "format": "string",
-          "name": "MCP_TRANSPORT_TYPE",
-          "value": "http"
-        },
-        {
           "description": "Handle, DID, or email of the Bluesky account post search runs as. Optional: without it and BLUESKY_APP_PASSWORD, bsky_search_posts is not offered, since Bluesky refuses search without a signed-in account. Use a dedicated account \u2014 search leaves out posts from accounts in a block relationship with it.",
           "format": "string",
           "name": "BLUESKY_IDENTIFIER"
@@ -45,30 +39,6 @@
           "format": "string",
           "isSecret": true,
           "name": "BLUESKY_APP_PASSWORD"
-        },
-        {
-          "default": "127.0.0.1",
-          "description": "The hostname for the HTTP server.",
-          "format": "string",
-          "name": "MCP_HTTP_HOST"
-        },
-        {
-          "default": "3010",
-          "description": "The port to run the HTTP server on.",
-          "format": "string",
-          "name": "MCP_HTTP_PORT"
-        },
-        {
-          "default": "/mcp",
-          "description": "The endpoint path for the MCP server.",
-          "format": "string",
-          "name": "MCP_HTTP_ENDPOINT_PATH"
-        },
-        {
-          "default": "none",
-          "description": "Authentication mode to use: 'none', 'jwt', or 'oauth'.",
-          "format": "string",
-          "name": "MCP_AUTH_MODE"
         },
         {
           "default": "info",
@@ -82,8 +52,7 @@
       "registryType": "npm",
       "runtimeHint": "npx",
       "transport": {
-        "type": "streamable-http",
-        "url": "http://localhost:3010/mcp"
+        "type": "stdio"
       },
       "version": "0.5.2"
     }

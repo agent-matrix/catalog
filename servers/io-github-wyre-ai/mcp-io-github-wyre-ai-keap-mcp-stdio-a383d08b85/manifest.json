@@ -1,0 +1,83 @@
+{
+  "description": "Keap (Infusionsoft) CRM REST API v2: contacts, companies, opportunities, tags, tasks, and notes.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:49:07+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-WYRE-AI-keap-mcp.stdio.a383d08b85",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/WYRE-AI/keap-mcp",
+    "homepage": "https://github.com/WYRE-AI/keap-mcp",
+    "repository": "https://github.com/WYRE-AI/keap-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/wyre-ai/keap-mcp:v1.0.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.WYRE-AI/keap-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Keap Personal Access Token or Service Account Key. Sent as X-Keap-API-Key on every REST v2 request.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "KEAP_API_KEY"
+        },
+        {
+          "default": "read,write",
+          "description": "Comma-separated tool tiers: read, write, admin. Default read,write. admin must be listed explicitly. X-Conduit-Tool-Tiers can only narrow this set.",
+          "format": "string",
+          "name": "KEAP_TOOL_TIERS"
+        },
+        {
+          "default": "stdio",
+          "description": "Set to 'stdio' for local CLI use; the image defaults to 'http' for gateway hosting.",
+          "format": "string",
+          "name": "MCP_TRANSPORT"
+        },
+        {
+          "default": "env",
+          "description": "Credential source: 'env' reads KEAP_API_KEY locally; 'gateway' expects X-Keap-Api-Key from the WYRE MCP Gateway.",
+          "format": "string",
+          "name": "AUTH_MODE"
+        },
+        {
+          "default": "info",
+          "description": "Log verbosity: debug, info, warn, error",
+          "format": "string",
+          "name": "LOG_LEVEL"
+        }
+      ],
+      "identifier": "ghcr.io/wyre-ai/keap-mcp:v1.0.2",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "a383d08b85",
+    "published_at": "2026-12-24T17:04:18.647348Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.WYRE-AI/keap-mcp",
+    "server_version": "1.0.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-24T17:04:18.647348Z"
+  },
+  "title": "Keap CRM",
+  "type": "mcp_server",
+  "version": "1.0.2"
+}

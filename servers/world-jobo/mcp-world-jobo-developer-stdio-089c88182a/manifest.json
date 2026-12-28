@@ -1,7 +1,7 @@
 {
   "description": "Look up Jobo company ids, occupations and filter values while you build on the Jobo jobs API.",
   "harvest": {
-    "last_seen_at": "2026-12-18T14:25:46+00:00",
+    "last_seen_at": "2026-12-28T09:52:23+00:00",
     "seen_in_latest_run": true
   },
   "id": "mcp.world-jobo-developer.stdio.089c88182a",
@@ -26,25 +26,18 @@
     {
       "environmentVariables": [
         {
-          "description": "Your Jobo API key, from https://enterprise.jobo.world/api-keys. Needed by the three lookup tools (find_companies, find_filter_values, find_locations); the other tools work without it. Every tool is free.",
-          "format": "string",
-          "isSecret": true,
-          "name": "JOBO_API_KEY"
+          "description": "Port for the local HTTP server (default 3003).",
+          "format": "number",
+          "name": "PORT"
         }
       ],
       "identifier": "jobo-developer-mcp",
-      "packageArguments": [
-        {
-          "description": "Serve MCP over stdio and read the API key from JOBO_API_KEY (local mode).",
-          "name": "--stdio",
-          "type": "named"
-        }
-      ],
       "registryBaseUrl": "https://registry.npmjs.org",
       "registryType": "npm",
       "runtimeHint": "npx",
       "transport": {
-        "type": "stdio"
+        "type": "streamable-http",
+        "url": "http://localhost:3003/mcp"
       },
       "version": "0.4.0"
     }

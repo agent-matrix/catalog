@@ -1,0 +1,98 @@
+{
+  "description": "Local multi-account Telegram MCP with allowlists, read protection, draft defaults and audit logs.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:48:38+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-GramCrewHQ-telegram-mcp.stdio.2f06928e82",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/GramCrewHQ/telegram-mcp",
+    "homepage": "https://github.com/GramCrewHQ/telegram-mcp",
+    "repository": "https://github.com/GramCrewHQ/telegram-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "gramcrew-data:/data"
+          },
+          {
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "gramcrew-keys:/keys"
+          },
+          "ghcr.io/gramcrewhq/telegram-mcp:v0.2.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.GramCrewHQ/telegram-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Telegram app API ID from my.telegram.org. Set together with the API hash.",
+          "format": "number",
+          "isRequired": true,
+          "name": "GRAMCREW_TELEGRAM_API_ID"
+        },
+        {
+          "description": "Telegram app API hash paired with the API ID. Keep it private.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "GRAMCREW_TELEGRAM_API_HASH"
+        }
+      ],
+      "identifier": "ghcr.io/gramcrewhq/telegram-mcp:v0.2.0",
+      "packageArguments": [
+        {
+          "isRequired": true,
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "isRequired": true,
+          "name": "-v",
+          "type": "named",
+          "value": "gramcrew-data:/data"
+        },
+        {
+          "isRequired": true,
+          "name": "-v",
+          "type": "named",
+          "value": "gramcrew-keys:/keys"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "2f06928e82",
+    "published_at": "2026-12-24T08:25:06.14279Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.GramCrewHQ/telegram-mcp",
+    "server_version": "0.2.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-24T08:25:06.14279Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "0.2.0"
+}
