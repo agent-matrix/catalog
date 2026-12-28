@@ -1,0 +1,64 @@
+{
+  "description": "Built-in Admin MCP endpoint of a self-hosted Merqa store, with scoped Bearer API keys.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:47:03+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.app-merqa-admin-mcp.sse.7e3390de62",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/tabcommerce/merqa",
+    "homepage": "https://github.com/tabcommerce/merqa",
+    "repository": "https://github.com/tabcommerce/merqa"
+  },
+  "mcp_registration": {
+    "server": {
+      "transport": "SSE",
+      "url": "https://{shop_host}/mcp"
+    }
+  },
+  "name": "app.merqa/admin-mcp",
+  "provenance": {
+    "identity_key": "7e3390de62",
+    "published_at": "2026-12-23T02:15:30.749026Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "app.merqa/admin-mcp",
+    "server_version": "0.1.4",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-23T02:15:30.749026Z"
+  },
+  "remotes": [
+    {
+      "headers": [
+        {
+          "description": "Bearer <key>: a scoped integration API key (mq_api_...) created by the store owner in Admin under Settings > Integrations. Start with products.read only.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "Authorization",
+          "value": "Bearer {merqa_api_key}",
+          "variables": {
+            "merqa_api_key": {
+              "description": "Merqa integration API key starting with mq_api_",
+              "isRequired": true,
+              "isSecret": true
+            }
+          }
+        }
+      ],
+      "type": "streamable-http",
+      "url": "https://{shop_host}/mcp",
+      "variables": {
+        "shop_host": {
+          "description": "Canonical host of your Merqa shop, without scheme or path (e.g. shop.example.com). Keep a port if your shop uses one (e.g. localhost:8787).",
+          "isRequired": true,
+          "placeholder": "shop.example.com"
+        }
+      }
+    }
+  ],
+  "title": "Merqa Admin MCP Server",
+  "type": "mcp_server",
+  "version": "0.1.4"
+}

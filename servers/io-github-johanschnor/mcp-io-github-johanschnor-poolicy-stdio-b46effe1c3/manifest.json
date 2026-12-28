@@ -1,0 +1,81 @@
+{
+  "description": "Guardrail proxy for AI agents: hides personal data, enforces limits, human approval, audit log.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:50:07+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-johanschnor-poolicy.stdio.b46effe1c3",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/johanschnor/poolicy",
+    "homepage": "https://github.com/johanschnor/poolicy",
+    "repository": "https://github.com/johanschnor/poolicy"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "poolicy==0.2.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.johanschnor/poolicy",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Optional key for database encryption (needs the crypto extra).",
+          "isSecret": true,
+          "name": "POOLICY_DB_KEY"
+        },
+        {
+          "description": "Optional path to poolicy.config.json with connectors (Shopify, IMAP, SQL, e-conomic).",
+          "format": "filepath",
+          "name": "POOLICY_CONFIG"
+        }
+      ],
+      "identifier": "poolicy",
+      "packageArguments": [
+        {
+          "description": "SQLite database created with: poolicy-admin --db PATH init",
+          "format": "filepath",
+          "isRequired": true,
+          "name": "--db",
+          "type": "named",
+          "valueHint": "db_path"
+        },
+        {
+          "description": "The case the agent works on. Chosen by you, not by the agent.",
+          "isRequired": true,
+          "name": "--case",
+          "type": "named",
+          "valueHint": "case_id"
+        }
+      ],
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.2.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "b46effe1c3",
+    "published_at": "2026-12-22T09:08:27.716936Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.johanschnor/poolicy",
+    "server_version": "0.2.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-22T09:08:27.716936Z"
+  },
+  "title": "poolicy",
+  "type": "mcp_server",
+  "version": "0.2.0"
+}

@@ -1,7 +1,7 @@
 {
   "description": "Extract shoppable products from newsletter content with affiliate signals.",
   "harvest": {
-    "last_seen_at": "2026-12-18T14:24:10+00:00",
+    "last_seen_at": "2026-12-28T09:51:09+00:00",
     "seen_in_latest_run": true
   },
   "id": "mcp.io-github-teamsincetoday-newsletter-commerce-mcp.stdio.fd9cb689ac",
@@ -28,11 +28,25 @@
   "name": "io.github.teamsincetoday/newsletter-commerce-mcp",
   "packages": [
     {
+      "environmentVariables": [
+        {
+          "description": "OpenAI API key for GPT-4o-mini product extraction (required)",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "OPENAI_API_KEY"
+        },
+        {
+          "description": "Comma-separated paid API keys for unlimited calls (optional \u2014 omit for free tier: 200 calls/day)",
+          "format": "string",
+          "isSecret": true,
+          "name": "MCP_API_KEYS"
+        }
+      ],
       "identifier": "newsletter-commerce-mcp",
       "registryType": "npm",
       "transport": {
-        "type": "streamable-http",
-        "url": "https://newsletter-commerce-mcp.sincetoday.workers.dev/mcp"
+        "type": "stdio"
       },
       "version": "0.1.3"
     }

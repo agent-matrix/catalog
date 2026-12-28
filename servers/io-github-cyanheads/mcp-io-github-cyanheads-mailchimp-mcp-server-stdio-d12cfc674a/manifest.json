@@ -1,7 +1,7 @@
 {
   "description": "Mailchimp via MCP: draft, test, and send campaigns; manage audiences and subscribers; pull reports.",
   "harvest": {
-    "last_seen_at": "2026-12-18T14:21:50+00:00",
+    "last_seen_at": "2026-12-28T09:49:36+00:00",
     "seen_in_latest_run": true
   },
   "id": "mcp.io-github-cyanheads-mailchimp-mcp-server.stdio.d12cfc674a",
@@ -29,12 +29,6 @@
   "packages": [
     {
       "environmentVariables": [
-        {
-          "description": "Selects the HTTP transport.",
-          "format": "string",
-          "name": "MCP_TRANSPORT_TYPE",
-          "value": "http"
-        },
         {
           "description": "Mailchimp Marketing API key, including the '-dc' data-center suffix (e.g. 'abc...-us22'). Generate at Mailchimp \u2192 Account \u2192 Extras \u2192 API keys.",
           "format": "string",
@@ -65,28 +59,14 @@
           "name": "MAILCHIMP_CONCURRENCY_LIMIT"
         },
         {
-          "default": "127.0.0.1",
-          "description": "The hostname for the HTTP server.",
+          "description": "Absolute path to a local assets directory. When set (Node-only \u2014 Workers ignored), enables the `mailchimp_assets` tool and auto-uploads `@assets/<path>` references in campaign HTML to Mailchimp File Manager at send time. Cache at <dir>/.mailchimp-cache.json.",
           "format": "string",
-          "name": "MCP_HTTP_HOST"
+          "name": "MAILCHIMP_ASSETS_DIR"
         },
         {
-          "default": "3010",
-          "description": "The port to run the HTTP server on.",
+          "description": "Absolute path to a local templates directory. When set (Node-only), enables the `mailchimp_local_templates` tool and support for `content.localTemplate` on campaign tools. Templates are `.eta` files with optional YAML frontmatter; legacy `<name>.meta.yaml` sidecars are read when frontmatter is absent. Canonical write path on free-tier Mailchimp.",
           "format": "string",
-          "name": "MCP_HTTP_PORT"
-        },
-        {
-          "default": "/mcp",
-          "description": "The endpoint path for the MCP server.",
-          "format": "string",
-          "name": "MCP_HTTP_ENDPOINT_PATH"
-        },
-        {
-          "default": "none",
-          "description": "Authentication mode to use: 'none', 'jwt', or 'oauth'.",
-          "format": "string",
-          "name": "MCP_AUTH_MODE"
+          "name": "MAILCHIMP_TEMPLATES_DIR"
         },
         {
           "default": "info",
@@ -100,8 +80,7 @@
       "registryType": "npm",
       "runtimeHint": "npx",
       "transport": {
-        "type": "streamable-http",
-        "url": "http://localhost:3010/mcp"
+        "type": "stdio"
       },
       "version": "0.7.0"
     }

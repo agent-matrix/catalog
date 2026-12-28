@@ -1,0 +1,153 @@
+{
+  "description": "Unofficial MCP server for Adobe Live Search: search, inspect and diagnose a storefront catalog.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:50:21+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-mhidalgo-lab-livesearch-bridge.stdio.57cad92872",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/mhidalgo-lab/livesearch-bridge",
+    "homepage": "https://github.com/mhidalgo-lab/livesearch-bridge",
+    "repository": "https://github.com/mhidalgo-lab/livesearch-bridge"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "livesearch-bridge@0.10.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.mhidalgo-lab/livesearch-bridge",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "The Live Search data space (environment) id. Without it the server lists its tools, and every call says what to set.",
+          "format": "string",
+          "isRequired": true,
+          "name": "LB_ENVIRONMENT_ID"
+        },
+        {
+          "description": "The storefront API key (sent as X-Api-Key).",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "LB_API_KEY"
+        },
+        {
+          "choices": [
+            "production",
+            "sandbox"
+          ],
+          "default": "production",
+          "description": "production or sandbox. Must match the key.",
+          "format": "string",
+          "name": "LB_ENVIRONMENT"
+        },
+        {
+          "default": "base",
+          "description": "Website code.",
+          "format": "string",
+          "name": "LB_WEBSITE_CODE"
+        },
+        {
+          "default": "main_website_store",
+          "description": "Store (group) code, not the store view code.",
+          "format": "string",
+          "name": "LB_STORE_CODE"
+        },
+        {
+          "default": "default",
+          "description": "Store view code.",
+          "format": "string",
+          "name": "LB_STORE_VIEW_CODE"
+        },
+        {
+          "default": "0",
+          "description": "Customer group id. 0 is a guest (not logged in).",
+          "format": "string",
+          "name": "LB_CUSTOMER_GROUP"
+        },
+        {
+          "description": "Base URL of the storefront (https). Adds links to products, searches and categories.",
+          "format": "string",
+          "name": "LB_STOREFRONT_URL"
+        },
+        {
+          "default": "core,search,catalog,diagnostics",
+          "description": "Comma-separated tool groups. Add admin for synonyms, rules, facets and search analytics (needs the admin key pair), writes for changes a person approves.",
+          "format": "string",
+          "name": "LB_GROUPS"
+        },
+        {
+          "description": "Optional, for the admin group: the Services Connector API key. Set it together with LB_ADMIN_PRIVATE_KEY_FILE. The key pair can write and reaches every data space of its project.",
+          "format": "string",
+          "isSecret": true,
+          "name": "LB_ADMIN_API_KEY"
+        },
+        {
+          "description": "Optional: path of the Services Connector private key (PKCS#8 PEM).",
+          "format": "filepath",
+          "name": "LB_ADMIN_PRIVATE_KEY_FILE"
+        },
+        {
+          "choices": [
+            "production",
+            "sandbox"
+          ],
+          "description": "Optional: the gateway of the admin key pair, production (when not set) or sandbox. Only with the key pair.",
+          "format": "string",
+          "name": "LB_ADMIN_GATEWAY"
+        },
+        {
+          "choices": [
+            "on",
+            "off"
+          ],
+          "default": "off",
+          "description": "on lets the assistant propose changes that a person approves. Also needs writes in LB_GROUPS, LB_ADMIN_WRITES=on and the admin key pair.",
+          "format": "string",
+          "name": "LB_WRITES"
+        },
+        {
+          "choices": [
+            "on",
+            "off"
+          ],
+          "default": "off",
+          "description": "on allows writes on this store view.",
+          "format": "string",
+          "name": "LB_ADMIN_WRITES"
+        }
+      ],
+      "identifier": "livesearch-bridge",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.10.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "57cad92872",
+    "published_at": "2026-12-24T04:23:58.294824Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.mhidalgo-lab/livesearch-bridge",
+    "server_version": "0.10.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-24T04:23:58.294824Z"
+  },
+  "title": "livesearch-bridge",
+  "type": "mcp_server",
+  "version": "0.10.0"
+}

@@ -1,7 +1,7 @@
 {
   "description": "Link compounds to protein targets, rank bioactivity, and look up drug mechanisms and indications.",
   "harvest": {
-    "last_seen_at": "2026-12-18T14:21:46+00:00",
+    "last_seen_at": "2026-12-28T09:49:34+00:00",
     "seen_in_latest_run": true
   },
   "id": "mcp.io-github-cyanheads-chembl-mcp-server.stdio.5d302e50ef",
@@ -29,42 +29,6 @@
   "packages": [
     {
       "environmentVariables": [
-        {
-          "description": "Selects the HTTP transport.",
-          "format": "string",
-          "name": "MCP_TRANSPORT_TYPE",
-          "value": "http"
-        },
-        {
-          "default": "127.0.0.1",
-          "description": "The hostname for the HTTP server.",
-          "format": "string",
-          "name": "MCP_HTTP_HOST"
-        },
-        {
-          "default": "3010",
-          "description": "The port to run the HTTP server on.",
-          "format": "string",
-          "name": "MCP_HTTP_PORT"
-        },
-        {
-          "default": "/mcp",
-          "description": "The endpoint path for the MCP server.",
-          "format": "string",
-          "name": "MCP_HTTP_ENDPOINT_PATH"
-        },
-        {
-          "default": "none",
-          "description": "Authentication mode to use: 'none', 'jwt', or 'oauth'.",
-          "format": "string",
-          "name": "MCP_AUTH_MODE"
-        },
-        {
-          "default": "info",
-          "description": "Sets the minimum log level for output (e.g., 'debug', 'info', 'warn').",
-          "format": "string",
-          "name": "MCP_LOG_LEVEL"
-        },
         {
           "default": "duckdb",
           "description": "DataCanvas provider for the bioactivity spill and the chembl_dataframe_* SQL tools; DuckDB is the default. Set to 'none' to disable it: large bioactivity sets then inline a preview but never spill.",
@@ -118,6 +82,12 @@
           "description": "Set to 'true' to register the opt-in chembl_dataframe_drop tool (absent from tools/list when off).",
           "format": "string",
           "name": "CHEMBL_DATAFRAME_DROP_ENABLED"
+        },
+        {
+          "default": "info",
+          "description": "Sets the minimum log level for output (e.g., 'debug', 'info', 'warn').",
+          "format": "string",
+          "name": "MCP_LOG_LEVEL"
         }
       ],
       "identifier": "@cyanheads/chembl-mcp-server",
@@ -125,8 +95,7 @@
       "registryType": "npm",
       "runtimeHint": "npx",
       "transport": {
-        "type": "streamable-http",
-        "url": "http://localhost:3010/mcp"
+        "type": "stdio"
       },
       "version": "0.5.0"
     }

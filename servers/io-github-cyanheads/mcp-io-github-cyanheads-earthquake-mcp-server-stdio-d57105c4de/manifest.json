@@ -1,7 +1,7 @@
 {
   "description": "Search USGS and EMSC seismic data \u2014 real-time feeds, event queries, and earthquake counts.",
   "harvest": {
-    "last_seen_at": "2026-12-18T14:21:47+00:00",
+    "last_seen_at": "2026-12-28T09:49:35+00:00",
     "seen_in_latest_run": true
   },
   "id": "mcp.io-github-cyanheads-earthquake-mcp-server.stdio.d57105c4de",
@@ -30,40 +30,40 @@
     {
       "environmentVariables": [
         {
-          "default": "127.0.0.1",
-          "description": "The hostname for the HTTP server.",
-          "format": "string",
-          "name": "MCP_HTTP_HOST"
-        },
-        {
-          "description": "Selects the HTTP transport.",
-          "format": "string",
-          "name": "MCP_TRANSPORT_TYPE",
-          "value": "http"
-        },
-        {
-          "default": "3010",
-          "description": "The port to run the HTTP server on.",
-          "format": "string",
-          "name": "MCP_HTTP_PORT"
-        },
-        {
-          "default": "/mcp",
-          "description": "The endpoint path for the MCP server.",
-          "format": "string",
-          "name": "MCP_HTTP_ENDPOINT_PATH"
-        },
-        {
-          "default": "none",
-          "description": "Authentication mode to use: 'none', 'jwt', or 'oauth'.",
-          "format": "string",
-          "name": "MCP_AUTH_MODE"
-        },
-        {
           "default": "info",
           "description": "Sets the minimum log level for output (e.g., 'debug', 'info', 'warn').",
           "format": "string",
           "name": "MCP_LOG_LEVEL"
+        },
+        {
+          "default": "https://earthquake.usgs.gov",
+          "description": "USGS API base URL. Override for testing or mirroring.",
+          "format": "string",
+          "name": "USGS_BASE_URL"
+        },
+        {
+          "default": "https://www.seismicportal.eu",
+          "description": "EMSC API base URL. Override for testing or mirroring.",
+          "format": "string",
+          "name": "EMSC_BASE_URL"
+        },
+        {
+          "default": "15",
+          "description": "Events earthquake_search_events returns when a call omits limit (1-1000).",
+          "format": "string",
+          "name": "DEFAULT_LIMIT"
+        },
+        {
+          "default": "10000",
+          "description": "Per-attempt HTTP timeout in milliseconds (1000-120000). Every feed, search, count, and event call also runs under one 50-second total deadline across its requests and retries.",
+          "format": "string",
+          "name": "REQUEST_TIMEOUT_MS"
+        },
+        {
+          "default": "true",
+          "description": "Clamp a search or feed limit above 1000 to 1000 with a notice. Set false to advertise and enforce a maximum of 1000 instead.",
+          "format": "string",
+          "name": "EARTHQUAKE_CLAMP_LIMITS"
         }
       ],
       "identifier": "@cyanheads/earthquake-mcp-server",
@@ -71,8 +71,7 @@
       "registryType": "npm",
       "runtimeHint": "npx",
       "transport": {
-        "type": "streamable-http",
-        "url": "http://localhost:3010/mcp"
+        "type": "stdio"
       },
       "version": "0.5.1"
     }

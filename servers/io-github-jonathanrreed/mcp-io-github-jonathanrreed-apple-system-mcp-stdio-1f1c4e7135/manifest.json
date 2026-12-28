@@ -1,0 +1,78 @@
+{
+  "description": "Check Mac hardware and battery status, manage settings and control approved desktop apps.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:48:44+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-JonathanRReed-apple-system-mcp.stdio.1f1c4e7135",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/JonathanRReed/Apple-MCPs",
+    "homepage": "https://github.com/JonathanRReed/Apple-MCPs",
+    "repository": "https://github.com/JonathanRReed/Apple-MCPs"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "apple-system-mcp==1.4.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.JonathanRReed/apple-system-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "choices": [
+            "safe_readonly",
+            "safe_manage",
+            "full_access"
+          ],
+          "default": "safe_manage",
+          "description": "Safety mode for system operations: safe_readonly, safe_manage, or full_access.",
+          "format": "string",
+          "name": "APPLE_SYSTEM_MCP_SAFETY_MODE"
+        },
+        {
+          "description": "Comma-separated bundle IDs for app launches and GUI input. Both require full_access and confirmation for each action. Leave empty to disable both. Restricted apps stay blocked.",
+          "format": "string",
+          "name": "APPLE_SYSTEM_MCP_GUI_ALLOWED_APPS",
+          "placeholder": "com.apple.TextEdit,com.apple.Safari"
+        },
+        {
+          "description": "Absolute path to a CSV with serial_number and model columns for local device lookups. Unset disables the inventory.",
+          "format": "string",
+          "name": "APPLE_SYSTEM_MCP_DEVICE_INVENTORY",
+          "placeholder": "/Users/you/devices.csv"
+        }
+      ],
+      "identifier": "apple-system-mcp",
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.4.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "1f1c4e7135",
+    "published_at": "2026-12-24T14:47:00.620686Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.JonathanRReed/apple-system-mcp",
+    "server_version": "1.4.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-24T14:47:00.620686Z"
+  },
+  "title": "Apple System",
+  "type": "mcp_server",
+  "version": "1.4.0"
+}

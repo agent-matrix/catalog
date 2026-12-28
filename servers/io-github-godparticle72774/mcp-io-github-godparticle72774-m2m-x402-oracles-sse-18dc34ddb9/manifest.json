@@ -1,7 +1,7 @@
 {
-  "description": "US NPI+OIG screening ($0.015) & Shopify ScriptTag audits ($0.020) via x402 with Ed25519 receipts.",
+  "description": "US NPI+OIG screening ($0.015) & Shopify ScriptTag audits ($0.020) via x402 + MCP 2026-07-28.",
   "harvest": {
-    "last_seen_at": "2026-12-18T14:20:26+00:00",
+    "last_seen_at": "2026-12-28T09:48:38+00:00",
     "seen_in_latest_run": true
   },
   "id": "mcp.io-github-GodParticle72774-m2m-x402-oracles.sse.18dc34ddb9",
@@ -22,16 +22,28 @@
   "name": "io.github.GodParticle72774/m2m-x402-oracles",
   "provenance": {
     "identity_key": "18dc34ddb9",
-    "published_at": "2026-12-10T12:57:11.297037Z",
+    "published_at": "2026-12-22T23:23:22.426107Z",
     "registry_base_url": "https://registry.modelcontextprotocol.io",
     "server_name": "io.github.GodParticle72774/m2m-x402-oracles",
-    "server_version": "1.0.0",
+    "server_version": "2.0.0",
     "source": "mcp-registry",
-    "updated_at": "2026-12-10T12:57:11.297037Z"
+    "updated_at": "2026-12-22T23:23:22.426107Z"
   },
   "remotes": [
     {
       "headers": [
+        {
+          "description": "MCP protocol version header (2026-07-28 primary; legacy 2025-11-25, 2025-06-18, 2025-03-26 supported)",
+          "name": "MCP-Protocol-Version"
+        },
+        {
+          "description": "Optional MCP 2026-07-28 routing header; must match JSON-RPC method or server rejects with -32020",
+          "name": "Mcp-Method"
+        },
+        {
+          "description": "Optional MCP 2026-07-28 routing header; must match params.name for tools/call or server rejects with -32020",
+          "name": "Mcp-Name"
+        },
         {
           "description": "Optional x402 v2 Base USDC (eip155:8453) payment header after 25/day free sandbox quota",
           "isSecret": true,
@@ -46,6 +58,16 @@
           "description": "Optional Polar.sh Bearer API key to bypass sandbox quota",
           "isSecret": true,
           "name": "Authorization"
+        },
+        {
+          "description": "Optional Polar.sh product license key header to bypass sandbox quota",
+          "isSecret": true,
+          "name": "X-Polar-License-Key"
+        },
+        {
+          "description": "Optional GodParticle universal Polar meter credit key (prefix GPAPI, emits mcp_tool_call event)",
+          "isSecret": true,
+          "name": "X-GodParticle-Api-Key"
         }
       ],
       "type": "streamable-http",
@@ -54,5 +76,5 @@
   ],
   "title": "M2M x402 Compliance Oracles (NPI+OIG & Shopify ScriptTag)",
   "type": "mcp_server",
-  "version": "1.0.0"
+  "version": "2.0.0"
 }

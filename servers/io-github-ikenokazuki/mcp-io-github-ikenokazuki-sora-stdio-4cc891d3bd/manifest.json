@@ -1,0 +1,78 @@
+{
+  "description": "Look up Japanese addresses, weather, laws and web pages from original sources. Self-hosted.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:50:02+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-ikenokazuki-sora.stdio.4cc891d3bd",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/ikenokazuki/Sora",
+    "homepage": "https://github.com/ikenokazuki/Sora",
+    "repository": "https://github.com/ikenokazuki/Sora"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Local port for the MCP endpoint",
+            "name": "-p",
+            "type": "named",
+            "value": "127.0.0.1:3016:8000"
+          },
+          {
+            "description": "Cache and downloaded address data",
+            "name": "-v",
+            "type": "named",
+            "value": "sora-data:/data"
+          },
+          "ghcr.io/ikenokazuki/sora:5.2.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.ikenokazuki/sora",
+  "packages": [
+    {
+      "identifier": "ghcr.io/ikenokazuki/sora:5.2.0",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Local port for the MCP endpoint",
+          "name": "-p",
+          "type": "named",
+          "value": "127.0.0.1:3016:8000"
+        },
+        {
+          "description": "Cache and downloaded address data",
+          "name": "-v",
+          "type": "named",
+          "value": "sora-data:/data"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:3016/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "4cc891d3bd",
+    "published_at": "2026-12-25T15:29:53.707818Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.ikenokazuki/sora",
+    "server_version": "5.2.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-25T15:29:53.707818Z"
+  },
+  "title": "Sora",
+  "type": "mcp_server",
+  "version": "5.2.0"
+}

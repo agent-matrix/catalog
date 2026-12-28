@@ -1,7 +1,7 @@
 {
   "description": "Real-time US-equity quotes, company fundamentals, earnings, analyst trends, and news via Finnhub.",
   "harvest": {
-    "last_seen_at": "2026-12-18T14:21:49+00:00",
+    "last_seen_at": "2026-12-28T09:49:36+00:00",
     "seen_in_latest_run": true
   },
   "id": "mcp.io-github-cyanheads-finnhub-mcp-server.stdio.f3a899d572",
@@ -30,12 +30,6 @@
     {
       "environmentVariables": [
         {
-          "description": "Selects the HTTP transport.",
-          "format": "string",
-          "name": "MCP_TRANSPORT_TYPE",
-          "value": "http"
-        },
-        {
           "description": "Required. Free Finnhub API key from https://finnhub.io/register (Dashboard \u2192 API key). Free tier: 60 req/min, US real-time.",
           "format": "string",
           "isRequired": true,
@@ -46,30 +40,6 @@
           "description": "Override the Finnhub REST API base URL (local testing / proxy).",
           "format": "string",
           "name": "FINNHUB_BASE_URL"
-        },
-        {
-          "default": "127.0.0.1",
-          "description": "The hostname for the HTTP server.",
-          "format": "string",
-          "name": "MCP_HTTP_HOST"
-        },
-        {
-          "default": "3010",
-          "description": "The port to run the HTTP server on.",
-          "format": "string",
-          "name": "MCP_HTTP_PORT"
-        },
-        {
-          "default": "/mcp",
-          "description": "The endpoint path for the MCP server.",
-          "format": "string",
-          "name": "MCP_HTTP_ENDPOINT_PATH"
-        },
-        {
-          "default": "none",
-          "description": "Authentication mode to use: 'none', 'jwt', or 'oauth'.",
-          "format": "string",
-          "name": "MCP_AUTH_MODE"
         },
         {
           "default": "info",
@@ -83,8 +53,7 @@
       "registryType": "npm",
       "runtimeHint": "npx",
       "transport": {
-        "type": "streamable-http",
-        "url": "http://localhost:3010/mcp"
+        "type": "stdio"
       },
       "version": "0.2.1"
     }

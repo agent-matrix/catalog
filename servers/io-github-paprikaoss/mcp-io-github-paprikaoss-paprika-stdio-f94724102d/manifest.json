@@ -1,0 +1,84 @@
+{
+  "description": "Local design canvas and MCP server where humans and AI agents draw, lint, and export UI together.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:50:35+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-paprikaoss-paprika.stdio.f94724102d",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/paprikaoss/paprika",
+    "homepage": "https://github.com/paprikaoss/paprika",
+    "repository": "https://github.com/paprikaoss/paprika"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Bind the canvas and MCP server to host loopback port 4777",
+            "name": "-p",
+            "type": "named",
+            "value": "127.0.0.1:4777:4777"
+          },
+          {
+            "description": "Persist encrypted workspaces and keystore in a Docker volume",
+            "name": "-v",
+            "type": "named",
+            "value": "paprika-data:/data"
+          },
+          "ghcr.io/paprikaoss/paprika:2.2.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.paprikaoss/paprika",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Optional path to a key file created by paprika key-file for headless encrypted startup",
+          "name": "PAPRIKA_KEY_FILE"
+        }
+      ],
+      "identifier": "ghcr.io/paprikaoss/paprika:2.2.0",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Bind the canvas and MCP server to host loopback port 4777",
+          "name": "-p",
+          "type": "named",
+          "value": "127.0.0.1:4777:4777"
+        },
+        {
+          "description": "Persist encrypted workspaces and keystore in a Docker volume",
+          "name": "-v",
+          "type": "named",
+          "value": "paprika-data:/data"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://127.0.0.1:4777/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "f94724102d",
+    "published_at": "2026-12-21T12:41:51.665772Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.paprikaoss/paprika",
+    "server_version": "2.2.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-21T12:41:51.665772Z"
+  },
+  "title": "Paprika",
+  "type": "mcp_server",
+  "version": "2.2.0"
+}

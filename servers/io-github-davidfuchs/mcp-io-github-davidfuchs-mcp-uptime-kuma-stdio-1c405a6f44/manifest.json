@@ -1,7 +1,7 @@
 {
   "description": "Manage your Uptime Kuma 2 instance from an LLM: monitors, status pages, notifications, maintenance",
   "harvest": {
-    "last_seen_at": "2026-12-18T14:20:20+00:00",
+    "last_seen_at": "2026-12-28T09:48:34+00:00",
     "seen_in_latest_run": true
   },
   "id": "mcp.io-github-DavidFuchs-mcp-uptime-kuma.stdio.1c405a6f44",
@@ -80,69 +80,15 @@
           "name": "UPTIME_KUMA_TOOLSETS"
         },
         {
-          "description": "Shared secret clients must send as \"Authorization: Bearer <token>\"; requests without it are rejected",
-          "format": "string",
-          "isRequired": true,
-          "isSecret": true,
-          "name": "MCP_AUTH_TOKEN"
-        },
-        {
-          "default": "3000",
-          "description": "Port the HTTP server listens on",
-          "format": "number",
-          "name": "PORT"
-        },
-        {
-          "default": "0.0.0.0",
-          "description": "Address to bind. Default 0.0.0.0; use 127.0.0.1 to accept local connections only",
-          "format": "string",
-          "name": "HOST"
-        },
-        {
-          "description": "Comma-separated origins allowed to call /mcp. Default * (no Origin validation)",
-          "format": "string",
-          "name": "ALLOWED_ORIGIN"
-        },
-        {
-          "default": "1000",
-          "description": "Requests allowed per client IP every 15 minutes. 0 turns the limit off",
-          "format": "number",
-          "name": "RATE_LIMIT_MAX"
-        },
-        {
-          "description": "Trust reverse-proxy X-Forwarded-For headers for rate limiting: a hop count (1), true/false, or an IP/subnet list. Unset = no trust",
-          "format": "string",
-          "name": "TRUST_PROXY"
+          "description": "Set to true to start with the monitors tools and let the assistant load the other tool sets when it needs them; the client must refresh its tool list on notifications/tools/list_changed",
+          "format": "boolean",
+          "name": "UPTIME_KUMA_DYNAMIC_TOOLSETS"
         }
       ],
       "identifier": "@davidfuchs/mcp-uptime-kuma",
-      "packageArguments": [
-        {
-          "name": "--transport",
-          "type": "named",
-          "value": "streamable-http"
-        }
-      ],
       "registryType": "npm",
       "transport": {
-        "headers": [
-          {
-            "description": "Bearer token the server requires on every request; must match MCP_AUTH_TOKEN",
-            "isRequired": true,
-            "isSecret": true,
-            "name": "Authorization",
-            "value": "Bearer {MCP_AUTH_TOKEN}",
-            "variables": {
-              "MCP_AUTH_TOKEN": {
-                "description": "The same value set in MCP_AUTH_TOKEN",
-                "isRequired": true,
-                "isSecret": true
-              }
-            }
-          }
-        ],
-        "type": "streamable-http",
-        "url": "http://localhost:{PORT}/mcp"
+        "type": "stdio"
       },
       "version": "0.18.0"
     }

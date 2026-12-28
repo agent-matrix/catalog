@@ -1,0 +1,94 @@
+{
+  "description": "Search and read IMAP mailboxes with OAuth and optional per-account write access.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:49:20+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-bahricanli-imap-mcp.stdio.ac9194f675",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/bahricanli/imap-mcp",
+    "homepage": "https://github.com/bahricanli/imap-mcp",
+    "repository": "https://github.com/bahricanli/imap-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "name": "-p",
+            "type": "named",
+            "value": "127.0.0.1:8080:8080"
+          },
+          {
+            "name": "-v",
+            "type": "named",
+            "value": "imap-mcp-storage:/var/www/html/storage"
+          },
+          "ghcr.io/bahricanli/imap-mcp:1.0.9"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.bahricanli/imap-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Persistent Laravel base64 key for encrypting IMAP passwords",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "APP_KEY"
+        },
+        {
+          "description": "External HTTPS origin of your OAuth reverse proxy",
+          "isRequired": true,
+          "name": "APP_URL"
+        },
+        {
+          "name": "DB_DATABASE",
+          "value": "/var/www/html/storage/database.sqlite"
+        },
+        {
+          "name": "SESSION_SECURE_COOKIE",
+          "value": "true"
+        }
+      ],
+      "identifier": "ghcr.io/bahricanli/imap-mcp:1.0.9",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "name": "-p",
+          "type": "named",
+          "value": "127.0.0.1:8080:8080"
+        },
+        {
+          "name": "-v",
+          "type": "named",
+          "value": "imap-mcp-storage:/var/www/html/storage"
+        }
+      ],
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:8080/"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "ac9194f675",
+    "published_at": "2026-12-23T06:21:36.149069Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.bahricanli/imap-mcp",
+    "server_version": "1.0.9",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-23T06:21:36.149069Z"
+  },
+  "title": "IMAP MCP",
+  "type": "mcp_server",
+  "version": "1.0.9"
+}

@@ -1,0 +1,91 @@
+{
+  "description": "Read-only MCP server for SonicWall Network Security Manager and managed firewalls.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:49:07+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-WYRE-AI-sonicwall-mcp.stdio.d2b863dc23",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/WYRE-AI/sonicwall-mcp",
+    "homepage": "https://github.com/WYRE-AI/sonicwall-mcp",
+    "repository": "https://github.com/WYRE-AI/sonicwall-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/wyre-ai/sonicwall-mcp:v1.0.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.WYRE-AI/sonicwall-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "MySonicWall API key.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "SONICWALL_MSW_API_KEY"
+        },
+        {
+          "description": "Allowed NSM origin. Defaults to US West.",
+          "format": "string",
+          "name": "SONICWALL_NSM_HOST"
+        },
+        {
+          "description": "Default tenant name substring or exact productGroupID.",
+          "format": "string",
+          "name": "SONICWALL_TENANT"
+        },
+        {
+          "default": "stdio",
+          "description": "Transport mode. Registry installs use stdio.",
+          "format": "string",
+          "isRequired": true,
+          "name": "MCP_TRANSPORT",
+          "value": "stdio"
+        },
+        {
+          "default": "env",
+          "description": "Registry installs use env credentials. HTTP gateway mode uses request headers.",
+          "format": "string",
+          "isRequired": true,
+          "name": "AUTH_MODE",
+          "value": "env"
+        },
+        {
+          "default": "info",
+          "description": "Log verbosity: debug, info, warn, error",
+          "format": "string",
+          "name": "LOG_LEVEL"
+        }
+      ],
+      "identifier": "ghcr.io/wyre-ai/sonicwall-mcp:v1.0.2",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "d2b863dc23",
+    "published_at": "2026-12-25T04:00:13.789049Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.WYRE-AI/sonicwall-mcp",
+    "server_version": "1.0.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-25T04:00:13.789049Z"
+  },
+  "title": "SonicWall NSM",
+  "type": "mcp_server",
+  "version": "1.0.2"
+}

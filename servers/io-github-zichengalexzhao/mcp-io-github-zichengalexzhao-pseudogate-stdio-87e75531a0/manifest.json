@@ -1,0 +1,92 @@
+{
+  "description": "Read-only SQL MCP server for DuckDB, Postgres, MySQL, MariaDB, BigQuery; PII masked as tokens.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:51:28+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-zichengalexzhao-pseudogate.stdio.87e75531a0",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/zichengalexzhao/pseudogate",
+    "homepage": "https://github.com/zichengalexzhao/pseudogate",
+    "repository": "https://github.com/zichengalexzhao/pseudogate"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          {
+            "name": "--python",
+            "type": "named",
+            "value": "3.12"
+          },
+          "pseudogate==0.4.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.zichengalexzhao/pseudogate",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "The database: demo, duckdb:PATH, bigquery:PROJECT, a postgresql:// URL, or a mysql:// or mariadb:// URL. Postgres, MySQL, MariaDB and BigQuery need the uvx form --python 3.12 --from pseudogate[postgres], pseudogate[mysql] or pseudogate[bigquery]. Without it every tool says how to set it.",
+          "isSecret": true,
+          "name": "PSEUDOGATE_SOURCE"
+        },
+        {
+          "description": "Password of the Postgres role pseudogate signs in as, a role that can only SELECT the tables to serve.",
+          "isSecret": true,
+          "name": "PGPASSWORD"
+        },
+        {
+          "description": "Password of the MySQL or MariaDB user pseudogate signs in as, a user that can only SELECT the tables to serve.",
+          "isSecret": true,
+          "name": "MYSQL_PWD"
+        },
+        {
+          "description": "BigQuery: path of a service account key file outside the agent's folder. Without it, gcloud's application-default credentials are used.",
+          "format": "filepath",
+          "name": "GOOGLE_APPLICATION_CREDENTIALS"
+        },
+        {
+          "description": "Secret of at least 16 bytes that keys the tokens. Without it pseudogate makes a random key and tokens change on every restart.",
+          "isSecret": true,
+          "name": "PSEUDOGATE_TOKEN_KEY"
+        }
+      ],
+      "identifier": "pseudogate",
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "runtimeArguments": [
+        {
+          "name": "--python",
+          "type": "named",
+          "value": "3.12"
+        }
+      ],
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.4.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "87e75531a0",
+    "published_at": "2026-12-25T19:01:33.685813Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.zichengalexzhao/pseudogate",
+    "server_version": "0.4.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-25T19:01:33.685813Z"
+  },
+  "title": "pseudogate",
+  "type": "mcp_server",
+  "version": "0.4.0"
+}

@@ -1,0 +1,78 @@
+{
+  "description": "Search SEC EDGAR filings, compare financials, and look up insider trades, 13F and fund holdings.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:49:39+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-cyanheads-secedgar-mcp-server.stdio.cd046b9b87",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/cyanheads/secedgar-mcp-server",
+    "homepage": "https://github.com/cyanheads/secedgar-mcp-server",
+    "repository": "https://github.com/cyanheads/secedgar-mcp-server"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@cyanheads/secedgar-mcp-server@0.24.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.cyanheads/secedgar-mcp-server",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "User-Agent header for SEC compliance. Format: \"AppName contact@email.com\".",
+          "format": "string",
+          "isRequired": true,
+          "name": "EDGAR_USER_AGENT"
+        },
+        {
+          "default": "600",
+          "description": "Seconds to stop sending to SEC after a 429: calls are refused locally, then one probe request goes out.",
+          "format": "number",
+          "name": "EDGAR_RATE_LIMIT_COOLDOWN_SECONDS"
+        },
+        {
+          "description": "Existing folder secedgar_save_document saves filing documents into: an absolute path, or one starting with ~/. Unset leaves the tool off.",
+          "format": "filepath",
+          "name": "EDGAR_SAVE_DIR"
+        },
+        {
+          "default": "info",
+          "description": "Sets the minimum log level for output (e.g., 'debug', 'info', 'warn').",
+          "format": "string",
+          "name": "MCP_LOG_LEVEL"
+        }
+      ],
+      "identifier": "@cyanheads/secedgar-mcp-server",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.24.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "cd046b9b87",
+    "published_at": "2026-12-28T03:36:34.507266Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.cyanheads/secedgar-mcp-server",
+    "server_version": "0.24.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-28T03:36:34.507266Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "0.24.1"
+}

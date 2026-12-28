@@ -1,0 +1,93 @@
+{
+  "description": "Route approved synthetic cases to private human reviewers and check signed decisions.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:48:40+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-HumanNodeCloud-humannode-teams.stdio.3faabb3311",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/HumanNodeCloud/humannode-teams",
+    "homepage": "https://github.com/HumanNodeCloud/humannode-teams",
+    "repository": "https://github.com/HumanNodeCloud/humannode-teams"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          {
+            "format": "string",
+            "name": "--python",
+            "type": "named",
+            "value": "3.12"
+          },
+          "humannode-teams-mcp==0.12.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.HumanNodeCloud/humannode-teams",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Private request key scoped to one pilot group. Supply through the host secret store.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "HN_TEAMS_KEY"
+        },
+        {
+          "description": "UUID of the private group authorized for this key.",
+          "format": "string",
+          "isRequired": true,
+          "name": "HN_TEAMS_GROUP"
+        },
+        {
+          "description": "Absolute path of a private JSON case catalog in a writable state directory. Start with {}.",
+          "format": "string",
+          "isRequired": true,
+          "name": "HN_TEAMS_CASES"
+        },
+        {
+          "default": "0",
+          "description": "Use 1 only for dispatch of cases preapproved by the host. Default 0 exposes read-only tools.",
+          "format": "string",
+          "name": "HN_TEAMS_ALLOW_SUBMIT"
+        }
+      ],
+      "identifier": "humannode-teams-mcp",
+      "registryType": "pypi",
+      "runtimeArguments": [
+        {
+          "format": "string",
+          "name": "--python",
+          "type": "named",
+          "value": "3.12"
+        }
+      ],
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.12.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "3faabb3311",
+    "published_at": "2026-12-25T10:41:04.68865Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.HumanNodeCloud/humannode-teams",
+    "server_version": "0.12.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-25T10:41:04.68865Z"
+  },
+  "title": "HumanNode Teams",
+  "type": "mcp_server",
+  "version": "0.12.0"
+}

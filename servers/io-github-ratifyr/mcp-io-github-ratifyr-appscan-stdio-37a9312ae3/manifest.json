@@ -1,0 +1,105 @@
+{
+  "description": "Checks your running web app: open routes, OWASP ZAP, Lighthouse and phone-screen layout.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:50:53+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-ratifyr-appscan.stdio.37a9312ae3",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/ratifyr/images",
+    "homepage": "https://github.com/ratifyr/images",
+    "repository": "https://github.com/ratifyr/images"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "How appscan reaches your app. host on Linux: the app is at http://localhost:<port>. bridge with Docker Desktop (Windows, macOS): the app is at http://host.docker.internal:<port>.",
+            "name": "--network",
+            "type": "named",
+            "value": "{network}",
+            "variables": {
+              "network": {
+                "choices": [
+                  "bridge",
+                  "host"
+                ],
+                "default": "bridge",
+                "description": "host on Linux, bridge with Docker Desktop",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/ratifyr/appscan:v1.0.3"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.ratifyr/appscan",
+  "packages": [
+    {
+      "identifier": "ghcr.io/ratifyr/appscan:v1.0.3",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        },
+        {
+          "description": "Another host appscan may check besides localhost, 127.0.0.1, ::1 and host.docker.internal, such as your test server; exactly that name, never its subdomains. ZAP only watches it (passive).",
+          "isRepeated": true,
+          "name": "--allow-host",
+          "type": "named",
+          "value": "{host}",
+          "variables": {
+            "host": {
+              "description": "A host name or IP address, such as staging.example.com"
+            }
+          }
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "How appscan reaches your app. host on Linux: the app is at http://localhost:<port>. bridge with Docker Desktop (Windows, macOS): the app is at http://host.docker.internal:<port>.",
+          "name": "--network",
+          "type": "named",
+          "value": "{network}",
+          "variables": {
+            "network": {
+              "choices": [
+                "bridge",
+                "host"
+              ],
+              "default": "bridge",
+              "description": "host on Linux, bridge with Docker Desktop",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "37a9312ae3",
+    "published_at": "2026-12-23T02:28:49.972329Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.ratifyr/appscan",
+    "server_version": "1.0.3",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-23T02:28:49.972329Z"
+  },
+  "title": "ratifyr appscan",
+  "type": "mcp_server",
+  "version": "1.0.3"
+}

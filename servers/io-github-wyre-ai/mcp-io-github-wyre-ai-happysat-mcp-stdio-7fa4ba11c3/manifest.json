@@ -1,0 +1,81 @@
+{
+  "description": "Read-only MCP server for Invarosoft PartnerHub CSAT (HappySat): surveys, responses, and clients.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:49:07+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-WYRE-AI-happysat-mcp.stdio.7fa4ba11c3",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/WYRE-AI/happysat-mcp",
+    "homepage": "https://github.com/WYRE-AI/happysat-mcp",
+    "repository": "https://github.com/WYRE-AI/happysat-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/wyre-ai/happysat-mcp:v1.0.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.WYRE-AI/happysat-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Invarosoft PartnerHub API key for stdio and AUTH_MODE=env.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "HAPPYSAT_API_KEY"
+        },
+        {
+          "default": "stdio",
+          "description": "Set to 'stdio' for local CLI use; the image defaults to 'http' for gateway hosting.",
+          "format": "string",
+          "isRequired": true,
+          "name": "MCP_TRANSPORT",
+          "value": "stdio"
+        },
+        {
+          "default": "env",
+          "description": "Credential source: 'env' reads HAPPYSAT_API_KEY locally; 'gateway' expects X-HappySat-Api-Key from the WYRE MCP Gateway.",
+          "format": "string",
+          "isRequired": true,
+          "name": "AUTH_MODE",
+          "value": "env"
+        },
+        {
+          "default": "info",
+          "description": "Log verbosity: debug, info, warn, error",
+          "format": "string",
+          "name": "LOG_LEVEL"
+        }
+      ],
+      "identifier": "ghcr.io/wyre-ai/happysat-mcp:v1.0.2",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "7fa4ba11c3",
+    "published_at": "2026-12-25T04:28:23.093567Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.WYRE-AI/happysat-mcp",
+    "server_version": "1.0.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-25T04:28:23.093567Z"
+  },
+  "title": "HappySat",
+  "type": "mcp_server",
+  "version": "1.0.2"
+}

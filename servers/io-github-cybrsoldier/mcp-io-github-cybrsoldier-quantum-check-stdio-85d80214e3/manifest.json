@@ -1,0 +1,93 @@
+{
+  "description": "Finds cryptography in your code that quantum computers could break. Runs on your computer.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:49:40+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-cybrsoldier-quantum-check.stdio.85d80214e3",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/cybrsoldier/quantum-check",
+    "homepage": "https://github.com/cybrsoldier/quantum-check",
+    "repository": "https://github.com/cybrsoldier/quantum-check"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "name": "--network",
+            "type": "named",
+            "value": "none"
+          },
+          {
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={folder},dst=/src,readonly",
+            "variables": {
+              "folder": {
+                "description": "The folder with your code. It can only be read.",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/cybrsoldier/quantum-check:0.14.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.cybrsoldier/quantum-check",
+  "packages": [
+    {
+      "identifier": "ghcr.io/cybrsoldier/quantum-check:0.14.0",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "name": "--network",
+          "type": "named",
+          "value": "none"
+        },
+        {
+          "name": "--mount",
+          "type": "named",
+          "value": "type=bind,src={folder},dst=/src,readonly",
+          "variables": {
+            "folder": {
+              "description": "The folder with your code. It can only be read.",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "85d80214e3",
+    "published_at": "2026-12-23T20:42:48.422252Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.cybrsoldier/quantum-check",
+    "server_version": "0.14.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-23T20:42:48.422252Z"
+  },
+  "title": "Quantum Check",
+  "type": "mcp_server",
+  "version": "0.14.0"
+}

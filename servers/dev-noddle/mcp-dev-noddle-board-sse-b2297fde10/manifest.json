@@ -1,0 +1,52 @@
+{
+  "description": "Draw, import, export and comment on noddle diagram boards. Sign in, no token needed.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:48:09+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.dev-noddle-board.sse.b2297fde10",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {},
+  "mcp_registration": {
+    "server": {
+      "transport": "SSE",
+      "url": "https://app.noddle.dev/mcp"
+    }
+  },
+  "name": "dev.noddle/board",
+  "provenance": {
+    "identity_key": "b2297fde10",
+    "published_at": "2026-12-24T07:02:35.150014Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "dev.noddle/board",
+    "server_version": "3.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-24T07:02:35.150014Z"
+  },
+  "remotes": [
+    {
+      "headers": [
+        {
+          "description": "Optional. OAuth-capable clients (Claude Code, claude.ai) need nothing here: they discover noddle's OAuth server from the 401 and the user signs in and approves in the browser. For clients without OAuth, send a noddle agent token from Settings > Keys & tokens, ticking only the scopes the agent needs (boards:read, boards:write, comments:read, comments:write, ai:invoke).",
+          "isSecret": true,
+          "name": "Authorization",
+          "value": "Bearer {noddle_token}",
+          "variables": {
+            "noddle_token": {
+              "description": "Agent token secret (starts with noddle_). Shown once when created.",
+              "isSecret": true,
+              "placeholder": "noddle_..."
+            }
+          }
+        }
+      ],
+      "type": "streamable-http",
+      "url": "https://app.noddle.dev/mcp"
+    }
+  ],
+  "title": "noddle board",
+  "type": "mcp_server",
+  "version": "3.1.0"
+}

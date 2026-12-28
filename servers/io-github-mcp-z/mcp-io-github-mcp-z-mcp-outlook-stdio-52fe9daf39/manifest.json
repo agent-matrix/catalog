@@ -1,7 +1,7 @@
 {
   "description": "Outlook integration with OAuth, message search, batch operations, and calendar management",
   "harvest": {
-    "last_seen_at": "2026-12-18T14:22:53+00:00",
+    "last_seen_at": "2026-12-28T09:50:20+00:00",
     "seen_in_latest_run": true
   },
   "id": "mcp.io-github-mcp-z-mcp-outlook.stdio.52fe9daf39",
@@ -50,8 +50,7 @@
         {
           "choices": [
             "loopback-oauth",
-            "device-code",
-            "dcr"
+            "device-code"
           ],
           "description": "Authentication mode",
           "name": "AUTH_MODE",
@@ -68,11 +67,6 @@
           "description": "OAuth redirect URI (optional, default: ephemeral loopback)",
           "name": "REDIRECT_URI",
           "placeholder": "http://localhost:{PORT}/oauth/callback"
-        },
-        {
-          "description": "DCR client storage URI (for self-hosted DCR mode). Default: .mcp-z/dcr.json beside the nearest .mcp.json, else ~/.mcp-z/dcr.json",
-          "name": "DCR_STORE_URI",
-          "placeholder": "file+shared://~/.mcp-z/dcr.json"
         },
         {
           "description": "Resource store URI for CSV export files (file://). Default: .mcp-z/mcp-outlook/files beside the nearest .mcp.json, else ~/.mcp-z/mcp-outlook/files",
@@ -105,16 +99,9 @@
       "identifier": "@mcp-z/mcp-outlook",
       "packageArguments": [
         {
-          "description": "HTTP server port",
-          "name": "--port",
-          "type": "named",
-          "value": "9003"
-        },
-        {
           "choices": [
             "loopback-oauth",
-            "device-code",
-            "dcr"
+            "device-code"
           ],
           "description": "Authentication mode",
           "name": "--auth",
@@ -133,11 +120,6 @@
         {
           "description": "OAuth redirect URI (default: ephemeral loopback)",
           "name": "--redirect-uri",
-          "type": "named"
-        },
-        {
-          "description": "DCR client storage URI (for self-hosted DCR mode)",
-          "name": "--dcr-store-uri",
           "type": "named"
         },
         {
@@ -171,8 +153,7 @@
       ],
       "runtimeHint": "npx",
       "transport": {
-        "type": "streamable-http",
-        "url": "http://localhost:{PORT}/mcp"
+        "type": "stdio"
       },
       "version": "2.4.4"
     }

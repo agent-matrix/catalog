@@ -1,0 +1,76 @@
+{
+  "description": "Reach n8n and Responses API agents over MCP and A2A, and let coding sessions send and get mail.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:51:29+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-kubed-hotline.stdio.08096751ef",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/kubed-io/hotline",
+    "homepage": "https://github.com/kubed-io/hotline",
+    "repository": "https://github.com/kubed-io/hotline"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "kubed-hotline==0.8.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.kubed/hotline",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "The connections to remote agents, as a JSON array; an entry's kind names a backend.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "HOTLINE_BACKENDS",
+          "placeholder": "[{\"name\":\"n8n\",\"kind\":\"openai_responses\",\"url\":\"https://example.com/{agent_id}/responses\"}]"
+        },
+        {
+          "description": "The agents the hub fronts, as a JSON array; each names a backend.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "HOTLINE_AGENTS",
+          "placeholder": "[{\"name\":\"assistant\",\"backend\":\"n8n\",\"params\":{\"agent_id\":\"abc123\"}}]"
+        },
+        {
+          "description": "The connection's name, as name or namespace/name, which is its inbox; without one it can't send.",
+          "format": "string",
+          "name": "HOTLINE_AGENT",
+          "placeholder": "docs"
+        }
+      ],
+      "identifier": "kubed-hotline",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.8.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "08096751ef",
+    "published_at": "2026-12-27T22:17:18.778789Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.kubed/hotline",
+    "server_version": "0.8.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-27T22:17:18.778789Z"
+  },
+  "title": "Hotline",
+  "type": "mcp_server",
+  "version": "0.8.0"
+}

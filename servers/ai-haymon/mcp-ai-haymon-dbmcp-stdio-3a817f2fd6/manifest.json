@@ -1,7 +1,7 @@
 {
   "description": "Database MCP server for MySQL, MariaDB, PostgreSQL & SQLite",
   "harvest": {
-    "last_seen_at": "2026-12-18T14:18:04+00:00",
+    "last_seen_at": "2026-12-28T09:46:52+00:00",
     "seen_in_latest_run": true
   },
   "id": "mcp.ai-haymon-dbmcp.stdio.3a817f2fd6",
@@ -28,65 +28,19 @@
   "name": "ai.haymon/dbmcp",
   "packages": [
     {
-      "environmentVariables": [
-        {
-          "default": "127.0.0.1",
-          "description": "HTTP bind host",
-          "name": "HTTP_HOST"
-        },
-        {
-          "default": "9001",
-          "description": "HTTP bind port",
-          "format": "number",
-          "name": "HTTP_PORT"
-        },
-        {
-          "description": "Allowed CORS origins (comma-separated)",
-          "name": "HTTP_ALLOWED_ORIGINS"
-        },
-        {
-          "description": "Allowed host names (comma-separated)",
-          "name": "HTTP_ALLOWED_HOSTS"
-        }
-      ],
       "identifier": "ghcr.io/haymon-ai/dbmcp:0.10.4",
       "packageArguments": [
         {
-          "description": "Start in HTTP transport mode",
+          "description": "Start in stdio transport mode",
           "isRequired": true,
           "type": "positional",
-          "value": "http"
-        },
-        {
-          "default": "127.0.0.1",
-          "description": "HTTP bind host",
-          "name": "--host",
-          "type": "named"
-        },
-        {
-          "default": "9001",
-          "description": "HTTP bind port",
-          "name": "--port",
-          "type": "named"
-        },
-        {
-          "description": "Allowed CORS origins (comma-separated)",
-          "isRepeated": true,
-          "name": "--allowed-origins",
-          "type": "named"
-        },
-        {
-          "description": "Allowed host names (comma-separated)",
-          "isRepeated": true,
-          "name": "--allowed-hosts",
-          "type": "named"
+          "value": "stdio"
         }
       ],
       "registryType": "oci",
       "runtimeHint": "docker",
       "transport": {
-        "type": "streamable-http",
-        "url": "http://{--host}:{--port}/mcp"
+        "type": "stdio"
       }
     }
   ],

@@ -1,0 +1,79 @@
+{
+  "description": "Query daily Frankfurter rates and convert currencies using fixed euro adoption rates.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:49:35+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-cyanheads-exchange-rates-mcp-server.stdio.b9cb443623",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/cyanheads/exchange-rates-mcp-server",
+    "homepage": "https://github.com/cyanheads/exchange-rates-mcp-server",
+    "repository": "https://github.com/cyanheads/exchange-rates-mcp-server"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@cyanheads/exchange-rates-mcp-server@0.8.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.cyanheads/exchange-rates-mcp-server",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "https://api.frankfurter.dev/v1",
+          "description": "Frankfurter API base URL. Override for local testing or self-hosted instances.",
+          "format": "string",
+          "name": "FRANKFURTER_BASE_URL"
+        },
+        {
+          "default": "90",
+          "description": "Day range above which fx_get_timeseries considers automatic DataCanvas staging for SQL analytics. Without canvas_id or stage: true, series that fit the preview remain inline. DataCanvas is on by default; CANVAS_PROVIDER_TYPE=none returns ranges inline when canvas_id and stage are omitted and rejects explicit staging.",
+          "format": "string",
+          "name": "FX_TIMESERIES_CANVAS_THRESHOLD_DAYS"
+        },
+        {
+          "default": "false",
+          "description": "Enable fx_dataframe_drop, which permanently removes one staged table or view from a DataCanvas. Disabled by default; the tool is not registered (absent from tools/list) until set to true.",
+          "format": "string",
+          "name": "FX_ENABLE_CANVAS_DROP"
+        },
+        {
+          "default": "info",
+          "description": "Sets the minimum log level for output (e.g., 'debug', 'info', 'warn').",
+          "format": "string",
+          "name": "MCP_LOG_LEVEL"
+        }
+      ],
+      "identifier": "@cyanheads/exchange-rates-mcp-server",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.8.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "b9cb443623",
+    "published_at": "2026-12-25T10:04:42.231359Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.cyanheads/exchange-rates-mcp-server",
+    "server_version": "0.8.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-25T10:04:42.231359Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "0.8.1"
+}

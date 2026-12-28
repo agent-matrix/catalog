@@ -1,0 +1,114 @@
+{
+  "description": "Fetch any URL as clean markdown, plus web search, Reddit, shopping and job search. No API keys.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:48:27+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Averyy-fetchaller-mcp.stdio.33e0645e16",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/Averyy/fetchaller-mcp",
+    "homepage": "https://github.com/Averyy/fetchaller-mcp",
+    "repository": "https://github.com/Averyy/fetchaller-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "The image is published for linux/amd64 only",
+            "name": "--platform",
+            "type": "named",
+            "value": "linux/amd64"
+          },
+          {
+            "description": "Keeps site cookies between runs",
+            "name": "-v",
+            "type": "named",
+            "value": "fetchaller-data:/app/data"
+          },
+          "ghcr.io/averyy/fetchaller-mcp:3.9.5"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Averyy/fetchaller-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Ship-to country for international shops (ISO 3166-1 alpha-2). Set with SHOPPING_CURRENCY.",
+          "name": "SHOPPING_COUNTRY",
+          "placeholder": "US"
+        },
+        {
+          "description": "Currency for international shops (ISO 4217). Set with SHOPPING_COUNTRY.",
+          "name": "SHOPPING_CURRENCY",
+          "placeholder": "USD"
+        },
+        {
+          "description": "Mouser Search API key, for Mouser part pages",
+          "isSecret": true,
+          "name": "MOUSER_API_KEY"
+        },
+        {
+          "description": "DigiKey API client ID, for DigiKey part pages",
+          "name": "DIGIKEY_CLIENT_ID"
+        },
+        {
+          "description": "DigiKey API client secret",
+          "isSecret": true,
+          "name": "DIGIKEY_CLIENT_SECRET"
+        }
+      ],
+      "identifier": "ghcr.io/averyy/fetchaller-mcp:3.9.5",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "python"
+        },
+        {
+          "name": "-m",
+          "type": "named",
+          "value": "fetchaller.main"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "The image is published for linux/amd64 only",
+          "name": "--platform",
+          "type": "named",
+          "value": "linux/amd64"
+        },
+        {
+          "description": "Keeps site cookies between runs",
+          "name": "-v",
+          "type": "named",
+          "value": "fetchaller-data:/app/data"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "33e0645e16",
+    "published_at": "2026-12-24T18:56:26.69262Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Averyy/fetchaller-mcp",
+    "server_version": "3.9.5",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-24T18:56:26.69262Z"
+  },
+  "title": "fetchaller",
+  "type": "mcp_server",
+  "version": "3.9.5"
+}

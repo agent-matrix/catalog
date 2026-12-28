@@ -1,0 +1,77 @@
+{
+  "description": "Manage DNS records, GeoDNS, global server load balancing (GSLB) and failover; see traffic statistics",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:49:57+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-gslbme-gslbme-geodns-load-balancing-failover.stdio.eaeb4685b2",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/gslbme/gslbme-mcp",
+    "homepage": "https://github.com/gslbme/gslbme-mcp",
+    "repository": "https://github.com/gslbme/gslbme-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/gslbme/gslbme-mcp:v0.1.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.gslbme/gslbme-geodns-load-balancing-failover",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Username of your GSLB.me account",
+          "isRequired": true,
+          "name": "GSLBME_USERNAME"
+        },
+        {
+          "description": "API password, set in the GSLB.me console",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "GSLBME_PASSWORD"
+        },
+        {
+          "choices": [
+            "read",
+            "write",
+            "full"
+          ],
+          "default": "read",
+          "description": "What the assistant may do",
+          "name": "GSLBME_ACCESS"
+        },
+        {
+          "description": "Only these zones, separated by commas. Empty: all zones",
+          "name": "GSLBME_ZONES"
+        }
+      ],
+      "identifier": "ghcr.io/gslbme/gslbme-mcp:v0.1.1",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "eaeb4685b2",
+    "published_at": "2026-12-25T22:38:18.138645Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.gslbme/gslbme-geodns-load-balancing-failover",
+    "server_version": "0.1.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-25T22:38:18.138645Z"
+  },
+  "title": "GSLB.me: DNS, GeoDNS and Global Load Balancing",
+  "type": "mcp_server",
+  "version": "0.1.1"
+}

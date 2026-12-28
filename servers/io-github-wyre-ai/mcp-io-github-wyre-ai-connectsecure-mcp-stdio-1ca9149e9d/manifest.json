@@ -1,0 +1,117 @@
+{
+  "description": "MCP server for ConnectSecure (CyberCNS): companies, agents, assets, and vulnerabilities.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:49:07+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-WYRE-AI-connectsecure-mcp.stdio.1ca9149e9d",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/WYRE-AI/connectsecure-mcp",
+    "homepage": "https://github.com/WYRE-AI/connectsecure-mcp",
+    "repository": "https://github.com/WYRE-AI/connectsecure-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/wyre-ai/connectsecure-mcp:v1.0.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.WYRE-AI/connectsecure-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "ConnectSecure pod origin, e.g. https://podNNN.myconnectsecure.com (https on port 443).",
+          "format": "string",
+          "isRequired": true,
+          "name": "CONNECTSECURE_POD_URL"
+        },
+        {
+          "description": "ConnectSecure tenant name.",
+          "format": "string",
+          "isRequired": true,
+          "name": "CONNECTSECURE_TENANT_NAME"
+        },
+        {
+          "description": "ConnectSecure API client id.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "CONNECTSECURE_CLIENT_ID"
+        },
+        {
+          "description": "ConnectSecure API client secret.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "CONNECTSECURE_CLIENT_SECRET"
+        },
+        {
+          "description": "Optional comma-separated exact on-prem pod hostnames. Cloud pods under *.myconnectsecure.com are always allowed.",
+          "format": "string",
+          "name": "CONNECTSECURE_ALLOWED_POD_HOSTS"
+        },
+        {
+          "default": "read,admin",
+          "description": "Comma-separated tool tiers: read, admin, destructive. Default read,admin. Destructive tools also require CONNECTSECURE_ENABLE_DESTRUCTIVE=true. X-Conduit-Tool-Tiers can only narrow this set.",
+          "format": "string",
+          "name": "CONNECTSECURE_TOOL_TIERS"
+        },
+        {
+          "default": "false",
+          "description": "Set to true to allow destructive tools that are listed in CONNECTSECURE_TOOL_TIERS. Default false.",
+          "format": "string",
+          "name": "CONNECTSECURE_ENABLE_DESTRUCTIVE"
+        },
+        {
+          "default": "stdio",
+          "description": "Set to 'stdio' for local CLI use; the image defaults to 'http' for gateway hosting.",
+          "format": "string",
+          "isRequired": true,
+          "name": "MCP_TRANSPORT",
+          "value": "stdio"
+        },
+        {
+          "default": "env",
+          "description": "Credential source: 'env' reads CONNECTSECURE_* credentials locally; 'gateway' expects X-ConnectSecure-* headers from the WYRE MCP Gateway.",
+          "format": "string",
+          "isRequired": true,
+          "name": "AUTH_MODE",
+          "value": "env"
+        },
+        {
+          "default": "info",
+          "description": "Log verbosity: debug, info, warn, error",
+          "format": "string",
+          "name": "LOG_LEVEL"
+        }
+      ],
+      "identifier": "ghcr.io/wyre-ai/connectsecure-mcp:v1.0.1",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "1ca9149e9d",
+    "published_at": "2026-12-25T03:58:22.36278Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.WYRE-AI/connectsecure-mcp",
+    "server_version": "1.0.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-25T03:58:22.36278Z"
+  },
+  "title": "ConnectSecure",
+  "type": "mcp_server",
+  "version": "1.0.1"
+}

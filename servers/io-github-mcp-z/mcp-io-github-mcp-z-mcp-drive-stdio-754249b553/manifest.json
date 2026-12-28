@@ -1,7 +1,7 @@
 {
   "description": "Google Drive integration with file operations, folder navigation, search, and sharing",
   "harvest": {
-    "last_seen_at": "2026-12-18T14:22:53+00:00",
+    "last_seen_at": "2026-12-28T09:50:20+00:00",
     "seen_in_latest_run": true
   },
   "id": "mcp.io-github-mcp-z-mcp-drive.stdio.754249b553",
@@ -49,8 +49,7 @@
         {
           "choices": [
             "loopback-oauth",
-            "service-account",
-            "dcr"
+            "service-account"
           ],
           "description": "Authentication mode",
           "name": "AUTH_MODE",
@@ -67,27 +66,6 @@
           "description": "OAuth redirect URI (optional, default: ephemeral loopback)",
           "name": "REDIRECT_URI",
           "placeholder": "http://localhost:{PORT}/oauth/callback"
-        },
-        {
-          "choices": [
-            "self-hosted",
-            "external"
-          ],
-          "default": "self-hosted",
-          "description": "Dynamic Client Registration mode",
-          "name": "DCR_MODE",
-          "placeholder": "self-hosted"
-        },
-        {
-          "description": "External verification endpoint URL (required for external DCR mode)",
-          "name": "DCR_VERIFY_URL",
-          "placeholder": "https://example.com/verify"
-        },
-        {
-          "default": "file://~/.mcp-z/mcp-drive/dcr.json",
-          "description": "DCR client storage URI (for self-hosted DCR mode)",
-          "name": "DCR_STORE_URI",
-          "placeholder": "file://~/.mcp-z/mcp-drive/dcr.json"
         },
         {
           "description": "Resource store URI for exported files (file://)",
@@ -121,16 +99,9 @@
       "identifier": "@mcp-z/mcp-drive",
       "packageArguments": [
         {
-          "description": "HTTP server port",
-          "name": "--port",
-          "type": "named",
-          "value": "9005"
-        },
-        {
           "choices": [
             "loopback-oauth",
-            "service-account",
-            "dcr"
+            "service-account"
           ],
           "description": "Authentication mode",
           "name": "--auth",
@@ -149,25 +120,6 @@
         {
           "description": "Path to service account JSON key file (overrides GOOGLE_SERVICE_ACCOUNT_KEY_FILE env var)",
           "name": "--service-account-key-file",
-          "type": "named"
-        },
-        {
-          "choices": [
-            "self-hosted",
-            "external"
-          ],
-          "description": "DCR mode",
-          "name": "--dcr-mode",
-          "type": "named"
-        },
-        {
-          "description": "External verification endpoint URL (required for external DCR mode)",
-          "name": "--dcr-verify-url",
-          "type": "named"
-        },
-        {
-          "description": "DCR client storage URI (for self-hosted DCR mode)",
-          "name": "--dcr-store-uri",
           "type": "named"
         },
         {
@@ -201,8 +153,7 @@
       ],
       "runtimeHint": "npx",
       "transport": {
-        "type": "streamable-http",
-        "url": "http://localhost:{PORT}/mcp"
+        "type": "stdio"
       },
       "version": "2.4.3"
     }

@@ -1,0 +1,99 @@
+{
+  "description": "SBOMs and known vulnerabilities of projects and container images. Local and read-only.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:47:17+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.com-ashrigg-inspect.stdio.ead274f891",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/ashrigg/inspect",
+    "homepage": "https://github.com/ashrigg/inspect",
+    "repository": "https://github.com/ashrigg/inspect"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "The project folder the tools may read.",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={project_dir},dst=/work,readonly",
+            "variables": {
+              "project_dir": {
+                "description": "Full path of the project folder to read",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "description": "Keeps the downloaded vulnerability data between runs.",
+            "name": "--mount",
+            "type": "named",
+            "value": "type=volume,src=ashrigg-inspect-cache,dst=/root/.cache/ashrigg-inspect"
+          },
+          "docker.io/ashrigg/inspect:1.0.3"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "com.ashrigg/inspect",
+  "packages": [
+    {
+      "identifier": "docker.io/ashrigg/inspect:1.0.3",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "The project folder the tools may read.",
+          "isRequired": true,
+          "name": "--mount",
+          "type": "named",
+          "value": "type=bind,src={project_dir},dst=/work,readonly",
+          "variables": {
+            "project_dir": {
+              "description": "Full path of the project folder to read",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        },
+        {
+          "description": "Keeps the downloaded vulnerability data between runs.",
+          "name": "--mount",
+          "type": "named",
+          "value": "type=volume,src=ashrigg-inspect-cache,dst=/root/.cache/ashrigg-inspect"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "ead274f891",
+    "published_at": "2026-12-27T17:09:02.368135Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "com.ashrigg/inspect",
+    "server_version": "1.0.3",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-27T17:09:02.368135Z"
+  },
+  "title": "Ashrigg Inspect",
+  "type": "mcp_server",
+  "version": "1.0.3"
+}

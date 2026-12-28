@@ -1,0 +1,115 @@
+{
+  "description": "Find fresh job postings from company ATS platforms with authoritative timestamps.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:49:47+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-elearningplugins-briansjobsearch-mcp.stdio.10ed4d6aa6",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/elearningplugins/briansjobsearch-mcp",
+    "homepage": "https://github.com/elearningplugins/briansjobsearch-mcp",
+    "repository": "https://github.com/elearningplugins/briansjobsearch-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "briansjobsearch-mcp@0.5.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.elearningplugins/briansjobsearch-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Brave Search API key (optional; improves find_jobs / sweeps)",
+          "format": "string",
+          "isSecret": true,
+          "name": "BRAVE_API_KEY"
+        },
+        {
+          "description": "serper.dev API key (optional search provider)",
+          "format": "string",
+          "isSecret": true,
+          "name": "SERPER_API_KEY"
+        },
+        {
+          "description": "Force provider: brave-api|searxng|serper|scrape (stdio MCP never uses chrome/openserp)",
+          "format": "string",
+          "name": "BJS_SEARCH_PROVIDER"
+        },
+        {
+          "description": "Path to learned-boards JSONL (written at runtime); set off to disable",
+          "format": "string",
+          "name": "BJS_LEARNED_BOARDS"
+        },
+        {
+          "description": "Path to matched-boards JSONL for sweep reordering (written at runtime); set off to disable",
+          "format": "string",
+          "name": "BJS_FAMILY_MEMORY"
+        },
+        {
+          "description": "Sandbox base directory for render_report HTML output",
+          "format": "string",
+          "name": "BJS_REPORT_DIR"
+        },
+        {
+          "description": "Set to 1 to allow explicit report paths outside the sandbox (not recommended)",
+          "format": "string",
+          "name": "BJS_REPORT_ALLOW_ARBITRARY"
+        },
+        {
+          "description": "Milliseconds before completed sweeps expire from memory (default 86400000)",
+          "format": "number",
+          "name": "BJS_SWEEP_TTL_MS"
+        },
+        {
+          "description": "Bytes of postings kept from boards already read (default 268435456)",
+          "format": "number",
+          "name": "BJS_BOARD_CACHE_MAX_BYTES"
+        },
+        {
+          "description": "Maximum JSON size for a single MCP tool result (default 2000000)",
+          "format": "number",
+          "name": "BJS_MAX_TOOL_RESULT_BYTES"
+        },
+        {
+          "description": "How many distinct hosts to hold connection pools for before recycling them (default 1000). A sweep reads tens of thousands of per-employer hostnames and Node never evicts an idle pool.",
+          "format": "number",
+          "name": "BJS_POOL_RECYCLE_ORIGINS"
+        },
+        {
+          "description": "Set to \"off\" to stop recycling connection pools. Recycling is skipped automatically when the application owns the dispatcher.",
+          "format": "string",
+          "name": "BJS_POOL_RECYCLE"
+        }
+      ],
+      "identifier": "briansjobsearch-mcp",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.5.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "10ed4d6aa6",
+    "published_at": "2026-12-23T17:55:12.65975Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.elearningplugins/briansjobsearch-mcp",
+    "server_version": "0.5.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-23T17:55:12.65975Z"
+  },
+  "title": "Brian's Job Search",
+  "type": "mcp_server",
+  "version": "0.5.0"
+}

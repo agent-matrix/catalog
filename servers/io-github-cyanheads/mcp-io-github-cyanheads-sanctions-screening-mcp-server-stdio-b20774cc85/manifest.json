@@ -1,0 +1,79 @@
+{
+  "description": "Screen eleven sanctions/export-control lists; resolve GLEIF entities offline. Screening aid.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:49:38+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-cyanheads-sanctions-screening-mcp-server.stdio.b20774cc85",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/cyanheads/sanctions-screening-mcp-server",
+    "homepage": "https://github.com/cyanheads/sanctions-screening-mcp-server",
+    "repository": "https://github.com/cyanheads/sanctions-screening-mcp-server"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@cyanheads/sanctions-screening-mcp-server@0.8.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.cyanheads/sanctions-screening-mcp-server",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "info",
+          "description": "Sets the minimum log level for output (e.g., 'debug', 'info', 'warn').",
+          "format": "string",
+          "name": "MCP_LOG_LEVEL"
+        },
+        {
+          "default": "./data/sanctions.db",
+          "description": "Filesystem path for the local SQLite mirror. All sources are keyless; no API key is required. Populate the mirror out-of-band with `bun run mirror:init`.",
+          "format": "string",
+          "name": "SANCTIONS_MIRROR_PATH"
+        },
+        {
+          "default": "0.85",
+          "description": "Default Jaro-Winkler similarity floor (0-1) for fuzzy matches when the caller omits minScore.",
+          "format": "string",
+          "name": "SANCTIONS_FUZZY_MIN_SCORE"
+        },
+        {
+          "default": "true",
+          "description": "Accept mixed-case LEIs and clamp oversized page limits (sanctions_screen_name.limit, sanctions_list_designations.limit, and sanctions_get_designation.relationshipsLimit to 100; sanctions_resolve_entity.limit to 50). Set false to enforce uppercase LEIs and page maxima at validation.",
+          "format": "string",
+          "name": "SANCTIONS_NORMALIZE_INPUTS"
+        }
+      ],
+      "identifier": "@cyanheads/sanctions-screening-mcp-server",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.8.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "b20774cc85",
+    "published_at": "2026-12-22T00:35:49.339287Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.cyanheads/sanctions-screening-mcp-server",
+    "server_version": "0.8.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-22T00:35:49.339287Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "0.8.1"
+}

@@ -1,7 +1,7 @@
 {
   "description": "Lets a model search and call a large MCP tool catalog through six tools instead of loading it",
   "harvest": {
-    "last_seen_at": "2026-12-18T14:21:56+00:00",
+    "last_seen_at": "2026-12-28T09:49:41+00:00",
     "seen_in_latest_run": true
   },
   "id": "mcp.io-github-datolabs-io-mcp-toolsearch-proxy.stdio.4e49432f57",
@@ -18,6 +18,12 @@
       "exec": {
         "cmd": [
           "docker",
+          {
+            "description": "Publish the proxy's port on localhost only: the proxy has no authentication of its own",
+            "name": "-p",
+            "type": "named",
+            "value": "127.0.0.1:8000:8000"
+          },
           "ghcr.io/datolabs-io/mcp-toolsearch-proxy:0.10.1"
         ],
         "env": {}
@@ -30,13 +36,7 @@
     {
       "environmentVariables": [
         {
-          "description": "stdio: MCP on standard input and output. Upstream requests then carry no token, so this suits only an upstream that needs no authentication",
-          "isRequired": true,
-          "name": "MCP_TRANSPORT",
-          "value": "stdio"
-        },
-        {
-          "description": "Streamable HTTP URL of an MCP server that needs no authentication",
+          "description": "Streamable HTTP URL of the MCP server whose tools are searched, such as a gateway",
           "isRequired": true,
           "name": "TOOLSEARCH_UPSTREAM"
         },
@@ -52,8 +52,17 @@
       ],
       "identifier": "ghcr.io/datolabs-io/mcp-toolsearch-proxy:0.10.1",
       "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Publish the proxy's port on localhost only: the proxy has no authentication of its own",
+          "name": "-p",
+          "type": "named",
+          "value": "127.0.0.1:8000:8000"
+        }
+      ],
       "transport": {
-        "type": "stdio"
+        "type": "streamable-http",
+        "url": "http://localhost:8000/mcp"
       }
     }
   ],

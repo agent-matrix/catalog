@@ -1,0 +1,95 @@
+{
+  "description": "Read-only MCP server for N-able Cove Data Protection: backup health, devices, customers, storage.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:49:07+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-WYRE-AI-cove-mcp.stdio.5e145c9f29",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/WYRE-AI/cove-mcp",
+    "homepage": "https://github.com/WYRE-AI/cove-mcp",
+    "repository": "https://github.com/WYRE-AI/cove-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/wyre-ai/cove-mcp:v1.1.3"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.WYRE-AI/cove-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Customer (partner) name the Cove API user was created under, exactly as shown in the Cove console customer list.",
+          "format": "string",
+          "isRequired": true,
+          "name": "COVE_PARTNER"
+        },
+        {
+          "description": "Cove API user login name (Management Console > Management > Users > API Users).",
+          "format": "string",
+          "isRequired": true,
+          "name": "COVE_USERNAME"
+        },
+        {
+          "description": "Cove API user token (shown once at creation). Create the API user with the Supporter role (never SuperUser); the audit log tool (cove_audit_actions_list) needs the Administrator role.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "COVE_API_TOKEN"
+        },
+        {
+          "default": "read",
+          "description": "Comma-separated tool tiers. Every tool is read-only, so the only valid value is read (the default). The X-Conduit-Tool-Tiers request header can only narrow this set.",
+          "format": "string",
+          "name": "COVE_TOOL_TIERS"
+        },
+        {
+          "default": "stdio",
+          "description": "Set to 'stdio' for local CLI use; the image defaults to 'http' for gateway hosting.",
+          "format": "string",
+          "name": "MCP_TRANSPORT"
+        },
+        {
+          "default": "env",
+          "description": "Credential source: 'env' reads COVE_* locally; 'gateway' expects the X-Cove-Partner, X-Cove-Username, and X-Cove-Api-Token headers from the WYRE MCP Gateway and never reads env.",
+          "format": "string",
+          "name": "AUTH_MODE"
+        },
+        {
+          "default": "info",
+          "description": "Log verbosity: debug, info, warn, error",
+          "format": "string",
+          "name": "LOG_LEVEL"
+        }
+      ],
+      "identifier": "ghcr.io/wyre-ai/cove-mcp:v1.1.3",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "5e145c9f29",
+    "published_at": "2026-12-24T16:57:36.256374Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.WYRE-AI/cove-mcp",
+    "server_version": "1.1.3",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-24T16:57:36.256374Z"
+  },
+  "title": "Cove Data Protection (N-able)",
+  "type": "mcp_server",
+  "version": "1.1.3"
+}

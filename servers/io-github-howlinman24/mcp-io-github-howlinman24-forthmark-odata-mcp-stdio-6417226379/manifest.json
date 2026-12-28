@@ -1,0 +1,100 @@
+{
+  "description": "Read-only MCP server for SAP S/4HANA OData: look up, query and chart the datasets you allow.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:48:40+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-HowlinMan24-forthmark-odata-mcp.stdio.6417226379",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/HowlinMan24/forthmark-odata-mcp",
+    "homepage": "https://github.com/HowlinMan24/forthmark-odata-mcp",
+    "repository": "https://github.com/HowlinMan24/forthmark-odata-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Publish the server's port on this machine",
+            "isRequired": true,
+            "name": "-p",
+            "type": "named",
+            "value": "3000:3000"
+          },
+          "ghcr.io/howlinman24/forthmark-odata-mcp:0.3.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.HowlinMan24/forthmark-odata-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "API key for the SAP Business Accelerator Hub sandbox, or for your own SAP gateway",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "SAP_API_KEY"
+        },
+        {
+          "description": "Callers must send this value in the x-api-key header. Make it long and random",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "MCP_API_KEY"
+        },
+        {
+          "default": "https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap",
+          "description": "Base URL of the SAP OData services",
+          "name": "SAP_BASE_URL"
+        },
+        {
+          "default": "false",
+          "description": "true adds the one write demo tool, which asks for a confirmation first",
+          "name": "ALLOW_WRITES"
+        }
+      ],
+      "identifier": "ghcr.io/howlinman24/forthmark-odata-mcp:0.3.0",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Publish the server's port on this machine",
+          "isRequired": true,
+          "name": "-p",
+          "type": "named",
+          "value": "3000:3000"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "headers": [
+          {
+            "description": "The same value as MCP_API_KEY",
+            "isRequired": true,
+            "isSecret": true,
+            "name": "x-api-key"
+          }
+        ],
+        "type": "streamable-http",
+        "url": "http://localhost:3000/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "6417226379",
+    "published_at": "2026-12-24T18:56:55.946666Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.HowlinMan24/forthmark-odata-mcp",
+    "server_version": "0.3.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-24T18:56:55.946666Z"
+  },
+  "title": "Forthmark OData MCP",
+  "type": "mcp_server",
+  "version": "0.3.0"
+}

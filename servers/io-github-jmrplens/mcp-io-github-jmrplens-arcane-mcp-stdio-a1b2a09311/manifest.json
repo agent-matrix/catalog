@@ -1,0 +1,120 @@
+{
+  "description": "Every Arcane (Docker management) capability as MCP tools: containers, Compose, images, Swarm.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:50:06+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-jmrplens-arcane-mcp.stdio.a1b2a09311",
+  "lifecycle": {
+    "reason": "Missing required package metadata (runtimeHint not provided and registryType='mcpb' not in the inference table)",
+    "status": "disabled"
+  },
+  "links": {
+    "documentation": "https://github.com/jmrplens/arcane-mcp",
+    "homepage": "https://github.com/jmrplens/arcane-mcp",
+    "repository": "https://github.com/jmrplens/arcane-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.jmrplens/arcane-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Arcane server URL, reachable from where the server runs (from inside the container for the image)",
+          "isRequired": true,
+          "name": "ARCANE_URL",
+          "placeholder": "https://arcane.example.com"
+        },
+        {
+          "description": "Arcane API key (a personal one from your Account page in Arcane, or a scoped one from System > API Keys). Every action runs with its permissions",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "ARCANE_API_KEY"
+        },
+        {
+          "default": "0",
+          "description": "Environment used when an action's environmentId is omitted (0 is Arcane's local Docker)",
+          "name": "ARCANE_ENVIRONMENT_ID"
+        },
+        {
+          "choices": [
+            "dynamic",
+            "meta",
+            "individual"
+          ],
+          "default": "dynamic",
+          "description": "Tool surface: dynamic (two find/execute tools, lowest token use), meta (one tool per domain) or individual (one tool per action)",
+          "name": "ARCANE_MCP_TOOL_SURFACE"
+        },
+        {
+          "default": "false",
+          "description": "Expose only read-only actions, so nothing can change Arcane",
+          "format": "boolean",
+          "name": "ARCANE_MCP_READ_ONLY"
+        },
+        {
+          "default": "false",
+          "description": "Mutating actions return a preview of the exact request instead of running",
+          "format": "boolean",
+          "name": "ARCANE_MCP_SAFE_MODE"
+        },
+        {
+          "default": "false",
+          "description": "Skip TLS certificate verification (self-signed Arcane certificates only)",
+          "format": "boolean",
+          "name": "ARCANE_SKIP_TLS_VERIFY"
+        },
+        {
+          "choices": [
+            "debug",
+            "info",
+            "warn",
+            "error"
+          ],
+          "default": "info",
+          "description": "Log verbosity, written to standard error",
+          "name": "ARCANE_MCP_LOG_LEVEL"
+        },
+        {
+          "default": "true",
+          "description": "Send the brand icon with the server, tools, prompts and resources. Set false for a client that refuses data: URI icons",
+          "format": "boolean",
+          "name": "ARCANE_MCP_ICONS"
+        },
+        {
+          "default": "true",
+          "description": "Declare an output schema on every tool and make each result fit it. Set false for a client that mishandles output schemas",
+          "format": "boolean",
+          "name": "ARCANE_MCP_OUTPUT_SCHEMAS"
+        }
+      ],
+      "fileSha256": "3b1edbac53a78a94ae8e4d9211c3697d242fb19c85cf18bb9af555c952f17d07",
+      "identifier": "https://github.com/jmrplens/arcane-mcp/releases/download/v3.0.0/arcane-mcp-darwin.mcpb",
+      "registryType": "mcpb",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "3.0.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "a1b2a09311",
+    "published_at": "2026-12-24T16:43:52.665689Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.jmrplens/arcane-mcp",
+    "server_version": "3.0.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-24T16:43:52.665689Z"
+  },
+  "title": "Arcane MCP Server",
+  "type": "mcp_server",
+  "version": "3.0.0"
+}

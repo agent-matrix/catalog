@@ -1,0 +1,92 @@
+{
+  "description": "Unofficial LinkedIn connector: publish and manage posts, read your profile, search connections.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:49:10+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-adamw7-claude-linkedin-connector.stdio.214df9e76d",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/adamw7/claude-linkedin-connector",
+    "homepage": "https://github.com/adamw7/claude-linkedin-connector",
+    "repository": "https://github.com/adamw7/claude-linkedin-connector"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "claude-linkedin-connector@0.6.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.adamw7/claude-linkedin-connector",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Client ID of your LinkedIn developer app (Auth tab at linkedin.com/developers/apps).",
+          "isRequired": true,
+          "name": "LINKEDIN_CLIENT_ID"
+        },
+        {
+          "description": "Primary Client Secret of your LinkedIn developer app.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "LINKEDIN_CLIENT_SECRET"
+        },
+        {
+          "default": "http://localhost:8723/callback",
+          "description": "Local sign-in callback. Must exactly match an authorized redirect URL in your LinkedIn app.",
+          "name": "LINKEDIN_REDIRECT_URI"
+        },
+        {
+          "default": "false",
+          "description": "Let Claude comment on and react to posts. Needs LinkedIn's Community Management API product on your app (without it, signing in fails); sign in again after turning it on.",
+          "format": "boolean",
+          "name": "LINKEDIN_COMMENTS"
+        },
+        {
+          "default": "false",
+          "description": "Let Claude post, comment and react as LinkedIn Pages you administer. Needs LinkedIn's Community Management API product on your app (without it, signing in fails); sign in again after turning it on.",
+          "format": "boolean",
+          "name": "LINKEDIN_PAGES"
+        },
+        {
+          "default": "true",
+          "description": "Have the connector itself ask for your OK before it publishes, edits or deletes anything, where the app can show its question. Turned off, only Claude asks.",
+          "format": "boolean",
+          "name": "LINKEDIN_ASK_APPROVAL"
+        },
+        {
+          "description": "Comma-separated folders Claude may read images, documents, videos and Connections.csv from, instead of Downloads, Desktop and Pictures: list those too to keep them. Leave empty for the defaults.",
+          "name": "LINKEDIN_FILE_DIRS"
+        }
+      ],
+      "identifier": "claude-linkedin-connector",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.6.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "214df9e76d",
+    "published_at": "2026-12-26T13:29:11.531309Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.adamw7/claude-linkedin-connector",
+    "server_version": "0.6.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-26T13:29:11.531309Z"
+  },
+  "title": "LinkedIn Connector",
+  "type": "mcp_server",
+  "version": "0.6.0"
+}

@@ -1,0 +1,121 @@
+{
+  "description": "Resolve DOIs, search 190M+ scholarly works, and fetch references via the Crossref REST API.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:49:35+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-cyanheads-crossref-mcp-server.stdio.cfcb7242fb",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/cyanheads/crossref-mcp-server",
+    "homepage": "https://github.com/cyanheads/crossref-mcp-server",
+    "repository": "https://github.com/cyanheads/crossref-mcp-server"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@cyanheads/crossref-mcp-server@0.7.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.cyanheads/crossref-mcp-server",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Selects the HTTP transport.",
+          "format": "string",
+          "name": "MCP_TRANSPORT_TYPE",
+          "value": "http"
+        },
+        {
+          "description": "Email for polite-pool User-Agent header \u2014 optional. Without: anonymous pool with stricter rate limits.",
+          "format": "string",
+          "name": "CROSSREF_MAILTO"
+        },
+        {
+          "default": "https://api.crossref.org",
+          "description": "Override the Crossref API base URL. Defaults to https://api.crossref.org.",
+          "format": "string",
+          "name": "CROSSREF_BASE_URL"
+        },
+        {
+          "default": "10000",
+          "description": "Per-attempt timeout in milliseconds.",
+          "format": "string",
+          "name": "CROSSREF_TIMEOUT_MS"
+        },
+        {
+          "default": "true",
+          "description": "Clamp oversized page-size inputs (rows, authorLimit, funderLimit, limit, and the length of dois) to their per-call caps with a notice instead of rejecting them at schema validation.",
+          "format": "boolean",
+          "name": "CROSSREF_CLAMP_LIMITS"
+        },
+        {
+          "default": "true",
+          "description": "Accept a DOI or funder DOI in the form it was pasted (padded, labeled \"DOI: \", bracketed or quoted, a doi.org link without its scheme or on www.doi.org, or with its slash percent-encoded) instead of rejecting it at schema validation.",
+          "format": "boolean",
+          "name": "CROSSREF_NORMALIZE_INPUTS"
+        },
+        {
+          "default": "127.0.0.1",
+          "description": "The hostname for the HTTP server.",
+          "format": "string",
+          "name": "MCP_HTTP_HOST"
+        },
+        {
+          "default": "3010",
+          "description": "The port to run the HTTP server on.",
+          "format": "string",
+          "name": "MCP_HTTP_PORT"
+        },
+        {
+          "default": "/mcp",
+          "description": "The endpoint path for the MCP server.",
+          "format": "string",
+          "name": "MCP_HTTP_ENDPOINT_PATH"
+        },
+        {
+          "default": "none",
+          "description": "Authentication mode to use: 'none', 'jwt', or 'oauth'.",
+          "format": "string",
+          "name": "MCP_AUTH_MODE"
+        },
+        {
+          "default": "info",
+          "description": "Sets the minimum log level for output (e.g., 'debug', 'info', 'warn').",
+          "format": "string",
+          "name": "MCP_LOG_LEVEL"
+        }
+      ],
+      "identifier": "@cyanheads/crossref-mcp-server",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:3010/mcp"
+      },
+      "version": "0.7.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "cfcb7242fb",
+    "published_at": "2026-12-25T20:38:33.720494Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.cyanheads/crossref-mcp-server",
+    "server_version": "0.7.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-25T20:38:33.720494Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "0.7.0"
+}

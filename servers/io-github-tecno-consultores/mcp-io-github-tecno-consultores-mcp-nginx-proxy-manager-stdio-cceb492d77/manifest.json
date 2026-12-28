@@ -1,0 +1,90 @@
+{
+  "description": "Zero-trust MCP server for Nginx Proxy Manager fleets over /api with Safe Mode & official docs.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:51:09+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-tecno-consultores-mcp-nginx-proxy-manager.stdio.cceb492d77",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/tecno-consultores/mcp-nginx-proxy-manager",
+    "homepage": "https://github.com/tecno-consultores/mcp-nginx-proxy-manager",
+    "repository": "https://github.com/tecno-consultores/mcp-nginx-proxy-manager"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@sinfallas/mcp-nginx-proxy-manager@1.0.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.tecno-consultores/mcp-nginx-proxy-manager",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Admin URL of Nginx Proxy Manager (http:// or https://, e.g. http://127.0.0.1:81)",
+          "name": "NPM_URL"
+        },
+        {
+          "description": "Email identity of the dedicated Nginx Proxy Manager user",
+          "name": "NPM_EMAIL"
+        },
+        {
+          "description": "Password of the dedicated Nginx Proxy Manager user",
+          "isSecret": true,
+          "name": "NPM_PASSWORD"
+        },
+        {
+          "description": "Optional chmod 0600 YAML/JSON multi-instance fleet inventory path",
+          "name": "NPM_INVENTORY_FILE"
+        },
+        {
+          "default": "sre-ro",
+          "description": "Scoped toolset profile: sre-ro (default), proxy-ops, tls-ops, or full",
+          "name": "NPM_TOOLSET_PROFILE"
+        },
+        {
+          "default": "false",
+          "description": "Global mutation gate (false by default; also requires per-instance allow_writes: true)",
+          "name": "NPM_ALLOW_WRITES"
+        }
+      ],
+      "identifier": "@sinfallas/mcp-nginx-proxy-manager",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "serve"
+        },
+        {
+          "name": "--stdio",
+          "type": "named"
+        }
+      ],
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.0.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "cceb492d77",
+    "published_at": "2026-12-22T17:40:28.65045Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.tecno-consultores/mcp-nginx-proxy-manager",
+    "server_version": "1.0.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-22T17:40:28.65045Z"
+  },
+  "title": "Nginx Proxy Manager MCP (Zero-Trust Fleet & Safe Mode)",
+  "type": "mcp_server",
+  "version": "1.0.0"
+}

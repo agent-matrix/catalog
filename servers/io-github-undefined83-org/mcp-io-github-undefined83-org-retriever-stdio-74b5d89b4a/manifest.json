@@ -1,0 +1,70 @@
+{
+  "description": "Self-hosted decision-aware RAG and MCP server with pgvector, local ONNX models, and OIDC.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:51:15+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-undefined83-org-retriever.stdio.74b5d89b4a",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/undefined83-org/retriever",
+    "homepage": "https://github.com/undefined83-org/retriever",
+    "repository": "https://github.com/undefined83-org/retriever"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/undefined83-org/retriever:0.1.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.undefined83-org/retriever",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "PostgreSQL 17 + pgvector connection string.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "DATABASE_URL"
+        },
+        {
+          "default": "http://localhost:3000",
+          "description": "Public base URL for OAuth callbacks and MCP origin checks (set to https:// behind TLS proxy).",
+          "isRequired": true,
+          "name": "ORIGIN"
+        },
+        {
+          "default": "local",
+          "description": "Search backend: local (baked ONNX models, default) or openrouter (optional paid Voyage 4).",
+          "name": "SEARCH_BACKEND"
+        }
+      ],
+      "identifier": "ghcr.io/undefined83-org/retriever:0.1.2",
+      "registryType": "oci",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:3000/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "74b5d89b4a",
+    "published_at": "2026-12-27T05:51:07.336762Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.undefined83-org/retriever",
+    "server_version": "0.1.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-27T05:51:07.336762Z"
+  },
+  "title": "Retriever",
+  "type": "mcp_server",
+  "version": "0.1.2"
+}

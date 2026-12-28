@@ -1,0 +1,86 @@
+{
+  "description": "TRON Energy for USDT transfers: price, balance, orders; buying only when you enable it.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:51:32+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-trengy-mcp.stdio.49c12c5a93",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/trengy-io/trengy-mcp",
+    "homepage": "https://github.com/trengy-io/trengy-mcp",
+    "repository": "https://github.com/trengy-io/trengy-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "trengy-mcp@0.1.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.trengy/mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Trengy API key for balance, orders and purchases. Without it only the price, the estimate and the TRX transfer status work. Prefer a read-only key.",
+          "format": "string",
+          "isSecret": true,
+          "name": "TRENGY_API_KEY"
+        },
+        {
+          "choices": [
+            "false",
+            "true"
+          ],
+          "default": "false",
+          "description": "Set to true to offer the buy_energy tool, which spends money from your Trengy balance. Off by default.",
+          "format": "boolean",
+          "name": "TRENGY_ALLOW_PURCHASES"
+        },
+        {
+          "description": "Required when purchases are on: the most one order may cost, TRX.",
+          "format": "number",
+          "name": "TRENGY_MAX_TRX_PER_ORDER"
+        },
+        {
+          "description": "Required when purchases are on: the most all orders may cost until the server restarts, TRX.",
+          "format": "number",
+          "name": "TRENGY_MAX_TRX_PER_SESSION"
+        },
+        {
+          "default": "30",
+          "description": "Optional: how long buy_energy waits for delivery, whole seconds from 0 to 600.",
+          "format": "number",
+          "name": "TRENGY_PURCHASE_WAIT_SECONDS"
+        }
+      ],
+      "identifier": "trengy-mcp",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "49c12c5a93",
+    "published_at": "2026-12-25T09:00:50.614865Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.trengy/mcp",
+    "server_version": "0.1.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-25T09:00:50.614865Z"
+  },
+  "title": "Trengy",
+  "type": "mcp_server",
+  "version": "0.1.1"
+}

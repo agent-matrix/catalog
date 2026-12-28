@@ -1,0 +1,126 @@
+{
+  "description": "Watch AI agents work in PostgreSQL, MySQL or SQLite databases, live in 3D. Read-only by default.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:50:59+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-scalingwolf-db-aimirror-mcp.stdio.956407a884",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/scalingwolf/db-aimirror-mcp",
+    "homepage": "https://github.com/scalingwolf/db-aimirror-mcp",
+    "repository": "https://github.com/scalingwolf/db-aimirror-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/scalingwolf/db-aimirror-mcp:5.6.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.scalingwolf/db-aimirror-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Database address, such as postgres://user:password@host/db or sqlite:///data/shop.db",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "DATABASE_URL"
+        },
+        {
+          "description": "More databases to read, as name=address, for example shop=sqlite:///data/shop.db",
+          "name": "SOURCES"
+        },
+        {
+          "choices": [
+            "false",
+            "approve",
+            "true"
+          ],
+          "default": "false",
+          "description": "false: read-only. approve: a person confirms every change. true: all write tools",
+          "name": "ALLOW_WRITE"
+        },
+        {
+          "default": "30000",
+          "description": "Per-statement timeout in milliseconds",
+          "format": "number",
+          "name": "STATEMENT_TIMEOUT_MS"
+        },
+        {
+          "default": "false",
+          "description": "Set to true to hide emails, phones, cards, Aadhaar, PAN and GSTIN in results",
+          "format": "boolean",
+          "name": "MASK_PII"
+        },
+        {
+          "description": "Block queries whose estimated planner cost is above this number",
+          "format": "number",
+          "name": "MAX_QUERY_COST"
+        },
+        {
+          "description": "\"stderr\" or a file path: records every tool call",
+          "name": "AUDIT_LOG"
+        },
+        {
+          "description": "Most rows a query returns",
+          "format": "number",
+          "name": "MAX_ROWS"
+        },
+        {
+          "description": "Most tool calls per minute",
+          "format": "number",
+          "name": "RATE_LIMIT_PER_MINUTE"
+        },
+        {
+          "description": "Refuse all calls after this time, e.g. 2027-01-31T18:00:00Z",
+          "format": "string",
+          "name": "ACCESS_EXPIRES_AT"
+        },
+        {
+          "default": "false",
+          "description": "Set to true to watch the agent live in 3D",
+          "format": "boolean",
+          "name": "MIRROR"
+        },
+        {
+          "description": "Key for opening the mirror",
+          "isSecret": true,
+          "name": "MIRROR_KEY"
+        }
+      ],
+      "identifier": "ghcr.io/scalingwolf/db-aimirror-mcp:5.6.0",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "--stdio"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "956407a884",
+    "published_at": "2026-12-26T16:35:34.585214Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.scalingwolf/db-aimirror-mcp",
+    "server_version": "5.6.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-26T16:35:34.585214Z"
+  },
+  "title": "DB AI Mirror MCP",
+  "type": "mcp_server",
+  "version": "5.6.0"
+}
