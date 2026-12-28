@@ -1,0 +1,68 @@
+{
+  "description": "Read-only MySQL/MariaDB MCP server that replaces the personal data and secrets it recognises.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:48:56+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-ProdMask-prodmask.stdio.37c0283cc4",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/ProdMask/ProdMask",
+    "homepage": "https://github.com/ProdMask/ProdMask",
+    "repository": "https://github.com/ProdMask/ProdMask"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/prodmask/prodmask:0.20.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.ProdMask/prodmask",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Read-only MySQL or MariaDB DSN (mysql://user@host:3306/db)",
+          "isRequired": true,
+          "name": "PRODMASK_DSN"
+        },
+        {
+          "description": "Database password for the read-only login",
+          "isSecret": true,
+          "name": "PRODMASK_PASSWORD"
+        }
+      ],
+      "identifier": "ghcr.io/prodmask/prodmask:0.20.0",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "37c0283cc4",
+    "published_at": "2026-12-26T06:56:31.963337Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.ProdMask/prodmask",
+    "server_version": "0.20.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-26T06:56:31.963337Z"
+  },
+  "title": "ProdMask MySQL & MariaDB MCP Server",
+  "type": "mcp_server",
+  "version": "0.20.0"
+}

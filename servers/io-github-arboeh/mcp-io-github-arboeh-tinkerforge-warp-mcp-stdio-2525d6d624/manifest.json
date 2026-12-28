@@ -1,0 +1,126 @@
+{
+  "description": "Read status and control charging of a Tinkerforge WARP wallbox over MQTT or HTTP.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:49:16+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-arboeh-tinkerforge-warp-mcp.stdio.2525d6d624",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/arboeh/tinkerforge-warp-mcp",
+    "homepage": "https://github.com/arboeh/tinkerforge-warp-mcp",
+    "repository": "https://github.com/arboeh/tinkerforge-warp-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "tinkerforge-warp-mcp==1.2.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.arboeh/tinkerforge-warp-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "choices": [
+            "mqtt",
+            "http"
+          ],
+          "default": "mqtt",
+          "description": "How to reach the charger: mqtt or http.",
+          "name": "WARP_TRANSPORT"
+        },
+        {
+          "description": "Charger host or host:port. Required when WARP_TRANSPORT is http.",
+          "name": "WARP_HTTP_HOST"
+        },
+        {
+          "description": "Charger user, only if HTTP authentication is on. Set together with the password.",
+          "name": "WARP_HTTP_USER"
+        },
+        {
+          "description": "Charger password, only together with the user.",
+          "isSecret": true,
+          "name": "WARP_HTTP_PASSWORD"
+        },
+        {
+          "default": "localhost",
+          "description": "MQTT broker host.",
+          "name": "WARP_MQTT_HOST"
+        },
+        {
+          "default": "1883",
+          "description": "MQTT broker port.",
+          "name": "WARP_MQTT_PORT"
+        },
+        {
+          "description": "MQTT broker user.",
+          "name": "WARP_MQTT_USER"
+        },
+        {
+          "description": "MQTT broker password.",
+          "isSecret": true,
+          "name": "WARP_MQTT_PASSWORD"
+        },
+        {
+          "default": "warp",
+          "description": "Whole topic prefix of the charger, for example warp2/<uid>.",
+          "name": "WARP_BASE_TOPIC"
+        },
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "default": "false",
+          "description": "true hides all write tools. Write tools change real hardware and are on by default.",
+          "name": "WARP_READ_ONLY"
+        },
+        {
+          "default": "16",
+          "description": "Highest current in ampere a tool may request (6 to 32).",
+          "name": "WARP_MAX_CURRENT_A"
+        },
+        {
+          "choices": [
+            "DEBUG",
+            "INFO",
+            "WARNING",
+            "ERROR",
+            "CRITICAL"
+          ],
+          "default": "INFO",
+          "description": "Log level on stderr.",
+          "name": "WARP_LOG_LEVEL"
+        }
+      ],
+      "identifier": "tinkerforge-warp-mcp",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.2.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "2525d6d624",
+    "published_at": "2026-12-26T13:35:53.070229Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.arboeh/tinkerforge-warp-mcp",
+    "server_version": "1.2.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-26T13:35:53.070229Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "1.2.0"
+}

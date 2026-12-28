@@ -1,0 +1,78 @@
+{
+  "description": "Investigate GitHub issues and prove bug fixes with the test suite in a Docker sandbox.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:49:03+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-TafreedAhmad-issue-agent.stdio.687c86e3c0",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/TafreedAhmad/issue-agent",
+    "homepage": "https://github.com/TafreedAhmad/issue-agent",
+    "repository": "https://github.com/TafreedAhmad/issue-agent"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "issue-agent-mcp==0.2.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.TafreedAhmad/issue-agent",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Cohere API key, only needed for the investigate_issue tool",
+          "isSecret": true,
+          "name": "COHERE_API_KEY"
+        },
+        {
+          "description": "GitHub token for private repositories or higher rate limits",
+          "isSecret": true,
+          "name": "GITHUB_TOKEN"
+        },
+        {
+          "default": "auto",
+          "description": "Where tests run: auto, docker or local",
+          "name": "AGENT_SANDBOX"
+        }
+      ],
+      "identifier": "issue-agent-mcp",
+      "packageArguments": [
+        {
+          "default": ".",
+          "description": "Path to the repository to investigate",
+          "name": "--repo",
+          "type": "named"
+        }
+      ],
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.2.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "687c86e3c0",
+    "published_at": "2026-12-21T14:49:31.986882Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.TafreedAhmad/issue-agent",
+    "server_version": "0.2.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-21T14:49:31.986882Z"
+  },
+  "title": "issue-agent",
+  "type": "mcp_server",
+  "version": "0.2.0"
+}

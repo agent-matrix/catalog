@@ -1,0 +1,95 @@
+{
+  "description": "Run AI agents in Docker or Kubernetes sandboxes with policy, approvals, budgets and signed logs.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:48:58+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-Runeward-Labs-runebox.stdio.ba66d0bc7f",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/Runeward-Labs/RuneBox",
+    "homepage": "https://github.com/Runeward-Labs/RuneBox",
+    "repository": "https://github.com/Runeward-Labs/RuneBox"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Start the runebox MCP server on stdio.",
+            "isRequired": true,
+            "type": "positional",
+            "value": "mcp"
+          },
+          "ghcr.io/runeward-labs/runebox:v0.4.7"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.Runeward-Labs/runebox",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Directory to resolve profile TOML files from (optional; defaults to the standard search path).",
+          "name": "RUNEBOX_CONFIG_DIR"
+        },
+        {
+          "description": "Directory where the tamper-evident Chronicle (audit ledger) is written (optional).",
+          "name": "RUNEBOX_STATE_DIR"
+        },
+        {
+          "description": "0600 JSON principal configuration for multi-user RBAC.",
+          "name": "RUNEBOX_AUTHZ_FILE"
+        },
+        {
+          "description": "Bearer token selecting the principal for this stdio MCP process; `runebox auth login` is the local alternative.",
+          "isSecret": true,
+          "name": "RUNEBOX_MCP_DEFAULT_TOKEN"
+        },
+        {
+          "description": "OIDC issuer used to verify signed workload JWTs.",
+          "name": "RUNEBOX_OIDC_ISSUER"
+        },
+        {
+          "description": "Required audience for OIDC workload JWTs.",
+          "name": "RUNEBOX_OIDC_AUDIENCE"
+        },
+        {
+          "description": "Colon-separated roots permitted for administrator copy_from operations.",
+          "name": "RUNEBOX_COPY_FROM_ROOTS"
+        }
+      ],
+      "identifier": "ghcr.io/runeward-labs/runebox:v0.4.7",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Start the runebox MCP server on stdio.",
+          "isRequired": true,
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "ba66d0bc7f",
+    "published_at": "2026-12-23T23:38:55.62716Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.Runeward-Labs/runebox",
+    "server_version": "0.4.7",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-23T23:38:55.62716Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "0.4.7"
+}

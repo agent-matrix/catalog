@@ -1,0 +1,87 @@
+{
+  "description": "Karpathy-style LLM wiki in Markdown on your NAS. Claude edits it from web, phone and desktop.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:48:28+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-BorjaOuterelo-wikianywhere.stdio.77892a0ed5",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/BorjaOuterelo/wikianywhere",
+    "homepage": "https://github.com/BorjaOuterelo/wikianywhere",
+    "repository": "https://github.com/BorjaOuterelo/wikianywhere"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "The folder that holds your wiki. Create a new wiki in it first with the init command.",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={vault},dst=/vault",
+            "variables": {
+              "vault": {
+                "description": "Full path of the vault folder. User ID 1000 must be able to write to it.",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/borjaouterelo/wikianywhere:0.2.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.BorjaOuterelo/wikianywhere",
+  "packages": [
+    {
+      "identifier": "ghcr.io/borjaouterelo/wikianywhere:0.2.1",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "stdio"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "The folder that holds your wiki. Create a new wiki in it first with the init command.",
+          "isRequired": true,
+          "name": "--mount",
+          "type": "named",
+          "value": "type=bind,src={vault},dst=/vault",
+          "variables": {
+            "vault": {
+              "description": "Full path of the vault folder. User ID 1000 must be able to write to it.",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "77892a0ed5",
+    "published_at": "2026-12-26T18:16:44.947119Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.BorjaOuterelo/wikianywhere",
+    "server_version": "0.2.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-26T18:16:44.947119Z"
+  },
+  "title": "wikianywhere: self-hosted LLM Wiki for Claude and Obsidian",
+  "type": "mcp_server",
+  "version": "0.2.1"
+}

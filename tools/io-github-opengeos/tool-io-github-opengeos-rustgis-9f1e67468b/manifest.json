@@ -1,0 +1,98 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/opengeos/rustgis-cli:0.13.0"
+      }
+    }
+  ],
+  "description": "Open-source GIS: open, analyze and map geospatial data, with access control and Undo",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:50:34+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/opengeos/RustGIS",
+  "id": "tool.io-github-opengeos-rustgis.9f1e67468b",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/opengeos/RustGIS",
+    "homepage": "https://github.com/opengeos/RustGIS",
+    "repository": "https://github.com/opengeos/RustGIS"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Open-source GIS: open, analyze and map geospatial data, with access control and Undo",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.opengeos/rustgis",
+      "request_type": "POST",
+      "url": "https://github.com/opengeos/RustGIS"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "type": "positional",
+            "value": "-i"
+          },
+          {
+            "type": "positional",
+            "value": "--rm"
+          },
+          {
+            "description": "The folder of data RustGIS may read and write, mounted at /data in the container",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={data_folder},dst=/data",
+            "variables": {
+              "data_folder": {
+                "description": "Absolute path of the folder holding your data, without commas; the agent sees it as /data",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/opengeos/rustgis-cli:0.13.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.opengeos/rustgis",
+  "provenance": {
+    "identity_key": "54533a2740",
+    "promoted_from": "mcp.io-github-opengeos-rustgis.stdio.54533a2740",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.opengeos/rustgis",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-opengeos-rustgis.stdio.54533a2740",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/opengeos/RustGIS",
+  "summary": "Open-source GIS: open, analyze and map geospatial data, with access control and Undo",
+  "tags": [
+    "access",
+    "analyze",
+    "control",
+    "data",
+    "geospatial",
+    "rustgis",
+    "source"
+  ],
+  "title": "RustGIS",
+  "type": "tool",
+  "version": "0.13.0"
+}

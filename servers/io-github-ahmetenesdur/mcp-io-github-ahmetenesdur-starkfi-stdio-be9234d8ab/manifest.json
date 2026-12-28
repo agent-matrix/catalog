@@ -1,0 +1,144 @@
+{
+  "description": "Starknet DeFi with simulation and spending limits: swaps, staking, lending, vaults, recurring buys.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:49:11+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-ahmetenesdur-starkfi.stdio.be9234d8ab",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/ahmetenesdur/starkfi",
+    "homepage": "https://github.com/ahmetenesdur/starkfi",
+    "repository": "https://github.com/ahmetenesdur/starkfi"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          {
+            "type": "positional",
+            "value": "-y"
+          },
+          "starkfi@0.9.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.ahmetenesdur/starkfi",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "URL of the StarkFi auth server for email login, signing and gas sponsorship. There is no public one, so run your own from server/. Not needed with a local wallet.",
+          "name": "STARKFI_API_URL",
+          "placeholder": "http://localhost:3001"
+        },
+        {
+          "choices": [
+            "mainnet",
+            "sepolia"
+          ],
+          "description": "Starknet network. Overrides the configured network.",
+          "name": "STARKFI_NETWORK"
+        },
+        {
+          "description": "Starknet JSON-RPC URL. Overrides the configured one. Built-in public endpoints are used when unset.",
+          "name": "STARKFI_RPC_URL",
+          "placeholder": "https://"
+        },
+        {
+          "description": "Set to true to register only the tools that read data, not the ones that send transactions.",
+          "format": "boolean",
+          "name": "STARKFI_MCP_READ_ONLY"
+        },
+        {
+          "description": "Comma-separated toolsets to register: wallet, trade, staking, lending, dca, confidential, troves, lst. All are registered when unset; auth and config tools always are.",
+          "name": "STARKFI_MCP_TOOLSETS",
+          "placeholder": "wallet,trade"
+        },
+        {
+          "description": "Stark private key (0x-prefixed hex) for signing locally without an auth server. Anyone who has it controls the account.",
+          "isSecret": true,
+          "name": "STARKFI_PRIVATE_KEY"
+        },
+        {
+          "description": "Account address for STARKFI_PRIVATE_KEY, when it is not the default address derived from the key.",
+          "name": "STARKFI_ACCOUNT_ADDRESS",
+          "placeholder": "0x"
+        },
+        {
+          "description": "Password of the encrypted keystore created by 'starkfi auth create' or 'starkfi auth import'.",
+          "isSecret": true,
+          "name": "STARKFI_KEYSTORE_PASSWORD"
+        },
+        {
+          "description": "Largest USD value a single transaction may have.",
+          "format": "number",
+          "name": "STARKFI_MAX_TX_USD"
+        },
+        {
+          "description": "Largest USD value all transactions within 24 hours may add up to.",
+          "format": "number",
+          "name": "STARKFI_MAX_DAILY_USD"
+        },
+        {
+          "description": "Comma-separated addresses that transfers may go to.",
+          "name": "STARKFI_ALLOWED_RECIPIENTS",
+          "placeholder": "0x"
+        },
+        {
+          "description": "Ask the user for approval, through MCP elicitation, for transactions above this USD value.",
+          "format": "number",
+          "name": "STARKFI_APPROVAL_ABOVE_USD"
+        },
+        {
+          "description": "Private key for confidential transfers, instead of the one stored by 'starkfi conf-setup'.",
+          "isSecret": true,
+          "name": "STARKFI_TONGO_KEY"
+        },
+        {
+          "description": "AVNU paymaster key whose credits pay the network fees of a local wallet in gasfree mode.",
+          "isSecret": true,
+          "name": "AVNU_PAYMASTER_API_KEY"
+        }
+      ],
+      "identifier": "starkfi",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp-start"
+        }
+      ],
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeArguments": [
+        {
+          "type": "positional",
+          "value": "-y"
+        }
+      ],
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.9.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "be9234d8ab",
+    "published_at": "2026-12-23T09:49:06.671173Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.ahmetenesdur/starkfi",
+    "server_version": "0.9.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-23T09:49:06.671173Z"
+  },
+  "title": "StarkFi",
+  "type": "mcp_server",
+  "version": "0.9.0"
+}

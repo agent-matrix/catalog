@@ -9,7 +9,7 @@
   ],
   "description": "Lets a model search and call a large MCP tool catalog through five tools instead of loading it",
   "harvest": {
-    "last_seen_at": "2026-12-18T14:21:56+00:00",
+    "last_seen_at": "2026-12-28T09:49:41+00:00",
     "seen_in_latest_run": true
   },
   "homepage": "https://github.com/datolabs-io/mcp-toolsearch-proxy",
@@ -38,6 +38,12 @@
       "exec": {
         "cmd": [
           "docker",
+          {
+            "description": "Publish the proxy's port on localhost only: the proxy has no authentication of its own",
+            "name": "-p",
+            "type": "named",
+            "value": "127.0.0.1:8000:8000"
+          },
           "ghcr.io/datolabs-io/mcp-toolsearch-proxy:0.9.0"
         ],
         "env": {}

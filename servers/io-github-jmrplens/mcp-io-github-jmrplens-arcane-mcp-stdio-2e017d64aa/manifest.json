@@ -1,0 +1,155 @@
+{
+  "description": "Every Arcane (Docker management) capability as MCP tools: containers, Compose, images, Swarm.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:50:07+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-jmrplens-arcane-mcp.stdio.2e017d64aa",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/jmrplens/arcane-mcp",
+    "homepage": "https://github.com/jmrplens/arcane-mcp",
+    "repository": "https://github.com/jmrplens/arcane-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/jmrplens/arcane-mcp:3.1.0@sha256:67d0e8aa7046d8e8c9c26098e295d807eb1b066f108f966734fdfc79c6bf1a6e"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.jmrplens/arcane-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Arcane server URL, reachable from where the server runs (from inside the container for the image)",
+          "isRequired": true,
+          "name": "ARCANE_URL",
+          "placeholder": "https://arcane.example.com"
+        },
+        {
+          "description": "Arcane API key (a personal one from your Account page in Arcane, or a scoped one from System > API Keys). Every action runs with its permissions",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "ARCANE_API_KEY"
+        },
+        {
+          "default": "0",
+          "description": "Environment used when an action's environmentId is omitted (0 is Arcane's local Docker)",
+          "name": "ARCANE_ENVIRONMENT_ID"
+        },
+        {
+          "choices": [
+            "dynamic",
+            "meta",
+            "individual"
+          ],
+          "default": "dynamic",
+          "description": "Tool surface: dynamic (two find/execute tools, lowest token use), meta (one tool per domain) or individual (one tool per action)",
+          "name": "ARCANE_MCP_TOOL_SURFACE"
+        },
+        {
+          "default": "false",
+          "description": "Expose only read-only actions, so nothing can change Arcane",
+          "format": "boolean",
+          "name": "ARCANE_MCP_READ_ONLY"
+        },
+        {
+          "default": "false",
+          "description": "Mutating actions return a preview of the exact request instead of running",
+          "format": "boolean",
+          "name": "ARCANE_MCP_SAFE_MODE"
+        },
+        {
+          "description": "Path of a PEM file with the certificates to trust for Arcane besides the system's: a private CA's, or Arcane's own self-signed one. Inside a container, the path where the file is mounted",
+          "name": "ARCANE_CA_CERT"
+        },
+        {
+          "default": "false",
+          "description": "Discouraged: turn TLS certificate verification off. Set ARCANE_CA_CERT instead for a self-signed certificate or a private CA",
+          "format": "boolean",
+          "name": "ARCANE_SKIP_TLS_VERIFY"
+        },
+        {
+          "choices": [
+            "debug",
+            "info",
+            "warn",
+            "error"
+          ],
+          "default": "info",
+          "description": "Log verbosity, written to standard error",
+          "name": "ARCANE_MCP_LOG_LEVEL"
+        },
+        {
+          "default": "true",
+          "description": "Send the brand icon with the server, tools, prompts and resources. Set false for a client that refuses data: URI icons",
+          "format": "boolean",
+          "name": "ARCANE_MCP_ICONS"
+        },
+        {
+          "default": "true",
+          "description": "Declare an output schema on every tool and make each result fit it. Set false for a client that mishandles output schemas",
+          "format": "boolean",
+          "name": "ARCANE_MCP_OUTPUT_SCHEMAS"
+        },
+        {
+          "description": "Comma-separated action IDs (image.prune), domains (swarm_node) or tool names to hide",
+          "name": "ARCANE_MCP_EXCLUDE_TOOLS"
+        },
+        {
+          "default": "true",
+          "description": "Ask the user to confirm destructive actions through MCP elicitation when the client supports it. When false, they are refused without confirm: true",
+          "format": "boolean",
+          "name": "ARCANE_MCP_ELICITATION"
+        },
+        {
+          "default": "1m0s",
+          "description": "Timeout of one non-streaming Arcane request, with a unit (90s, 2m)",
+          "name": "ARCANE_MCP_TIMEOUT"
+        },
+        {
+          "description": "Overall deadline of one action, streams and downloads included, with a unit. At least ARCANE_MCP_TIMEOUT; unset, 30m or ARCANE_MCP_TIMEOUT when that is longer",
+          "name": "ARCANE_MCP_ACTION_TIMEOUT"
+        },
+        {
+          "default": "4194304",
+          "description": "Cap for downloads and collected stream output, in bytes",
+          "format": "number",
+          "name": "ARCANE_MCP_MAX_DOWNLOAD_BYTES"
+        },
+        {
+          "default": "true",
+          "description": "Write one info log record per tool call to standard error",
+          "format": "boolean",
+          "name": "ARCANE_MCP_AUDIT_LOG"
+        }
+      ],
+      "identifier": "ghcr.io/jmrplens/arcane-mcp:3.1.0@sha256:67d0e8aa7046d8e8c9c26098e295d807eb1b066f108f966734fdfc79c6bf1a6e",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "2e017d64aa",
+    "published_at": "2026-12-27T23:00:44.2244Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.jmrplens/arcane-mcp",
+    "server_version": "3.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-27T23:00:44.2244Z"
+  },
+  "title": "Arcane MCP Server",
+  "type": "mcp_server",
+  "version": "3.1.0"
+}

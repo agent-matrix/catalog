@@ -1,0 +1,93 @@
+{
+  "description": "Pax8 partner MCP: companies, products, subscriptions, orders, invoices, quotes.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:49:07+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-WYRE-AI-pax8-mcp.stdio.d2d97e83d9",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/WYRE-AI/pax8-mcp",
+    "homepage": "https://github.com/WYRE-AI/pax8-mcp",
+    "repository": "https://github.com/WYRE-AI/pax8-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/wyre-ai/pax8-mcp:v1.2.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.WYRE-AI/pax8-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Pax8 OAuth2 client ID from the partner Integrations Hub",
+          "format": "string",
+          "isRequired": true,
+          "name": "PAX8_CLIENT_ID"
+        },
+        {
+          "description": "Pax8 OAuth2 client secret from the partner Integrations Hub",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "PAX8_CLIENT_SECRET"
+        },
+        {
+          "default": "stdio",
+          "description": "Transport mode. Set to stdio for local CLI use; the image defaults to http for gateway hosting.",
+          "format": "string",
+          "name": "MCP_TRANSPORT"
+        },
+        {
+          "default": "env",
+          "description": "Credential source: env reads PAX8_* vars, gateway expects per-request X-Pax8-Client-ID and X-Pax8-Client-Secret headers.",
+          "format": "string",
+          "name": "AUTH_MODE"
+        },
+        {
+          "description": "Required for HTTP. /mcp requires X-Gateway-S2S signed with this secret. Empty and known placeholders refuse to start the HTTP transport. Stdio does not use it.",
+          "format": "string",
+          "isSecret": true,
+          "name": "CONDUIT_S2S_SECRET"
+        },
+        {
+          "description": "Override the token endpoint. Default is https://api.pax8.com/v1/token.",
+          "format": "string",
+          "name": "PAX8_TOKEN_URL"
+        },
+        {
+          "description": "OAuth audience. Default is https://api.pax8.com for partner endpoints.",
+          "format": "string",
+          "name": "PAX8_AUDIENCE"
+        }
+      ],
+      "identifier": "ghcr.io/wyre-ai/pax8-mcp:v1.2.1",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "d2d97e83d9",
+    "published_at": "2026-12-27T07:48:57.714062Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.WYRE-AI/pax8-mcp",
+    "server_version": "1.2.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-27T07:48:57.714062Z"
+  },
+  "title": "Pax8",
+  "type": "mcp_server",
+  "version": "1.2.1"
+}

@@ -1,0 +1,95 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/ratifyr/codescan:v1.1.0"
+      }
+    }
+  ],
+  "description": "Checks your code for security holes, leaked secrets, risky libraries and messy code, offline.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:50:53+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/ratifyr/images",
+  "id": "tool.io-github-ratifyr-codescan.c44f8e83b7",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/ratifyr/images",
+    "homepage": "https://github.com/ratifyr/images",
+    "repository": "https://github.com/ratifyr/images"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Checks your code for security holes, leaked secrets, risky libraries and messy code, offline.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.ratifyr/codescan",
+      "request_type": "POST",
+      "url": "https://github.com/ratifyr/images"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "No internet: codescan scans offline with the data baked into the image.",
+            "name": "--network",
+            "type": "named",
+            "value": "none"
+          },
+          {
+            "description": "Your project folder, shared read-only: codescan never changes your files.",
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={source_path},dst=/src,readonly",
+            "variables": {
+              "source_path": {
+                "description": "Your project folder (full path)",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/ratifyr/codescan:v1.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.ratifyr/codescan",
+  "provenance": {
+    "identity_key": "36eb74a2d3",
+    "promoted_from": "mcp.io-github-ratifyr-codescan.stdio.36eb74a2d3",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.ratifyr/codescan",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-ratifyr-codescan.stdio.36eb74a2d3",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/ratifyr/images",
+  "summary": "Checks your code for security holes, leaked secrets, risky libraries and messy code, offline.",
+  "tags": [
+    "checks",
+    "code",
+    "codescan",
+    "holes",
+    "leaked",
+    "secrets",
+    "security"
+  ],
+  "title": "ratifyr codescan",
+  "type": "tool",
+  "version": "1.1.0"
+}

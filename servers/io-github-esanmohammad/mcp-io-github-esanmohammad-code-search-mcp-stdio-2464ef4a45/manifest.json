@@ -1,0 +1,145 @@
+{
+  "description": "Semantic and exact code search, call graphs and impact analysis across all your repositories",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:49:48+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-esanmohammad-code-search-mcp.stdio.2464ef4a45",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/esanmohammad/code-search-mcp",
+    "homepage": "https://github.com/esanmohammad/code-search-mcp",
+    "repository": "https://github.com/esanmohammad/code-search-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@esankhan3/code-search-mcp@3.0.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.esanmohammad/code-search-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "choices": [
+            "auto",
+            "ollama",
+            "openai",
+            "voyage",
+            "codestral",
+            "gemini",
+            "openai-compatible"
+          ],
+          "default": "auto",
+          "description": "Embedder: auto picks a base URL, then a provider key, then a running Ollama",
+          "format": "string",
+          "name": "CODE_SEARCH_EMBEDDING_PROVIDER"
+        },
+        {
+          "description": "OpenAI key, for OpenAI embeddings",
+          "isSecret": true,
+          "name": "OPENAI_API_KEY"
+        },
+        {
+          "description": "Voyage AI key, for Voyage embeddings",
+          "isSecret": true,
+          "name": "VOYAGE_API_KEY"
+        },
+        {
+          "description": "Mistral key, for Codestral embeddings",
+          "isSecret": true,
+          "name": "MISTRAL_API_KEY"
+        },
+        {
+          "description": "Google Gemini key, for Gemini embeddings",
+          "isSecret": true,
+          "name": "GEMINI_API_KEY"
+        },
+        {
+          "description": "Key for the chosen embedding provider or OpenAI-compatible endpoint",
+          "isSecret": true,
+          "name": "CODE_SEARCH_EMBEDDING_API_KEY"
+        },
+        {
+          "description": "OpenAI-compatible embedding endpoint, without /v1",
+          "name": "CODE_SEARCH_EMBEDDING_BASE_URL"
+        },
+        {
+          "description": "Embedding model; required for openai-compatible (Ollama default: bge-m3)",
+          "name": "CODE_SEARCH_EMBEDDING_MODEL"
+        },
+        {
+          "default": "http://localhost:11434",
+          "description": "Ollama address, for local embeddings and re-ranking",
+          "name": "OLLAMA_HOST"
+        },
+        {
+          "choices": [
+            "none",
+            "ollama",
+            "cohere",
+            "voyage",
+            "openai-compatible"
+          ],
+          "default": "none",
+          "description": "Re-ranker. Without this the server re-ranks with Ollama qwen2.5-coder:7b, which must be pulled",
+          "format": "string",
+          "name": "CODE_SEARCH_RERANKER_PROVIDER"
+        },
+        {
+          "description": "Read-only GitHub token, for github:<org> sources and the live GitHub tools",
+          "isSecret": true,
+          "name": "GITHUB_TOKEN"
+        },
+        {
+          "description": "Where indexes live (default ~/.anvil/knowledge-base)",
+          "format": "filepath",
+          "name": "CODE_SEARCH_DATA_DIR"
+        }
+      ],
+      "identifier": "@esankhan3/code-search-mcp",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "--local"
+        },
+        {
+          "description": "A git repository, or a folder of repositories, to index and search",
+          "format": "filepath",
+          "isRequired": true,
+          "placeholder": "/path/to/your/code",
+          "type": "positional",
+          "valueHint": "repos_path"
+        }
+      ],
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "3.0.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "2464ef4a45",
+    "published_at": "2026-12-24T16:37:47.025628Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.esanmohammad/code-search-mcp",
+    "server_version": "3.0.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-24T16:37:47.025628Z"
+  },
+  "title": "Code Search MCP",
+  "type": "mcp_server",
+  "version": "3.0.1"
+}

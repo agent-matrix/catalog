@@ -1,0 +1,96 @@
+{
+  "description": "Self-hosted PostgreSQL and Supabase server: inspect, query and migrate. Read-only by default.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:50:59+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-scalingwolf-postgres-warden-mcp.stdio.a50c914897",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/scalingwolf/postgres-warden-mcp",
+    "homepage": "https://github.com/scalingwolf/postgres-warden-mcp",
+    "repository": "https://github.com/scalingwolf/postgres-warden-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/scalingwolf/postgres-warden-mcp:3.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.scalingwolf/postgres-warden-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "PostgreSQL connection string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "DATABASE_URL"
+        },
+        {
+          "choices": [
+            "false",
+            "approve",
+            "true"
+          ],
+          "default": "false",
+          "description": "false: read-only. approve: a person confirms every change. true: all write tools",
+          "name": "ALLOW_WRITE"
+        },
+        {
+          "default": "30000",
+          "description": "Per-statement timeout in milliseconds",
+          "format": "number",
+          "name": "STATEMENT_TIMEOUT_MS"
+        },
+        {
+          "default": "false",
+          "description": "Set to true to hide emails, phones, cards, Aadhaar, PAN and GSTIN in results",
+          "format": "boolean",
+          "name": "MASK_PII"
+        },
+        {
+          "description": "Block queries whose estimated planner cost is above this number",
+          "format": "number",
+          "name": "MAX_QUERY_COST"
+        },
+        {
+          "description": "\"stderr\" or a file path: records every tool call",
+          "name": "AUDIT_LOG"
+        }
+      ],
+      "identifier": "ghcr.io/scalingwolf/postgres-warden-mcp:3.1.0",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "--stdio"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "a50c914897",
+    "published_at": "2026-12-23T20:30:09.859964Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.scalingwolf/postgres-warden-mcp",
+    "server_version": "3.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-23T20:30:09.859964Z"
+  },
+  "title": "Postgres Warden MCP",
+  "type": "mcp_server",
+  "version": "3.1.0"
+}

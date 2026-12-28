@@ -1,7 +1,7 @@
 {
   "description": "Search, compare, and analyze U.S. college data \u2014 costs, earnings, programs, and outcomes.",
   "harvest": {
-    "last_seen_at": "2026-12-18T14:21:46+00:00",
+    "last_seen_at": "2026-12-28T09:49:35+00:00",
     "seen_in_latest_run": true
   },
   "id": "mcp.io-github-cyanheads-college-scorecard-mcp-server.stdio.0e74f4466f",
@@ -30,28 +30,10 @@
     {
       "environmentVariables": [
         {
-          "default": "127.0.0.1",
-          "description": "The hostname for the HTTP server.",
+          "description": "Required API key for the College Scorecard API. Free registration at https://api.data.gov/signup/. Rate limit: 1,000 requests/hour.",
           "format": "string",
-          "name": "MCP_HTTP_HOST"
-        },
-        {
-          "default": "3010",
-          "description": "The port to run the HTTP server on.",
-          "format": "string",
-          "name": "MCP_HTTP_PORT"
-        },
-        {
-          "default": "/mcp",
-          "description": "The endpoint path for the MCP server.",
-          "format": "string",
-          "name": "MCP_HTTP_ENDPOINT_PATH"
-        },
-        {
-          "default": "none",
-          "description": "Authentication mode to use: 'none', 'jwt', or 'oauth'.",
-          "format": "string",
-          "name": "MCP_AUTH_MODE"
+          "isRequired": true,
+          "name": "SCORECARD_API_KEY"
         },
         {
           "default": "info",
@@ -68,15 +50,14 @@
         },
         {
           "type": "positional",
-          "value": "start:http"
+          "value": "start:stdio"
         }
       ],
       "registryBaseUrl": "https://registry.npmjs.org",
       "registryType": "npm",
       "runtimeHint": "node",
       "transport": {
-        "type": "streamable-http",
-        "url": "http://localhost:3010/mcp"
+        "type": "stdio"
       },
       "version": "0.1.5"
     }

@@ -1,0 +1,53 @@
+{
+  "description": "An AI agent asks before it acts. The answer, recorded: allowed, held for a person, or refused.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:48:14+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.digital-mysovereignty-village-gateway.sse.9f40a0302a",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {},
+  "mcp_registration": {
+    "server": {
+      "transport": "SSE",
+      "url": "https://{tenant}.mysovereignty.digital/mcp/village-gateway"
+    }
+  },
+  "name": "digital.mysovereignty/village-gateway",
+  "provenance": {
+    "identity_key": "9f40a0302a",
+    "published_at": "2026-12-24T05:30:09.204532Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "digital.mysovereignty/village-gateway",
+    "server_version": "1.0.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-24T05:30:09.204532Z"
+  },
+  "remotes": [
+    {
+      "headers": [
+        {
+          "description": "The word Bearer, a space, then a Village Gateway agent key (vk_...). The Village owner creates the key on the approvals page, with the gateway:decide and gateway:read scopes. Without a valid key the address answers 404 Not found.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "Authorization",
+          "placeholder": "Bearer vk_..."
+        }
+      ],
+      "type": "streamable-http",
+      "url": "https://{tenant}.mysovereignty.digital/mcp/village-gateway",
+      "variables": {
+        "tenant": {
+          "description": "The first part of your Village's own web address: for example acme, if the address is acme.mysovereignty.digital. Village Gateway must be switched on in that Village, and a key works only in the Village it was made for.",
+          "isRequired": true,
+          "placeholder": "acme"
+        }
+      }
+    }
+  ],
+  "title": "Village Gateway",
+  "type": "mcp_server",
+  "version": "1.0.0"
+}

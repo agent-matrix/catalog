@@ -1,0 +1,93 @@
+{
+  "description": "Recall over your markdown notes: vector search plus your [[wikilinks]] as a graph, in local files.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:51:14+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-tonydzi-sqlite-graph-memory.stdio.2a6549d2e6",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/tonydzi/sqlite-graph-memory",
+    "homepage": "https://github.com/tonydzi/sqlite-graph-memory",
+    "repository": "https://github.com/tonydzi/sqlite-graph-memory"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          {
+            "description": "Recall needs the embedding and reranker models; [lite] runs them on ONNX Runtime without torch.",
+            "name": "--with",
+            "type": "named",
+            "value": "sqlite-graph-memory[lite]==0.3.12"
+          },
+          {
+            "description": "Intel Macs have no onnxruntime wheels for Python 3.14, so without this pin uvx cannot resolve the package there.",
+            "name": "--python",
+            "type": "named",
+            "value": "3.12"
+          },
+          "sqlite-graph-memory==0.3.12"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.tonydzi/sqlite-graph-memory",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Directory holding the index. Build it once with `sgm-index /path/to/notes`.",
+          "format": "filepath",
+          "isRequired": true,
+          "name": "BRAIN_INDEX_DIR"
+        },
+        {
+          "default": "./turnstate.db",
+          "description": "SQLite file for recall telemetry.",
+          "format": "filepath",
+          "name": "TURNSTATE_DB"
+        }
+      ],
+      "identifier": "sqlite-graph-memory",
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "runtimeArguments": [
+        {
+          "description": "Recall needs the embedding and reranker models; [lite] runs them on ONNX Runtime without torch.",
+          "name": "--with",
+          "type": "named",
+          "value": "sqlite-graph-memory[lite]==0.3.12"
+        },
+        {
+          "description": "Intel Macs have no onnxruntime wheels for Python 3.14, so without this pin uvx cannot resolve the package there.",
+          "name": "--python",
+          "type": "named",
+          "value": "3.12"
+        }
+      ],
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.3.12"
+    }
+  ],
+  "provenance": {
+    "identity_key": "2a6549d2e6",
+    "published_at": "2026-12-21T21:39:03.65173Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.tonydzi/sqlite-graph-memory",
+    "server_version": "0.3.12",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-21T21:39:03.65173Z"
+  },
+  "title": "sqlite-graph-memory",
+  "type": "mcp_server",
+  "version": "0.3.12"
+}

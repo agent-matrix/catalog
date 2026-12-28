@@ -1,0 +1,99 @@
+{
+  "description": "MCP server for the Traceless API: MFA identity verification, secure Trace delivery, and passwords.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:49:07+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-WYRE-AI-traceless-mcp.stdio.f02b02dbb7",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/WYRE-AI/traceless-mcp",
+    "homepage": "https://github.com/WYRE-AI/traceless-mcp",
+    "repository": "https://github.com/WYRE-AI/traceless-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/wyre-ai/traceless-mcp:v1.0.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.WYRE-AI/traceless-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Traceless organization UUID (API Endpoint UUID) from Settings > API Credentials.",
+          "format": "string",
+          "isRequired": true,
+          "name": "TRACELESS_ORG_UUID"
+        },
+        {
+          "description": "Traceless API Signing Secret from Settings > API Credentials.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "TRACELESS_SIGNING_SECRET"
+        },
+        {
+          "description": "Traceless API HTTPS origin only (no path). Required; there is no default.",
+          "format": "string",
+          "isRequired": true,
+          "name": "TRACELESS_API_BASE"
+        },
+        {
+          "default": "admin",
+          "description": "Comma-separated tool tiers: admin. Default admin. X-Conduit-Tool-Tiers can only narrow this set.",
+          "format": "string",
+          "name": "TRACELESS_TOOL_TIERS"
+        },
+        {
+          "default": "stdio",
+          "description": "Set to 'stdio' for local CLI use; the image defaults to 'http' for gateway hosting.",
+          "format": "string",
+          "isRequired": true,
+          "name": "MCP_TRANSPORT",
+          "value": "stdio"
+        },
+        {
+          "default": "env",
+          "description": "Credential source: 'env' reads TRACELESS_* credentials locally; 'gateway' expects X-Traceless-* headers from the WYRE MCP Gateway.",
+          "format": "string",
+          "isRequired": true,
+          "name": "AUTH_MODE",
+          "value": "env"
+        },
+        {
+          "default": "info",
+          "description": "Log verbosity: debug, info, warn, error",
+          "format": "string",
+          "name": "LOG_LEVEL"
+        }
+      ],
+      "identifier": "ghcr.io/wyre-ai/traceless-mcp:v1.0.1",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "f02b02dbb7",
+    "published_at": "2026-12-25T03:57:45.46676Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.WYRE-AI/traceless-mcp",
+    "server_version": "1.0.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-25T03:57:45.46676Z"
+  },
+  "title": "Traceless",
+  "type": "mcp_server",
+  "version": "1.0.1"
+}

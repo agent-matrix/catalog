@@ -1,0 +1,220 @@
+{
+  "description": "Use Apple apps on macOS, including Mail, Calendar, Photos, Music, Health exports and Home snapshots.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:48:44+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-JonathanRReed-apple-tools-mcp.stdio.bbec619c9e",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/JonathanRReed/Apple-MCPs",
+    "homepage": "https://github.com/JonathanRReed/Apple-MCPs",
+    "repository": "https://github.com/JonathanRReed/Apple-MCPs"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "apple-tools-mcp==1.4.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.JonathanRReed/apple-tools-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "choices": [
+            "safe_readonly",
+            "safe_manage",
+            "full_access"
+          ],
+          "default": "safe_manage",
+          "description": "Safety mode for the Mail domain: safe_readonly, safe_manage, or full_access.",
+          "format": "string",
+          "name": "APPLE_MAIL_MCP_SAFETY_PROFILE"
+        },
+        {
+          "choices": [
+            "safe_readonly",
+            "safe_manage",
+            "full_access"
+          ],
+          "default": "safe_manage",
+          "description": "Safety mode for the Calendar domain: safe_readonly, safe_manage, or full_access.",
+          "format": "string",
+          "name": "APPLE_CALENDAR_MCP_SAFETY_MODE"
+        },
+        {
+          "choices": [
+            "safe_readonly",
+            "safe_manage",
+            "full_access"
+          ],
+          "default": "safe_manage",
+          "description": "Safety mode for the Reminders domain: safe_readonly, safe_manage, or full_access.",
+          "format": "string",
+          "name": "APPLE_REMINDERS_MCP_SAFETY_MODE"
+        },
+        {
+          "choices": [
+            "safe_readonly",
+            "safe_manage",
+            "full_access"
+          ],
+          "default": "safe_manage",
+          "description": "Safety mode for the Files domain: safe_readonly, safe_manage, or full_access.",
+          "format": "string",
+          "name": "APPLE_FILES_MCP_SAFETY_MODE"
+        },
+        {
+          "description": "Comma-separated directories file tools may access. Defaults to Desktop, Documents, Downloads, and iCloud Drive.",
+          "format": "string",
+          "name": "APPLE_FILES_MCP_ALLOWED_ROOTS",
+          "placeholder": "~/Desktop,~/Documents,~/Downloads"
+        },
+        {
+          "choices": [
+            "safe_readonly",
+            "safe_manage",
+            "full_access"
+          ],
+          "default": "safe_manage",
+          "description": "Safety mode for the System domain: safe_readonly, safe_manage, or full_access.",
+          "format": "string",
+          "name": "APPLE_SYSTEM_MCP_SAFETY_MODE"
+        },
+        {
+          "description": "Comma-separated bundle IDs for app launches and GUI input. Both require full_access and confirmation for each action. Leave empty to disable both. Restricted apps stay blocked.",
+          "format": "string",
+          "name": "APPLE_SYSTEM_MCP_GUI_ALLOWED_APPS",
+          "placeholder": "com.apple.TextEdit,com.apple.Safari"
+        },
+        {
+          "choices": [
+            "safe_readonly",
+            "safe_manage",
+            "full_access"
+          ],
+          "default": "safe_manage",
+          "description": "Safety mode for the Contacts domain: safe_readonly, safe_manage, or full_access.",
+          "format": "string",
+          "name": "APPLE_CONTACTS_MCP_SAFETY_MODE"
+        },
+        {
+          "choices": [
+            "safe_readonly",
+            "safe_manage",
+            "full_access"
+          ],
+          "default": "full_access",
+          "description": "Safety mode for the Notes domain: safe_readonly, safe_manage, or full_access.",
+          "format": "string",
+          "name": "APPLE_NOTES_MCP_SAFETY_MODE"
+        },
+        {
+          "choices": [
+            "safe_readonly",
+            "safe_manage",
+            "full_access"
+          ],
+          "default": "full_access",
+          "description": "Safety mode for the Messages domain: safe_readonly, safe_manage, or full_access.",
+          "format": "string",
+          "name": "APPLE_MESSAGES_MCP_SAFETY_MODE"
+        },
+        {
+          "choices": [
+            "safe_readonly",
+            "safe_manage",
+            "full_access"
+          ],
+          "default": "full_access",
+          "description": "Safety mode for the Shortcuts domain: safe_readonly, safe_manage, or full_access.",
+          "format": "string",
+          "name": "APPLE_SHORTCUTS_MCP_SAFETY_MODE"
+        },
+        {
+          "description": "Folder Mail may attach files from and save received attachments to. Unset disables both.",
+          "format": "string",
+          "name": "APPLE_MAIL_MCP_ALLOWED_ATTACHMENT_ROOT",
+          "placeholder": "~/Documents/Mail Attachments"
+        },
+        {
+          "description": "Comma-separated folders shortcuts_run_shortcut may read input files from and write output to. Unset uses the Files folders.",
+          "format": "string",
+          "name": "APPLE_SHORTCUTS_MCP_ALLOWED_ROOTS"
+        },
+        {
+          "description": "Comma-separated folders messages_send_attachment may send files from. Unset disables attachments.",
+          "format": "string",
+          "name": "APPLE_MESSAGES_MCP_ALLOWED_ROOTS"
+        },
+        {
+          "description": "Absolute path to a Health ZIP or XML export. Lets the assistant read selected Health and Fitness data. Unset disables it.",
+          "format": "string",
+          "name": "APPLE_HEALTH_EXPORT",
+          "placeholder": "/Users/you/Health/export.zip"
+        },
+        {
+          "description": "Absolute path to the Home Snapshot JSON file. Unset disables it.",
+          "format": "string",
+          "name": "APPLE_HOME_SNAPSHOT"
+        },
+        {
+          "description": "Set to 1 to enable Photos searches and album reads. Unset disables them.",
+          "format": "string",
+          "name": "APPLE_PHOTOS_ENABLED",
+          "placeholder": "1"
+        },
+        {
+          "choices": [
+            "read",
+            "playback"
+          ],
+          "description": "read browses the library. playback also controls the current queue. Unset disables both.",
+          "format": "string",
+          "name": "APPLE_MUSIC_MODE"
+        },
+        {
+          "description": "Absolute path to a CSV with serial_number and model columns for local device lookups. Unset disables the inventory.",
+          "format": "string",
+          "name": "APPLE_SYSTEM_MCP_DEVICE_INVENTORY",
+          "placeholder": "/Users/you/devices.csv"
+        },
+        {
+          "description": "Which tools to list. Unset lists all. search lists a few and runs the rest by name; always allowing apple_run_tool then allows every action, including sends and deletes. App names such as calendar,mail list only those apps. Not a safety setting: unlisted tools can still be called.",
+          "format": "string",
+          "name": "APPLE_AGENT_MCP_TOOL_LIST",
+          "placeholder": "search"
+        }
+      ],
+      "identifier": "apple-tools-mcp",
+      "registryBaseUrl": "https://pypi.org",
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.4.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "bbec619c9e",
+    "published_at": "2026-12-24T14:46:57.022372Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.JonathanRReed/apple-tools-mcp",
+    "server_version": "1.4.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-24T14:46:57.022372Z"
+  },
+  "title": "Apple Tools (Unified)",
+  "type": "mcp_server",
+  "version": "1.4.0"
+}

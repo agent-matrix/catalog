@@ -1,0 +1,84 @@
+{
+  "description": "Read your workouts, fitness and race calendar from TrainingPeaks, and make common changes.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:50:55+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-robinvdvleuten-trainingpeaks-mcp.stdio.d84c006293",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/robinvdvleuten/trainingpeaks-mcp",
+    "homepage": "https://github.com/robinvdvleuten/trainingpeaks-mcp",
+    "repository": "https://github.com/robinvdvleuten/trainingpeaks-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "A volume that keeps the TrainingPeaks token between runs, so not every start needs a browser login.",
+            "name": "--mount",
+            "type": "named",
+            "value": "type=volume,src=trainingpeaks-mcp,dst=/data"
+          },
+          "ghcr.io/robinvdvleuten/trainingpeaks-mcp:v0.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.robinvdvleuten/trainingpeaks-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Your TrainingPeaks username, not your email address.",
+          "isRequired": true,
+          "name": "TP_USERNAME"
+        },
+        {
+          "description": "Your TrainingPeaks password.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "TP_PASSWORD"
+        },
+        {
+          "choices": [
+            "true"
+          ],
+          "description": "Set to true to remove every tool that can change TrainingPeaks data.",
+          "name": "READ_ONLY"
+        }
+      ],
+      "identifier": "ghcr.io/robinvdvleuten/trainingpeaks-mcp:v0.1.0",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "A volume that keeps the TrainingPeaks token between runs, so not every start needs a browser login.",
+          "name": "--mount",
+          "type": "named",
+          "value": "type=volume,src=trainingpeaks-mcp,dst=/data"
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "d84c006293",
+    "published_at": "2026-12-21T14:25:39.864105Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.robinvdvleuten/trainingpeaks-mcp",
+    "server_version": "0.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-21T14:25:39.864105Z"
+  },
+  "title": "TrainingPeaks MCP",
+  "type": "mcp_server",
+  "version": "0.1.0"
+}

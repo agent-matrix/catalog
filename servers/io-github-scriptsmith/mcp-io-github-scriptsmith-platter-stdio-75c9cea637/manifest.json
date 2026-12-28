@@ -1,7 +1,7 @@
 {
   "description": "MCP server exposing Read, Write, Edit, Bash, Glob, Grep, and JS tools over stdio.",
   "harvest": {
-    "last_seen_at": "2026-12-18T14:20:56+00:00",
+    "last_seen_at": "2026-12-28T09:48:59+00:00",
     "seen_in_latest_run": true
   },
   "id": "mcp.io-github-ScriptSmith-platter.stdio.75c9cea637",
@@ -18,16 +18,6 @@
       "exec": {
         "cmd": [
           "docker",
-          {
-            "name": "-p",
-            "type": "named",
-            "value": "3100:3100"
-          },
-          {
-            "name": "-e",
-            "type": "named",
-            "value": "MCP_DANGEROUSLY_ALLOW_INSECURE_ISSUER_URL=true"
-          },
           "ghcr.io/scriptsmith/platter:2.0.2-rc7"
         ],
         "env": {}
@@ -39,33 +29,9 @@
   "packages": [
     {
       "identifier": "ghcr.io/scriptsmith/platter:2.0.2-rc7",
-      "packageArguments": [
-        {
-          "type": "positional",
-          "value": "--transport=http"
-        },
-        {
-          "type": "positional",
-          "value": "--host=0.0.0.0"
-        }
-      ],
       "registryType": "oci",
-      "runtimeArguments": [
-        {
-          "name": "-p",
-          "type": "named",
-          "value": "3100:3100"
-        },
-        {
-          "name": "-e",
-          "type": "named",
-          "value": "MCP_DANGEROUSLY_ALLOW_INSECURE_ISSUER_URL=true"
-        }
-      ],
-      "runtimeHint": "docker",
       "transport": {
-        "type": "streamable-http",
-        "url": "http://localhost:3100/mcp"
+        "type": "stdio"
       }
     }
   ],

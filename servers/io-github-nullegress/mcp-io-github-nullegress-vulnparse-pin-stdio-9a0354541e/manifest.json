@@ -1,0 +1,93 @@
+{
+  "description": "Offline multi-scanner vulnerability triage, BOD 26-04 3-day forensics, simulation & patch handoffs.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:48:50+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-NullEgress-vulnparse-pin.stdio.9a0354541e",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/NullEgress/VulnParse-Pin",
+    "homepage": "https://github.com/NullEgress/VulnParse-Pin",
+    "repository": "https://github.com/NullEgress/VulnParse-Pin"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "uvx",
+          "vulnparse-pin==2.2.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.NullEgress/vulnparse-pin",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Optional HMAC-SHA256 signing key for sealing and verifying RemediationHandoff@1.0 contracts.",
+          "isSecret": true,
+          "name": "VP_HANDOFF_HMAC_KEY"
+        },
+        {
+          "description": "Optional HMAC-SHA256 signing key for sealing and verifying BOD 26-04 forensic triage bundles.",
+          "isSecret": true,
+          "name": "VP_TRIAGE_HMAC_KEY"
+        },
+        {
+          "description": "Optional HMAC-SHA256 signing key for verifying custom offline ML model artifacts.",
+          "isSecret": true,
+          "name": "VP_MODEL_HMAC_KEY"
+        },
+        {
+          "description": "Optional DuckDB memory ceiling override for large workspaces (for example, 4GB).",
+          "name": "VPP_DUCKDB_MEMORY_LIMIT"
+        },
+        {
+          "description": "Optional DuckDB worker thread count override for local query execution.",
+          "name": "VPP_DUCKDB_THREADS"
+        }
+      ],
+      "identifier": "vulnparse-pin",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        },
+        {
+          "name": "--transport",
+          "type": "named",
+          "value": "stdio"
+        },
+        {
+          "name": "--db",
+          "type": "named",
+          "value": ".vpp.db"
+        }
+      ],
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "2.2.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "9a0354541e",
+    "published_at": "2026-12-27T05:29:44.985691Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.NullEgress/vulnparse-pin",
+    "server_version": "2.2.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-27T05:29:44.985691Z"
+  },
+  "title": "VulnParse-Pin MCP",
+  "type": "mcp_server",
+  "version": "2.2.1"
+}

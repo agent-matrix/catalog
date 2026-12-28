@@ -1,0 +1,87 @@
+{
+  "description": "A PostgreSQL graph for AI agents that shows each agent only what its database role may read.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:51:21+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-workdd-governed-ontology.stdio.98021c95ee",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/workdd/governed-ontology",
+    "homepage": "https://github.com/workdd/governed-ontology",
+    "repository": "https://github.com/workdd/governed-ontology"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Makes host.docker.internal reach this machine on Linux too; Docker Desktop already has the name",
+            "name": "--add-host",
+            "type": "named",
+            "value": "host.docker.internal:host-gateway"
+          },
+          "ghcr.io/workdd/governed-ontology:0.20.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.workdd/governed-ontology",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "PostgreSQL DSN of the database role the agent acts as; the agent sees only what that role may read. The server runs in a container: for a database on this machine write host.docker.internal as the host, not localhost",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "ONTOLOGY_DSN",
+          "placeholder": "postgresql://user:password@host.docker.internal:5432/postgres"
+        }
+      ],
+      "identifier": "ghcr.io/workdd/governed-ontology:0.20.1",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        },
+        {
+          "description": "Graph to serve, as created by `governed-ontology quickstart` or `apply`",
+          "isRequired": true,
+          "name": "--graph",
+          "placeholder": "shopgraph",
+          "type": "named"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Makes host.docker.internal reach this machine on Linux too; Docker Desktop already has the name",
+          "name": "--add-host",
+          "type": "named",
+          "value": "host.docker.internal:host-gateway"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "98021c95ee",
+    "published_at": "2026-12-23T02:16:53.117983Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.workdd/governed-ontology",
+    "server_version": "0.20.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-23T02:16:53.117983Z"
+  },
+  "title": "governed-ontology",
+  "type": "mcp_server",
+  "version": "0.20.1"
+}

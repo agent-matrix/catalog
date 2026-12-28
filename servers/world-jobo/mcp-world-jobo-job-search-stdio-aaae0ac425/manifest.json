@@ -1,7 +1,7 @@
 {
   "description": "Search a live index of millions of open jobs from employer career sites and 200+ ATS platforms.",
   "harvest": {
-    "last_seen_at": "2026-12-18T14:25:46+00:00",
+    "last_seen_at": "2026-12-28T09:52:23+00:00",
     "seen_in_latest_run": true
   },
   "id": "mcp.world-jobo-job-search.stdio.aaae0ac425",
@@ -30,26 +30,23 @@
     {
       "environmentVariables": [
         {
-          "description": "Your Jobo API key, from https://enterprise.jobo.world/api-keys. Searches are billed to its account per job returned.",
+          "description": "Port for the local HTTP server (default 3002).",
+          "format": "number",
+          "name": "PORT"
+        },
+        {
+          "description": "The base URL clients reach this server at, without /mcp, e.g. http://localhost:3002. It is the resource the server's OAuth metadata names, and a client refuses to sign in when that differs from the URL it connected to. Default https://jobs-mcp.jobo.world, the hosted server.",
           "format": "string",
-          "isRequired": true,
-          "isSecret": true,
-          "name": "JOBO_API_KEY"
+          "name": "MCP_RESOURCE_URL"
         }
       ],
       "identifier": "jobo-job-search-mcp",
-      "packageArguments": [
-        {
-          "description": "Serve MCP over stdio and sign in with an API key (local mode).",
-          "name": "--stdio",
-          "type": "named"
-        }
-      ],
       "registryBaseUrl": "https://registry.npmjs.org",
       "registryType": "npm",
       "runtimeHint": "npx",
       "transport": {
-        "type": "stdio"
+        "type": "streamable-http",
+        "url": "http://localhost:3002/mcp"
       },
       "version": "1.5.0"
     }

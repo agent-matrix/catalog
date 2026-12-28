@@ -1,0 +1,60 @@
+{
+  "description": "One MCP server per customer's connected account, across 1,500+ apps, for agents you ship.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:52:12+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.one-truto-mcp.sse.022bd6f21f",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {},
+  "mcp_registration": {
+    "server": {
+      "transport": "SSE",
+      "url": "https://api.truto.one/mcp/{mcp_server_token}"
+    }
+  },
+  "name": "one.truto/mcp",
+  "provenance": {
+    "identity_key": "022bd6f21f",
+    "published_at": "2026-12-21T19:17:49.08654Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "one.truto/mcp",
+    "server_version": "1.0.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-21T19:17:49.08654Z"
+  },
+  "remotes": [
+    {
+      "headers": [
+        {
+          "description": "Only when the MCP server has require_api_token_auth set: a Truto API token from the same environment as the connected account.",
+          "isSecret": true,
+          "name": "Authorization",
+          "value": "Bearer {truto_api_token}",
+          "variables": {
+            "truto_api_token": {
+              "description": "Truto API token (not an integrated account token).",
+              "isRequired": true,
+              "isSecret": true
+            }
+          }
+        }
+      ],
+      "type": "streamable-http",
+      "url": "https://api.truto.one/mcp/{mcp_server_token}",
+      "variables": {
+        "mcp_server_token": {
+          "description": "Token of the MCP server that you created for one of your customer's connected accounts (POST /integrated-account/:id/mcp). Truto shows it once. The last path segment of the server URL.",
+          "isRequired": true,
+          "isSecret": true,
+          "placeholder": "4f1c5e0b6c2d4f8a9b3c5d7e9f0a1b2c"
+        }
+      }
+    }
+  ],
+  "title": "Truto MCP (per connected account)",
+  "type": "mcp_server",
+  "version": "1.0.0"
+}

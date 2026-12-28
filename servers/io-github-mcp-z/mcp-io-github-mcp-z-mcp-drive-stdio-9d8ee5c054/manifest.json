@@ -1,7 +1,7 @@
 {
   "description": "Google Drive integration with file operations, folder navigation, search, and sharing",
   "harvest": {
-    "last_seen_at": "2026-12-18T14:22:53+00:00",
+    "last_seen_at": "2026-12-28T09:50:20+00:00",
     "seen_in_latest_run": true
   },
   "id": "mcp.io-github-mcp-z-mcp-drive.stdio.9d8ee5c054",
@@ -49,8 +49,7 @@
         {
           "choices": [
             "loopback-oauth",
-            "service-account",
-            "dcr"
+            "service-account"
           ],
           "description": "Authentication mode",
           "name": "AUTH_MODE",
@@ -67,11 +66,6 @@
           "description": "OAuth redirect URI (optional, default: ephemeral loopback)",
           "name": "REDIRECT_URI",
           "placeholder": "http://localhost:{PORT}/oauth/callback"
-        },
-        {
-          "description": "DCR client storage URI (for self-hosted DCR mode)",
-          "name": "DCR_STORE_URI",
-          "placeholder": "file+shared://~/.mcp-z/dcr.json"
         },
         {
           "description": "Resource store URI for exported files (file://). Default: .mcp-z/mcp-drive/files beside the nearest .mcp.json, else ~/.mcp-z/mcp-drive/files",
@@ -104,16 +98,9 @@
       "identifier": "@mcp-z/mcp-drive",
       "packageArguments": [
         {
-          "description": "HTTP server port",
-          "name": "--port",
-          "type": "named",
-          "value": "9005"
-        },
-        {
           "choices": [
             "loopback-oauth",
-            "service-account",
-            "dcr"
+            "service-account"
           ],
           "description": "Authentication mode",
           "name": "--auth",
@@ -132,11 +119,6 @@
         {
           "description": "Path to service account JSON key file (overrides GOOGLE_SERVICE_ACCOUNT_KEY_FILE env var)",
           "name": "--service-account-key-file",
-          "type": "named"
-        },
-        {
-          "description": "DCR client storage URI (for self-hosted DCR mode)",
-          "name": "--dcr-store-uri",
           "type": "named"
         },
         {
@@ -170,8 +152,7 @@
       ],
       "runtimeHint": "npx",
       "transport": {
-        "type": "streamable-http",
-        "url": "http://localhost:{PORT}/mcp"
+        "type": "stdio"
       },
       "version": "2.6.2"
     }

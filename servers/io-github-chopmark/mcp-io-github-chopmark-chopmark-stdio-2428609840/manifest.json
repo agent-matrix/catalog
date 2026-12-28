@@ -1,0 +1,76 @@
+{
+  "description": "Postgres and MySQL (preview) MCP server: agents propose row changes; a person approves each write.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:49:28+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-chopmark-chopmark.stdio.2428609840",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/chopmark/chopmark",
+    "homepage": "https://github.com/chopmark/chopmark",
+    "repository": "https://github.com/chopmark/chopmark"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "chopmark@0.4.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.chopmark/chopmark",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "The agent token that chopmark init printed.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "CHOPMARK_AGENT_TOKEN"
+        },
+        {
+          "default": "http://localhost:7420/mcp",
+          "description": "Address of chopmark serve's MCP endpoint, as serve prints it under Agent. Only http on localhost, 127.0.0.1 or [::1].",
+          "format": "string",
+          "name": "CHOPMARK_MCP_URL"
+        }
+      ],
+      "identifier": "chopmark",
+      "packageArguments": [
+        {
+          "description": "Runs the stdio bridge to chopmark serve, which the person starts and keeps running.",
+          "type": "positional",
+          "value": "mcp",
+          "valueHint": "mcp"
+        }
+      ],
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.4.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "2428609840",
+    "published_at": "2026-12-22T14:02:06.267344Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.chopmark/chopmark",
+    "server_version": "0.4.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-22T14:02:06.267344Z"
+  },
+  "title": "Chopmark",
+  "type": "mcp_server",
+  "version": "0.4.0"
+}

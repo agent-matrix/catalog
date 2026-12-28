@@ -1,0 +1,59 @@
+{
+  "description": "One permissioned team memory for every AI tool, with per-agent grants and attributed history.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:47:40+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.com-memava-vault.sse.5f901bd922",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {},
+  "mcp_registration": {
+    "server": {
+      "transport": "SSE",
+      "url": "https://memava.com/o/{team}/mcp"
+    }
+  },
+  "name": "com.memava/vault",
+  "provenance": {
+    "identity_key": "5f901bd922",
+    "published_at": "2026-12-27T15:54:48.047791Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "com.memava/vault",
+    "server_version": "1.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-27T15:54:48.047791Z"
+  },
+  "remotes": [
+    {
+      "headers": [
+        {
+          "description": "The agent token from Connect AI, sent as a bearer token so it stays out of the URL.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "Authorization",
+          "value": "Bearer {token}",
+          "variables": {
+            "token": {
+              "description": "An agent token from the vault's Connect AI panel.",
+              "isRequired": true,
+              "isSecret": true
+            }
+          }
+        }
+      ],
+      "type": "streamable-http",
+      "url": "https://memava.com/o/{team}/mcp",
+      "variables": {
+        "team": {
+          "description": "Your vault's team id: the part after /o/ in the vault's address.",
+          "isRequired": true
+        }
+      }
+    }
+  ],
+  "title": "Memava",
+  "type": "mcp_server",
+  "version": "1.1.0"
+}

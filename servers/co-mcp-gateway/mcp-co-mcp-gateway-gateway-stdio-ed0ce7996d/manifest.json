@@ -1,0 +1,113 @@
+{
+  "description": "Self-hosted gateway for MCP servers: sign-in, access per group, data-loss prevention and audit.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:47:11+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.co-mcp-gateway-gateway.stdio.ed0ce7996d",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {},
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Publish the gateway on this machine only; put a TLS proxy in front to share it",
+            "name": "-p",
+            "type": "named",
+            "value": "127.0.0.1:8120:8120"
+          },
+          {
+            "description": "Keep the credential key and package caches",
+            "name": "-v",
+            "type": "named",
+            "value": "mcpgw-data:/app/data"
+          },
+          "docker.io/avnersib/mcp-gateway:6.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "co.mcp-gateway/gateway",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "MySQL 8 host, as seen from the container",
+          "isRequired": true,
+          "name": "MCPGW_DB_HOST"
+        },
+        {
+          "default": "root",
+          "description": "MySQL user",
+          "name": "MCPGW_DB_USER"
+        },
+        {
+          "description": "MySQL password",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "MCPGW_DB_PASSWORD"
+        },
+        {
+          "default": "mcpgw",
+          "description": "MySQL database",
+          "name": "MCPGW_DB_NAME"
+        },
+        {
+          "default": "http://localhost:8120",
+          "description": "Public URL of the gateway, used for sign-in",
+          "name": "MCPGW_BASE_URL"
+        },
+        {
+          "description": "First console administrator",
+          "isRequired": true,
+          "name": "MCPGW_ADMIN_USER"
+        },
+        {
+          "description": "Password of the first administrator",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "MCPGW_ADMIN_PASS"
+        }
+      ],
+      "identifier": "docker.io/avnersib/mcp-gateway:6.0",
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Publish the gateway on this machine only; put a TLS proxy in front to share it",
+          "name": "-p",
+          "type": "named",
+          "value": "127.0.0.1:8120:8120"
+        },
+        {
+          "description": "Keep the credential key and package caches",
+          "name": "-v",
+          "type": "named",
+          "value": "mcpgw-data:/app/data"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:8120/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "ed0ce7996d",
+    "published_at": "2026-12-26T07:37:53.05092Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "co.mcp-gateway/gateway",
+    "server_version": "6.0.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-26T07:37:53.05092Z"
+  },
+  "title": "Lian MCP Gateway",
+  "type": "mcp_server",
+  "version": "6.0.0"
+}

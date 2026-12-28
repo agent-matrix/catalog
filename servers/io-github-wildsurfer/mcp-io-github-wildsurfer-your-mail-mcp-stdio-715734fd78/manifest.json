@@ -1,7 +1,7 @@
 {
   "description": "Read-only, self-hosted MCP access to IMAP email, mirrored locally and indexed by notmuch.",
   "harvest": {
-    "last_seen_at": "2026-12-18T14:24:28+00:00",
+    "last_seen_at": "2026-12-28T09:51:21+00:00",
     "seen_in_latest_run": true
   },
   "id": "mcp.io-github-wildsurfer-your-mail-mcp.stdio.715734fd78",
@@ -18,18 +18,6 @@
       "exec": {
         "cmd": [
           "docker",
-          {
-            "type": "positional",
-            "value": "run"
-          },
-          {
-            "type": "positional",
-            "value": "-i"
-          },
-          {
-            "type": "positional",
-            "value": "--rm"
-          },
           "ghcr.io/wildsurfer/your-mail-mcp:0.4.0"
         ],
         "env": {}
@@ -40,31 +28,24 @@
   "name": "io.github.wildsurfer/your-mail-mcp",
   "packages": [
     {
+      "environmentVariables": [
+        {
+          "description": "Public base URL the server is reached at (used for OAuth metadata)",
+          "format": "string",
+          "name": "PUBLIC_URL"
+        },
+        {
+          "description": "Passphrase gating the OAuth consent step",
+          "format": "string",
+          "isSecret": true,
+          "name": "OAUTH_PASSPHRASE"
+        }
+      ],
       "identifier": "ghcr.io/wildsurfer/your-mail-mcp:0.4.0",
-      "packageArguments": [
-        {
-          "type": "positional",
-          "value": "stdio"
-        }
-      ],
       "registryType": "oci",
-      "runtimeArguments": [
-        {
-          "type": "positional",
-          "value": "run"
-        },
-        {
-          "type": "positional",
-          "value": "-i"
-        },
-        {
-          "type": "positional",
-          "value": "--rm"
-        }
-      ],
-      "runtimeHint": "docker",
       "transport": {
-        "type": "stdio"
+        "type": "streamable-http",
+        "url": "http://localhost:8080/mcp"
       }
     }
   ],

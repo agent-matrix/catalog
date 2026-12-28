@@ -1,0 +1,89 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/gordonwei/victoria-gateway:1.26.3"
+      }
+    }
+  ],
+  "description": "Read-only search over past incidents a human has confirmed, with how each was resolved.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:48:38+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/GordonWei/victoria-gateway",
+  "id": "tool.io-github-gordonwei-victoria-gateway.db96cc2f89",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/GordonWei/victoria-gateway",
+    "homepage": "https://github.com/GordonWei/victoria-gateway",
+    "repository": "https://github.com/GordonWei/victoria-gateway"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Read-only search over past incidents a human has confirmed, with how each was resolved.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.GordonWei/victoria-gateway",
+      "request_type": "POST",
+      "url": "https://github.com/GordonWei/victoria-gateway"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Directory holding config.yaml with the rag and mcp blocks",
+            "name": "-v",
+            "type": "named",
+            "value": "{config_dir}:/etc/victoria-gateway:ro",
+            "variables": {
+              "config_dir": {
+                "description": "Absolute path to your victoria-gateway config directory",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/gordonwei/victoria-gateway:1.26.3"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.GordonWei/victoria-gateway",
+  "provenance": {
+    "identity_key": "dd489ae209",
+    "promoted_from": "mcp.io-github-GordonWei-victoria-gateway.stdio.dd489ae209",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.GordonWei/victoria-gateway",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-GordonWei-victoria-gateway.stdio.dd489ae209",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/GordonWei/victoria-gateway",
+  "summary": "Read-only search over past incidents a human has confirmed, with how each was resolved.",
+  "tags": [
+    "gateway",
+    "incidents",
+    "only",
+    "over",
+    "past",
+    "read",
+    "search",
+    "victoria"
+  ],
+  "title": "Victoria Gateway",
+  "type": "tool",
+  "version": "1.26.3"
+}

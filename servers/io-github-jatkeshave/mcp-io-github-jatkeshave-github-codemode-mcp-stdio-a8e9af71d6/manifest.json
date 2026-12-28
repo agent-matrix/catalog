@@ -1,0 +1,109 @@
+{
+  "description": "Complete GitHub REST OAS3 + GraphQL MCP server via Cloudflare Code Mode, with file upload/download.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:50:04+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-jatkeshave-github-codemode-mcp.stdio.a8e9af71d6",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/jatkeshave/github-codemode-mcp",
+    "homepage": "https://github.com/jatkeshave/github-codemode-mcp",
+    "repository": "https://github.com/jatkeshave/github-codemode-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@jatkeshave/github-codemode-mcp@0.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.jatkeshave/github-codemode-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "GitHub Personal Access Token (fine-grained recommended, classic supported). GH_TOKEN and GITHUB_PAT are accepted as fallbacks.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "GITHUB_TOKEN"
+        },
+        {
+          "default": "https://api.github.com",
+          "description": "GitHub REST API base URL. Use https://<host>/api/v3 for GitHub Enterprise Server.",
+          "format": "string",
+          "name": "GITHUB_API_URL",
+          "placeholder": "https://api.github.com"
+        },
+        {
+          "choices": [
+            "dotcom",
+            "ghec",
+            "ghes"
+          ],
+          "default": "dotcom",
+          "description": "Bundled OpenAPI spec to expose: dotcom, ghec, or ghes.",
+          "format": "string",
+          "name": "GITHUB_SPEC"
+        },
+        {
+          "default": "2022-11-28",
+          "description": "Value sent as the X-GitHub-Api-Version header.",
+          "format": "string",
+          "name": "GITHUB_API_VERSION"
+        },
+        {
+          "default": "false",
+          "description": "Block mutating requests when true while allowing GET/HEAD, POST /markdown, and GraphQL queries.",
+          "format": "boolean",
+          "name": "GITHUB_READ_ONLY"
+        },
+        {
+          "description": "Local folder for $file / $fileBase64 uploads and saveTo downloads. Every path is locked inside it. Disabled when unset.",
+          "format": "filepath",
+          "name": "GITHUB_FILES_DIR"
+        },
+        {
+          "default": "30000",
+          "description": "Outbound GitHub HTTP timeout in milliseconds.",
+          "format": "number",
+          "name": "GITHUB_TIMEOUT_MS"
+        },
+        {
+          "default": "2",
+          "description": "Max retries on 429, 503, and rate-limited 403 responses.",
+          "format": "number",
+          "name": "GITHUB_MAX_RETRIES"
+        }
+      ],
+      "identifier": "@jatkeshave/github-codemode-mcp",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "a8e9af71d6",
+    "published_at": "2026-12-26T12:44:17.626302Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.jatkeshave/github-codemode-mcp",
+    "server_version": "0.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-26T12:44:17.626302Z"
+  },
+  "title": "GitHub Code Mode MCP",
+  "type": "mcp_server",
+  "version": "0.1.0"
+}

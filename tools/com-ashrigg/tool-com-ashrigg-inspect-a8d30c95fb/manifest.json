@@ -1,0 +1,96 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "docker.io/ashrigg/inspect:1.0.3"
+      }
+    }
+  ],
+  "description": "SBOMs and known vulnerabilities of projects and container images. Local and read-only.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:47:17+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/ashrigg/inspect",
+  "id": "tool.com-ashrigg-inspect.a8d30c95fb",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/ashrigg/inspect",
+    "homepage": "https://github.com/ashrigg/inspect",
+    "repository": "https://github.com/ashrigg/inspect"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "SBOMs and known vulnerabilities of projects and container images. Local and read-only.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "com.ashrigg/inspect",
+      "request_type": "POST",
+      "url": "https://github.com/ashrigg/inspect"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "The project folder the tools may read.",
+            "isRequired": true,
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={project_dir},dst=/work,readonly",
+            "variables": {
+              "project_dir": {
+                "description": "Full path of the project folder to read",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "description": "Keeps the downloaded vulnerability data between runs.",
+            "name": "--mount",
+            "type": "named",
+            "value": "type=volume,src=ashrigg-inspect-cache,dst=/root/.cache/ashrigg-inspect"
+          },
+          "docker.io/ashrigg/inspect:1.0.3"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "com.ashrigg/inspect",
+  "provenance": {
+    "identity_key": "ead274f891",
+    "promoted_from": "mcp.com-ashrigg-inspect.stdio.ead274f891",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "com.ashrigg/inspect",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.com-ashrigg-inspect.stdio.ead274f891",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/ashrigg/inspect",
+  "summary": "SBOMs and known vulnerabilities of projects and container images. Local and read-only.",
+  "tags": [
+    "container",
+    "images",
+    "inspect",
+    "known",
+    "projects",
+    "sboms",
+    "vulnerabilities"
+  ],
+  "title": "Ashrigg Inspect",
+  "type": "tool",
+  "version": "1.0.3"
+}

@@ -1,0 +1,94 @@
+{
+  "description": "Zero-trust MCP server for Docker Hub API v2 & OCI Registry v2 with Safe Mode pruning & SARIF.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:51:09+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-tecno-consultores-mcp-dockerhub-rest.stdio.6eea1cbe49",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/tecno-consultores/mcp-dockerhub-rest",
+    "homepage": "https://github.com/tecno-consultores/mcp-dockerhub-rest",
+    "repository": "https://github.com/tecno-consultores/mcp-dockerhub-rest"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@sinfallas/mcp-dockerhub-rest@1.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.tecno-consultores/mcp-dockerhub-rest",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Docker Hub username or organization identifier",
+          "name": "DOCKERHUB_USERNAME"
+        },
+        {
+          "description": "Docker Hub Personal Access Token (PAT) or Organization Access Token (OAT)",
+          "isSecret": true,
+          "name": "DOCKERHUB_TOKEN"
+        },
+        {
+          "description": "Optional chmod 0600 YAML/JSON multi-account inventory path (*_env refs only)",
+          "name": "DOCKERHUB_INVENTORY_FILE"
+        },
+        {
+          "description": "Optional default Docker Hub namespace for repository operations",
+          "name": "DOCKERHUB_DEFAULT_NAMESPACE"
+        },
+        {
+          "default": "sre-ro",
+          "description": "Scoped toolset profile: sre-ro (default), release-ops, admin-ops, or full",
+          "name": "DOCKERHUB_PROFILE"
+        },
+        {
+          "default": "false",
+          "description": "Global mutation gate (false by default; single-account env enables writes automatically, multi-account also requires per-account allow_writes: true)",
+          "name": "DOCKERHUB_ALLOW_WRITES"
+        },
+        {
+          "description": "Explicit base directory confining SARIF/snapshot/baseline file I/O (required fail-closed over Streamable HTTP)",
+          "name": "DOCKERHUB_DATA_DIR"
+        }
+      ],
+      "identifier": "@sinfallas/mcp-dockerhub-rest",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "serve"
+        },
+        {
+          "name": "--stdio",
+          "type": "named"
+        }
+      ],
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.1.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "6eea1cbe49",
+    "published_at": "2026-12-28T01:41:08.671602Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.tecno-consultores/mcp-dockerhub-rest",
+    "server_version": "1.1.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-28T01:41:08.671602Z"
+  },
+  "title": "Docker Hub MCP (Zero-Trust Registry & Safe Mode)",
+  "type": "mcp_server",
+  "version": "1.1.0"
+}

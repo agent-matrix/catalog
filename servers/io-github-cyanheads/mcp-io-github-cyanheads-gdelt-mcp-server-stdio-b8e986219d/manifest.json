@@ -1,0 +1,96 @@
+{
+  "description": "Search and analyze global news coverage and US TV transcripts via the GDELT Project APIs.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:49:36+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-cyanheads-gdelt-mcp-server.stdio.b8e986219d",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/cyanheads/gdelt-mcp-server",
+    "homepage": "https://github.com/cyanheads/gdelt-mcp-server",
+    "repository": "https://github.com/cyanheads/gdelt-mcp-server"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@cyanheads/gdelt-mcp-server@0.10.4"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.cyanheads/gdelt-mcp-server",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "default": "true",
+          "description": "Clamp counts above each per-call cap; false rejects them.",
+          "format": "string",
+          "name": "GDELT_CLAMP_LIMITS"
+        },
+        {
+          "default": "https://api.gdeltproject.org/api/v2",
+          "description": "Override the base URL for the GDELT DOC, Context, and TV APIs.",
+          "format": "string",
+          "name": "GDELT_BASE_URL"
+        },
+        {
+          "default": "5300",
+          "description": "Minimum milliseconds between GDELT requests, enforcing the 1 req/5s rate limit.",
+          "format": "string",
+          "name": "GDELT_REQUEST_DELAY_MS"
+        },
+        {
+          "default": "60000",
+          "description": "Deadline in milliseconds for a single GDELT request; the whole call, retries included, is bounded at twice this value.",
+          "format": "string",
+          "name": "GDELT_REQUEST_TIMEOUT_MS"
+        },
+        {
+          "description": "SQLite file of the optional GKG mirror for covered filter-only searches, explicit windows under 30 minutes and fallback when DOC refuses or returns nothing. Unset leaves it off. Build with `bun run mirror:init` from a checkout or the Docker image. Node needs better-sqlite3 installed.",
+          "format": "string",
+          "name": "GDELT_MIRROR_PATH"
+        },
+        {
+          "default": "7",
+          "description": "Days of GKG slots the local mirror keeps (1-90).",
+          "format": "string",
+          "name": "GDELT_MIRROR_WINDOW_DAYS"
+        },
+        {
+          "default": "info",
+          "description": "Sets the minimum log level for output (e.g., 'debug', 'info', 'warn').",
+          "format": "string",
+          "name": "MCP_LOG_LEVEL"
+        }
+      ],
+      "identifier": "@cyanheads/gdelt-mcp-server",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.10.4"
+    }
+  ],
+  "provenance": {
+    "identity_key": "b8e986219d",
+    "published_at": "2026-12-26T15:44:43.030016Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.cyanheads/gdelt-mcp-server",
+    "server_version": "0.10.4",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-26T15:44:43.030016Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "0.10.4"
+}

@@ -1,0 +1,109 @@
+{
+  "description": "Find US federal campsites by rig fit, permits, tours, and last year's booking history. Keyless.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:49:39+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-cyanheads-us-recreationgov-mcp-server.stdio.dd9793f56d",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/cyanheads/us-recreationgov-mcp-server",
+    "homepage": "https://github.com/cyanheads/us-recreationgov-mcp-server",
+    "repository": "https://github.com/cyanheads/us-recreationgov-mcp-server"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@cyanheads/us-recreationgov-mcp-server@0.1.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.cyanheads/us-recreationgov-mcp-server",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Selects the HTTP transport.",
+          "format": "string",
+          "name": "MCP_TRANSPORT_TYPE",
+          "value": "http"
+        },
+        {
+          "description": "Folder that holds the local Recreation.gov directory. Defaults to a us-recreationgov-mcp-server folder in the user's cache folder, shared by every session.",
+          "format": "string",
+          "name": "RECREATION_MIRROR_DIR"
+        },
+        {
+          "default": "true",
+          "description": "On first start the server downloads about 171 MB and stores about 190 MB, or 380 MB between two exports; it downloads again when the daily export changes. Set to false to run us-recreationgov-build yourself.",
+          "format": "string",
+          "name": "RECREATION_AUTO_BUILD"
+        },
+        {
+          "default": "true",
+          "description": "Lower a limit above 500 to 500 and say so. Set to false to reject it instead.",
+          "format": "string",
+          "name": "RECREATION_CLAMP_LIMITS"
+        },
+        {
+          "default": "127.0.0.1",
+          "description": "The hostname for the HTTP server.",
+          "format": "string",
+          "name": "MCP_HTTP_HOST"
+        },
+        {
+          "default": "3010",
+          "description": "The port to run the HTTP server on.",
+          "format": "string",
+          "name": "MCP_HTTP_PORT"
+        },
+        {
+          "default": "/mcp",
+          "description": "The endpoint path for the MCP server.",
+          "format": "string",
+          "name": "MCP_HTTP_ENDPOINT_PATH"
+        },
+        {
+          "default": "none",
+          "description": "Authentication mode to use: 'none', 'jwt', or 'oauth'.",
+          "format": "string",
+          "name": "MCP_AUTH_MODE"
+        },
+        {
+          "default": "info",
+          "description": "Sets the minimum log level for output (e.g., 'debug', 'info', 'warn').",
+          "format": "string",
+          "name": "MCP_LOG_LEVEL"
+        }
+      ],
+      "identifier": "@cyanheads/us-recreationgov-mcp-server",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:3010/mcp"
+      },
+      "version": "0.1.1"
+    }
+  ],
+  "provenance": {
+    "identity_key": "dd9793f56d",
+    "published_at": "2026-12-22T20:08:11.868061Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.cyanheads/us-recreationgov-mcp-server",
+    "server_version": "0.1.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-22T20:08:11.868061Z"
+  },
+  "title": null,
+  "type": "mcp_server",
+  "version": "0.1.1"
+}

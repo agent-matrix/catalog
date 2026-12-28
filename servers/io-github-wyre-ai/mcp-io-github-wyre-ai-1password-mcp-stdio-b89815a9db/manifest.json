@@ -1,0 +1,104 @@
+{
+  "description": "Read-only MCP server for 1Password Business: audit events, item usage, sign-ins, and user inventory.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:49:07+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-WYRE-AI-1password-mcp.stdio.b89815a9db",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/WYRE-AI/1password-mcp",
+    "homepage": "https://github.com/WYRE-AI/1password-mcp",
+    "repository": "https://github.com/WYRE-AI/1password-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/wyre-ai/1password-mcp:v1.0.3"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.WYRE-AI/1password-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Where the 1Password account is hosted: us (1password.com), ent (ent.1password.com), ca (1password.ca) or eu (1password.eu).",
+          "format": "string",
+          "isRequired": true,
+          "name": "ONEPASSWORD_REGION"
+        },
+        {
+          "description": "Events Reporting bearer token (1Password.com > Integrations). Scope it to the features you need and set an expiry. Needed for the Events tools.",
+          "format": "string",
+          "isSecret": true,
+          "name": "ONEPASSWORD_EVENTS_TOKEN"
+        },
+        {
+          "description": "Users API OAuth application client ID. The application must have only the users.view scope.",
+          "format": "string",
+          "name": "ONEPASSWORD_CLIENT_ID"
+        },
+        {
+          "description": "Users API OAuth application client secret. Tokens with users.suspend or users.reactivate are refused.",
+          "format": "string",
+          "isSecret": true,
+          "name": "ONEPASSWORD_CLIENT_SECRET"
+        },
+        {
+          "description": "26-character 1Password account ID used in Users API paths.",
+          "format": "string",
+          "name": "ONEPASSWORD_ACCOUNT_ID"
+        },
+        {
+          "default": "read",
+          "description": "Comma-separated tool tiers. Every tool is read-only, so the only valid value is read (the default). The X-Conduit-Tool-Tiers request header can only narrow this set.",
+          "format": "string",
+          "name": "ONEPASSWORD_TOOL_TIERS"
+        },
+        {
+          "default": "stdio",
+          "description": "Set to 'stdio' for local CLI use; the image defaults to 'http' for gateway hosting.",
+          "format": "string",
+          "name": "MCP_TRANSPORT"
+        },
+        {
+          "default": "env",
+          "description": "Credential source: 'env' reads ONEPASSWORD_* locally; 'gateway' expects the X-OnePassword-* headers from the WYRE MCP Gateway and never reads env.",
+          "format": "string",
+          "name": "AUTH_MODE"
+        },
+        {
+          "default": "info",
+          "description": "Log verbosity: debug, info, warn, error",
+          "format": "string",
+          "name": "LOG_LEVEL"
+        }
+      ],
+      "identifier": "ghcr.io/wyre-ai/1password-mcp:v1.0.3",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "b89815a9db",
+    "published_at": "2026-12-24T16:56:59.226051Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.WYRE-AI/1password-mcp",
+    "server_version": "1.0.3",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-24T16:56:59.226051Z"
+  },
+  "title": "1Password",
+  "type": "mcp_server",
+  "version": "1.0.3"
+}

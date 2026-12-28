@@ -1,0 +1,107 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/abt-nz/it-support:0.1.0"
+      }
+    }
+  ],
+  "description": "Self-hosted remote support for Windows PCs: screen, commands and files, with user consent.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:49:10+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/abt-nz/it-support",
+  "id": "tool.io-github-abt-nz-it-support.c1f135306b",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/abt-nz/it-support",
+    "homepage": "https://github.com/abt-nz/it-support",
+    "repository": "https://github.com/abt-nz/it-support"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "Self-hosted remote support for Windows PCs: screen, commands and files, with user consent.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.abt-nz/it-support",
+      "request_type": "POST",
+      "url": "https://github.com/abt-nz/it-support"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "The relay serves plain HTTP on port 8130. PCs and browsers reach it through your TLS reverse proxy at IT_SUPPORT_PUBLIC_URL.",
+            "name": "-p",
+            "type": "named",
+            "value": "127.0.0.1:8130:8130"
+          },
+          {
+            "description": "SQLite databases and built installers. Back it up.",
+            "name": "-v",
+            "type": "named",
+            "value": "it-support-data:/var/lib/it-support/data"
+          },
+          {
+            "description": "Journal and session recordings. Grows with use.",
+            "name": "-v",
+            "type": "named",
+            "value": "it-support-storage:/var/lib/it-support/storage"
+          },
+          {
+            "description": "The Windows daemon release that you build and sign yourself; no daemon binary is shipped.",
+            "name": "-v",
+            "type": "named",
+            "value": "{dist_dir}:/var/lib/it-support/dist:ro",
+            "variables": {
+              "dist_dir": {
+                "description": "Host directory that holds your signed daemon release (see https://abt.nz/it-support/en/docs/releases/). It may be empty at first.",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/abt-nz/it-support:0.1.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.abt-nz/it-support",
+  "provenance": {
+    "identity_key": "41ec665ded",
+    "promoted_from": "mcp.io-github-abt-nz-it-support.stdio.41ec665ded",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.abt-nz/it-support",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-abt-nz-it-support.stdio.41ec665ded",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/abt-nz/it-support",
+  "summary": "Self-hosted remote support for Windows PCs: screen, commands and files, with user consent.",
+  "tags": [
+    "commands",
+    "hosted",
+    "remote",
+    "screen",
+    "self",
+    "support",
+    "windows"
+  ],
+  "title": "IT Support",
+  "type": "tool",
+  "version": "0.1.0"
+}

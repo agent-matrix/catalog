@@ -1,0 +1,112 @@
+{
+  "artifacts": [
+    {
+      "kind": "oci",
+      "spec": {
+        "image": "ghcr.io/mechubsec/rustopnsmcp:1.1.2"
+      }
+    }
+  ],
+  "description": "OPNsense MCP server: scoped tools, audited change sets with two-person approval. Rust.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:50:20+00:00",
+    "seen_in_latest_run": true
+  },
+  "homepage": "https://github.com/mechubsec/rustopnsmcp",
+  "id": "tool.io-github-mechubsec-rustopnsmcp.90e2990486",
+  "license": "Unknown",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/mechubsec/rustopnsmcp",
+    "homepage": "https://github.com/mechubsec/rustopnsmcp",
+    "repository": "https://github.com/mechubsec/rustopnsmcp"
+  },
+  "mcp_registration": {
+    "tool": {
+      "description": "OPNsense MCP server: scoped tools, audited change sets with two-person approval. Rust.",
+      "input_schema": {},
+      "integration_type": "MCP",
+      "name": "io.github.mechubsec/rustopnsmcp",
+      "request_type": "POST",
+      "url": "https://github.com/mechubsec/rustopnsmcp"
+    }
+  },
+  "mcp_registration_source": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "isRequired": true,
+            "type": "positional",
+            "value": "--rm"
+          },
+          {
+            "isRequired": true,
+            "type": "positional",
+            "value": "-i"
+          },
+          {
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{config_dir}:/etc/rustopnsmcp:ro",
+            "variables": {
+              "config_dir": {
+                "description": "Absolute host directory with devices.json and the API key and secret files it names (owned by UID 65532, mode 0600); paths in devices.json must be the in-container ones, e.g. /etc/rustopnsmcp/fw1.key",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          {
+            "isRequired": true,
+            "name": "-v",
+            "type": "named",
+            "value": "{state_dir}:/var/lib/rustopnsmcp",
+            "variables": {
+              "state_dir": {
+                "description": "Absolute host directory for persistent state (change sets, device leases, audit HMAC key); must be writable by UID 65532",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/mechubsec/rustopnsmcp:1.1.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.mechubsec/rustopnsmcp",
+  "provenance": {
+    "identity_key": "2d8f355274",
+    "promoted_from": "mcp.io-github-mechubsec-rustopnsmcp.stdio.2d8f355274",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.mechubsec/rustopnsmcp",
+    "source": "promotion:tool-from-mcp"
+  },
+  "provided_by": {
+    "id": "mcp.io-github-mechubsec-rustopnsmcp.stdio.2d8f355274",
+    "kind": "mcp_server",
+    "transport": "STDIO"
+  },
+  "schema_version": 1,
+  "source_url": "https://github.com/mechubsec/rustopnsmcp",
+  "summary": "OPNsense MCP server: scoped tools, audited change sets with two-person approval. Rust.",
+  "tags": [
+    "audited",
+    "change",
+    "opnsense",
+    "rustopnsmcp",
+    "scoped",
+    "sets",
+    "tools"
+  ],
+  "title": "rustopnsmcp",
+  "type": "tool",
+  "version": "1.1.2"
+}

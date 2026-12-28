@@ -1,0 +1,59 @@
+{
+  "description": "Self-hosted email for AI agents: own IMAP/SMTP mailbox per key, allow lists, calendar invites.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:49:45+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-dominikamann-agent-mail-gateway.stdio.73019ed0b4",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/dominikamann/agent-mail-gateway",
+    "homepage": "https://github.com/dominikamann/agent-mail-gateway",
+    "repository": "https://github.com/dominikamann/agent-mail-gateway"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/dominikamann/agent-mail-gateway:0.5.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.dominikamann/agent-mail-gateway",
+  "packages": [
+    {
+      "identifier": "ghcr.io/dominikamann/agent-mail-gateway:0.5.2",
+      "registryType": "oci",
+      "transport": {
+        "headers": [
+          {
+            "description": "Bearer <api_key> of the agent's mailbox, as configured in the gateway's config.yaml",
+            "isRequired": true,
+            "isSecret": true,
+            "name": "Authorization"
+          }
+        ],
+        "type": "streamable-http",
+        "url": "http://localhost:8080/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "73019ed0b4",
+    "published_at": "2026-12-27T22:47:58.914003Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.dominikamann/agent-mail-gateway",
+    "server_version": "0.5.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-27T22:47:58.914003Z"
+  },
+  "title": "Agent Mail Gateway",
+  "type": "mcp_server",
+  "version": "0.5.2"
+}

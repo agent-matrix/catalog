@@ -1,0 +1,99 @@
+{
+  "description": "Read-only MCP server for the Comet Backup Management Console REST API.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:49:07+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-WYRE-AI-comet-backup-mcp.stdio.7de6e41c8d",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/WYRE-AI/comet-backup-mcp",
+    "homepage": "https://github.com/WYRE-AI/comet-backup-mcp",
+    "repository": "https://github.com/WYRE-AI/comet-backup-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/wyre-ai/comet-backup-mcp:v1.0.3"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.WYRE-AI/comet-backup-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Customer Comet Backup Management Console HTTPS origin (Self-Hosted or Comet-Hosted).",
+          "format": "string",
+          "isRequired": true,
+          "name": "COMET_SERVER_URL"
+        },
+        {
+          "description": "Comet Backup Management Console admin username (a dedicated API admin is recommended).",
+          "format": "string",
+          "isRequired": true,
+          "name": "COMET_USERNAME"
+        },
+        {
+          "description": "Comet Backup admin personal API token (AuthType=Token). Not an Account Portal Bearer token.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "COMET_API_TOKEN"
+        },
+        {
+          "default": "read,admin",
+          "description": "Comma-separated tool tiers: read, admin. Default read,admin. X-Conduit-Tool-Tiers can only narrow this set.",
+          "format": "string",
+          "name": "COMET_TOOL_TIERS"
+        },
+        {
+          "default": "stdio",
+          "description": "Set to 'stdio' for local CLI use; the image defaults to 'http' for gateway hosting.",
+          "format": "string",
+          "isRequired": true,
+          "name": "MCP_TRANSPORT",
+          "value": "stdio"
+        },
+        {
+          "default": "env",
+          "description": "Credential source: 'env' reads COMET_* credentials locally; 'gateway' expects X-Comet-* headers from the WYRE MCP Gateway.",
+          "format": "string",
+          "isRequired": true,
+          "name": "AUTH_MODE",
+          "value": "env"
+        },
+        {
+          "default": "info",
+          "description": "Log verbosity: debug, info, warn, error",
+          "format": "string",
+          "name": "LOG_LEVEL"
+        }
+      ],
+      "identifier": "ghcr.io/wyre-ai/comet-backup-mcp:v1.0.3",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "7de6e41c8d",
+    "published_at": "2026-12-25T04:27:17.51088Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.WYRE-AI/comet-backup-mcp",
+    "server_version": "1.0.3",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-25T04:27:17.51088Z"
+  },
+  "title": "Comet Backup",
+  "type": "mcp_server",
+  "version": "1.0.3"
+}

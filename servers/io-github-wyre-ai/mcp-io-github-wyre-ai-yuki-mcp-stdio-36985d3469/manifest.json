@@ -1,0 +1,104 @@
+{
+  "description": "MCP server for the Yuki (Nmbrs Accounting) SOAP API, NL and BE.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:49:07+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-WYRE-AI-yuki-mcp.stdio.36985d3469",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/WYRE-AI/yuki-mcp",
+    "homepage": "https://github.com/WYRE-AI/yuki-mcp",
+    "repository": "https://github.com/WYRE-AI/yuki-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/wyre-ai/yuki-mcp:v1.0.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.WYRE-AI/yuki-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Yuki web-service access key from Settings > Web services.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "YUKI_ACCESS_KEY"
+        },
+        {
+          "description": "Yuki administration (company) GUID.",
+          "format": "string",
+          "isRequired": true,
+          "name": "YUKI_ADMINISTRATION_ID"
+        },
+        {
+          "default": "nl",
+          "description": "Region host: nl (default) or be.",
+          "format": "string",
+          "name": "YUKI_REGION"
+        },
+        {
+          "description": "Optional domain GUID for portal/domain-level keys.",
+          "format": "string",
+          "name": "YUKI_DOMAIN_ID"
+        },
+        {
+          "default": "read,write",
+          "description": "Comma-separated tool tiers: read, write, admin. Default read,write. admin must be listed explicitly. X-Conduit-Tool-Tiers can only narrow this set.",
+          "format": "string",
+          "name": "YUKI_TOOL_TIERS"
+        },
+        {
+          "default": "stdio",
+          "description": "Set to 'stdio' for local CLI use; the image defaults to 'http' for gateway hosting.",
+          "format": "string",
+          "isRequired": true,
+          "name": "MCP_TRANSPORT",
+          "value": "stdio"
+        },
+        {
+          "default": "env",
+          "description": "Credential source: 'env' reads YUKI_* locally; 'gateway' expects X-Yuki-* headers from the WYRE MCP Gateway.",
+          "format": "string",
+          "isRequired": true,
+          "name": "AUTH_MODE",
+          "value": "env"
+        },
+        {
+          "default": "info",
+          "description": "Log verbosity: debug, info, warn, error",
+          "format": "string",
+          "name": "LOG_LEVEL"
+        }
+      ],
+      "identifier": "ghcr.io/wyre-ai/yuki-mcp:v1.0.2",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "36985d3469",
+    "published_at": "2026-12-24T17:13:05.415651Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.WYRE-AI/yuki-mcp",
+    "server_version": "1.0.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-24T17:13:05.415651Z"
+  },
+  "title": "Yuki / Nmbrs Accounting",
+  "type": "mcp_server",
+  "version": "1.0.2"
+}

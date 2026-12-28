@@ -1,0 +1,97 @@
+{
+  "description": "Checks your code for security holes, leaked secrets, risky libraries and messy code, offline.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:50:53+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-ratifyr-codescan.stdio.d3862f0c07",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/ratifyr/images",
+    "homepage": "https://github.com/ratifyr/images",
+    "repository": "https://github.com/ratifyr/images"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "No internet: codescan scans offline with the data baked into the image.",
+            "name": "--network",
+            "type": "named",
+            "value": "none"
+          },
+          {
+            "description": "Your project folder, shared read-only: codescan never changes your files.",
+            "name": "--mount",
+            "type": "named",
+            "value": "type=bind,src={source_path},dst=/src,readonly",
+            "variables": {
+              "source_path": {
+                "description": "Your project folder (full path)",
+                "format": "filepath",
+                "isRequired": true
+              }
+            }
+          },
+          "ghcr.io/ratifyr/codescan:v1.0.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.ratifyr/codescan",
+  "packages": [
+    {
+      "identifier": "ghcr.io/ratifyr/codescan:v1.0.1",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "No internet: codescan scans offline with the data baked into the image.",
+          "name": "--network",
+          "type": "named",
+          "value": "none"
+        },
+        {
+          "description": "Your project folder, shared read-only: codescan never changes your files.",
+          "name": "--mount",
+          "type": "named",
+          "value": "type=bind,src={source_path},dst=/src,readonly",
+          "variables": {
+            "source_path": {
+              "description": "Your project folder (full path)",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "d3862f0c07",
+    "published_at": "2026-12-21T14:53:32.009861Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.ratifyr/codescan",
+    "server_version": "1.0.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-21T14:53:32.009861Z"
+  },
+  "title": "ratifyr codescan",
+  "type": "mcp_server",
+  "version": "1.0.1"
+}

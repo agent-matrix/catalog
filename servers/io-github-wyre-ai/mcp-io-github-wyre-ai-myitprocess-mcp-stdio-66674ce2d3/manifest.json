@@ -1,0 +1,83 @@
+{
+  "description": "Read-only MCP server for the myITprocess (Kaseya) API: clients, reviews, findings, recommendations.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:49:07+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-WYRE-AI-myitprocess-mcp.stdio.66674ce2d3",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/WYRE-AI/myitprocess-mcp",
+    "homepage": "https://github.com/WYRE-AI/myitprocess-mcp",
+    "repository": "https://github.com/WYRE-AI/myitprocess-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/wyre-ai/myitprocess-mcp:v1.0.3"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.WYRE-AI/myitprocess-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "myITprocess API key (My Account > Account Settings > API Keys). One key reads every client of the IT provider account.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "MYITPROCESS_API_KEY"
+        },
+        {
+          "default": "read",
+          "description": "Comma-separated tool tiers. Every tool is read-only, so the only valid value is read (the default). The X-Conduit-Tool-Tiers request header can only narrow this set.",
+          "format": "string",
+          "name": "MYITPROCESS_TOOL_TIERS"
+        },
+        {
+          "default": "stdio",
+          "description": "Set to 'stdio' for local CLI use; the image defaults to 'http' for gateway hosting.",
+          "format": "string",
+          "name": "MCP_TRANSPORT"
+        },
+        {
+          "default": "env",
+          "description": "Credential source: 'env' reads MYITPROCESS_API_KEY locally; 'gateway' expects the X-MyITprocess-Api-Key header from the WYRE MCP Gateway and never reads env.",
+          "format": "string",
+          "name": "AUTH_MODE"
+        },
+        {
+          "default": "info",
+          "description": "Log verbosity: debug, info, warn, error",
+          "format": "string",
+          "name": "LOG_LEVEL"
+        }
+      ],
+      "identifier": "ghcr.io/wyre-ai/myitprocess-mcp:v1.0.3",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "66674ce2d3",
+    "published_at": "2026-12-24T17:00:33.919644Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.WYRE-AI/myitprocess-mcp",
+    "server_version": "1.0.3",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-24T17:00:33.919644Z"
+  },
+  "title": "myITprocess (Kaseya)",
+  "type": "mcp_server",
+  "version": "1.0.3"
+}

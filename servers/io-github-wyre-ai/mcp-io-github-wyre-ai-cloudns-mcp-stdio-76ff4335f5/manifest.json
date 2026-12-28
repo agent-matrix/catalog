@@ -1,0 +1,102 @@
+{
+  "description": "MCP server for the ClouDNS DNS records API: list zones, list/get/add/modify/delete DNS records.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:49:07+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-WYRE-AI-cloudns-mcp.stdio.76ff4335f5",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/WYRE-AI/cloudns-mcp",
+    "homepage": "https://github.com/WYRE-AI/cloudns-mcp",
+    "repository": "https://github.com/WYRE-AI/cloudns-mcp"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/wyre-ai/cloudns-mcp:v1.0.2"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.WYRE-AI/cloudns-mcp",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "ClouDNS API user auth-id. Provide exactly one of CLOUDNS_AUTH_ID, CLOUDNS_SUB_AUTH_ID, or CLOUDNS_SUB_AUTH_USER.",
+          "format": "string",
+          "name": "CLOUDNS_AUTH_ID"
+        },
+        {
+          "description": "ClouDNS sub-user auth-id. Alternative to CLOUDNS_AUTH_ID or CLOUDNS_SUB_AUTH_USER.",
+          "format": "string",
+          "name": "CLOUDNS_SUB_AUTH_ID"
+        },
+        {
+          "description": "ClouDNS sub-user name. Alternative to CLOUDNS_AUTH_ID or CLOUDNS_SUB_AUTH_ID.",
+          "format": "string",
+          "name": "CLOUDNS_SUB_AUTH_USER"
+        },
+        {
+          "description": "ClouDNS API auth password for the selected auth-id or sub-user.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "CLOUDNS_AUTH_PASSWORD"
+        },
+        {
+          "default": "read,write",
+          "description": "Comma-separated tool tiers: read, write. Default read,write. X-Conduit-Tool-Tiers can only narrow this set.",
+          "format": "string",
+          "name": "CLOUDNS_TOOL_TIERS"
+        },
+        {
+          "default": "stdio",
+          "description": "Set to 'stdio' for local CLI use; the image defaults to 'http' for gateway hosting.",
+          "format": "string",
+          "isRequired": true,
+          "name": "MCP_TRANSPORT",
+          "value": "stdio"
+        },
+        {
+          "default": "env",
+          "description": "Credential source: 'env' reads CLOUDNS_* credentials locally; 'gateway' expects X-ClouDNS-* headers from the WYRE MCP Gateway.",
+          "format": "string",
+          "isRequired": true,
+          "name": "AUTH_MODE",
+          "value": "env"
+        },
+        {
+          "default": "info",
+          "description": "Log verbosity: debug, info, warn, error",
+          "format": "string",
+          "name": "LOG_LEVEL"
+        }
+      ],
+      "identifier": "ghcr.io/wyre-ai/cloudns-mcp:v1.0.2",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "76ff4335f5",
+    "published_at": "2026-12-25T04:27:27.353564Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.WYRE-AI/cloudns-mcp",
+    "server_version": "1.0.2",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-25T04:27:27.353564Z"
+  },
+  "title": "ClouDNS",
+  "type": "mcp_server",
+  "version": "1.0.2"
+}

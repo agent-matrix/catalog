@@ -1,0 +1,98 @@
+{
+  "description": "Your WhatsApp and Telegram, self-hosted: read, search and (where you allow it) reply.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:50:36+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-peterisaaclabeb-wavelet.stdio.3cedd81f64",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/peterisaaclabeb/wavelet",
+    "homepage": "https://github.com/peterisaaclabeb/wavelet",
+    "repository": "https://github.com/peterisaaclabeb/wavelet"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          {
+            "description": "Lets you link an account with: docker exec -it wavelet-mcp wavelet link",
+            "name": "--name",
+            "type": "named",
+            "value": "wavelet-mcp"
+          },
+          {
+            "description": "Keeps the database, media and linked accounts between runs",
+            "name": "-v",
+            "type": "named",
+            "value": "wavelet-mcp:/data"
+          },
+          "ghcr.io/peterisaaclabeb/wavelet:0.1.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.peterisaaclabeb/wavelet",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Chats it may send to, comma-separated (WhatsApp JIDs, Telegram tg: IDs). Empty = no sending",
+          "name": "SEND_ALLOW"
+        },
+        {
+          "description": "Your own Telegram API ID, to use Telegram (beta)",
+          "name": "TELEGRAM_API_ID"
+        },
+        {
+          "description": "Your own Telegram API hash, to use Telegram (beta)",
+          "isSecret": true,
+          "name": "TELEGRAM_API_HASH"
+        }
+      ],
+      "identifier": "ghcr.io/peterisaaclabeb/wavelet:0.1.1",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "registryType": "oci",
+      "runtimeArguments": [
+        {
+          "description": "Lets you link an account with: docker exec -it wavelet-mcp wavelet link",
+          "name": "--name",
+          "type": "named",
+          "value": "wavelet-mcp"
+        },
+        {
+          "description": "Keeps the database, media and linked accounts between runs",
+          "name": "-v",
+          "type": "named",
+          "value": "wavelet-mcp:/data"
+        }
+      ],
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "3cedd81f64",
+    "published_at": "2026-12-28T08:21:46.66524Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.peterisaaclabeb/wavelet",
+    "server_version": "0.1.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-28T08:21:46.66524Z"
+  },
+  "title": "Wavelet",
+  "type": "mcp_server",
+  "version": "0.1.1"
+}

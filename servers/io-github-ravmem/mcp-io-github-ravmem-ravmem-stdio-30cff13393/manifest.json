@@ -1,0 +1,95 @@
+{
+  "description": "Shared code graph and team memory for AI coding agents.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:50:53+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-ravmem-ravmem.stdio.30cff13393",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {},
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "docker.io/ravmem/ravmem:2.4.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.ravmem/ravmem",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Admin bearer token. Choose your own value before the first start.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "RAVMEM_ADMIN_TOKEN"
+        },
+        {
+          "description": "Your RavMem license key, from https://console.ravmem.com.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "RAVMEM_LICENSE_KEY"
+        },
+        {
+          "default": "https://console.ravmem.com",
+          "description": "License server. The compose file sets this for you.",
+          "isRequired": true,
+          "name": "RAVMEM_LICENSE_SERVER_URL"
+        },
+        {
+          "description": "Root password of the ArcadeDB container. Use a long random string.",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "ARCADEDB_PASSWORD"
+        },
+        {
+          "default": "arcadedb",
+          "description": "Host of the required ArcadeDB container. Run both with https://ravmem.com/docs/docker-compose.yml, which sets this for you.",
+          "isRequired": true,
+          "name": "ARCADEDB_HOST"
+        }
+      ],
+      "identifier": "docker.io/ravmem/ravmem:2.4.1",
+      "registryType": "oci",
+      "transport": {
+        "headers": [
+          {
+            "description": "Bearer token: the RAVMEM_ADMIN_TOKEN value, or a RavMem user token.",
+            "isRequired": true,
+            "isSecret": true,
+            "name": "Authorization",
+            "value": "Bearer {token}",
+            "variables": {
+              "token": {
+                "description": "RavMem admin or user token.",
+                "isRequired": true,
+                "isSecret": true
+              }
+            }
+          }
+        ],
+        "type": "streamable-http",
+        "url": "http://localhost:7432/mcp"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "30cff13393",
+    "published_at": "2026-12-27T11:54:56.700724Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.ravmem/ravmem",
+    "server_version": "2.4.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-27T11:54:56.700724Z"
+  },
+  "title": "RavMem",
+  "type": "mcp_server",
+  "version": "2.4.1"
+}

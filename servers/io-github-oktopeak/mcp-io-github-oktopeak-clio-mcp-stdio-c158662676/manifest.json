@@ -1,7 +1,7 @@
 {
   "description": "Connect Claude to Clio: 34 tools for matters, custom fields, notes, documents, folders, billing.",
   "harvest": {
-    "last_seen_at": "2026-12-18T14:23:14+00:00",
+    "last_seen_at": "2026-12-28T09:50:33+00:00",
     "seen_in_latest_run": true
   },
   "id": "mcp.io-github-oktopeak-clio-mcp.stdio.c158662676",
@@ -30,16 +30,53 @@
     {
       "environmentVariables": [
         {
-          "description": "URL of Oktopeak's hosted token broker for the Clio App Directory listed install. Do not set CLIO_CLIENT_ID/CLIO_CLIENT_SECRET alongside this \u2014 the shared app's secret lives only on the broker, never on this machine.",
+          "description": "Client ID from your Clio developer application (Settings \u2192 Developer Applications)",
           "format": "string",
           "isRequired": true,
-          "name": "TOKEN_BROKER_URL"
+          "name": "CLIO_CLIENT_ID"
+        },
+        {
+          "description": "Client Secret from your Clio developer application",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "CLIO_CLIENT_SECRET"
         },
         {
           "description": "Optional. Leave unset to auto-generate a key stored in the OS keychain (or ~/.clio-mcp/key.hex as fallback on headless Linux/WSL2). If set, must be a 64-character hex string \u2014 it will be migrated to the OS keychain on first use.",
           "format": "string",
           "isSecret": true,
           "name": "ENCRYPTION_KEY"
+        },
+        {
+          "description": "Local port for the OAuth callback listener (default: 5678). Change if 5678 is in use.",
+          "format": "string",
+          "name": "CLIO_REDIRECT_PORT"
+        },
+        {
+          "description": "Clio data region: 'us' (default, app.clio.com), 'eu' (eu.app.clio.com), 'au' (au.app.clio.com), or 'ca' (ca.app.clio.com). Controls the API and OAuth base URLs. Fixed at Clio account creation; must match the server your firm logs in to. Any other value stops startup.",
+          "format": "string",
+          "name": "CLIO_REGION"
+        },
+        {
+          "description": "Optional. 'true', '1' or 'yes' leaves the nine write tools (create_matter, create_note, create_task, update_task, complete_task, create_calendar_entry, log_time_entry, create_activity, upload_document) unregistered so Claude can read Clio but never change it. Works on both transports.",
+          "format": "string",
+          "name": "READ_ONLY"
+        },
+        {
+          "description": "Advanced override for the Clio API base URL (e.g. https://eu.app.clio.com/api/v4). Takes precedence over CLIO_REGION.",
+          "format": "string",
+          "name": "CLIO_API_BASE"
+        },
+        {
+          "description": "Override the OAuth authorization endpoint (e.g. https://eu.app.clio.com/oauth/authorize).",
+          "format": "string",
+          "name": "CLIO_AUTH_URL"
+        },
+        {
+          "description": "Override the OAuth token endpoint (e.g. https://eu.app.clio.com/oauth/token).",
+          "format": "string",
+          "name": "CLIO_TOKEN_URL"
         }
       ],
       "identifier": "@oktopeak/clio-mcp",

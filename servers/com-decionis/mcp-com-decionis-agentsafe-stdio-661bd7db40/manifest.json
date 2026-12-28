@@ -1,0 +1,123 @@
+{
+  "description": "Governs a streamable-HTTP MCP server's tools by policy; each governed call is recorded.",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:47:23+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.com-decionis-agentsafe.stdio.661bd7db40",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/decionis/agentsafe",
+    "homepage": "https://github.com/decionis/agentsafe",
+    "repository": "https://github.com/decionis/agentsafe"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "npx",
+          "@decionis/agentsafe@1.6.0"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "com.decionis/agentsafe",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "An absolute path to a file holding the Decionis workspace key, preferred over DECIONIS_API_KEY so the key stays out of the client's config. Without a key, a local demo authority decides with a synthetic policy, in SHADOW only",
+          "name": "DECIONIS_API_KEY_FILE"
+        },
+        {
+          "description": "The Decionis workspace key, when it cannot be read from DECIONIS_API_KEY_FILE",
+          "isSecret": true,
+          "name": "DECIONIS_API_KEY"
+        },
+        {
+          "description": "The Decionis organization the key belongs to, as a UUID; required whenever a Decionis key is given",
+          "name": "DECIONIS_TENANT_ID"
+        },
+        {
+          "choices": [
+            "true",
+            "false"
+          ],
+          "description": "true, in ENFORCEMENT with a Decionis key: a call held for a person runs once they approve it in Decionis and the agent makes the same call again",
+          "name": "AGENTSAFE_PRESENCE_MANAGED"
+        },
+        {
+          "description": "An absolute path the operator lines and the evidence chain are appended to as well as stderr; the file is created readable by this user alone (mode 0600)",
+          "format": "filepath",
+          "name": "AGENTSAFE_EVIDENCE_FILE"
+        }
+      ],
+      "identifier": "@decionis/agentsafe",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        },
+        {
+          "choices": [
+            "SHADOW",
+            "ENFORCEMENT"
+          ],
+          "description": "SHADOW forwards every call and records what would have been decided; ENFORCEMENT forwards only what your policy allows and needs a Decionis key. Start in SHADOW.",
+          "isRequired": true,
+          "name": "--mode",
+          "type": "named"
+        },
+        {
+          "description": "The MCP Tool Profile (agent-safe.profile.mcp/1) of the tools Decionis governs, as an absolute path; agentsafe mcp --discover writes its skeleton. To try AgentSafe with no profile first, run npx -y @decionis/agentsafe mcp --demo",
+          "format": "filepath",
+          "isRequired": true,
+          "name": "--profile",
+          "type": "named"
+        },
+        {
+          "description": "A tool forwarded without a decision; any tool neither governed nor read is hidden and refused",
+          "isRepeated": true,
+          "name": "--read",
+          "type": "named"
+        },
+        {
+          "description": "The streamable-HTTP endpoint of the MCP server to govern",
+          "isRequired": true,
+          "name": "--upstream",
+          "placeholder": "https://billing-mcp.internal.example/mcp",
+          "type": "named"
+        },
+        {
+          "description": "The header AgentSafe sets on every request to the server, and the file holding its value; the agent never holds it",
+          "name": "--upstream-credential",
+          "placeholder": "authorization=/path/to/file",
+          "type": "named"
+        }
+      ],
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.6.0"
+    }
+  ],
+  "provenance": {
+    "identity_key": "661bd7db40",
+    "published_at": "2026-12-25T10:43:06.372483Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "com.decionis/agentsafe",
+    "server_version": "1.6.0",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-25T10:43:06.372483Z"
+  },
+  "title": "AgentSafe",
+  "type": "mcp_server",
+  "version": "1.6.0"
+}

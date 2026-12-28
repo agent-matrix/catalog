@@ -1,0 +1,108 @@
+{
+  "description": "Agentic commerce: carts, checkout and payments over your catalog, pricing, tax and PSP backends",
+  "harvest": {
+    "last_seen_at": "2026-12-28T09:48:25+00:00",
+    "seen_in_latest_run": true
+  },
+  "id": "mcp.io-github-AncientiCe-commerce-orchestrator.stdio.2077118dca",
+  "lifecycle": {
+    "status": "active"
+  },
+  "links": {
+    "documentation": "https://github.com/AncientiCe/commerce-orchestrator-api",
+    "homepage": "https://github.com/AncientiCe/commerce-orchestrator-api",
+    "repository": "https://github.com/AncientiCe/commerce-orchestrator-api"
+  },
+  "mcp_registration": {
+    "server": {
+      "exec": {
+        "cmd": [
+          "docker",
+          "ghcr.io/ancientice/commerce-orchestrator-api:0.14.1"
+        ],
+        "env": {}
+      },
+      "transport": "STDIO"
+    }
+  },
+  "name": "io.github.AncientiCe/commerce-orchestrator",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "choices": [
+            "development",
+            "production"
+          ],
+          "default": "development",
+          "description": "development runs against mock providers with no database; production requires the variables below plus DATABASE_URL, AUTH_BEARER_TOKEN, UCP_SIGNING_KEY_ID and UCP_SIGNING_KEY",
+          "name": "ENV"
+        },
+        {
+          "default": "/tmp/data",
+          "description": "Writable directory for development-mode state",
+          "name": "PERSISTENCE_PATH"
+        },
+        {
+          "description": "Base URL of your catalog service (no trailing slash)",
+          "format": "string",
+          "name": "CATALOG_BASE_URL"
+        },
+        {
+          "description": "Base URL of your pricing service",
+          "format": "string",
+          "name": "PRICING_BASE_URL"
+        },
+        {
+          "description": "Base URL of your tax service",
+          "format": "string",
+          "name": "TAX_BASE_URL"
+        },
+        {
+          "description": "Base URL of your geo service",
+          "format": "string",
+          "name": "GEO_BASE_URL"
+        },
+        {
+          "description": "Base URL of your payment service",
+          "format": "string",
+          "name": "PAYMENT_BASE_URL"
+        },
+        {
+          "description": "Base URL of your receipt service",
+          "format": "string",
+          "name": "RECEIPT_BASE_URL"
+        },
+        {
+          "description": "Browser origins allowed to call the MCP endpoint (comma-separated, or *); unset refuses any request with an Origin header",
+          "format": "string",
+          "name": "MCP_ALLOWED_ORIGINS"
+        },
+        {
+          "description": "Token clients must send as Authorization: Bearer <token>",
+          "isSecret": true,
+          "name": "AUTH_BEARER_TOKEN"
+        }
+      ],
+      "identifier": "ghcr.io/ancientice/commerce-orchestrator-api:0.14.1",
+      "registryType": "oci",
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:8080/api/v1/mcp/message"
+      }
+    }
+  ],
+  "provenance": {
+    "identity_key": "2077118dca",
+    "published_at": "2026-12-22T23:35:06.03918Z",
+    "registry_base_url": "https://registry.modelcontextprotocol.io",
+    "server_name": "io.github.AncientiCe/commerce-orchestrator",
+    "server_version": "0.14.1",
+    "source": "mcp-registry",
+    "updated_at": "2026-12-22T23:35:06.03918Z"
+  },
+  "title": "Commerce Orchestrator",
+  "type": "mcp_server",
+  "version": "0.14.1"
+}
