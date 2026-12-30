@@ -1,0 +1,70 @@
+name: Check the public Spaces
+
+# Once a day, use the console of matrixhub.io and the Matrix AI page as a visitor
+# would, and fail if they don't work. A free Hugging Face Space sleeps after 48
+# hours without visits, so this also keeps both of them awake.
+#
+# It lives in this repository because GitHub switches schedules off in
+# repositories without commits for 60 days, and this one gets commits every week.
+
+on:
+  schedule:
+    - cron: "41 4 * * *"
+  workflow_dispatch: {}
+
+permissions: {}
+
+jobs:
+  check:
+    if: github.repository == 'agent-matrix/catalog'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        space: [console, matrix-ai]
+    steps:
+      - name: Matrix AI answers
+        if: matrix.space == 'matrix-ai'
+        run: |
+          curl -sSf --retry 12 --retry-delay 20 --retry-all-errors --max-time 60 \
+            https://ruslanmv-matrix-ai.hf.space/chat | grep -qi "<html"
+          curl -sSf --max-time 60 https://ruslanmv-matrix-ai.hf.space/healthz
+
+      - name: The example on matrixhub.io works in the console
+        if: matrix.space == 'console'
+        shell: python
+        run: |
+          import json, sys, time, urllib.request
+
+          URL = "https://ruslanmv-matrixlab.hf.space"
+          STEPS = (
+              ('matrix install "Microsoft Learn MCP" --alias learn', "matrix run learn"),
+              ("matrix run learn", "learn.microsoft.com"),
+              ('matrix do learn "What is Azure Functions?"', "Azure Functions"),
+          )
+
+          def ask(line, session):
+              body = json.dumps({"line": line, "session": session}).encode()
+              request = urllib.request.Request(URL + "/api/cli", body, {"Content-Type": "application/json"})
+              with urllib.request.urlopen(request, timeout=90) as answer:
+                  return json.load(answer)
+
+          def example():
+              session = None
+              for line, expected in STEPS:
+                  answer = ask(line, session)
+                  session = answer["session"]
+                  if not answer["ok"] or expected not in answer["output"]:
+                      raise RuntimeError(f"{line}\n{answer['output'][:800]}")
+                  print("ok  ", line)
+
+          for attempt in range(8):  # a sleeping Space needs a few minutes to start
+              try:
+                  example()
+                  break
+              except Exception as problem:
+                  print(f"attempt {attempt + 1}: {problem}")
+                  time.sleep(30)
+          else:
+              sys.exit("The console example does not work.")
